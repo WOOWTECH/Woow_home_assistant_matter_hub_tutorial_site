@@ -200,7 +200,7 @@ pre.code-block code { background: none; padding: 0; color: inherit; }
       <ol class="steps">
         <li>
           <h3>把 HA 接上 MCP server</h3>
-          <p>方案一：官方 <a href="https://www.home-assistant.io/integrations/mcp_server/" rel="noopener">MCP Server integration</a>（HA 2025.7+）→ Claude Desktop／VS Code Copilot 之類的 client 直連。方案二：<code>ha-mcp-woow</code>（WoowTech 出的加強版，含更完整 config／HACS／備份工具，見 <a href="ch19_voice_ai.html">第 19 章</a> 與 <a href="ch20_addons_docker.html">第 20 章</a>）。</p>
+          <p>方案一：官方 <a href="https://www.home-assistant.io/integrations/mcp_server/" rel="noopener">MCP Server integration</a>（HA 2025.7+）→ Claude Desktop／VS Code Copilot 之類的 client 直連。方案二：<code>ha-mcp-woow</code>（WoowTech 出的加強版，含更完整 config／HACS／備份工具，見 <a href="tutorial.html">Matter Hub 完整教學目錄</a>）。</p>
         </li>
         <li>
           <h3>暴露實體給 LLM</h3>
@@ -215,7 +215,7 @@ pre.code-block code { background: none; padding: 0; color: inherit; }
           <p>會改設定的提示詞都保留「做完先給我摘要、我確認再套用」——重要改動先看再放行，是最便宜的保險。</p>
         </li>
       </ol>
-      <div class="callout tip"><strong>提示：</strong>沒接 MCP、只想語音講話？改用內建 <a href="ch19_voice_ai.html">Assist 對話代理</a>（Settings → Voice Assistants），效果差一截但也能用。這本的提示詞在 Assist 下多半太長，會被截斷。</div>
+      <div class="callout tip"><strong>提示：</strong>沒接 MCP、只想語音講話？改用內建 <a href="tutorial.html">Assist 對話代理</a>（Settings → Voice Assistants），效果差一截但也能用。這本的提示詞在 Assist 下多半太長，會被截斷。</div>
     </section>
 
     <section id="cat-light" data-nav="燈光與場景">
@@ -315,7 +315,7 @@ pre.code-block code { background: none; padding: 0; color: inherit; }
 
       <div class="prompt-card"><button class="copy" type="button">複製</button>
         <p class="ptext">幫我寫一個「回家模式」自動化：所有家人的手機 device_tracker 從 not_home 變 home，任一觸發就開玄關燈（<code>light.entrance</code>）、把冷氣設 26 度、播我常用的音樂 playlist。做好先給我 YAML 摘要，我確認再啟用。</p>
-        <p class="pnote">重要：AI 別用 device_id 寫死，一律用 entity_id（見 <a href="ch8_first_automation.html">第 8 章</a>）。</p>
+        <p class="pnote">重要：AI 別用 device_id 寫死，一律用 entity_id（暫見 <a href="tutorial.html">完整教學目錄</a>）。</p>
       </div>
       <div class="prompt-card"><button class="copy" type="button">複製</button>
         <p class="ptext">改「晚安模式」：加一條——如果隔天早上有 8 點前的 <code>calendar.family</code> 事件，把早晨情境提早 30 分鐘啟動。先讀現有 automation 的 YAML 給我看，再說你要怎麼加。</p>
@@ -361,7 +361,7 @@ pre.code-block code { background: none; padding: 0; color: inherit; }
 
     <section id="cat-voice" data-nav="日常語音對話">
       <h2 data-icon="voice">日常語音對話（簡短版）</h2>
-      <p>下面這些適合<strong>語音助理與 chat 兩用</strong>——短、口語、能觸發正確的 service。搭配 <a href="ch19_voice_ai.html">第 19 章</a> 的 Assist 用最直接。</p>
+      <p>下面這些適合<strong>語音助理與 chat 兩用</strong>——短、口語、能觸發正確的 service。搭配 <a href="tutorial.html">完整教學目錄</a>中的 Assist 資源 用最直接。</p>
 
       <div class="prompt-card"><button class="copy" type="button">複製</button>
         <p class="ptext">開客廳燈。</p>
@@ -432,7 +432,7 @@ pre.code-block code { background: none; padding: 0; color: inherit; }
           <tr>
             <td>用 entity_id 而非 device_id：「觸發 <code>binary_sensor.front_door</code>」</td>
             <td>用 device_id UUID</td>
-            <td>device_id 改設備會斷連結，entity_id 穩定；這也是 <a href="ch8_first_automation.html">第 8 章</a>的鐵律。</td>
+            <td>device_id 改設備會斷連結，entity_id 穩定；這也是 <a href="tutorial.html">完整教學目錄</a>的既有規則。</td>
           </tr>
         </tbody>
       </table>
@@ -451,7 +451,7 @@ pre.code-block code { background: none; padding: 0; color: inherit; }
       </details>
       <details class="faq">
         <summary>AI 常呼叫錯 service 或給錯 entity_id 怎麼辦？</summary>
-        <div class="body">三個常見原因：(1) entity 沒暴露給 LLM（Settings → Voice Assistants → Expose），(2) 命名太模糊，AI 猜不到（<code>sensor.abc123</code> 比 <code>sensor.living_temperature</code> 難用），(3) LLM 上下文塞太多，重要的實體被截掉。修法：先命名（<a href="ch4_naming_labels.html">第 4 章</a>）、再暴露、最後只暴露相關區域。</div>
+        <div class="body">三個常見原因：(1) entity 沒暴露給 LLM（Settings → Voice Assistants → Expose），(2) 命名太模糊，AI 猜不到（<code>sensor.abc123</code> 比 <code>sensor.living_temperature</code> 難用），(3) LLM 上下文塞太多，重要的實體被截掉。修法：先命名（暫見 <a href="tutorial.html">完整教學目錄</a>）、再暴露、最後只暴露相關區域。</div>
       </details>
       <details class="faq">
         <summary>會不會很花 token／很貴？</summary>

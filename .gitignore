@@ -1,10 +1,14 @@
+# 本機秘密與 session
 .env
-node_modules/
 storage_state.json
-assets/screenshots/**/*.raw.png
+
+# 本機相依與臨時套件檔（template 不追蹤 npm metadata）
+node_modules/
 package.json
 package-lock.json
 
-# 除錯產物
+# 截圖與驗證產物
+artifacts/
+assets/screenshots/**/*.raw.png
 scripts/probe_login.png
 sitemap.xml.bak

@@ -286,7 +286,7 @@ function buildIndex() {
     if (g) g.items.push(c);
     else groups.push({ title, items: [c] });
   }
-  groups.push({ title: '附錄', items: appendices });
+  if (appendices.length) groups.push({ title: '附錄', items: appendices });
 
   const grids = groups
     .map(

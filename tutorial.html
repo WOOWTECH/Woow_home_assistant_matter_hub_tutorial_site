@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Home Assistant 新居入住指南 · 從零到能用</title>
-  <meta name="description" content="22 章＋3 附錄的繁體中文 Home Assistant 教學：從登入、區域命名、儀表板、通知、自動化，到通訊協定、整合串接、能源監控、歷史數據、語音助理與 LLM、Docker 架構與遠端連線，每章 10 分鐘。" />
+  <title>Home Assistant Matter Hub 完整指南 · Stable 2.0.55 完整功能</title>
+  <meta name="description" content="Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。" />
   <meta name="author" content="WoowTech" />
-  <link rel="canonical" href="https://woowtech.github.io/Woow_ha_tutorial_site/tutorial.html" />
+  <link rel="canonical" href="https://matter-hub-guide.woowtech.io/tutorial.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Home Assistant 新居入住指南" />
+  <meta property="og:site_name" content="Home Assistant Matter Hub 完整指南" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="Home Assistant 新居入住指南 · 從零到能用" />
-  <meta property="og:description" content="22 章＋3 附錄的繁體中文 Home Assistant 教學：從登入、區域命名、儀表板、通知、自動化，到通訊協定、整合串接、能源監控、歷史數據、語音助理與 LLM、Docker 架構與遠端連線，每章 10 分鐘。" />
-  <meta property="og:url" content="https://woowtech.github.io/Woow_ha_tutorial_site/tutorial.html" />
-  <meta property="og:image" content="https://woowtech.github.io/Woow_ha_tutorial_site/assets/screenshots/ch1/03_dashboard.png" />
+  <meta property="og:title" content="Home Assistant Matter Hub 完整指南 · Stable 2.0.55 完整功能" />
+  <meta property="og:description" content="Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。" />
+  <meta property="og:url" content="https://matter-hub-guide.woowtech.io/tutorial.html" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Home Assistant 新居入住指南 · 從零到能用" />
-  <meta name="twitter:description" content="22 章＋3 附錄的繁體中文 Home Assistant 教學：從登入、區域命名、儀表板、通知、自動化，到通訊協定、整合串接、能源監控、歷史數據、語音助理與 LLM、Docker 架構與遠端連線，每章 10 分鐘。" />
-  <meta name="twitter:image" content="https://woowtech.github.io/Woow_ha_tutorial_site/assets/screenshots/ch1/03_dashboard.png" />
+  <meta name="twitter:title" content="Home Assistant Matter Hub 完整指南 · Stable 2.0.55 完整功能" />
+  <meta name="twitter:description" content="Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,170 +30,149 @@
 <body>
   <main class="home">
     <div class="hero">
-      <span class="kicker-script">from zero to running</span>
-      <div class="kicker">Home Assistant 新居入住指南</div>
-      <h1>從零到能用</h1>
-      <p>把剛裝好的 Home Assistant 從空白狀態，一路設定到可以在牆上點兩下開燈、在手機上收到通知，再往下走到通訊協定、能源監控、語音助理與案場級的網路架構。22 章＋ 3 附錄，每章 10 分鐘。銷售手冊、AI 提示詞庫與 Skill 手冊在 <a href="index.html">資源總覽</a>。</p>
+      <span class="kicker-script">stable feature guide</span>
+      <div class="kicker">Home Assistant Matter Hub</div>
+      <h1>Stable 2.0.55 完整指南</h1>
+      <p>從安裝與第一座 Bridge 開始，依序掌握篩選、裝置映射、Apple Home、Google Home、Amazon Alexa、多 Fabric、健康診斷、網路、安全、Plugin 與復原。22 章依四個部分排列；銷售指南、提示詞工具箱與 Skill 手冊在 <a href="index.html">資源總覽</a>。</p>
     </div>
 
     <section class="chapter-index">
-      <h2 class="index-title">基礎：從零到能用</h2>
+      <h2 class="index-title">基礎：安裝與介面</h2>
       <div class="chapter-grid">
-        <a class="chapter-card" href="ch1_login.html">
+        <a class="chapter-card" href="ch1_overview.html">
           <span class="num">01</span>
-          <h3>登入 Home Assistant</h3>
-          <p>認識登入頁、記住我、Companion App 與網頁的差異。</p>
+          <h3>Matter Hub 是什麼</h3>
+          <p>先看懂 Bridge、Fabric、Controller 與 Endpoint，分清 Matter Hub 和 HA Matter 整合的角色。</p>
         </a>
-        <a class="chapter-card" href="ch2_system_settings.html">
+        <a class="chapter-card" href="ch2_install.html">
           <span class="num">02</span>
-          <h3>系統設定</h3>
-          <p>把時區、語言、單位、地理位置一次調對，之後所有自動化都準。</p>
+          <h3>安裝 Stable 2.0.55</h3>
+          <p>比較 Add-on、Docker 與 npm，完成持久化、網路及首次啟動準備。</p>
         </a>
-        <a class="chapter-card" href="ch3_floors_areas.html">
+        <a class="chapter-card" href="ch3_dashboard.html">
           <span class="num">03</span>
-          <h3>樓層與區域</h3>
-          <p>先畫出你家的樓層與房間，之後控制、儀表板、語音才會分得清。</p>
+          <h3>Dashboard 與介面導覽</h3>
+          <p>認識主要頁面、狀態摘要、Widget、語言、主題與系統紀錄入口。</p>
         </a>
-        <a class="chapter-card" href="ch4_naming_labels.html">
+        <a class="chapter-card" href="ch4_create_bridge.html">
           <span class="num">04</span>
-          <h3>命名與標籤</h3>
-          <p>把「switch.0x00abc123」變成「客廳主燈」，並用標籤把同類設備群起來。</p>
+          <h3>建立第一個 Matter Bridge</h3>
+          <p>使用 Wizard、範本、Area Setup 與網路預檢，安全規劃第一座橋接器。</p>
         </a>
-        <a class="chapter-card" href="ch5_users.html">
+      </div>
+    </section>
+
+    <section class="chapter-index" style="margin-top:56px;">
+      <h2 class="index-title">核心：篩選與映射</h2>
+      <div class="chapter-grid">
+        <a class="chapter-card" href="ch5_filters.html">
           <span class="num">05</span>
-          <h3>用戶管理</h3>
-          <p>幫家人、房客、訪客建帳號，決定誰能改設定、誰只能開燈。</p>
+          <h3>完整 Filter Engine</h3>
+          <p>掌握 Include、Exclude、ANY、ALL、Regex、區域、標籤與完整 matcher。</p>
         </a>
-        <a class="chapter-card" href="ch6_dashboard.html">
+        <a class="chapter-card" href="ch6_bridge_settings.html">
           <span class="num">06</span>
-          <h3>儀表板</h3>
-          <p>把最常用的燈、窗簾、冷氣拉到首頁，家人一打開就會用。</p>
+          <h3>Bridge 進階設定與 Feature Flags</h3>
+          <p>逐項理解 Stable 2.0.55 的 Feature Flags、身份、同步與控制器 workaround。</p>
         </a>
-        <a class="chapter-card" href="ch7_notifications.html">
+        <a class="chapter-card" href="ch7_entity_mapping.html">
           <span class="num">07</span>
-          <h3>通知</h3>
-          <p>裝 Companion App、綁定手機、發送第一則通知。</p>
+          <h3>Devices 與 Entity Mapping</h3>
+          <p>搜尋、篩選與調整實體映射，管理名稱、識別資料、profile 與裝置圖片。</p>
         </a>
-        <a class="chapter-card" href="ch8_first_automation.html">
+        <a class="chapter-card" href="ch8_composed_entities.html">
           <span class="num">08</span>
-          <h3>第一個自動化</h3>
-          <p>觸發／條件／動作三段式，避開 device_id 陷阱，寫出「日落開燈」。</p>
+          <h3>組合裝置與關聯實體</h3>
+          <p>把電量、能源、溫濕度與其他關聯實體組成控制器看得懂的裝置。</p>
         </a>
-        <a class="chapter-card" href="ch9_backups.html">
+        <a class="chapter-card" href="ch9_device_mapping_controls.html">
           <span class="num">09</span>
-          <h3>備份</h3>
-          <p>3 分鐘設好自動備份，之後可以放心亂試整合、亂改設定。</p>
+          <h3>裝置映射一：控制設備</h3>
+          <p>完整對照燈、開關、鎖、窗簾、空調、風扇與加濕器的 Matter 映射。</p>
         </a>
-        <a class="chapter-card" href="ch10_scripts.html">
+        <a class="chapter-card" href="ch10_device_mapping_sensors.html">
           <span class="num">10</span>
-          <h3>腳本 Scripts</h3>
-          <p>把重複動作打包成一個按鈕，比自動化更靈活，可以帶參數呼叫。</p>
+          <h3>裝置映射二：感測與能源</h3>
+          <p>整理感測器、二元感測器、天氣、空氣品質、電力、電池與 EVSE。</p>
         </a>
-        <a class="chapter-card" href="ch11_devices.html">
+        <a class="chapter-card" href="ch11_device_mapping_special.html">
           <span class="num">11</span>
-          <h3>裝置詳細設定</h3>
-          <p>裝置頁怎麼看、韌體怎麼升、實體怎麼停用、修復中心怎麼救。</p>
+          <h3>裝置映射三：特殊設備</h3>
+          <p>涵蓋媒體、閥門、熱水器、警報、事件、按鈕、吸塵器與割草機。</p>
         </a>
-        <a class="chapter-card" href="ch12_domains.html">
+        <a class="chapter-card" href="ch12_standalone_devices.html">
           <span class="num">12</span>
-          <h3>Domain 控制圖鑑</h3>
-          <p>light / climate / cover / media_player… 每個 Domain 的常用動作、UI 卡片、常見坑一次講完。</p>
+          <h3>Standalone Devices 與 Server Mode</h3>
+          <p>理解實驗性 Server Mode、主實體、關聯實體、配對方式與限制。</p>
         </a>
       </div>
     </section>
 
     <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">擴充：接上更多裝置</h2>
+      <h2 class="index-title">配對：控制器與 Fabric</h2>
       <div class="chapter-grid">
-        <a class="chapter-card" href="ch13_themes.html">
+        <a class="chapter-card" href="ch13_commissioning_multifabric.html">
           <span class="num">13</span>
-          <h3>主題與外觀個人化</h3>
-          <p>深色模式、社群主題、每個人套自己的風格，把介面調成你想住進去的樣子。</p>
+          <h3>Commissioning 與 Multi-Fabric</h3>
+          <p>安全使用 QR 與手動碼，理解 Fabric、session、重設與多控制器加入。</p>
         </a>
-        <a class="chapter-card" href="ch14_integrations.html">
+        <a class="chapter-card" href="ch14_apple_home.html">
           <span class="num">14</span>
-          <h3>整合服務串接 Integrations</h3>
-          <p>天氣、音樂、定位、行事曆——把外面的服務接進來，家才會知道外面發生什麼事。</p>
+          <h3>配對 Apple Home</h3>
+          <p>完成 Apple Home 配對、房間整理及 No Response 的安全檢查。</p>
         </a>
-        <a class="chapter-card" href="ch15_protocols.html">
+        <a class="chapter-card" href="ch15_google_home.html">
           <span class="num">15</span>
-          <h3>通訊協定大百科</h3>
-          <p>Wi-Fi / Zigbee / Z-Wave / Matter / KNX / Modbus 一次講完，買設備前先翻這一章。</p>
+          <h3>配對 Google Home</h3>
+          <p>使用 Google Home App 完成配對、同步與房間整理。</p>
         </a>
-        <a class="chapter-card" href="ch16_todo_calendar.html">
+        <a class="chapter-card" href="ch16_amazon_alexa.html">
           <span class="num">16</span>
-          <h3>待辦清單與行事曆</h3>
-          <p>倒垃圾、繳費、換濾網——讓家自己記得該做什麼，並在對的時間提醒你。</p>
+          <h3>配對 Amazon Alexa</h3>
+          <p>處理 5540 首次配對、規模限制與 Alexa 專用 Feature Flags。</p>
         </a>
-      </div>
-    </section>
-
-    <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">數據、能源與 AI</h2>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="ch17_energy.html">
+        <a class="chapter-card" href="ch17_controller_compatibility.html">
           <span class="num">17</span>
-          <h3>能源儀表板與 ESG 實踐</h3>
-          <p>把電費變成看得懂的圖表，找出家裡的吃電怪獸，也做得出 ESG 報告。</p>
+          <h3>Aqara、SmartThings 與控制器相容性</h3>
+          <p>比較 Apple、Google、Alexa、Aqara 與 SmartThings，規劃多 Fabric 與分拆 Bridge。</p>
         </a>
-        <a class="chapter-card" href="ch18_history_data.html">
+      </div>
+    </section>
+
+    <section class="chapter-index" style="margin-top:56px;">
+      <h2 class="index-title">維運：監控、安全與復原</h2>
+      <div class="chapter-grid">
+        <a class="chapter-card" href="ch18_bridge_operations.html">
           <span class="num">18</span>
-          <h3>歷史數據、Recorder 與資料導出</h3>
-          <p>資料存在哪、能存多久、怎麼下載成 CSV，還有為什麼你的 HA 會愈跑愈慢。</p>
+          <h3>Bridge、Device 與啟動管理</h3>
+          <p>操作啟停、批次動作、優先序、Force Sync、匯入匯出與裝置樹。</p>
         </a>
-        <a class="chapter-card" href="ch19_voice_ai.html">
+        <a class="chapter-card" href="ch19_health_network_map.html">
           <span class="num">19</span>
-          <h3>語音助理與 LLM 串接</h3>
-          <p>從「開客廳燈」到跟 AI 對話管家裡，本地與雲端兩條路都講。</p>
+          <h3>Health、Network Map 與診斷</h3>
+          <p>查看 HA、Bridge、Fabric、session、mDNS、系統紀錄、metrics 與網路拓撲。</p>
         </a>
-      </div>
-    </section>
-
-    <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">進階架構與應用</h2>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="ch20_addons_docker.html">
+        <a class="chapter-card" href="ch20_network_security.html">
           <span class="num">20</span>
-          <h3>Add-on 與 Docker 架構</h3>
-          <p>Add-on 其實就是 Docker 容器。看懂這層，你才知道 HA 為什麼這樣長。</p>
+          <h3>網路與安全部署</h3>
+          <p>規劃 IPv6、mDNS、VLAN、防火牆、反向代理、驗證與 Lock Credentials。</p>
         </a>
-        <a class="chapter-card" href="ch21_network_remote.html">
+        <a class="chapter-card" href="ch21_plugins_api.html">
           <span class="num">21</span>
-          <h3>網路與遠端連線實務</h3>
-          <p>固定 IP、反向代理、Cloudflare Tunnel、VPN——在外面也能安全地連回家。</p>
+          <h3>Plugin System、API 與 WebSocket</h3>
+          <p>理解實驗性內建 Plugin、第三方套件、REST、WebSocket、health 與 metrics。</p>
         </a>
-        <a class="chapter-card" href="ch22_life_logs.html">
+        <a class="chapter-card" href="ch22_backup_troubleshooting.html">
           <span class="num">22</span>
-          <h3>生活紀錄與客製儀表板</h3>
-          <p>喝水、記帳、換濾網、家庭留言板——把生活瑣事變成會自己畫圖表的系統。</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">附錄</h2>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="appendix_hacs_addons.html">
-          <span class="num">A</span>
-          <h3>生態圈：HACS、Add-ons、遠端連線</h3>
-          <p>官方附加元件、社群套件商店、四種對外連線方案的比較。裝完主線再回來看。</p>
-        </a>
-        <a class="chapter-card" href="appendix_scenes_helpers_groups.html">
-          <span class="num">B</span>
-          <h3>場景 / 輔助元件 / 群組</h3>
-          <p>Scene、10 種 Helper、Group 三大進階武器，把家寫得像小程式。</p>
-        </a>
-        <a class="chapter-card" href="appendix_hardware_install.html">
-          <span class="num">C</span>
-          <h3>裝機前傳：硬體選擇與 HAOS 安裝</h3>
-          <p>還沒有主機？先看這篇。硬體怎麼挑、HAOS 怎麼燒、第一次開機要設什麼。</p>
+          <h3>備份、復原、遷移與完整疑難排解</h3>
+          <p>建立備份與復原策略，依症狀處理 No Response、配對失敗及遷移。</p>
         </a>
       </div>
     </section>
 
     <footer class="site-footer">
-      <p>《Home Assistant 新居入住指南》由 <a href="https://github.com/WOOWTECH/Woow_ha_tutorial_site" rel="noopener">WoowTech</a> 製作，以 <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">CC BY 4.0</a> 授權釋出 — 可自由分享與改作，請保留出處。</p>
-      <p class="footer-meta">截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。 · <a href="https://github.com/WOOWTECH/Woow_ha_tutorial_site" rel="noopener">原始碼與勘誤</a></p>
+      <p>《Home Assistant Matter Hub 完整指南》由 <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> 製作，以 <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">CC BY 4.0</a> 授權釋出 — 可自由分享與改作，請保留出處。</p>
+      <p class="footer-meta">截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。 · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">原始碼與勘誤</a></p>
     </footer>
   </main>
 </body>

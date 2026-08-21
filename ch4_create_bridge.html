@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第 4 章 · 建立第一個 Matter Bridge · Home Assistant Matter Hub 完整指南</title>
+  <meta name="description" content="Matter Hub Bridge 建立教學：Wizard 範本、Area Setup、network preflight、自動埠、批次建立、優先序與匯入預覽。" />
+  <meta name="author" content="WoowTech" />
+  <link rel="canonical" href="https://matter-hub-guide.woowtech.io/ch4_create_bridge.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Home Assistant Matter Hub 完整指南" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="第 4 章 · 建立第一個 Matter Bridge · Home Assistant Matter Hub 完整指南" />
+  <meta property="og:description" content="Matter Hub Bridge 建立教學：Wizard 範本、Area Setup、network preflight、自動埠、批次建立、優先序與匯入預覽。" />
+  <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch4_create_bridge.html" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="第 4 章 · 建立第一個 Matter Bridge · Home Assistant Matter Hub 完整指南" />
+  <meta name="twitter:description" content="Matter Hub Bridge 建立教學：Wizard 範本、Area Setup、network preflight、自動埠、批次建立、優先序與匯入預覽。" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="theme-color" content="#6183FC" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Yellowtail&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="tutorial.html">Matter Hub 指南</a>
+    <div class="brand-sub">Stable 2.0.55 完整功能</div>
+    <a class="hub-link" href="index.html">◂ 資源總覽</a>
+    <h2>章節</h2>
+    <ol>
+      <li class="part-label">基礎：安裝與介面</li>
+      <li><a href="ch1_overview.html">Matter Hub 概觀</a></li>
+      <li><a href="ch2_install.html">安裝 Stable</a></li>
+      <li><a href="ch3_dashboard.html">Dashboard 導覽</a></li>
+      <li><a href="ch4_create_bridge.html" class="active">建立 Bridge</a></li>
+      <li class="part-label">核心：篩選與映射</li>
+      <li><a href="ch5_filters.html">Filter Engine</a></li>
+      <li><a href="ch6_bridge_settings.html">Bridge 進階設定</a></li>
+      <li><a href="ch7_entity_mapping.html">Entity Mapping</a></li>
+      <li><a href="ch8_composed_entities.html">組合與關聯實體</a></li>
+      <li><a href="ch9_device_mapping_controls.html">控制設備映射</a></li>
+      <li><a href="ch10_device_mapping_sensors.html">感測能源映射</a></li>
+      <li><a href="ch11_device_mapping_special.html">特殊設備映射</a></li>
+      <li><a href="ch12_standalone_devices.html">Standalone 裝置</a></li>
+      <li class="part-label">配對：控制器與 Fabric</li>
+      <li><a href="ch13_commissioning_multifabric.html">配對與 Multi-Fabric</a></li>
+      <li><a href="ch14_apple_home.html">Apple Home 配對</a></li>
+      <li><a href="ch15_google_home.html">Google Home 配對</a></li>
+      <li><a href="ch16_amazon_alexa.html">Alexa 配對</a></li>
+      <li><a href="ch17_controller_compatibility.html">控制器相容性</a></li>
+      <li class="part-label">維運：監控、安全與復原</li>
+      <li><a href="ch18_bridge_operations.html">Bridge 維運</a></li>
+      <li><a href="ch19_health_network_map.html">Health 與拓撲</a></li>
+      <li><a href="ch20_network_security.html">網路與安全</a></li>
+      <li><a href="ch21_plugins_api.html">Plugins 與 API</a></li>
+      <li><a href="ch22_backup_troubleshooting.html">備份與完整排錯</a></li>
+    </ol>
+    <div class="toc-in-chapter">
+      <h2>本章</h2>
+      <a href="#why">為什麼要學</a>
+      <a href="#concept">核心觀念</a>
+      <a href="#boundaries">版本邊界</a>
+      <a href="#steps">操作步驟</a>
+      <a href="#reference">完整參考</a>
+      <a href="#scenario">使用情境</a>
+      <a href="#troubleshoot">常見卡關</a>
+      <a href="#faq">常見問題</a>
+      <a href="#sources">官方來源</a>
+    </div>
+    <div class="toc-in-chapter">
+      <h2>附錄</h2>
+
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-header">
+      <div class="kicker">第 4 章</div>
+      <h1>建立第一個 Matter Bridge</h1>
+      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「建立第一個 Matter Bridge」的操作、限制與安全說明。草稿不代表產品行為。</p>
+    </div>
+
+    <section id="why" data-nav="為什麼要學">
+      <h2 data-icon="why">為什麼要學這個</h2>
+      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+    </section>
+
+    <section id="concept" data-nav="核心觀念">
+      <h2 data-icon="concept">先建立核心觀念</h2>
+      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    </section>
+
+    <section id="boundaries" data-nav="版本邊界">
+      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
+      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+    </section>
+
+    <section id="steps" data-nav="操作步驟">
+      <h2 data-icon="steps">依安全界線完成操作</h2>
+      <ol class="steps">
+        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
+        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
+        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
+        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+      </ol>
+    </section>
+
+    <section id="reference" data-nav="完整參考">
+      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
+      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
+    </section>
+
+    <section id="scenario" data-nav="使用情境">
+      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
+      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
+    </section>
+
+    <section id="troubleshoot" data-nav="常見卡關">
+      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <ol class="steps">
+        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
+        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
+        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
+        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+      </ol>
+    </section>
+
+    <section id="faq" data-nav="常見問題">
+      <h2 data-icon="faq">常見問題</h2>
+      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
+      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
+      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
+      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+    </section>
+
+    <section id="sources" data-nav="官方來源">
+      <h2 data-icon="url">固定版本來源</h2>
+      <ul>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+      </ul>
+      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
+    </section>
+
+    <div class="pager">
+      <a class="prev" href="ch3_dashboard.html">
+        <span class="label">← 上一章</span>
+        <span class="title">03 · Dashboard 導覽</span>
+      </a>
+      <a class="next" href="ch5_filters.html">
+        <span class="label">下一章 →</span>
+        <span class="title">05 · Filter Engine</span>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <p>《Home Assistant Matter Hub 完整指南》由 <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> 製作，以 <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">CC BY 4.0</a> 授權釋出 — 可自由分享與改作，請保留出處。</p>
+      <p class="footer-meta">截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。 · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">原始碼與勘誤</a></p>
+    </footer>
+  </main>
+</div>
+<script src="assets/js/toc.js"></script>
+</body>
+</html>
