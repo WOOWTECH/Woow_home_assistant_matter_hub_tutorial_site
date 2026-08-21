@@ -115,6 +115,12 @@ const rawReincludePath = path.join(tempDir, '.dockerignore.raw-reinclude');
 fs.writeFileSync(rawReincludePath, `${dockerignoreText}!assets/screenshots/ch1/secret.raw.png\n`);
 run('raw screenshot re-inclusion is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${rawReincludePath}`], 1,
   ['不得重新納入 raw screenshot']);
+const duplicateAssetsAfterRawPath = path.join(tempDir, '.dockerignore.duplicate-assets-after-raw');
+fs.writeFileSync(duplicateAssetsAfterRawPath,
+  dockerignoreText.replace('assets/**/*.raw.png\n', 'assets/**/*.raw.png\n!assets/**\n'));
+run('duplicate assets allowlist after raw exclusion is rejected',
+  ['scripts/check_dockerfile.js', `--dockerignore=${duplicateAssetsAfterRawPath}`], 1,
+  ['必須與核准規則逐行、等長且同順序完全相符']);
 
 run('current feature manifest passes canonical catalog', ['scripts/check_feature_manifest.js'], 0);
 run('canonical Testing term fails independently of manifest additions', ['scripts/check_feature_manifest.js', '--html-fixture=tests/fixtures/testing-blacklist.html'], 1,

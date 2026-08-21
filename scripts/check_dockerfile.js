@@ -94,13 +94,10 @@ for (const rule of ignoreRules) {
   if (!expectedIgnoreRules.includes(rule)) errors.push(`.dockerignore 含未核准規則：${rule}`);
   if (rule.startsWith('!') && /\.raw\.png(?:$|\*)/i.test(rule)) errors.push(`.dockerignore 不得重新納入 raw screenshot：${rule}`);
 }
-if (ignoreRules.length === expectedIgnoreRules.length && ignoreRules.some((rule, index) => rule !== expectedIgnoreRules[index])) {
-  errors.push('.dockerignore default-deny allowlist 規則順序不符；raw 排除必須晚於 assets allowlist');
-}
-const assetsAllowIndex = ignoreRules.indexOf('!assets/**');
-const rawDenyIndex = ignoreRules.indexOf('assets/**/*.raw.png');
-if (assetsAllowIndex < 0 || rawDenyIndex <= assetsAllowIndex) {
-  errors.push('.dockerignore raw screenshot 排除必須位於 assets allowlist 之後');
+const hasExactIgnoreRules = ignoreRules.length === expectedIgnoreRules.length
+  && expectedIgnoreRules.every((rule, index) => ignoreRules[index] === rule);
+if (!hasExactIgnoreRules) {
+  errors.push('.dockerignore default-deny allowlist 必須與核准規則逐行、等長且同順序完全相符');
 }
 
 for (const file of ['index.html', 'tutorial.html', 'sales.html', 'prompts.html', 'skills.html', '404.html', ...(cfg.chapters || []).map((chapter) => chapter.file)]) {
