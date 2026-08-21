@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+/** Validate the pinned v2.0.55 feature-to-chapter coverage manifest. */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const MANIFEST_PATH = path.join(ROOT, 'data', 'v2.0.55-feature-manifest.json');
+const EXPECTED_COMMIT = '6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf';
+const EXPECTED_ADDON = 'a68dc435da8eb206e9efd51388d5d1ce798aefe0';
+const errors = [];
+
+const expected = {
+  route: ['/', '/bridges', '/bridges/create', '/bridges/area-setup', '/bridges/:bridgeId', '/bridges/:bridgeId/edit', '/devices', '/standalone-devices', '/network-map', '/health', '/labels', '/lock-credentials', '/plugins', '/settings', '/startup', '*'],
+  startOption: ['config', 'log-level', 'protocol-log-level', 'disable-log-colors', 'json-logs', 'storage-location', 'http-port', 'http-ip-whitelist', 'mdns-disable-ipv4', 'mdns-network-interface', 'mdns-strip-global-ipv6', 'home-assistant-url', 'home-assistant-access-token', 'home-assistant-refresh-interval', 'ha-message-timeout', 'http-auth-username', 'http-auth-password', 'http-base-path'],
+  filterMatcher: ['pattern', 'regex', 'domain', 'platform', 'label', 'entity_label', 'device_label', 'entity_label_regex', 'device_label_regex', 'any_field_regex', 'area', 'entity_category', 'device_name', 'product_name', 'manufacturer', 'device_class'],
+  featureFlag: ['coverDoNotInvertPercentage', 'coverUseHomeAssistantPercentage', 'coverSwapOpenClose', 'includeHiddenEntities', 'vacuumIncludeUnnamedRooms', 'serverMode', 'autoBatteryMapping', 'autoHumidityMapping', 'autoPressureMapping', 'autoComposedDevices', 'autoForceSync', 'productNameFromNodeLabel', 'preferEntityRegistryName', 'vacuumOnOff', 'alexaPreserveBrightnessOnTurnOn', 'useHaRegistrySerial', 'coverSliderDebounceMs', 'fanSliderDebounceMs', 'fastSessionRecovery', 'stableIdentity', 'wedgeWatchdog'],
+  homeAssistantDomain: ['alarm_control_panel', 'automation', 'button', 'binary_sensor', 'climate', 'cover', 'event', 'fan', 'humidifier', 'input_boolean', 'input_button', 'input_select', 'lawn_mower', 'light', 'lock', 'media_player', 'remote', 'scene', 'select', 'script', 'sensor', 'siren', 'switch', 'vacuum', 'valve', 'water_heater', 'weather'],
+  matterOverride: ['air_purifier', 'air_quality_sensor', 'dishwasher', 'basic_video_player', 'battery_storage', 'carbon_monoxide_sensor', 'color_temperature_light', 'contact_sensor', 'dimmable_light', 'dimmable_plugin_unit', 'door_lock', 'doorbell', 'electrical_meter', 'electrical_sensor', 'electrical_utility_meter', 'evse', 'extended_color_light', 'fan', 'flow_sensor', 'formaldehyde_sensor', 'generic_switch', 'humidifier_dehumidifier', 'humidity_sensor', 'light_sensor', 'mode_select', 'motion_sensor', 'nitrogen_dioxide_sensor', 'occupancy_sensor', 'on_off_light', 'on_off_plugin_unit', 'on_off_switch', 'mounted_on_off_control', 'ozone_sensor', 'pm1_sensor', 'pressure_sensor', 'pump', 'rain_sensor', 'radon_sensor', 'robot_vacuum_cleaner', 'robotic_lawn_mower', 'smoke_co_alarm', 'solar_power', 'speaker', 'temperature_sensor', 'thermostat', 'tvoc_sensor', 'water_heater', 'water_heater_management', 'water_freeze_detector', 'water_leak_detector', 'water_valve', 'window_covering'],
+};
+
+if (!fs.existsSync(MANIFEST_PATH)) {
+  console.error('✗ 缺少 data/v2.0.55-feature-manifest.json');
+  process.exit(1);
+}
+const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters.json'), 'utf8'));
+const chapterNumbers = new Set((cfg.chapters || []).map((chapter) => Number(chapter.num)));
+const laneArg = process.argv.slice(2).find((arg) => arg.startsWith('--chapters='));
+let lane = null;
+if (laneArg) {
+  const match = laneArg.match(/^--chapters=(\d+)-(\d+)$/);
+  if (!match) errors.push(`${laneArg}: 格式必須是 --chapters=N-M`);
+  else lane = [Number(match[1]), Number(match[2])];
+}
+
+if (manifest.version !== '2.0.55') errors.push('manifest.version 必須是 2.0.55');
+if (manifest.sourceCommit !== EXPECTED_COMMIT) errors.push('sourceCommit 未固定到 v2.0.55 exact commit');
+if (manifest.addOnMirrorCommit !== EXPECTED_ADDON) errors.push('addOnMirrorCommit 不符合 pinned mirror');
+if (!Array.isArray(manifest.entries)) errors.push('entries 必須是陣列');
+
+const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
+const ids = new Set();
+const allowedMaturity = new Set(['stable', 'experimental', 'deprecated']);
+for (const entry of entries) {
+  const prefix = entry && entry.id ? entry.id : '(無 id)';
+  for (const field of ['id', 'category', 'name', 'source', 'chapter', 'releaseChannel', 'maturity', 'controllerSupport']) {
+    if (entry[field] === undefined || entry[field] === null || entry[field] === '') errors.push(`${prefix}: 缺少 ${field}`);
+  }
+  if (ids.has(entry.id)) errors.push(`${prefix}: id 重複`);
+  ids.add(entry.id);
+  if (!chapterNumbers.has(Number(entry.chapter))) errors.push(`${prefix}: chapter ${entry.chapter} 不存在`);
+  if (entry.releaseChannel !== 'stable') errors.push(`${prefix}: Stable manifest 不可標成 ${entry.releaseChannel}`);
+  if (!allowedMaturity.has(entry.maturity)) errors.push(`${prefix}: maturity 值無效`);
+  if (!Array.isArray(entry.controllerSupport) || entry.controllerSupport.length === 0) errors.push(`${prefix}: controllerSupport 必須是非空陣列`);
+  if (typeof entry.source !== 'string' || !entry.source.includes(EXPECTED_COMMIT)) errors.push(`${prefix}: source 未固定 exact commit`);
+}
+
+for (const [category, names] of Object.entries(expected)) {
+  const actual = new Set(entries.filter((entry) => entry.category === category).map((entry) => entry.name));
+  names.forEach((name) => {
+    if (!actual.has(name)) errors.push(`${category}: 缺少 ${name}`);
+  });
+  for (const name of actual) {
+    if (!names.includes(name)) errors.push(`${category}: 未知或跨版本項目 ${name}`);
+  }
+}
+
+for (const category of ['embeddedWorkflow', 'plugin', 'apiCapability']) {
+  if (!entries.some((entry) => entry.category === category)) errors.push(`${category}: 不可為空`);
+}
+
+const serverMode = entries.find((entry) => entry.id === 'featureFlag:serverMode');
+if (!serverMode || serverMode.maturity !== 'experimental') errors.push('Server Mode 必須標示 experimental maturity');
+for (const plugin of ['plugin:camera', 'plugin:security']) {
+  const entry = entries.find((candidate) => candidate.id === plugin);
+  if (!entry || entry.maturity !== 'experimental') errors.push(`${plugin} 必須標示 experimental maturity`);
+}
+const deprecatedLabel = entries.find((entry) => entry.id === 'filterMatcher:label');
+if (!deprecatedLabel || deprecatedLabel.maturity !== 'deprecated') errors.push('filterMatcher:label 必須標示 deprecated');
+
+const forbidden = Array.isArray(manifest.forbiddenTestingTerms) ? manifest.forbiddenTestingTerms : [];
+if (!forbidden.length) errors.push('forbiddenTestingTerms 不可為空');
+const htmlFiles = fs.readdirSync(ROOT).filter((name) => name.endsWith('.html'));
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  for (const term of forbidden) {
+    if (html.toLowerCase().includes(String(term).toLowerCase())) errors.push(`${file}: 含 Testing-only 黑名單詞「${term}」`);
+  }
+}
+
+if (lane) {
+  const selected = entries.filter((entry) => entry.chapter >= lane[0] && entry.chapter <= lane[1]);
+  if (!selected.length) errors.push(`chapter lane ${lane[0]}-${lane[1]} 沒有 manifest 項目`);
+  if (lane[0] <= 9 && lane[1] >= 11) {
+    const selectedDomains = new Set(selected.filter((entry) => entry.category === 'homeAssistantDomain').map((entry) => entry.name));
+    expected.homeAssistantDomain.forEach((domain) => {
+      if (!selectedDomains.has(domain)) errors.push(`lane ${lane[0]}-${lane[1]} 缺少 HomeAssistantDomain ${domain}`);
+    });
+  }
+}
+
+if (errors.length) {
+  console.error(`✗ check_feature_manifest 發現 ${errors.length} 個問題`);
+  errors.forEach((error) => console.error(`  · ${error}`));
+  process.exit(1);
+}
+console.log(`✓ check_feature_manifest：${entries.length} 項 Stable 2.0.55 功能均有版本、成熟度、來源與章節落點${lane ? `；lane ${lane[0]}-${lane[1]} 已驗證` : ''}`);

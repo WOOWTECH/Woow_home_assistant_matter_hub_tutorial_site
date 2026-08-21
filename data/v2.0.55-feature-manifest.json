@@ -1,0 +1,2616 @@
+{
+  "version": "2.0.55",
+  "sourceCommit": "6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf",
+  "addOnMirrorCommit": "a68dc435da8eb206e9efd51388d5d1ce798aefe0",
+  "sourcePolicy": [
+    "exact-tag-code",
+    "tagged-readme-changelog",
+    "tagged-docs",
+    "pinned-addon",
+    "read-only-live-observation"
+  ],
+  "forbiddenTestingTerms": [
+    "testing callback architecture",
+    "callback server mode",
+    "HAMH_CALLBACK_URL",
+    "callback-only transport"
+  ],
+  "entries": [
+    {
+      "id": "route:/",
+      "category": "route",
+      "name": "/",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 3,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/bridges",
+      "category": "route",
+      "name": "/bridges",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/bridges/create",
+      "category": "route",
+      "name": "/bridges/create",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 4,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/bridges/area-setup",
+      "category": "route",
+      "name": "/bridges/area-setup",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 4,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/bridges/:bridgeId",
+      "category": "route",
+      "name": "/bridges/:bridgeId",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/bridges/:bridgeId/edit",
+      "category": "route",
+      "name": "/bridges/:bridgeId/edit",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/devices",
+      "category": "route",
+      "name": "/devices",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 7,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/standalone-devices",
+      "category": "route",
+      "name": "/standalone-devices",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 12,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/network-map",
+      "category": "route",
+      "name": "/network-map",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/health",
+      "category": "route",
+      "name": "/health",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/labels",
+      "category": "route",
+      "name": "/labels",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/lock-credentials",
+      "category": "route",
+      "name": "/lock-credentials",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/plugins",
+      "category": "route",
+      "name": "/plugins",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/settings",
+      "category": "route",
+      "name": "/settings",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:/startup",
+      "category": "route",
+      "name": "/startup",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "route:*",
+      "category": "route",
+      "name": "*",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx",
+      "chapter": 3,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:dashboard-customize-dialog",
+      "category": "embeddedWorkflow",
+      "name": "dashboard-customize-dialog",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 3,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:system-log-dialog",
+      "category": "embeddedWorkflow",
+      "name": "system-log-dialog",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:bridge-import-dialog",
+      "category": "embeddedWorkflow",
+      "name": "bridge-import-dialog",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:network-preflight-panel",
+      "category": "embeddedWorkflow",
+      "name": "network-preflight-panel",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 4,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:entity-mapping-dialog",
+      "category": "embeddedWorkflow",
+      "name": "entity-mapping-dialog",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 7,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:mapping-profile-import-export",
+      "category": "embeddedWorkflow",
+      "name": "mapping-profile-import-export",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 7,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:device-image-upload-remove-auto-resolution",
+      "category": "embeddedWorkflow",
+      "name": "device-image-upload-remove-auto-resolution",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 7,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:translation-editor",
+      "category": "embeddedWorkflow",
+      "name": "translation-editor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:orphan-cleanup-dialog",
+      "category": "embeddedWorkflow",
+      "name": "orphan-cleanup-dialog",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 13,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "embeddedWorkflow:diagnostic-export",
+      "category": "embeddedWorkflow",
+      "name": "diagnostic-export",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:config",
+      "category": "startOption",
+      "name": "config",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:log-level",
+      "category": "startOption",
+      "name": "log-level",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:protocol-log-level",
+      "category": "startOption",
+      "name": "protocol-log-level",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:disable-log-colors",
+      "category": "startOption",
+      "name": "disable-log-colors",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:json-logs",
+      "category": "startOption",
+      "name": "json-logs",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:storage-location",
+      "category": "startOption",
+      "name": "storage-location",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:http-port",
+      "category": "startOption",
+      "name": "http-port",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:http-ip-whitelist",
+      "category": "startOption",
+      "name": "http-ip-whitelist",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:mdns-disable-ipv4",
+      "category": "startOption",
+      "name": "mdns-disable-ipv4",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:mdns-network-interface",
+      "category": "startOption",
+      "name": "mdns-network-interface",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:mdns-strip-global-ipv6",
+      "category": "startOption",
+      "name": "mdns-strip-global-ipv6",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:home-assistant-url",
+      "category": "startOption",
+      "name": "home-assistant-url",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:home-assistant-access-token",
+      "category": "startOption",
+      "name": "home-assistant-access-token",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:home-assistant-refresh-interval",
+      "category": "startOption",
+      "name": "home-assistant-refresh-interval",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:ha-message-timeout",
+      "category": "startOption",
+      "name": "ha-message-timeout",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 2,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:http-auth-username",
+      "category": "startOption",
+      "name": "http-auth-username",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:http-auth-password",
+      "category": "startOption",
+      "name": "http-auth-password",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "startOption:http-base-path",
+      "category": "startOption",
+      "name": "http-base-path",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "filterMatcher:pattern",
+      "category": "filterMatcher",
+      "name": "pattern",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:regex",
+      "category": "filterMatcher",
+      "name": "regex",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:domain",
+      "category": "filterMatcher",
+      "name": "domain",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:platform",
+      "category": "filterMatcher",
+      "name": "platform",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:label",
+      "category": "filterMatcher",
+      "name": "label",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "deprecated",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:entity_label",
+      "category": "filterMatcher",
+      "name": "entity_label",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:device_label",
+      "category": "filterMatcher",
+      "name": "device_label",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:entity_label_regex",
+      "category": "filterMatcher",
+      "name": "entity_label_regex",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:device_label_regex",
+      "category": "filterMatcher",
+      "name": "device_label_regex",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:any_field_regex",
+      "category": "filterMatcher",
+      "name": "any_field_regex",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:area",
+      "category": "filterMatcher",
+      "name": "area",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:entity_category",
+      "category": "filterMatcher",
+      "name": "entity_category",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:device_name",
+      "category": "filterMatcher",
+      "name": "device_name",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:product_name",
+      "category": "filterMatcher",
+      "name": "product_name",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:manufacturer",
+      "category": "filterMatcher",
+      "name": "manufacturer",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "filterMatcher:device_class",
+      "category": "filterMatcher",
+      "name": "device_class",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts",
+      "chapter": 5,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "all"
+      ]
+    },
+    {
+      "id": "featureFlag:coverDoNotInvertPercentage",
+      "category": "featureFlag",
+      "name": "coverDoNotInvertPercentage",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:coverUseHomeAssistantPercentage",
+      "category": "featureFlag",
+      "name": "coverUseHomeAssistantPercentage",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:coverSwapOpenClose",
+      "category": "featureFlag",
+      "name": "coverSwapOpenClose",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:includeHiddenEntities",
+      "category": "featureFlag",
+      "name": "includeHiddenEntities",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:vacuumIncludeUnnamedRooms",
+      "category": "featureFlag",
+      "name": "vacuumIncludeUnnamedRooms",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:serverMode",
+      "category": "featureFlag",
+      "name": "serverMode",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:autoBatteryMapping",
+      "category": "featureFlag",
+      "name": "autoBatteryMapping",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:autoHumidityMapping",
+      "category": "featureFlag",
+      "name": "autoHumidityMapping",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:autoPressureMapping",
+      "category": "featureFlag",
+      "name": "autoPressureMapping",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:autoComposedDevices",
+      "category": "featureFlag",
+      "name": "autoComposedDevices",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:autoForceSync",
+      "category": "featureFlag",
+      "name": "autoForceSync",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:productNameFromNodeLabel",
+      "category": "featureFlag",
+      "name": "productNameFromNodeLabel",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:preferEntityRegistryName",
+      "category": "featureFlag",
+      "name": "preferEntityRegistryName",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:vacuumOnOff",
+      "category": "featureFlag",
+      "name": "vacuumOnOff",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:alexaPreserveBrightnessOnTurnOn",
+      "category": "featureFlag",
+      "name": "alexaPreserveBrightnessOnTurnOn",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:useHaRegistrySerial",
+      "category": "featureFlag",
+      "name": "useHaRegistrySerial",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:coverSliderDebounceMs",
+      "category": "featureFlag",
+      "name": "coverSliderDebounceMs",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:fanSliderDebounceMs",
+      "category": "featureFlag",
+      "name": "fanSliderDebounceMs",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:fastSessionRecovery",
+      "category": "featureFlag",
+      "name": "fastSessionRecovery",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:stableIdentity",
+      "category": "featureFlag",
+      "name": "stableIdentity",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "featureFlag:wedgeWatchdog",
+      "category": "featureFlag",
+      "name": "wedgeWatchdog",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts",
+      "chapter": 6,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:alarm_control_panel",
+      "category": "homeAssistantDomain",
+      "name": "alarm_control_panel",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:automation",
+      "category": "homeAssistantDomain",
+      "name": "automation",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:button",
+      "category": "homeAssistantDomain",
+      "name": "button",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:binary_sensor",
+      "category": "homeAssistantDomain",
+      "name": "binary_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:climate",
+      "category": "homeAssistantDomain",
+      "name": "climate",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:cover",
+      "category": "homeAssistantDomain",
+      "name": "cover",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:event",
+      "category": "homeAssistantDomain",
+      "name": "event",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:fan",
+      "category": "homeAssistantDomain",
+      "name": "fan",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:humidifier",
+      "category": "homeAssistantDomain",
+      "name": "humidifier",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:input_boolean",
+      "category": "homeAssistantDomain",
+      "name": "input_boolean",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:input_button",
+      "category": "homeAssistantDomain",
+      "name": "input_button",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:input_select",
+      "category": "homeAssistantDomain",
+      "name": "input_select",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:lawn_mower",
+      "category": "homeAssistantDomain",
+      "name": "lawn_mower",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:light",
+      "category": "homeAssistantDomain",
+      "name": "light",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:lock",
+      "category": "homeAssistantDomain",
+      "name": "lock",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:media_player",
+      "category": "homeAssistantDomain",
+      "name": "media_player",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:remote",
+      "category": "homeAssistantDomain",
+      "name": "remote",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:scene",
+      "category": "homeAssistantDomain",
+      "name": "scene",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:select",
+      "category": "homeAssistantDomain",
+      "name": "select",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:script",
+      "category": "homeAssistantDomain",
+      "name": "script",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:sensor",
+      "category": "homeAssistantDomain",
+      "name": "sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:siren",
+      "category": "homeAssistantDomain",
+      "name": "siren",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:switch",
+      "category": "homeAssistantDomain",
+      "name": "switch",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:vacuum",
+      "category": "homeAssistantDomain",
+      "name": "vacuum",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:valve",
+      "category": "homeAssistantDomain",
+      "name": "valve",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:water_heater",
+      "category": "homeAssistantDomain",
+      "name": "water_heater",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "homeAssistantDomain:weather",
+      "category": "homeAssistantDomain",
+      "name": "weather",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:air_purifier",
+      "category": "matterOverride",
+      "name": "air_purifier",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:air_quality_sensor",
+      "category": "matterOverride",
+      "name": "air_quality_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:dishwasher",
+      "category": "matterOverride",
+      "name": "dishwasher",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:basic_video_player",
+      "category": "matterOverride",
+      "name": "basic_video_player",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:battery_storage",
+      "category": "matterOverride",
+      "name": "battery_storage",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:carbon_monoxide_sensor",
+      "category": "matterOverride",
+      "name": "carbon_monoxide_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:color_temperature_light",
+      "category": "matterOverride",
+      "name": "color_temperature_light",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:contact_sensor",
+      "category": "matterOverride",
+      "name": "contact_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:dimmable_light",
+      "category": "matterOverride",
+      "name": "dimmable_light",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:dimmable_plugin_unit",
+      "category": "matterOverride",
+      "name": "dimmable_plugin_unit",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:door_lock",
+      "category": "matterOverride",
+      "name": "door_lock",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:doorbell",
+      "category": "matterOverride",
+      "name": "doorbell",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:electrical_meter",
+      "category": "matterOverride",
+      "name": "electrical_meter",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:electrical_sensor",
+      "category": "matterOverride",
+      "name": "electrical_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:electrical_utility_meter",
+      "category": "matterOverride",
+      "name": "electrical_utility_meter",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:evse",
+      "category": "matterOverride",
+      "name": "evse",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:extended_color_light",
+      "category": "matterOverride",
+      "name": "extended_color_light",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:fan",
+      "category": "matterOverride",
+      "name": "fan",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:flow_sensor",
+      "category": "matterOverride",
+      "name": "flow_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:formaldehyde_sensor",
+      "category": "matterOverride",
+      "name": "formaldehyde_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:generic_switch",
+      "category": "matterOverride",
+      "name": "generic_switch",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:humidifier_dehumidifier",
+      "category": "matterOverride",
+      "name": "humidifier_dehumidifier",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:humidity_sensor",
+      "category": "matterOverride",
+      "name": "humidity_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:light_sensor",
+      "category": "matterOverride",
+      "name": "light_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:mode_select",
+      "category": "matterOverride",
+      "name": "mode_select",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:motion_sensor",
+      "category": "matterOverride",
+      "name": "motion_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:nitrogen_dioxide_sensor",
+      "category": "matterOverride",
+      "name": "nitrogen_dioxide_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:occupancy_sensor",
+      "category": "matterOverride",
+      "name": "occupancy_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:on_off_light",
+      "category": "matterOverride",
+      "name": "on_off_light",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:on_off_plugin_unit",
+      "category": "matterOverride",
+      "name": "on_off_plugin_unit",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:on_off_switch",
+      "category": "matterOverride",
+      "name": "on_off_switch",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:mounted_on_off_control",
+      "category": "matterOverride",
+      "name": "mounted_on_off_control",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:ozone_sensor",
+      "category": "matterOverride",
+      "name": "ozone_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:pm1_sensor",
+      "category": "matterOverride",
+      "name": "pm1_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:pressure_sensor",
+      "category": "matterOverride",
+      "name": "pressure_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:pump",
+      "category": "matterOverride",
+      "name": "pump",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:rain_sensor",
+      "category": "matterOverride",
+      "name": "rain_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:radon_sensor",
+      "category": "matterOverride",
+      "name": "radon_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:robot_vacuum_cleaner",
+      "category": "matterOverride",
+      "name": "robot_vacuum_cleaner",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:robotic_lawn_mower",
+      "category": "matterOverride",
+      "name": "robotic_lawn_mower",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:smoke_co_alarm",
+      "category": "matterOverride",
+      "name": "smoke_co_alarm",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:solar_power",
+      "category": "matterOverride",
+      "name": "solar_power",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:speaker",
+      "category": "matterOverride",
+      "name": "speaker",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:temperature_sensor",
+      "category": "matterOverride",
+      "name": "temperature_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:thermostat",
+      "category": "matterOverride",
+      "name": "thermostat",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:tvoc_sensor",
+      "category": "matterOverride",
+      "name": "tvoc_sensor",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:water_heater",
+      "category": "matterOverride",
+      "name": "water_heater",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:water_heater_management",
+      "category": "matterOverride",
+      "name": "water_heater_management",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:water_freeze_detector",
+      "category": "matterOverride",
+      "name": "water_freeze_detector",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:water_leak_detector",
+      "category": "matterOverride",
+      "name": "water_leak_detector",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 10,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:water_valve",
+      "category": "matterOverride",
+      "name": "water_valve",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 11,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "matterOverride:window_covering",
+      "category": "matterOverride",
+      "name": "window_covering",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
+      "chapter": 9,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "apple",
+        "google",
+        "alexa",
+        "aqara",
+        "smartthings"
+      ]
+    },
+    {
+      "id": "plugin:camera",
+      "category": "plugin",
+      "name": "camera",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/plugins",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "controller-dependent"
+      ]
+    },
+    {
+      "id": "plugin:security",
+      "category": "plugin",
+      "name": "security",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/plugins",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "controller-dependent"
+      ]
+    },
+    {
+      "id": "plugin:third-party-package",
+      "category": "plugin",
+      "name": "third-party-package",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/plugins",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "controller-dependent"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/matter",
+      "category": "apiCapability",
+      "name": "/api/matter",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/health",
+      "category": "apiCapability",
+      "name": "/api/health",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/bridges",
+      "category": "apiCapability",
+      "name": "/api/bridges",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/bridge-icons",
+      "category": "apiCapability",
+      "name": "/api/bridge-icons",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/device-images",
+      "category": "apiCapability",
+      "name": "/api/device-images",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 18,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/entity-mappings",
+      "category": "apiCapability",
+      "name": "/api/entity-mappings",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 7,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/mapping-profiles",
+      "category": "apiCapability",
+      "name": "/api/mapping-profiles",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 7,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/lock-credentials",
+      "category": "apiCapability",
+      "name": "/api/lock-credentials",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/settings",
+      "category": "apiCapability",
+      "name": "/api/settings",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 20,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/backup",
+      "category": "apiCapability",
+      "name": "/api/backup",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 22,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/home-assistant",
+      "category": "apiCapability",
+      "name": "/api/home-assistant",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/logs",
+      "category": "apiCapability",
+      "name": "/api/logs",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/system",
+      "category": "apiCapability",
+      "name": "/api/system",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/diagnostic",
+      "category": "apiCapability",
+      "name": "/api/diagnostic",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/metrics",
+      "category": "apiCapability",
+      "name": "/api/metrics",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/plugins",
+      "category": "apiCapability",
+      "name": "/api/plugins",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "experimental",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/network",
+      "category": "apiCapability",
+      "name": "/api/network",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:websocket",
+      "category": "apiCapability",
+      "name": "websocket",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 21,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/health/live",
+      "category": "apiCapability",
+      "name": "/api/health/live",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    },
+    {
+      "id": "apiCapability:/api/health/ready",
+      "category": "apiCapability",
+      "name": "/api/health/ready",
+      "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts",
+      "chapter": 19,
+      "releaseChannel": "stable",
+      "maturity": "stable",
+      "controllerSupport": [
+        "not-applicable"
+      ]
+    }
+  ]
+}
