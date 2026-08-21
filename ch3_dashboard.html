@@ -84,69 +84,204 @@
     <div class="chapter-header">
       <div class="kicker">第 3 章</div>
       <h1>Dashboard 與介面導覽</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「Dashboard 與介面導覽」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">完整走過 Stable 2.0.55 可到達的外殼與 Dashboard：onboarding、三種 Widget、自訂排序、統計與 Bridge cards、批次控制、快速導覽、健康刷新、語言與主題、System Logs，以及版本 mismatch 與 WebSocket 警告。</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+    <section id="why" data-nav="介面外殼">
+      <h2 data-icon="app">先認識固定外殼與可到達頁面</h2>
+      <p>Stable 2.0.55 的 React 介面以頂端 App Bar、主要內容、footer 與右下角語言切換器組成。桌面寬度會直接顯示導覽 icon；較窄畫面改由右側 Drawer 呈現相同項目。點 logo 或 Dashboard 回到根路由 <code>/</code>。頂端還有 Status Indicator、深淺色切換與 System Logs 入口。</p>
+      <table class="data-table">
+        <thead><tr><th>路由</th><th>頁面</th><th>主要用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>Dashboard</td><td>總覽、onboarding、Widget 與常用操作</td></tr>
+          <tr><td><code>/bridges</code></td><td>Bridges</td><td>完整 Bridge 清單、建立、匯入匯出與個別操作</td></tr>
+          <tr><td><code>/bridges/create</code></td><td>Create Bridge</td><td>範本加完整表單／JSON 建立</td></tr>
+          <tr><td><code>/bridges/area-setup</code></td><td>Area Setup</td><td>按 HA Area 批次建立 Bridge</td></tr>
+          <tr><td><code>/devices</code></td><td>Devices</td><td>搜尋實體、查看映射與失敗項目</td></tr>
+          <tr><td><code>/standalone-devices</code></td><td>Standalone Devices</td><td>檢視 Stable 中仍有實驗性邊界的 Server Mode 裝置</td></tr>
+          <tr><td><code>/network-map</code></td><td>Network Map</td><td>Bridge、Fabric 與拓撲視圖</td></tr>
+          <tr><td><code>/health</code></td><td>Health</td><td>詳細服務、Controller、網路與裝置健康診斷</td></tr>
+          <tr><td><code>/startup</code></td><td>Startup Order</td><td>Bridge 啟動優先序</td></tr>
+          <tr><td><code>/labels</code></td><td>Filter Reference</td><td>HA 標籤與區域參考</td></tr>
+          <tr><td><code>/lock-credentials</code></td><td>Lock Credentials</td><td>門鎖憑證管理；敏感內容不可截圖或分享</td></tr>
+          <tr><td><code>/plugins</code></td><td>Plugins</td><td>實驗性 Plugin 管理與狀態</td></tr>
+          <tr><td><code>/settings</code></td><td>Settings</td><td>系統設定、更新與其他維運入口</td></tr>
+        </tbody>
+      </table>
+      <p>未知路由會落到 Not Found。介面「可到達」只表示 Stable 2.0.55 註冊了頁面，不代表頁面內每個功能成熟度都相同。例如 Plugins 與 Standalone Devices 路由在 Stable，但相關功能仍須另外標示 experimental-in-Stable。</p>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
-    </section>
-
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
-    </section>
-
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="steps" data-nav="首次開啟">
+      <h2 data-icon="now">沒有 Bridge 時的 onboarding</h2>
+      <p>Dashboard 先呼叫詳細 health API。若尚無 Bridge，頁面不顯示可自訂 Widget，而是顯示 welcome card，提供三條建立路徑：Bridge Wizard、Setup by Area 與 Manual Setup，另有外部 Documentation 連結。這三條路徑不是成熟度等級，而是不同設定工作流。</p>
+      <table class="data-table">
+        <thead><tr><th>入口</th><th>適合情境</th><th>建立前要知道</th></tr></thead>
+        <tbody>
+          <tr><td>Bridge Wizard</td><td>希望由範本、Controller profile 與六階段引導開始</td><td>最後仍要核對 filter、port 與 network preflight</td></tr>
+          <tr><td>Setup by Area</td><td>HA Area 已整理好，想一個 Area 建一座 Bridge</td><td>會批次建立多座、port 逐一增加；先確認資源與 Controller 規模</td></tr>
+          <tr><td>Manual Setup</td><td>需要完整 schema、精細 filter 或 JSON</td><td>欄位較多，需自行理解 identity、session 與進階 flag</td></tr>
+        </tbody>
+      </table>
+      <p>建立至少一座 Bridge 後，Dashboard 切換為 Widget 版面。當至少一個 Fabric 出現時，會顯示首次成功訊息；關閉後瀏覽器在 local storage 記住 <code>hamh-first-success-dismissed</code>。這只是一個介面提示，不是配對驗證或 Controller 相容性保證。</p>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>先看頂端 Status</h3><p>把指標展開，確認版本、uptime、HA connection 與 WebSocket。沒有 Bridge 時顯示 No Bridges 是預期狀態。</p></li>
+        <li><h3>選擇工作流</h3><p>一般首次建立可按 Bridge Wizard；HA Area 規劃完整才選 Setup by Area；需要精細 schema 才選 Manual Setup。</p></li>
+        <li><h3>建立後回 Dashboard</h3><p>確認 welcome card 被 Stats、Bridges 與 Quick Navigation 取代，Bridge 數與你剛建立的數量一致。</p></li>
+        <li><h3>只用狀態驗證，不急著配對</h3><p>先確認 HA Online、Bridge running 與 device count 合理，再進入後續 commissioning。不要在介面導覽階段公開任何配對資料。</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
-    </section>
-
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
-    </section>
-
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+    <section id="reference" data-nav="Widget 自訂">
+      <h2 data-icon="tabs">顯示、排序與 Reset 三種 Widget</h2>
+      <p>有 Bridge 時，Dashboard 標題右側出現 Customize Dashboard 的調整按鈕。對話框固定管理三個 Widget：Status Overview、Bridges、Quick Navigation。眼睛按鈕切換顯示，向上／向下按鈕交換順序，Reset 還原預設順序與全部顯示，Done 關閉對話框。</p>
+      <table class="data-table">
+        <thead><tr><th>Widget ID</th><th>介面名稱</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td><code>stats</code></td><td>Status Overview</td><td>Bridge、Device、Fabric 與 HA connection 四張統計卡</td></tr>
+          <tr><td><code>bridges</code></td><td>Bridges</td><td>建立入口、批次啟停／重啟與按 priority 排序的 mini cards</td></tr>
+          <tr><td><code>quickNav</code></td><td>Quick Navigation</td><td>常用頁面的捷徑 cards</td></tr>
+        </tbody>
+      </table>
+      <p>設定保存在目前瀏覽器的 local storage key <code>hamh-dashboard-widgets</code>。它不是後端 Bridge configuration，也不跟著 Matter Hub backup 在所有瀏覽器同步。程式載入時會忽略未知 Widget，並把新加入的已知 Widget補回 order；損壞的 local storage 則回到 default。</p>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>開啟 Customize Dashboard</h3><p>回到 Dashboard 根頁，按標題右側調整圖示。若圖示不存在，先確認至少有一座 Bridge。</p></li>
+        <li><h3>隱藏非必要區塊</h3><p>按 Widget 左側眼睛，例如維運螢幕可只保留 Status Overview 與 Bridges。隱藏不會停止 health refresh 或 Bridge。</p></li>
+        <li><h3>調整閱讀順序</h3><p>用右側 Move up／Move down 把最常看的區塊移到前面；第一項不能再上移，最後一項不能再下移。</p></li>
+        <li><h3>測試 Reset</h3><p>若版面與預期不同，按 Reset 還原 <code>stats → bridges → quickNav</code> 並全部顯示，再按 Done。這不會修改後端資料。</p></li>
+      </ol>
+    </section>
+
+    <section id="concept" data-nav="統計與健康刷新">
+      <h2 data-icon="records">Stats、Status Indicator 與兩種 refresh 節奏</h2>
+      <p>Status Overview 的四張卡來自 <code>api/health/detailed</code>：Bridge 總數（附 running／failed 摘要）、所有 Bridge device count 加總、Fabric count 加總、HA connection 與 uptime。Dashboard 進入後每 15 秒刷新一次；頂端 Status Indicator 另呼叫 <code>api/health</code>，每 30 秒刷新。因此短時間內兩處顯示可能不同步，不應立刻推論資料損壞。</p>
+      <table class="data-table">
+        <thead><tr><th>卡片／指標</th><th>點擊行為</th><th>如何解讀</th></tr></thead>
+        <tbody>
+          <tr><td>Bridges</td><td>前往 Bridges 頁</td><td>總數與 running／failed；不是 Controller 數</td></tr>
+          <tr><td>Devices</td><td>前往 Devices；failed chip 直達 <code>?showFailed=true</code></td><td>映射後 device count 加總；failed 應進一步看原因</td></tr>
+          <tr><td>Fabrics</td><td>前往 Network Map</td><td>各 Bridge fabrics 加總；不代表相同 Controller 功能支援</td></tr>
+          <tr><td>HA Connection</td><td>無</td><td>Online/Offline 與應用 uptime；只代表 HA 服務連線層</td></tr>
+          <tr><td>頂端 Status</td><td>hover/tap tooltip</td><td>版本、uptime、Bridge running、HA 與 WebSocket 綜合狀態</td></tr>
+        </tbody>
+      </table>
+      <p>Status icon 在 health error/unhealthy 時為 error；Bridge 未全部 running 或 WebSocket 斷線時可能是 warning；全部 running 且連線健康才是 success。沒有 Bridge 時也會顯示對應狀態，而不是假裝「全部執行」。</p>
+      <div class="callout tip"><strong>判讀順序：</strong>先等一個 refresh 週期，再比較 Dashboard 與 Status tooltip；仍不一致時前往 Health，而不是反覆重新整理或重啟全部 Bridge。</div>
+    </section>
+
+    <section id="bridge_cards" data-nav="Bridge cards 與批次控制">
+      <h2 data-icon="assign">Bridge mini cards、排序與 bulk actions</h2>
+      <p>Bridges Widget 上方有 Bridge Wizard、Create Bridge、Area Setup，並提供 Start All、Stop All、Restart All。批次操作進行中會停用按鈕，程式還用 guard 避免重複點擊；完成後立刻重抓 health。這些按鈕是實際後端操作，不是只改 Dashboard 顯示。</p>
+      <p>mini cards 依 <code>priority</code> 由小到大排序，缺值以 100 處理，畫面上的 <code>#1</code>、<code>#2</code> 是當前顯示順序。每張卡顯示 icon、名稱、running/stopped/failed、device count、非零 Fabric count，若有 failed entities 會顯示警告數量。點卡片進入 Bridge details。</p>
+      <table class="data-table">
+        <thead><tr><th>操作</th><th>影響</th><th>安全用法</th></tr></thead>
+        <tbody>
+          <tr><td>Start All</td><td>嘗試啟動所有 Bridge</td><td>維護完成後使用，觀察 failed 而非連點</td></tr>
+          <tr><td>Stop All</td><td>停止所有 Bridge，Controller 會失去服務</td><td>只在已通知的維護時段使用</td></tr>
+          <tr><td>Restart All</td><td>所有 Bridge 會短暫中斷並重建服務</td><td>不應作為單一裝置故障的第一步</td></tr>
+          <tr><td>點 mini card</td><td>只導覽到該 Bridge details</td><td>先看個別 statusReason、failed entities 與 Controller health</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><strong>批次控制不是排錯捷徑：</strong>一座 Bridge failed 時先進卡片看原因。Restart All 會擴大中斷範圍，也可能讓原本健康的 Controller session 一起重建。</div>
+    </section>
+
+    <section id="scenario" data-nav="快速導覽">
+      <h2 data-icon="location">Quick Navigation 的九個捷徑</h2>
+      <p>Quick Navigation 不是完整頂端導覽的替代，而是把日常維運最常用的九個目標做成 cards：Bridges、Area Setup、Devices、Network Map、Health、Startup Order、Lock Credentials、Filter Reference、Settings。Standalone Devices 與 Plugins 仍可從頂端導覽到達，但沒有出現在這組 quick cards。</p>
+      <table class="data-table">
+        <thead><tr><th>捷徑</th><th>你通常在何時使用</th></tr></thead>
+        <tbody>
+          <tr><td>Bridges</td><td>檢查完整清單、匯入匯出或新增 Bridge</td></tr>
+          <tr><td>Area Setup</td><td>HA Area 整理完成後批次建立</td></tr>
+          <tr><td>Devices</td><td>搜尋映射、查看 failed devices</td></tr>
+          <tr><td>Network Map</td><td>理解 Bridge 與 Fabric 拓撲</td></tr>
+          <tr><td>Health</td><td>查看 HA、Bridge、Controller、session 與 network diagnostics</td></tr>
+          <tr><td>Startup Order</td><td>管理多 Bridge 的 priority</td></tr>
+          <tr><td>Lock Credentials</td><td>管理敏感門鎖功能；操作前先讀安全章節</td></tr>
+          <tr><td>Filter Reference</td><td>核對 Area／Label 識別與篩選規則</td></tr>
+          <tr><td>Settings</td><td>系統、更新、復原及其他全域設定</td></tr>
+        </tbody>
+      </table>
+      <p>若你把 Quick Navigation Widget 隱藏，頂端導覽仍可使用；行動版要先開右側 Drawer。介面寬度不同不代表功能被移除。</p>
+    </section>
+
+    <section id="personalize" data-nav="語言與主題">
+      <h2 data-icon="theme">繁體中文、其他語言與 light/dark</h2>
+      <p>右下角固定的 Language 按鈕開啟語言清單；Stable 2.0.55 內建 English、Deutsch、Français、Español、Italiano、Magyar、簡體中文、繁體中文、日本語、ไทย、Svenska、Türkçe、Русский、Português (Brasil)。選擇「繁體中文」對應 <code>zh-TW</code>。切換只影響介面翻譯，不改 HA 語言、Bridge identity 或 Controller 顯示名稱。</p>
+      <p>頂端 moon/sun icon 在 dark 與 light 間切換。桌面版直接顯示 icon；行動版在 Drawer 中顯示「Dark Mode」或「Light Mode」。主題是瀏覽器 UI 偏好，不改 Bridge、Device 或 log 內容。</p>
+      <ol class="steps">
+        <li><h3>切換繁體中文</h3><p>按右下角 Language 按鈕，在清單選「繁體中文」。若部分字串仍是英文，這可能是該固定版本翻譯尚未覆蓋，不代表後端版本錯誤。</p></li>
+        <li><h3>選擇主題</h3><p>桌面按頂端主題 icon；行動版開右側選單再選 Dark／Light Mode。確認對比與可讀性。</p></li>
+        <li><h3>區分瀏覽器偏好與後端資料</h3><p>換一個瀏覽器檢查時，語言、Widget 或主題可能不同。不要把這種差異當成 backup 遺失。</p></li>
+        <li><h3>回報翻譯時移除敏感內容</h3><p>只提供固定版本、字串位置與期望譯文；不要附完整 System Logs、現場 URL 或配對畫面。</p></li>
+      </ol>
+    </section>
+
+    <section id="logs" data-nav="System Logs">
+      <h2 data-icon="records">System Logs dialog：篩選、搜尋、刷新與清除</h2>
+      <p>頂端 Bug Report icon 開啟 System Logs dialog。預設選取 error、warn、info，向 <code>api/logs</code> 要求最多 500 筆；可多選 error/warn/info/debug、輸入搜尋字串、手動 Refresh。Auto 啟用時每 5 秒刷新；點 Auto/Manual chip 可切換。</p>
+      <p>每筆項目顯示 timestamp、level、message 與可選 context。Delete 會對 log API 發出 DELETE 並清空目前 log，這是具影響性的操作；在保留故障證據前不要按。Close 只關閉 dialog，不清除資料。</p>
+      <table class="data-table">
+        <thead><tr><th>控制項</th><th>用途</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td>Level</td><td>多選 error/warn/info/debug</td><td>debug 可能量大，只在短期排錯使用</td></tr>
+          <tr><td>Search</td><td>把搜尋字串交給 log API</td><td>避免輸入或截圖敏感識別資料</td></tr>
+          <tr><td>Refresh</td><td>立即重新取回目前條件的 logs</td><td>不等於重新啟動服務</td></tr>
+          <tr><td>Auto/Manual</td><td>控制每 5 秒自動刷新</td><td>長時間分析可切 Manual 保持視圖</td></tr>
+          <tr><td>Delete</td><td>清除 server logs</td><td>先保存已遮蔽且必要的診斷，確認維運政策再做</td></tr>
+        </tbody>
+      </table>
+      <div class="callout danger"><strong>分享前遮蔽：</strong>log context 可能包含 URL、entity identifier 或其他現場資訊。不要直接複製完整 JSON；只摘錄錯誤類型與固定版本，移除所有秘密、私有位址及 Matter 身分資料。</div>
+    </section>
+
+    <section id="boundaries" data-nav="全域警告">
+      <h2 data-icon="warning">Version mismatch 與 WebSocket connection lost</h2>
+      <p>AppLayout 會在 frontend 與 backend 版本不同時顯示黃色 Version mismatch banner，並提供 Reload。這通常表示瀏覽器仍持有舊前端資源；先按 Reload 取得最新 UI。不要因此重建 Bridge 或改 storage。若 reload 後持續出現，再檢查代理 cache、Ingress 與實際後端版本。</p>
+      <p>全域 WebSocket 未連線時會顯示紅色「Connection lost, data may be outdated. Reconnecting…」。WebSocket 使用目前頁面 protocol 選擇 <code>ws</code>/<code>wss</code>，由 document base 組合 <code>api/ws</code>，斷線後約 3 秒重試。此時畫面資料可能過期，批次操作或設定變更應先暫停。</p>
+      <table class="data-table">
+        <thead><tr><th>訊息</th><th>第一步</th><th>不要做</th></tr></thead>
+        <tbody>
+          <tr><td>Version mismatch</td><td>按 Reload；確認 frontend/backend 顯示同一固定版本</td><td>不要 reset、刪 Bridge 或重新配對</td></tr>
+          <tr><td>Connection lost</td><td>等待自動 reconnect，檢查 Status tooltip 與 HTTP health</td><td>不要在舊資料畫面連續執行 bulk actions</td></tr>
+          <tr><td>HA Offline 但 WebSocket connected</td><td>到 Health 檢查 Home Assistant service connection</td><td>不要把 UI WebSocket 當成 HA WebSocket</td></tr>
+          <tr><td>UI Online 但 Controller No Response</td><td>檢查 Bridge、Fabric、session 與 mDNS 網路層</td><td>不要只刷新瀏覽器</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="troubleshoot" data-nav="介面卡關">
+      <h2 data-icon="troubleshoot">Dashboard 常見卡關</h2>
+      <ol class="steps">
+        <li><h3>Customize 按鈕不見了</h3><p>它只在 hasBridges 時顯示。若 welcome card 仍在，先確認 Bridge 是否真的建立成功；到 Bridges 頁或 health API 狀態核對，不靠 local storage 判斷。</p></li>
+        <li><h3>Widget 排序每台電腦不同</h3><p>設定存在各瀏覽器 local storage，不是後端。需要一致時在每個受控瀏覽器設定，或按 Reset 回預設；不要還原 Matter Hub storage。</p></li>
+        <li><h3>Stats 數字剛操作完沒更新</h3><p>Dashboard 15 秒 refresh，頂端 Status 30 秒 refresh。先等待並用 Refresh/Health 驗證；bulk action 完成會主動抓一次，但 WebSocket 斷線時資料仍可能過期。</p></li>
+        <li><h3>Connection lost 一直不消失</h3><p>檢查反向代理或 Ingress 是否正確轉送 <code>api/ws</code>、HTTPS 是否使用 WSS、base path 是否一致。不要只反覆重啟 Bridge，因為警告是前端到後端 WebSocket 層。</p></li>
+        <li><h3>Version mismatch reload 後仍出現</h3><p>核對 browser cache、代理 cache 與 backend 實際版本。用無快取重新載入或正確清除靜態資源 cache，不清除持久資料。</p></li>
+        <li><h3>System Logs 查不到舊事件</h3><p>確認 level、search 與最多 500 筆限制，並檢查是否曾按 Delete。清除後無法靠關閉 dialog 復原，因此排錯前要先按維運政策保存必要且已遮蔽的資料。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Dashboard 的 Device 數是 HA 所有實體嗎？</summary><div class="body">不是。它加總各 Bridge health detail 的 deviceCount，受 Filter、映射與組合裝置影響，不等於 HA entity registry 總數。</div></details>
+      <details class="faq"><summary>隱藏 Bridges Widget 會停止 Bridge 嗎？</summary><div class="body">不會。Widget visibility 只存在瀏覽器 local storage；後端 Bridge 生命週期不受影響。</div></details>
+      <details class="faq"><summary>Stop All 可以當成一般重新整理嗎？</summary><div class="body">不可以。它會停止所有 Bridge，Controller 會中斷。一般視圖更新等 health refresh；單一故障先處理個別 Bridge。</div></details>
+      <details class="faq"><summary>語言切換會改 Controller 的裝置名稱嗎？</summary><div class="body">不會。它只呼叫前端 i18n 切換 UI 語言。Bridge identity、HA entity name 與 Controller 自訂名稱是不同資料。</div></details>
+      <details class="faq"><summary>WebSocket Offline 是否代表 Home Assistant Offline？</summary><div class="body">不一定。全域警告是瀏覽器到 Matter Hub backend 的 WebSocket；HA connection 是 backend 到 Home Assistant 的另一層，應分別看 Status/Health。</div></details>
+      <details class="faq"><summary>System Logs 的 Delete 只刪目前搜尋結果嗎？</summary><div class="body">介面會對 <code>api/logs</code> 發 DELETE 並清空顯示，不應假設只刪目前篩選。保留診斷前不要執行。</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+    <section id="sources" data-nav="固定版本來源">
+      <h2 data-icon="url">固定版本官方與原始碼來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">v2.0.55 可到達 routes</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/dashboard/DashboardPage.tsx">v2.0.55 Dashboard、onboarding、cards 與 bulk actions</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/dashboard/DashboardCustomizeDialog.tsx">v2.0.55 Widget 自訂 dialog</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/hooks/use-dashboard-widgets.ts">v2.0.55 Widget 定義與 local storage</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/theme/AppLayout.tsx">v2.0.55 version mismatch／WebSocket banners</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/theme/AppTopBar.tsx">v2.0.55 shell、主題與 System Logs 入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/logs/LogViewer.tsx">v2.0.55 System Logs dialog</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/misc/FloatingLanguageSwitcher.tsx">v2.0.55 語言切換器</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
     </section>
 
     <div class="pager">

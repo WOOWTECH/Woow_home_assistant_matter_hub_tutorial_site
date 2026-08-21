@@ -84,69 +84,172 @@
     <div class="chapter-header">
       <div class="kicker">第 2 章</div>
       <h1>安裝 Stable 2.0.55</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「安裝 Stable 2.0.55」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">比較 Home Assistant OS Add-on、Docker 與 global npm，選出適合你維運能力的 Stable 2.0.55 部署。這章涵蓋持久化、升級、HA URL/token 的安全處理、pinned Add-on 能力、全部 Stable start options 與低資源主機指引。</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+    <section id="why" data-nav="先選安裝方式">
+      <h2 data-icon="compare">先選安裝方式，不要預設人人都該手動部署</h2>
+      <p>上游安裝文件把 Home Assistant OS Add-on 列為偏好的方式。若你已使用 Home Assistant OS，通常先選 Add-on：Supervisor 管理啟停與 Ingress，且 Add-on 透過 Home Assistant API 取得必要連線資訊。Docker 與 global npm 是給能自行維護容器或 Node.js 服務、資料目錄、網路與秘密注入方式的讀者，不是「功能比較完整」的必然升級。</p>
+      <table class="data-table">
+        <thead><tr><th>方式</th><th>適用情境</th><th>你要自行負責</th></tr></thead>
+        <tbody>
+          <tr><td>Stable Add-on 2.0.55</td><td>Home Assistant OS；希望透過 Supervisor 與 Ingress 管理</td><td>加入正確 repository、確認 add-on 設定、備份 addon_config、網路與版本升級</td></tr>
+          <tr><td>Docker image</td><td>已有容器維運、能使用 host network 並管理持久 volume</td><td>HA URL/token 注入、映像版本、重啟策略、<code>/data</code>、IPv6/mDNS、Web UI 存取控制</td></tr>
+          <tr><td>global npm</td><td>能管理相容 Node.js、system service、權限與日誌的進階環境</td><td>套件版本、程序常駐、storage location、更新回復與所有 start options</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>版本範圍：</strong>本章只描述 Stable 2.0.55。Alpha 與 Testing 是不同 release channel；即使可以並存，也不應用本章指令把它們當成 Stable 升級目標。</div>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    <section id="concept" data-nav="安裝前檢查">
+      <h2 data-icon="network">共同前置條件：HA、IPv6、mDNS 與資料目錄</h2>
+      <p>三種方式都需要可用的 Home Assistant、正確的時間、可持久化儲存，以及 Controller 能抵達的 LAN。Matter 依賴 IPv6、mDNS 與 UDP；若有 VLAN，必須正確處理 multicast 與回程路由。Web UI 能載入不等於 commissioning 所需網路已通。</p>
+      <ul>
+        <li>Home Assistant 本身可用，且你有權建立一組專供此服務使用的 long-lived access token；不要把 token 貼進版本庫、聊天或截圖。</li>
+        <li>Controller/Home Hub 與 Matter Hub 所在主機有可用的 IPv6 與 mDNS 路徑；AP/client isolation 關閉。</li>
+        <li>Docker 使用 host network；Add-on pinned config 也啟用 <code>host_network: true</code>。</li>
+        <li>預先決定持久化位置與備份方式。Docker 固定掛載容器 <code>/data</code>；npm 預設使用使用者家目錄下的應用資料夾，或以 start option 指定。</li>
+        <li>Web UI 不應直接暴露到不受信任網路。需要反向代理、Basic Auth 或 IP allowlist 時，先讀第 20 章；Basic Auth 不是多帳號、RBAC 或 SSO。</li>
+      </ul>
+      <div class="callout warn"><strong>秘密處理：</strong>以下命令一律只示範 <code>&lt;HA_BASE_URL&gt;</code>、<code>&lt;HA_LONG_LIVED_ACCESS_TOKEN&gt;</code>、<code>&lt;PERSISTENT_DATA_PATH&gt;</code> 等 placeholder。執行時在受控的 secret/environment 機制填值，不把 shell history、compose 檔或診斷輸出公開。</div>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
-    </section>
-
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="steps" data-nav="Stable Add-on">
+      <h2 data-icon="addons">安裝 pinned Stable 2.0.55 Add-on</h2>
+      <p>本指南的 Add-on 事實固定於 WOOWTECH mirror commit <code>a68dc435da8eb206e9efd51388d5d1ce798aefe0</code>。其中 <code>hamh/config.yaml</code> 宣告版本 2.0.55、slug <code>hamh</code>、最低 Home Assistant 2024.1.0，支援 <code>aarch64</code> 與 <code>amd64</code>。它啟用 Home Assistant API、host network 與 Ingress，Ingress port 為動態值，並將 <code>addon_config</code> 以讀寫方式掛載。</p>
+      <table class="data-table">
+        <thead><tr><th>pinned config 欄位</th><th>值／意義</th></tr></thead>
+        <tbody>
+          <tr><td><code>version</code></td><td><code>2.0.55</code>，本章指定 Stable 版本</td></tr>
+          <tr><td><code>homeassistant_api</code></td><td><code>true</code>，Add-on 可使用 Supervisor 提供的 HA API 能力</td></tr>
+          <tr><td><code>host_network</code></td><td><code>true</code>，讓 Matter/mDNS 使用主機網路；仍須 LAN 設定正確</td></tr>
+          <tr><td><code>ingress</code> / <code>ingress_port</code></td><td>啟用 Ingress，port 由平台安排；通常從 Add-on 的「開啟 Web UI」進入</td></tr>
+          <tr><td><code>arch</code></td><td>只列 <code>aarch64</code>、<code>amd64</code>；不要推論其他架構也受此 mirror 支援</td></tr>
+          <tr><td><code>map</code></td><td><code>addon_config:rw</code>，資料可持久化且應納入備份</td></tr>
+          <tr><td>可見 options</td><td><code>app_log_level</code>、<code>disable_log_colors</code>、<code>mdns_network_interface</code>、<code>mdns_strip_global_ipv6</code></td></tr>
+        </tbody>
+      </table>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>加入 Stable repository</h3><p>在 Home Assistant 依序開啟「設定 → 附加元件 → 附加元件商店」，從右上角 repository 管理加入你核准的 Stable Add-on repository。確認顯示的是 Stable <code>hamh</code>，不要誤選 Alpha 或 Testing slug。</p></li>
+        <li><h3>核對版本與架構</h3><p>在安裝卡片先確認版本為 2.0.55，主機架構是 pinned config 列出的 <code>aarch64</code> 或 <code>amd64</code>。若不符，停止安裝，不以未知映像替代。</p></li>
+        <li><h3>安裝並檢視設定</h3><p>按「安裝」後，到「設定」分頁保留 <code>info</code> log level；只有 Network Diagnostics 指出介面問題時才填 <code>mdns_network_interface</code>。不要任意選 Docker 或 Thread 介面。</p></li>
+        <li><h3>啟動並從 Ingress 開啟</h3><p>按「啟動」，先看 Add-on log 是否完成服務初始化，再按「開啟 Web UI」。成功畫面應顯示 Dashboard，且 HA connection 為 Online。</p></li>
+        <li><h3>先備份再建立 Bridge</h3><p>確認 Supervisor 備份包含 Add-on 資料，才前往下一章建立 Bridge。不要把「可開 UI」當成備份已完成。</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
-    </section>
-
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
-    </section>
-
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+    <section id="docker" data-nav="Docker 部署">
+      <h2 data-icon="docker">Docker：鎖定映像、host network 與 /data</h2>
+      <p>Docker 適合已有容器維運能力的讀者。Stable 2.0.55 需要 host network 以避開 Matter/mDNS 受一般 bridge network 限制；資料寫入容器 <code>/data</code>，必須掛載持久 volume。為可重現性，本章使用明確版本 tag，而不是會移動的 <code>latest</code>。</p>
+      <pre><code>docker run -d   --name home-assistant-matter-hub   --restart unless-stopped   --network host   -v &lt;PERSISTENT_DATA_PATH&gt;:/data   -e HAMH_HOME_ASSISTANT_URL="&lt;HA_BASE_URL&gt;"   -e HAMH_HOME_ASSISTANT_ACCESS_TOKEN="REDACTED_TOKEN"   -e HAMH_LOG_LEVEL="info"   ghcr.io/riddix/home-assistant-matter-hub:2.0.55</code></pre>
+      <p>不要把實際 token 寫進可提交的 Compose 檔；改用受權限保護的 env file、container secret 或部署平台的 secret store。<code>&lt;HA_BASE_URL&gt;</code> 應是容器可抵達的 Home Assistant HTTP(S) base URL，不要照抄別人的主機名稱或私有位址。</p>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>建立受限資料目錄</h3><p>在主機建立 <code>&lt;PERSISTENT_DATA_PATH&gt;</code>，設定只有執行服務所需帳號可讀寫，並將它加入備份。不要把該目錄同步到公開空間。</p></li>
+        <li><h3>準備秘密注入</h3><p>在 secret store 建立 HA URL 與 long-lived token 變數。若只能用 env file，將檔案設為最小權限並排除版本控制。</p></li>
+        <li><h3>啟動固定版本容器</h3><p>執行上方命令；確認使用 <code>--network host</code>、版本 <code>2.0.55</code> 與 <code>/data</code> 掛載。不要為了「容器啟得來」移除持久 volume。</p></li>
+        <li><h3>驗證 health 與日誌</h3><p>先看容器狀態與啟動日誌，再從受控網路開啟 Web UI。只分享已遮蔽的錯誤摘要，不分享環境變數列表或完整設定。</p></li>
+        <li><h3>測試重建持久性</h3><p>在建立正式 Bridge 前，記錄版本與備份位置；更新演練應能以同一 <code>/data</code> 重建容器。不要用刪除 volume 測試。</p></li>
+      </ol>
+    </section>
+
+    <section id="npm" data-nav="global npm 部署">
+      <h2 data-icon="enter">Global npm：只給能管理常駐服務的環境</h2>
+      <p>global npm 安裝不提供 Supervisor 或容器層的常駐、網路隔離與資料掛載。你要自行維護相容 Node.js、服務帳號、systemd 或其他 process manager、重啟策略、日誌輪替及 storage location。若這些責任不熟悉，回到 Add-on 或 Docker。</p>
+      <pre><code>npm install -g home-assistant-matter-hub@2.0.55
+
+home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   --home-assistant-access-token="&lt;HA_LONG_LIVED_ACCESS_TOKEN&gt;"   --storage-location="&lt;PERSISTENT_DATA_PATH&gt;"   --log-level=info</code></pre>
+      <p>命令列參數可能出現在 shell history 或 process listing，因此實際長期服務建議以 <code>HAMH_HOME_ASSISTANT_ACCESS_TOKEN</code> 從受保護的 service environment／secret file 注入，而不是把 token 直接留在命令列。環境變數規則為把 option 轉成大寫底線並加 <code>HAMH_</code> 前綴，例如 <code>--storage-location</code> 對應 <code>HAMH_STORAGE_LOCATION</code>。</p>
+      <div class="callout warn"><strong>權限原則：</strong>服務帳號只需讀取設定、寫入 storage、連線 HA 與開啟所需網路服務。不要因權限錯誤就改用 root 常駐；先修正目錄擁有者與 service unit。</div>
+    </section>
+
+    <section id="reference" data-nav="全部 start options">
+      <h2 data-icon="records">Stable 2.0.55 全部 CLI／environment start options</h2>
+      <p>以下逐項來自 exact commit 的 <code>start-options-builder.ts</code>。所有環境變數都由 yargs <code>.env("HAMH")</code> 產生：長 option 轉大寫、連字號轉底線並加前綴。Boolean、number 與 array 仍要符合型別；其中 IP allowlist 在環境變數形式只能提供一個值。</p>
+      <table class="data-table">
+        <thead><tr><th>CLI option</th><th>Environment</th><th>用途與預設</th></tr></thead>
+        <tbody>
+          <tr><td><code>--config</code></td><td><code>HAMH_CONFIG</code></td><td>JSON 設定檔路徑，可用 kebabcase 或 camelcase key；空字串等同無檔案，路徑不存在或 JSON 無效會失敗</td></tr>
+          <tr><td><code>--log-level</code></td><td><code>HAMH_LOG_LEVEL</code></td><td>應用程式等級：silly/debug/info/notice/warn/error/fatal；預設 info</td></tr>
+          <tr><td><code>--protocol-log-level</code></td><td><code>HAMH_PROTOCOL_LOG_LEVEL</code></td><td>matter.js MessageChannel/Exchange 等級，同一組選項；預設 info，只有協定排錯才降低</td></tr>
+          <tr><td><code>--disable-log-colors</code></td><td><code>HAMH_DISABLE_LOG_COLORS</code></td><td>停用 ANSI 顏色；boolean，預設 false</td></tr>
+          <tr><td><code>--json-logs</code></td><td><code>HAMH_JSON_LOGS</code></td><td>輸出結構化 JSON log；boolean，預設 false</td></tr>
+          <tr><td><code>--storage-location</code></td><td><code>HAMH_STORAGE_LOCATION</code></td><td>資料目錄；npm 預設使用者家目錄的應用資料夾，容器應持久化 /data</td></tr>
+          <tr><td><code>--http-port</code></td><td><code>HAMH_HTTP_PORT</code></td><td>Web 應用 port，預設 8482；<code>--web-port</code> 是已棄用 alias</td></tr>
+          <tr><td><code>--http-ip-whitelist</code></td><td><code>HAMH_HTTP_IP_WHITELIST</code></td><td>允許 IPv4、IPv6 或 CIDR；CLI 可重複，ENV 只能一個；未設定時允許所有 IP</td></tr>
+          <tr><td><code>--mdns-disable-ipv4</code></td><td><code>HAMH_MDNS_DISABLE_IPV4</code></td><td>停用 mDNS IPv4、只用 IPv6；預設 false，不等於停用 IPv6</td></tr>
+          <tr><td><code>--mdns-network-interface</code></td><td><code>HAMH_MDNS_NETWORK_INTERFACE</code></td><td>限制 mDNS 到指定 LAN 介面；不要猜名稱，先看 Network Diagnostics</td></tr>
+          <tr><td><code>--mdns-strip-global-ipv6</code></td><td><code>HAMH_MDNS_STRIP_GLOBAL_IPV6</code></td><td>從 mDNS 移除 GUA，避免 Controller 選不可回程位址；預設 false</td></tr>
+          <tr><td><code>--home-assistant-url</code></td><td><code>HAMH_HOME_ASSISTANT_URL</code></td><td>HA HTTP(S) URL；manual deployment 必填</td></tr>
+          <tr><td><code>--home-assistant-access-token</code></td><td><code>HAMH_HOME_ASSISTANT_ACCESS_TOKEN</code></td><td>HA long-lived access token；manual deployment 必填且屬秘密</td></tr>
+          <tr><td><code>--home-assistant-refresh-interval</code></td><td><code>HAMH_HOME_ASSISTANT_REFRESH_INTERVAL</code></td><td>偵測新裝置、實體與設定的刷新秒數；預設 60</td></tr>
+          <tr><td><code>--ha-message-timeout</code></td><td><code>HAMH_HA_MESSAGE_TIMEOUT</code></td><td>單次 HA WebSocket registry/action request timeout，毫秒；預設 60000</td></tr>
+          <tr><td><code>--http-auth-username</code></td><td><code>HAMH_HTTP_AUTH_USERNAME</code></td><td>可選 HTTP Basic Auth 使用者名稱；不是多帳號系統</td></tr>
+          <tr><td><code>--http-auth-password</code></td><td><code>HAMH_HTTP_AUTH_PASSWORD</code></td><td>可選 HTTP Basic Auth 密碼；用 secret 注入並與 username 一起規劃</td></tr>
+          <tr><td><code>--http-base-path</code></td><td><code>HAMH_HTTP_BASE_PATH</code></td><td>反向代理子路徑 base path，預設 /；需與代理 WebSocket/API 路徑一致</td></tr>
+        </tbody>
+      </table>
+      <p><code>--http-port</code> 的舊 alias <code>--web-port</code> 仍可到達，但 exact source 明確標示 deprecated，新的部署應使用 <code>http-port</code>。啟動選項不等於 Add-on 設定頁全部可見；pinned Add-on 只暴露其 schema 中列出的 options，其餘由 Add-on entrypoint、Supervisor 或固定封裝管理。</p>
+    </section>
+
+    <section id="boundaries" data-nav="持久化與升級">
+      <h2 data-icon="restore">備份、升級與回復順序</h2>
+      <p>Bridge configuration、Matter operational state、映射與其他應用資料必須跟版本一起管理。只備份 compose 或 Add-on 設定頁不夠；真正的 storage／addon_config 才是回復關鍵。任何升級前先保存一致性備份，再記錄目前映像或套件版本，最後才停止服務。</p>
+      <ol class="steps">
+        <li><h3>建立一致性備份</h3><p>Add-on 使用 Home Assistant 備份並確認包含該 Add-on；Docker/npm 先停止寫入或停止服務，再備份完整持久資料目錄。備份本身要加密並限制存取。</p></li>
+        <li><h3>記錄可回退版本</h3><p>記錄 Stable 2.0.55 與部署方式，不記錄 token。Docker 保留可拉回的明確 tag；npm 記錄 package version；Add-on 記錄 repository 與版本。</p></li>
+        <li><h3>只變更一個層次</h3><p>升級映像／套件時先不改 Bridge Filter、port、網路介面或 HA token，以免故障時無法判斷來源。</p></li>
+        <li><h3>啟動後做四層驗證</h3><p>依序確認程序、HA connection、Bridge running、既有 Controller 狀態。不要為了版本顯示未更新就重建 Bridge；先處理前端版本 mismatch。</p></li>
+        <li><h3>失敗時回復資料與版本</h3><p>先停止失敗版本，再恢復相符資料備份與原版本。不要把新版本已寫入的資料目錄直接交給更舊版本，除非固定版本文件明確支援。</p></li>
+      </ol>
+      <div class="callout danger"><strong>不要先 Reset：</strong>Factory Reset 會影響 commissioning 與 Controller 關係，不是一般升級回復手段。先用版本回退與 storage 備份。</div>
+    </section>
+
+    <section id="scenario" data-nav="低資源主機">
+      <h2 data-icon="hardware">2–4 GB 主機的保守配置</h2>
+      <p>上游 low-resource guide 估計：Node.js 與 Matter cluster definitions 約 200–300 MB；HA registry 約 50–150 MB 且隨實體數增加；每個 Matter Endpoint 約 1–3 MB；中等安裝的典型 steady state 約 400–600 MB。這是估計值，不是保證或硬性最低規格。</p>
+      <table class="data-table">
+        <thead><tr><th>可用 RAM 情境</th><th>上游建議起點</th><th>觀察重點</th></tr></thead>
+        <tbody>
+          <tr><td>2 GB</td><td>1–2 座 Bridge、總計不超過約 50 個 entity；非必要先停用 autoComposedDevices</td><td>swap、OOM/exit 137、啟動低記憶體警告</td></tr>
+          <tr><td>4 GB</td><td>2–4 座 Bridge、約 100–200 entities 的指引範圍</td><td>memory pressure log、與其他大型 Add-on 競爭</td></tr>
+          <tr><td>8 GB 以上</td><td>文件稱通常不需特殊配置，但仍應監控實際 Endpoint 與工作負載</td><td>不要把 RAM 足夠誤解成 Controller 或網路沒有規模限制</td></tr>
+        </tbody>
+      </table>
+      <p>自 v2.0.25 起，應用會以可用記憶體 25% 動態設定 Node heap，並限制在 256–1024 MB。Add-on entrypoint 自動處理，不能從 Add-on 設定頁直接覆寫；Docker/npm 可用 <code>NODE_OPTIONS</code> 調整，但必須留足系統與 HA 空間。若最後一行是 <code>Killed</code>、容器 exit 137 或 OOMKilled，先減少實體與停用高負載 Add-on，再評估 RAM／swap，不要靠無限制提高 heap。</p>
+    </section>
+
+    <section id="troubleshoot" data-nav="安裝卡關">
+      <h2 data-icon="troubleshoot">安裝與首次啟動排錯</h2>
+      <ol class="steps">
+        <li><h3>Add-on 商店找不到 Stable</h3><p>確認 repository URL、重新整理商店，並辨識 slug <code>hamh</code>；不要以 <code>hamh-alpha</code> 或 <code>hamh-testing</code> 代替。再核對主機是 HA OS 與支援架構。</p></li>
+        <li><h3>HA authentication failed</h3><p>不要把 token 貼到 log 或工單。檢查 secret 是否完整、URL 是否為服務可抵達的 base URL、token 是否被撤銷；必要時建立新 token 並安全替換，舊 token 隨即撤銷。</p></li>
+        <li><h3>Docker 重建後 Bridge 消失</h3><p>停止容器，檢查 <code>&lt;PERSISTENT_DATA_PATH&gt;:/data</code> 是否仍指向原資料且權限正確。不要初始化空 volume 後繼續配對；先從備份回復。</p></li>
+        <li><h3>UI 可開但配對找不到</h3><p>確認 host network、IPv6、mDNS 與 Controller 網路路徑。到 Health 的 Network Diagnostics 看實際綁定介面；不要只改 HTTP port。</p></li>
+        <li><h3>程序反覆被終止</h3><p>查容器狀態、exit code 與主機 OOM 記錄。若為低記憶體，減少 Endpoint、停用非必要自動組合或其他高負載服務，並依平台策略處理 swap／RAM。</p></li>
+        <li><h3>變更 start option 沒生效</h3><p>核對名稱、型別、<code>HAMH_</code> 前綴與服務是否完整重啟。Add-on 只能使用 pinned schema 暴露的欄位，不能假設所有 CLI option 都能直接貼入 Add-on 設定。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Home Assistant OS 使用者應優先選哪一種？</summary><div class="body">上游文件把原生 Add-on 列為 preferred。若你沒有特殊容器維運需求，先用 Stable Add-on，比手動部署更符合多數讀者的責任範圍。</div></details>
+      <details class="faq"><summary>Docker 可以不用 host network 嗎？</summary><div class="body">固定版本文件與範例都把 host network 視為 Matter 限制下的必要／建議做法。一般 bridge network 可能讓 mDNS 公告不可達；不要因 HTTP 能映射 port 就省略。</div></details>
+      <details class="faq"><summary>Add-on 需要手動填 HA URL 與 token 嗎？</summary><div class="body">pinned Add-on 啟用 <code>homeassistant_api: true</code>，其公開 schema 沒有 URL/token 欄位。手動部署才要求這兩個 start options。</div></details>
+      <details class="faq"><summary>可以把 token 寫在 Compose 檔嗎？</summary><div class="body">不建議。用受保護的 env file、secret store 或部署平台 secret，並確保不進版本控制、截圖、shell history與診斷匯出。</div></details>
+      <details class="faq"><summary><code>--web-port</code> 還能用嗎？</summary><div class="body">Stable 2.0.55 仍把它當 <code>--http-port</code> alias，但 exact source 已標示 deprecated。新設定應使用 <code>--http-port</code>／<code>HAMH_HTTP_PORT</code>。</div></details>
+      <details class="faq"><summary>升級時是否要重新配對？</summary><div class="body">正常升級應保留 storage 與既有 Matter 狀態，不應先重設或重配。先備份、固定版本、只改軟體層，失敗時回復相符版本與資料。</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+    <section id="sources" data-nav="固定版本來源">
+      <h2 data-icon="url">固定版本官方與原始碼來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/getting-started/installation.md">v2.0.55 官方 Installation 文件</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts">v2.0.55 全部 start options 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/low-resource-devices.md">v2.0.55 低資源裝置指南</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/README.md">v2.0.55 README：Stable 發行與 Docker 入口</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Add-on Stable config.yaml</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/CHANGELOG.md">Pinned Add-on Stable changelog</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
     </section>
 
     <div class="pager">
