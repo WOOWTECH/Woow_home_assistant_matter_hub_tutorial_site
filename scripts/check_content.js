@@ -11,6 +11,7 @@ const SOURCE_COMMITS = [
 ];
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters.json'), 'utf8'));
 const listed = new Set((cfg.chapters || []).map((chapter) => chapter.file));
+const listedPaths = new Set([...listed].map((file) => path.resolve(ROOT, file)));
 const args = process.argv.slice(2);
 const fixtureArg = args.find((arg) => arg.startsWith('--fixture='));
 const positional = args.filter((arg) => !arg.startsWith('--'));
@@ -20,8 +21,17 @@ function resolveFiles() {
   if (positional.length) return positional;
   return [...listed];
 }
-function countListItems(body) {
-  return (body.match(/<li\b/gi) || []).length;
+function countDirectListItems(body) {
+  let listDepth = 0;
+  let count = 0;
+  for (const match of String(body).matchAll(/<(\/?)\s*(ol|ul|li)\b[^>]*>/gi)) {
+    const closing = match[1] === '/';
+    const tag = match[2].toLowerCase();
+    if ((tag === 'ol' || tag === 'ul') && !closing) listDepth += 1;
+    else if ((tag === 'ol' || tag === 'ul') && closing) listDepth = Math.max(0, listDepth - 1);
+    else if (tag === 'li' && !closing && listDepth === 1) count += 1;
+  }
+  return count;
 }
 
 const files = resolveFiles();
@@ -33,9 +43,21 @@ const emoji = /\p{Extended_Pictographic}/u;
 for (const input of files) {
   const filePath = path.resolve(ROOT, input);
   const rel = path.relative(ROOT, filePath);
+  const insideRoot = rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel));
+  if (!insideRoot) {
+    errors.push(`${input}: 路徑不可離開 repository root`);
+    continue;
+  }
   if (!fs.existsSync(filePath)) { errors.push(`${input}: 檔案不存在`); continue; }
-  if (!fixtureArg && positional.length && !listed.has(path.basename(input))) {
-    errors.push(`${input}: positional 模式只接受 chapters.json 列出的章節`);
+  const realPath = fs.realpathSync(filePath);
+  const realRel = path.relative(ROOT, realPath);
+  const realInsideRoot = realRel === '' || (!realRel.startsWith(`..${path.sep}`) && realRel !== '..' && !path.isAbsolute(realRel));
+  if (!realInsideRoot) {
+    errors.push(`${input}: resolved path 不可離開 repository root`);
+    continue;
+  }
+  if (!fixtureArg && positional.length && !listedPaths.has(filePath)) {
+    errors.push(`${input}: positional 模式只接受 chapters.json 列出的精確章節路徑`);
     continue;
   }
 
@@ -72,8 +94,8 @@ for (const input of files) {
   const troubleshootBody = byId.get('troubleshoot');
   if (!troubleshootBody) {
     errors.push(`${rel}: 缺少 id="troubleshoot" section`);
-  } else if (countListItems(troubleshootBody) < 4) {
-    errors.push(`${rel}: troubleshoot 只有 ${countListItems(troubleshootBody)} 個清單項目，至少需要 4 個`);
+  } else if (countDirectListItems(troubleshootBody) < 4) {
+    errors.push(`${rel}: troubleshoot 只有 ${countDirectListItems(troubleshootBody)} 個頂層清單項目，至少需要 4 個`);
   }
 
   const stepsBody = byId.get('steps');
@@ -82,7 +104,7 @@ for (const input of files) {
   } else {
     const ol = stepsBody.match(/<ol\b[^>]*\bclass="[^"]*\bsteps\b[^"]*"[^>]*>([\s\S]*?)<\/ol>/i);
     if (!ol) errors.push(`${rel}: steps section 必須包含 <ol class="steps">`);
-    else if (countListItems(ol[1]) < 4) errors.push(`${rel}: steps 只有 ${countListItems(ol[1])} 步，至少需要 4 步`);
+    else if (countDirectListItems(ol[0]) < 4) errors.push(`${rel}: steps 只有 ${countDirectListItems(ol[0])} 個頂層步驟，至少需要 4 步`);
   }
 
   const sourcesBody = byId.get('sources');

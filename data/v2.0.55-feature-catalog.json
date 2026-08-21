@@ -1,0 +1,1105 @@
+{
+  "version": "2.0.55",
+  "sourceCommit": "6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf",
+  "addOnMirrorCommit": "a68dc435da8eb206e9efd51388d5d1ce798aefe0",
+  "entries": [
+    {
+      "id": "route:/",
+      "category": "route",
+      "name": "/",
+      "chapter": 3
+    },
+    {
+      "id": "route:/bridges",
+      "category": "route",
+      "name": "/bridges",
+      "chapter": 18
+    },
+    {
+      "id": "route:/bridges/create",
+      "category": "route",
+      "name": "/bridges/create",
+      "chapter": 4
+    },
+    {
+      "id": "route:/bridges/area-setup",
+      "category": "route",
+      "name": "/bridges/area-setup",
+      "chapter": 4
+    },
+    {
+      "id": "route:/bridges/:bridgeId",
+      "category": "route",
+      "name": "/bridges/:bridgeId",
+      "chapter": 18
+    },
+    {
+      "id": "route:/bridges/:bridgeId/edit",
+      "category": "route",
+      "name": "/bridges/:bridgeId/edit",
+      "chapter": 6
+    },
+    {
+      "id": "route:/devices",
+      "category": "route",
+      "name": "/devices",
+      "chapter": 7
+    },
+    {
+      "id": "route:/standalone-devices",
+      "category": "route",
+      "name": "/standalone-devices",
+      "chapter": 12
+    },
+    {
+      "id": "route:/network-map",
+      "category": "route",
+      "name": "/network-map",
+      "chapter": 19
+    },
+    {
+      "id": "route:/health",
+      "category": "route",
+      "name": "/health",
+      "chapter": 19
+    },
+    {
+      "id": "route:/labels",
+      "category": "route",
+      "name": "/labels",
+      "chapter": 5
+    },
+    {
+      "id": "route:/lock-credentials",
+      "category": "route",
+      "name": "/lock-credentials",
+      "chapter": 20
+    },
+    {
+      "id": "route:/plugins",
+      "category": "route",
+      "name": "/plugins",
+      "chapter": 21
+    },
+    {
+      "id": "route:/settings",
+      "category": "route",
+      "name": "/settings",
+      "chapter": 20
+    },
+    {
+      "id": "route:/startup",
+      "category": "route",
+      "name": "/startup",
+      "chapter": 18
+    },
+    {
+      "id": "route:*",
+      "category": "route",
+      "name": "*",
+      "chapter": 3
+    },
+    {
+      "id": "embeddedWorkflow:dashboard-customize-dialog",
+      "category": "embeddedWorkflow",
+      "name": "dashboard-customize-dialog",
+      "chapter": 3
+    },
+    {
+      "id": "embeddedWorkflow:system-log-dialog",
+      "category": "embeddedWorkflow",
+      "name": "system-log-dialog",
+      "chapter": 19
+    },
+    {
+      "id": "embeddedWorkflow:bridge-import-dialog",
+      "category": "embeddedWorkflow",
+      "name": "bridge-import-dialog",
+      "chapter": 18
+    },
+    {
+      "id": "embeddedWorkflow:network-preflight-panel",
+      "category": "embeddedWorkflow",
+      "name": "network-preflight-panel",
+      "chapter": 4
+    },
+    {
+      "id": "embeddedWorkflow:entity-mapping-dialog",
+      "category": "embeddedWorkflow",
+      "name": "entity-mapping-dialog",
+      "chapter": 7
+    },
+    {
+      "id": "embeddedWorkflow:mapping-profile-import-export",
+      "category": "embeddedWorkflow",
+      "name": "mapping-profile-import-export",
+      "chapter": 7
+    },
+    {
+      "id": "embeddedWorkflow:device-image-upload-remove-auto-resolution",
+      "category": "embeddedWorkflow",
+      "name": "device-image-upload-remove-auto-resolution",
+      "chapter": 7
+    },
+    {
+      "id": "embeddedWorkflow:translation-editor",
+      "category": "embeddedWorkflow",
+      "name": "translation-editor",
+      "chapter": 19
+    },
+    {
+      "id": "embeddedWorkflow:orphan-cleanup-dialog",
+      "category": "embeddedWorkflow",
+      "name": "orphan-cleanup-dialog",
+      "chapter": 13
+    },
+    {
+      "id": "embeddedWorkflow:diagnostic-export",
+      "category": "embeddedWorkflow",
+      "name": "diagnostic-export",
+      "chapter": 19
+    },
+    {
+      "id": "startOption:config",
+      "category": "startOption",
+      "name": "config",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:log-level",
+      "category": "startOption",
+      "name": "log-level",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:protocol-log-level",
+      "category": "startOption",
+      "name": "protocol-log-level",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:disable-log-colors",
+      "category": "startOption",
+      "name": "disable-log-colors",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:json-logs",
+      "category": "startOption",
+      "name": "json-logs",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:storage-location",
+      "category": "startOption",
+      "name": "storage-location",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:http-port",
+      "category": "startOption",
+      "name": "http-port",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:http-ip-whitelist",
+      "category": "startOption",
+      "name": "http-ip-whitelist",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:mdns-disable-ipv4",
+      "category": "startOption",
+      "name": "mdns-disable-ipv4",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:mdns-network-interface",
+      "category": "startOption",
+      "name": "mdns-network-interface",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:mdns-strip-global-ipv6",
+      "category": "startOption",
+      "name": "mdns-strip-global-ipv6",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:home-assistant-url",
+      "category": "startOption",
+      "name": "home-assistant-url",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:home-assistant-access-token",
+      "category": "startOption",
+      "name": "home-assistant-access-token",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:home-assistant-refresh-interval",
+      "category": "startOption",
+      "name": "home-assistant-refresh-interval",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:ha-message-timeout",
+      "category": "startOption",
+      "name": "ha-message-timeout",
+      "chapter": 2
+    },
+    {
+      "id": "startOption:http-auth-username",
+      "category": "startOption",
+      "name": "http-auth-username",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:http-auth-password",
+      "category": "startOption",
+      "name": "http-auth-password",
+      "chapter": 20
+    },
+    {
+      "id": "startOption:http-base-path",
+      "category": "startOption",
+      "name": "http-base-path",
+      "chapter": 20
+    },
+    {
+      "id": "filterMatcher:pattern",
+      "category": "filterMatcher",
+      "name": "pattern",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:regex",
+      "category": "filterMatcher",
+      "name": "regex",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:domain",
+      "category": "filterMatcher",
+      "name": "domain",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:platform",
+      "category": "filterMatcher",
+      "name": "platform",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:label",
+      "category": "filterMatcher",
+      "name": "label",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:entity_label",
+      "category": "filterMatcher",
+      "name": "entity_label",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:device_label",
+      "category": "filterMatcher",
+      "name": "device_label",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:entity_label_regex",
+      "category": "filterMatcher",
+      "name": "entity_label_regex",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:device_label_regex",
+      "category": "filterMatcher",
+      "name": "device_label_regex",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:any_field_regex",
+      "category": "filterMatcher",
+      "name": "any_field_regex",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:area",
+      "category": "filterMatcher",
+      "name": "area",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:entity_category",
+      "category": "filterMatcher",
+      "name": "entity_category",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:device_name",
+      "category": "filterMatcher",
+      "name": "device_name",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:product_name",
+      "category": "filterMatcher",
+      "name": "product_name",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:manufacturer",
+      "category": "filterMatcher",
+      "name": "manufacturer",
+      "chapter": 5
+    },
+    {
+      "id": "filterMatcher:device_class",
+      "category": "filterMatcher",
+      "name": "device_class",
+      "chapter": 5
+    },
+    {
+      "id": "featureFlag:coverDoNotInvertPercentage",
+      "category": "featureFlag",
+      "name": "coverDoNotInvertPercentage",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:coverUseHomeAssistantPercentage",
+      "category": "featureFlag",
+      "name": "coverUseHomeAssistantPercentage",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:coverSwapOpenClose",
+      "category": "featureFlag",
+      "name": "coverSwapOpenClose",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:includeHiddenEntities",
+      "category": "featureFlag",
+      "name": "includeHiddenEntities",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:vacuumIncludeUnnamedRooms",
+      "category": "featureFlag",
+      "name": "vacuumIncludeUnnamedRooms",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:serverMode",
+      "category": "featureFlag",
+      "name": "serverMode",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:autoBatteryMapping",
+      "category": "featureFlag",
+      "name": "autoBatteryMapping",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:autoHumidityMapping",
+      "category": "featureFlag",
+      "name": "autoHumidityMapping",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:autoPressureMapping",
+      "category": "featureFlag",
+      "name": "autoPressureMapping",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:autoComposedDevices",
+      "category": "featureFlag",
+      "name": "autoComposedDevices",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:autoForceSync",
+      "category": "featureFlag",
+      "name": "autoForceSync",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:productNameFromNodeLabel",
+      "category": "featureFlag",
+      "name": "productNameFromNodeLabel",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:preferEntityRegistryName",
+      "category": "featureFlag",
+      "name": "preferEntityRegistryName",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:vacuumOnOff",
+      "category": "featureFlag",
+      "name": "vacuumOnOff",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:alexaPreserveBrightnessOnTurnOn",
+      "category": "featureFlag",
+      "name": "alexaPreserveBrightnessOnTurnOn",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:useHaRegistrySerial",
+      "category": "featureFlag",
+      "name": "useHaRegistrySerial",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:coverSliderDebounceMs",
+      "category": "featureFlag",
+      "name": "coverSliderDebounceMs",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:fanSliderDebounceMs",
+      "category": "featureFlag",
+      "name": "fanSliderDebounceMs",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:fastSessionRecovery",
+      "category": "featureFlag",
+      "name": "fastSessionRecovery",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:stableIdentity",
+      "category": "featureFlag",
+      "name": "stableIdentity",
+      "chapter": 6
+    },
+    {
+      "id": "featureFlag:wedgeWatchdog",
+      "category": "featureFlag",
+      "name": "wedgeWatchdog",
+      "chapter": 6
+    },
+    {
+      "id": "homeAssistantDomain:alarm_control_panel",
+      "category": "homeAssistantDomain",
+      "name": "alarm_control_panel",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:automation",
+      "category": "homeAssistantDomain",
+      "name": "automation",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:button",
+      "category": "homeAssistantDomain",
+      "name": "button",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:binary_sensor",
+      "category": "homeAssistantDomain",
+      "name": "binary_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "homeAssistantDomain:climate",
+      "category": "homeAssistantDomain",
+      "name": "climate",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:cover",
+      "category": "homeAssistantDomain",
+      "name": "cover",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:event",
+      "category": "homeAssistantDomain",
+      "name": "event",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:fan",
+      "category": "homeAssistantDomain",
+      "name": "fan",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:humidifier",
+      "category": "homeAssistantDomain",
+      "name": "humidifier",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:input_boolean",
+      "category": "homeAssistantDomain",
+      "name": "input_boolean",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:input_button",
+      "category": "homeAssistantDomain",
+      "name": "input_button",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:input_select",
+      "category": "homeAssistantDomain",
+      "name": "input_select",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:lawn_mower",
+      "category": "homeAssistantDomain",
+      "name": "lawn_mower",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:light",
+      "category": "homeAssistantDomain",
+      "name": "light",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:lock",
+      "category": "homeAssistantDomain",
+      "name": "lock",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:media_player",
+      "category": "homeAssistantDomain",
+      "name": "media_player",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:remote",
+      "category": "homeAssistantDomain",
+      "name": "remote",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:scene",
+      "category": "homeAssistantDomain",
+      "name": "scene",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:select",
+      "category": "homeAssistantDomain",
+      "name": "select",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:script",
+      "category": "homeAssistantDomain",
+      "name": "script",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:sensor",
+      "category": "homeAssistantDomain",
+      "name": "sensor",
+      "chapter": 10
+    },
+    {
+      "id": "homeAssistantDomain:siren",
+      "category": "homeAssistantDomain",
+      "name": "siren",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:switch",
+      "category": "homeAssistantDomain",
+      "name": "switch",
+      "chapter": 9
+    },
+    {
+      "id": "homeAssistantDomain:vacuum",
+      "category": "homeAssistantDomain",
+      "name": "vacuum",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:valve",
+      "category": "homeAssistantDomain",
+      "name": "valve",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:water_heater",
+      "category": "homeAssistantDomain",
+      "name": "water_heater",
+      "chapter": 11
+    },
+    {
+      "id": "homeAssistantDomain:weather",
+      "category": "homeAssistantDomain",
+      "name": "weather",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:air_purifier",
+      "category": "matterOverride",
+      "name": "air_purifier",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:air_quality_sensor",
+      "category": "matterOverride",
+      "name": "air_quality_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:dishwasher",
+      "category": "matterOverride",
+      "name": "dishwasher",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:basic_video_player",
+      "category": "matterOverride",
+      "name": "basic_video_player",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:battery_storage",
+      "category": "matterOverride",
+      "name": "battery_storage",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:carbon_monoxide_sensor",
+      "category": "matterOverride",
+      "name": "carbon_monoxide_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:color_temperature_light",
+      "category": "matterOverride",
+      "name": "color_temperature_light",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:contact_sensor",
+      "category": "matterOverride",
+      "name": "contact_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:dimmable_light",
+      "category": "matterOverride",
+      "name": "dimmable_light",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:dimmable_plugin_unit",
+      "category": "matterOverride",
+      "name": "dimmable_plugin_unit",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:door_lock",
+      "category": "matterOverride",
+      "name": "door_lock",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:doorbell",
+      "category": "matterOverride",
+      "name": "doorbell",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:electrical_meter",
+      "category": "matterOverride",
+      "name": "electrical_meter",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:electrical_sensor",
+      "category": "matterOverride",
+      "name": "electrical_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:electrical_utility_meter",
+      "category": "matterOverride",
+      "name": "electrical_utility_meter",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:evse",
+      "category": "matterOverride",
+      "name": "evse",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:extended_color_light",
+      "category": "matterOverride",
+      "name": "extended_color_light",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:fan",
+      "category": "matterOverride",
+      "name": "fan",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:flow_sensor",
+      "category": "matterOverride",
+      "name": "flow_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:formaldehyde_sensor",
+      "category": "matterOverride",
+      "name": "formaldehyde_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:generic_switch",
+      "category": "matterOverride",
+      "name": "generic_switch",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:humidifier_dehumidifier",
+      "category": "matterOverride",
+      "name": "humidifier_dehumidifier",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:humidity_sensor",
+      "category": "matterOverride",
+      "name": "humidity_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:light_sensor",
+      "category": "matterOverride",
+      "name": "light_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:mode_select",
+      "category": "matterOverride",
+      "name": "mode_select",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:motion_sensor",
+      "category": "matterOverride",
+      "name": "motion_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:nitrogen_dioxide_sensor",
+      "category": "matterOverride",
+      "name": "nitrogen_dioxide_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:occupancy_sensor",
+      "category": "matterOverride",
+      "name": "occupancy_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:on_off_light",
+      "category": "matterOverride",
+      "name": "on_off_light",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:on_off_plugin_unit",
+      "category": "matterOverride",
+      "name": "on_off_plugin_unit",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:on_off_switch",
+      "category": "matterOverride",
+      "name": "on_off_switch",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:mounted_on_off_control",
+      "category": "matterOverride",
+      "name": "mounted_on_off_control",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:ozone_sensor",
+      "category": "matterOverride",
+      "name": "ozone_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:pm1_sensor",
+      "category": "matterOverride",
+      "name": "pm1_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:pressure_sensor",
+      "category": "matterOverride",
+      "name": "pressure_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:pump",
+      "category": "matterOverride",
+      "name": "pump",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:rain_sensor",
+      "category": "matterOverride",
+      "name": "rain_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:radon_sensor",
+      "category": "matterOverride",
+      "name": "radon_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:robot_vacuum_cleaner",
+      "category": "matterOverride",
+      "name": "robot_vacuum_cleaner",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:robotic_lawn_mower",
+      "category": "matterOverride",
+      "name": "robotic_lawn_mower",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:smoke_co_alarm",
+      "category": "matterOverride",
+      "name": "smoke_co_alarm",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:solar_power",
+      "category": "matterOverride",
+      "name": "solar_power",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:speaker",
+      "category": "matterOverride",
+      "name": "speaker",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:temperature_sensor",
+      "category": "matterOverride",
+      "name": "temperature_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:thermostat",
+      "category": "matterOverride",
+      "name": "thermostat",
+      "chapter": 9
+    },
+    {
+      "id": "matterOverride:tvoc_sensor",
+      "category": "matterOverride",
+      "name": "tvoc_sensor",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:water_heater",
+      "category": "matterOverride",
+      "name": "water_heater",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:water_heater_management",
+      "category": "matterOverride",
+      "name": "water_heater_management",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:water_freeze_detector",
+      "category": "matterOverride",
+      "name": "water_freeze_detector",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:water_leak_detector",
+      "category": "matterOverride",
+      "name": "water_leak_detector",
+      "chapter": 10
+    },
+    {
+      "id": "matterOverride:water_valve",
+      "category": "matterOverride",
+      "name": "water_valve",
+      "chapter": 11
+    },
+    {
+      "id": "matterOverride:window_covering",
+      "category": "matterOverride",
+      "name": "window_covering",
+      "chapter": 9
+    },
+    {
+      "id": "plugin:camera",
+      "category": "plugin",
+      "name": "camera",
+      "chapter": 21
+    },
+    {
+      "id": "plugin:security",
+      "category": "plugin",
+      "name": "security",
+      "chapter": 21
+    },
+    {
+      "id": "plugin:third-party-package",
+      "category": "plugin",
+      "name": "third-party-package",
+      "chapter": 21
+    },
+    {
+      "id": "apiCapability:/api/matter",
+      "category": "apiCapability",
+      "name": "/api/matter",
+      "chapter": 21
+    },
+    {
+      "id": "apiCapability:/api/health",
+      "category": "apiCapability",
+      "name": "/api/health",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:/api/bridges",
+      "category": "apiCapability",
+      "name": "/api/bridges",
+      "chapter": 18
+    },
+    {
+      "id": "apiCapability:/api/bridge-icons",
+      "category": "apiCapability",
+      "name": "/api/bridge-icons",
+      "chapter": 18
+    },
+    {
+      "id": "apiCapability:/api/device-images",
+      "category": "apiCapability",
+      "name": "/api/device-images",
+      "chapter": 18
+    },
+    {
+      "id": "apiCapability:/api/entity-mappings",
+      "category": "apiCapability",
+      "name": "/api/entity-mappings",
+      "chapter": 7
+    },
+    {
+      "id": "apiCapability:/api/mapping-profiles",
+      "category": "apiCapability",
+      "name": "/api/mapping-profiles",
+      "chapter": 7
+    },
+    {
+      "id": "apiCapability:/api/lock-credentials",
+      "category": "apiCapability",
+      "name": "/api/lock-credentials",
+      "chapter": 20
+    },
+    {
+      "id": "apiCapability:/api/settings",
+      "category": "apiCapability",
+      "name": "/api/settings",
+      "chapter": 20
+    },
+    {
+      "id": "apiCapability:/api/backup",
+      "category": "apiCapability",
+      "name": "/api/backup",
+      "chapter": 22
+    },
+    {
+      "id": "apiCapability:/api/home-assistant",
+      "category": "apiCapability",
+      "name": "/api/home-assistant",
+      "chapter": 21
+    },
+    {
+      "id": "apiCapability:/api/logs",
+      "category": "apiCapability",
+      "name": "/api/logs",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:/api/system",
+      "category": "apiCapability",
+      "name": "/api/system",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:/api/diagnostic",
+      "category": "apiCapability",
+      "name": "/api/diagnostic",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:/api/metrics",
+      "category": "apiCapability",
+      "name": "/api/metrics",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:/api/plugins",
+      "category": "apiCapability",
+      "name": "/api/plugins",
+      "chapter": 21
+    },
+    {
+      "id": "apiCapability:/api/network",
+      "category": "apiCapability",
+      "name": "/api/network",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:websocket",
+      "category": "apiCapability",
+      "name": "websocket",
+      "chapter": 21
+    },
+    {
+      "id": "apiCapability:/api/health/live",
+      "category": "apiCapability",
+      "name": "/api/health/live",
+      "chapter": 19
+    },
+    {
+      "id": "apiCapability:/api/health/ready",
+      "category": "apiCapability",
+      "name": "/api/health/ready",
+      "chapter": 19
+    }
+  ]
+}

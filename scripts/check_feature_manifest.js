@@ -4,9 +4,12 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const EXPECTED_COMMIT = '6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf';
 const EXPECTED_ADDON = 'a68dc435da8eb206e9efd51388d5d1ce798aefe0';
+const CATALOG_PATH = path.join(ROOT, 'data', 'v2.0.55-feature-catalog.json');
+const CATALOG_SHA256 = '4279945e8e633559e96ecf5c3f1b4580148730624c7db41c7b08400d729bad60';
 const CONTROLLERS = ['apple', 'google', 'alexa', 'aqara', 'smartThings'];
 const SUPPORT_VALUES = new Set(['yes', 'partial', 'no', 'unknown']);
 const CANONICAL_TESTING_TERMS = [
@@ -33,6 +36,29 @@ const expected = {
   homeAssistantDomain: ['alarm_control_panel', 'automation', 'button', 'binary_sensor', 'climate', 'cover', 'event', 'fan', 'humidifier', 'input_boolean', 'input_button', 'input_select', 'lawn_mower', 'light', 'lock', 'media_player', 'remote', 'scene', 'select', 'script', 'sensor', 'siren', 'switch', 'vacuum', 'valve', 'water_heater', 'weather'],
   matterOverride: ['air_purifier', 'air_quality_sensor', 'dishwasher', 'basic_video_player', 'battery_storage', 'carbon_monoxide_sensor', 'color_temperature_light', 'contact_sensor', 'dimmable_light', 'dimmable_plugin_unit', 'door_lock', 'doorbell', 'electrical_meter', 'electrical_sensor', 'electrical_utility_meter', 'evse', 'extended_color_light', 'fan', 'flow_sensor', 'formaldehyde_sensor', 'generic_switch', 'humidifier_dehumidifier', 'humidity_sensor', 'light_sensor', 'mode_select', 'motion_sensor', 'nitrogen_dioxide_sensor', 'occupancy_sensor', 'on_off_light', 'on_off_plugin_unit', 'on_off_switch', 'mounted_on_off_control', 'ozone_sensor', 'pm1_sensor', 'pressure_sensor', 'pump', 'rain_sensor', 'radon_sensor', 'robot_vacuum_cleaner', 'robotic_lawn_mower', 'smoke_co_alarm', 'solar_power', 'speaker', 'temperature_sensor', 'thermostat', 'tvoc_sensor', 'water_heater', 'water_heater_management', 'water_freeze_detector', 'water_leak_detector', 'water_valve', 'window_covering'],
 };
+
+if (!fs.existsSync(CATALOG_PATH)) {
+  console.error('✗ 缺少 immutable feature catalog');
+  process.exit(1);
+}
+const catalogText = fs.readFileSync(CATALOG_PATH, 'utf8');
+const catalogDigest = crypto.createHash('sha256').update(catalogText).digest('hex');
+if (catalogDigest !== CATALOG_SHA256) errors.push('immutable feature catalog digest 不符；不可在未審核下改寫 Stable baseline');
+let catalog;
+try { catalog = JSON.parse(catalogText); } catch (error) { errors.push(`feature catalog 不是有效 JSON：${error.message}`); catalog = { entries: [] }; }
+const canonicalEntries = Array.isArray(catalog.entries) ? catalog.entries : [];
+const canonicalById = new Map(canonicalEntries.map((entry) => [entry.id, entry]));
+const allowedCategories = new Set(canonicalEntries.map((entry) => entry.category));
+
+function sourceIsPinnedGithubUrl(value) {
+  if (typeof value !== 'string') return false;
+  let parsed;
+  try { parsed = new URL(value); } catch { return false; }
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com' || parsed.username || parsed.password || parsed.search || parsed.hash) return false;
+  const rid = new RegExp(`^/RiDDiX/home-assistant-matter-hub/(?:blob|tree)/${EXPECTED_COMMIT}(?:/.*)?$`);
+  const addon = new RegExp(`^/WOOWTECH/Woow_ha_matter_hub_add_on/(?:blob|tree)/${EXPECTED_ADDON}(?:/.*)?$`);
+  return rid.test(parsed.pathname) || addon.test(parsed.pathname);
+}
 
 if (!fs.existsSync(MANIFEST_PATH)) {
   console.error(`✗ 缺少 ${path.relative(ROOT, MANIFEST_PATH)}`);
@@ -62,6 +88,7 @@ if (!Array.isArray(manifest.entries)) errors.push('entries 必須是陣列');
 
 const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
 const ids = new Set();
+const categoryNames = new Set();
 const allowedMaturity = new Set(['stable', 'experimental', 'deprecated']);
 for (const entry of entries) {
   const prefix = entry && entry.id ? entry.id : '(無 id)';
@@ -70,6 +97,11 @@ for (const entry of entries) {
   }
   if (ids.has(entry.id)) errors.push(`${prefix}: id 重複`);
   ids.add(entry.id);
+  const categoryName = `${entry.category}\u0000${entry.name}`;
+  if (categoryNames.has(categoryName)) errors.push(`${prefix}: category/name 重複`);
+  categoryNames.add(categoryName);
+  if (!allowedCategories.has(entry.category)) errors.push(`${prefix}: 未知 category ${entry.category}`);
+  if (entry.id !== `${entry.category}:${entry.name}`) errors.push(`${prefix}: id 必須等於 category:name`);
   if (!chapterNumbers.has(Number(entry.chapter))) errors.push(`${prefix}: chapter ${entry.chapter} 不存在`);
   if (entry.releaseChannel !== 'stable') errors.push(`${prefix}: Stable manifest 不可標成 ${entry.releaseChannel}`);
   if (!allowedMaturity.has(entry.maturity)) errors.push(`${prefix}: maturity 值無效`);
@@ -85,8 +117,18 @@ for (const entry of entries) {
       if (controller in support && !SUPPORT_VALUES.has(support[controller])) errors.push(`${prefix}: ${controller} support 值無效`);
     }
   }
-  if (typeof entry.source !== 'string' || !entry.source.includes(EXPECTED_COMMIT)) errors.push(`${prefix}: source 未固定 exact commit`);
+  if (!sourceIsPinnedGithubUrl(entry.source)) errors.push(`${prefix}: source 不是 allowlisted repository 的 pinned blob/tree URL`);
+
+  const canonical = canonicalById.get(entry.id);
+  if (!canonical) errors.push(`${prefix}: 不在 immutable Stable catalog`);
+  else {
+    for (const field of ['category', 'name', 'chapter']) {
+      if (entry[field] !== canonical[field]) errors.push(`${prefix}: ${field} 與 immutable catalog 不符`);
+    }
+  }
 }
+for (const canonical of canonicalEntries) if (!ids.has(canonical.id)) errors.push(`${canonical.id}: immutable catalog 項目被刪除`);
+if (entries.length !== canonicalEntries.length) errors.push(`manifest 應有 ${canonicalEntries.length} 項，目前為 ${entries.length}`);
 
 for (const [category, names] of Object.entries(expected)) {
   const actual = new Set(entries.filter((entry) => entry.category === category).map((entry) => entry.name));

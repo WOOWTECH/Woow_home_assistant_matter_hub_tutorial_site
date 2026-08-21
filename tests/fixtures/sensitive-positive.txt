@@ -9,5 +9,10 @@ Cookie: session=syntheticCookieValue987654321
 setup PIN: 38492017
 commissioning passcode = "47582910"
 "discriminator": 3840
-manual pairing code: 12345678901
+manual pairing code: 1234-567-8901
+"fabricId": "0x1234ABCDEF"
+node_id = 123456789
+controller IPv6 fd12:3456:789a::42
+local interface fe80::1234
+private host 10.23.45.67
 MT:SYNTHETIC.PAYLOAD-9876

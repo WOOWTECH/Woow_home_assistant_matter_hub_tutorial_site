@@ -45,13 +45,17 @@ node scripts/check_links.js
 node scripts/check_content.js
 node scripts/check_sensitive.js
 node scripts/check_feature_manifest.js
+node scripts/check_dockerfile.js
+node scripts/test_checks.js
 ```
 
 - `build_nav.js`：產生 head、側欄、pager、footer、教學目錄與 sitemap。
 - `check_links.js`：檢查檔案、連結、錨點、ID、圖示與 sitemap。
 - `check_content.js`：檢查每章 section、FAQ、troubleshooting、來源與語氣。
 - `check_sensitive.js`：阻擋 token、配對碼、PIN、cookie、私有網路與測試 hostname 洩漏。
-- `check_feature_manifest.js`：確認 v2.0.55 功能清單、所有 HA domain、章節落點與 Testing 黑名單。
+- `check_feature_manifest.js`：以 digest 固定的 canonical catalog 確認 v2.0.55 功能、HA domain、來源與章節落點。
+- `check_dockerfile.js`：解析所有 `COPY`，只允許公開站台資產，並檢查 raw／authoring context 排除規則。
+- `test_checks.js`：執行 checker 的正負 regression cases。
 
 ## 截圖安全
 

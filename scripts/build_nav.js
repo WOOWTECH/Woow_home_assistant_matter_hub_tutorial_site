@@ -24,6 +24,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { validateHtmlLinks } = require('./lib/html_links');
 
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
@@ -319,14 +320,12 @@ ${g.items.map(card).join('\n')}
 }
 
 function buildSitemap(outputs) {
-  const today = fs.statSync(path.join(ROOT, 'chapters.json')).mtime.toISOString().slice(0, 10);
   const files = ['index.html'];
   if (CATALOG !== 'index.html') files.push(CATALOG);
   files.push(...pages.map((p) => p.file), ...HUB_PAGES);
   const entries = files.map(
     (f) => `  <url>
     <loc>${url(f)}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${f === 'index.html' ? '1.0' : '0.8'}</priority>
   </url>`
@@ -344,20 +343,14 @@ ${entries.join('\n')}
 /* ------------------------------------------------------------ validate --- */
 
 function validateLinks(outputs) {
-  const byFile = new Map(outputs.map((o) => [o.file, o.html]));
-  for (const [file, html] of byFile) {
-    if (!file.endsWith('.html')) continue;
-    for (const m of html.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) {
-      const target = m[1];
-      if (!target || target.startsWith('//') || target.startsWith('mailto:')) continue;
-      if (!fs.existsSync(path.join(ROOT, target))) {
-        problems.push(`${file}: 連結指向不存在的檔案 → ${target}`);
-      }
-    }
-    for (const m of html.matchAll(/href="#([^"]+)"/g)) {
-      if (!html.includes(`id="${m[1]}"`)) problems.push(`${file}: 錨點 #${m[1]} 無對應 id`);
-    }
-  }
+  const generated = new Map(outputs.map((output) => [output.file, output.html]));
+  const htmlFiles = fs.readdirSync(ROOT).filter((file) => file.endsWith('.html')).sort();
+  const readFile = (relative) => {
+    if (generated.has(relative)) return generated.get(relative);
+    return fs.readFileSync(path.join(ROOT, relative), 'utf8');
+  };
+  const basePrefix = new URL(site.baseUrl).pathname.replace(/\/$/, '') + '/';
+  problems.push(...validateHtmlLinks({ root: ROOT, files: htmlFiles, basePrefix, readFile }));
 }
 
 /* ----------------------------------------------------------------- run --- */

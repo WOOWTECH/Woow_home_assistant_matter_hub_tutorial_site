@@ -10,4 +10,8 @@ HAMH_HOME_ASSISTANT_ACCESS_TOKEN='example-token'
 Authorization: Bearer <redacted>
 "Authorization": "<redacted>"
 Cookie: session=<redacted>
+manual pairing code: <manual-code>
+Fabric ID is a 64-bit identifier; Node ID is also an identifier.
+Use documentation prefixes fc00::/7 and fe80::/10 only as examples.
+Example IPv6 placeholder: fd12:3456::1
 Use documentation address 192.168.1.10 only as an example.

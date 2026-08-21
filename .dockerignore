@@ -5,9 +5,17 @@
 .env
 storage_state.json
 node_modules/
+artifacts/
+assets/screenshots/**/*.raw.png
 scripts/
+data/
+docs/
+tests/
 chapters.json
 README.md
+STYLE.md
+package.json
+package-lock.json
 Dockerfile
 .dockerignore
 .nojekyll
