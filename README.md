@@ -49,6 +49,18 @@ node scripts/check_dockerfile.js
 node scripts/test_checks.js
 ```
 
+### 本機瀏覽器與響應式驗收
+
+這項驗收不連線到 Home Assistant，也不讀取 `.env`。它會啟動暫時性的 localhost 靜態伺服器，逐一檢查 28 個公開 HTML 頁面在 1200、360 與 320 px 的版面，並驗證自訂 HTTP 404。
+
+```bash
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+node scripts/validate_responsive.js
+```
+
+JSON 報告會寫入 gitignored `artifacts/responsive-report.json`；四張供人工檢視的本機站台截圖會寫入 `artifacts/responsive/`。Playwright、`node_modules/` 與 npm metadata 都只供本機使用，不應提交。
+
 - `build_nav.js`：產生 head、側欄、pager、footer、教學目錄與 sitemap。
 - `check_links.js`：檢查檔案、連結、錨點、ID、圖示與 sitemap。
 - `check_content.js`：檢查每章 section、FAQ、troubleshooting、來源與語氣。
@@ -56,6 +68,7 @@ node scripts/test_checks.js
 - `check_feature_manifest.js`：以 digest 固定的 canonical catalog 確認 v2.0.55 功能、HA domain、來源與章節落點。
 - `check_dockerfile.js`：解析所有 `COPY`，只允許公開站台資產，並檢查 raw／authoring context 排除規則。
 - `test_checks.js`：執行 checker 的正負 regression cases。
+- `validate_responsive.js`：以 Chromium 執行 28 頁 × 3 viewport 矩陣，檢查 CSS、瀏覽器錯誤、水平溢位、44 px 控制項與品牌 404。
 
 ## 截圖安全
 
