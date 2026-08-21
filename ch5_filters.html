@@ -84,69 +84,130 @@
     <div class="chapter-header">
       <div class="kicker">第 5 章</div>
       <h1>完整 Filter Engine</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「完整 Filter Engine」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">學會用 Include、Exclude、ANY、ALL 與 Stable 2.0.55 的全部 matcher，先在預覽確認範圍，再讓 Home Assistant 實體進入 Matter Bridge。</p>
     </div>
 
     <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+      <h2 data-icon="why">先把「哪些實體會被橋接」變成可預測規則</h2>
+      <p>篩選引擎（Filter Engine）決定 Home Assistant 登錄中的實體是否有資格交給 Bridge 建立 Matter endpoint。它不是 Controller 裡的房間篩選，也不會改動 Home Assistant 原本的實體；它只控制這座 Bridge 的候選集合。家庭裡若有照明、診斷感測器、腳本與多個品牌整合，直接包含全部實體容易把不需要或不受支援的項目一起送出。小型辦公室則常需要依樓層、區域或標籤拆成多座 Bridge。</p>
+      <p>正確做法是先建立「納入條件」，再建立「永遠排除條件」，最後用預覽檢查。Include 空陣列代表不限制候選；Include 非空才依 <code>includeMode</code> 判斷。Exclude 永遠以任一規則命中即排除。最後的結果可寫成：<strong>（Include 為空或 Include 判定為真）且 Exclude 沒有任何命中</strong>。</p>
+      <div class="callout warn"><strong>注意：</strong>篩選成功只表示實體進入候選集合，不保證其 Home Assistant domain、device class 或你覆寫的 Matter device type 能被特定 Controller 顯示。release channel、功能成熟度與 Controller 支援是三件不同的事。</div>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    <section id="concept" data-nav="判定模型">
+      <h2 data-icon="concept">ANY、ALL、空集合與優先序</h2>
+      <table class="data-table">
+        <thead><tr><th>位置</th><th>組合方式</th><th>結果</th><th>適用情境</th></tr></thead>
+        <tbody>
+          <tr><td>Include 空陣列</td><td>不執行 matcher</td><td>所有登錄實體先視為 included</td><td>以 Exclude 為主的黑名單策略</td></tr>
+          <tr><td>Include + <code>any</code></td><td>OR</td><td>任一 Include matcher 命中即可</td><td>納入多個 domain、區域或標籤</td></tr>
+          <tr><td>Include + <code>all</code></td><td>AND</td><td>每一個 Include matcher 都要命中</td><td>例如同時要求照明 domain 與指定區域</td></tr>
+          <tr><td>Exclude</td><td>固定 ANY／OR</td><td>任一 Exclude matcher 命中就移除</td><td>排除診斷、測試或敏感操作實體</td></tr>
+          <tr><td>Include 與 Exclude 同時命中</td><td>Exclude 優先</td><td>最終不納入</td><td>先廣泛納入，再設安全護欄</td></tr>
+        </tbody>
+      </table>
+      <p><code>includeMode</code> 只套用在 Include；若省略，程式預設 <code>any</code>。Exclude 呼叫 matcher 測試時不指定 mode，因此也是預設 <code>any</code>。ALL 不是把一個 matcher 的多個值視為 AND；每一列仍只有一組 <code>type</code> 與 <code>value</code>，ALL 是要求多列全部成功。</p>
+      <p>hidden entity 是另一層判定。即使 matcher 命中，Home Assistant 標示 hidden 的實體預設仍會被略過；只有 Bridge 的 <code>includeHiddenEntities</code> feature flag 開啟才納入。映射中 <code>disabled</code> 的實體同樣不應被當成可用 endpoint。不要把 Filter、hidden 與 Entity Mapping disable 混為同一個開關。</p>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+    <section id="reference" data-nav="全部 Matcher">
+      <h2 data-icon="records">Stable 2.0.55 全部 matcher 速查</h2>
+      <table class="data-table">
+        <thead><tr><th>type</th><th>比對資料</th><th>精確行為與注意事項</th></tr></thead>
+        <tbody>
+          <tr><td><code>pattern</code></td><td>entity_id</td><td>萬用字元（wildcard）只把 <code>*</code> 展開成任意字串，整個值會被頭尾錨定；其餘正規表示式符號會被跳脫。例：<code>light.demo_*</code>。</td></tr>
+          <tr><td><code>regex</code></td><td>entity_id</td><td>直接建立 JavaScript RegExp，只測 entity_id；無效語法回傳不命中，不會改測其他欄位。例：<code>^(light|switch)\.demo_.*</code>。</td></tr>
+          <tr><td><code>domain</code></td><td>entity_id 點號前段</td><td>精確且區分大小寫，例如 <code>light</code>；不接受逗號清單或 wildcard。</td></tr>
+          <tr><td><code>platform</code></td><td>Entity Registry platform</td><td>精確比對整合／平台字串，例如文件示意 <code>mqtt</code>；以 Filter Reference 顯示的值為準。</td></tr>
+          <tr><td><code>label</code></td><td>實體本身的 labels</td><td><strong>已棄用（deprecated）</strong>，行為等同 <code>entity_label</code>；舊設定可讀，但新規則應遷移。</td></tr>
+          <tr><td><code>entity_label</code></td><td>實體標籤</td><td>只納入直接掛上該標籤的實體，不會連帶同一裝置的其他實體。可填顯示名稱或 label_id。</td></tr>
+          <tr><td><code>device_label</code></td><td>裝置標籤</td><td>裝置標籤命中時，該裝置旗下每個候選實體都會命中。可填顯示名稱或 label_id。</td></tr>
+          <tr><td><code>entity_label_regex</code></td><td>每個實體標籤的 slug 與顯示名稱</td><td>任一已指派標籤符合 RegExp 即命中；無標籤或無效 RegExp 都是不命中。</td></tr>
+          <tr><td><code>device_label_regex</code></td><td>每個裝置標籤的 slug 與顯示名稱</td><td>任一裝置標籤符合即讓該裝置實體命中；適合以標籤命名慣例管理整台裝置。</td></tr>
+          <tr><td><code>any_field_regex</code></td><td>單行 key=value haystack</td><td>可同時檢查 entity_id、domain、platform、area、entity_category、device_class、實體／裝置標籤 slug 與名稱、device_name、product_name、manufacturer。</td></tr>
+          <tr><td><code>area</code></td><td>entity area，否則 device area</td><td>先採 entity 的 <code>area_id</code>，沒有才退回 device 的 <code>area_id</code>；精確比對 area slug。</td></tr>
+          <tr><td><code>entity_category</code></td><td>Entity Registry category</td><td>精確比對，例如 <code>config</code> 或 <code>diagnostic</code>；常放在 Exclude。</td></tr>
+          <tr><td><code>device_name</code></td><td>name_by_user → name → default_name</td><td>不含 <code>*</code> 時為不分大小寫的子字串；含 <code>*</code> 時是不分大小寫、整段錨定的 wildcard。</td></tr>
+          <tr><td><code>product_name</code></td><td>model → default_model</td><td>同樣支援不分大小寫子字串或含 <code>*</code> 的錨定 wildcard。</td></tr>
+          <tr><td><code>manufacturer</code></td><td>manufacturer → default_manufacturer</td><td>同樣支援不分大小寫子字串或 wildcard，沒有裝置登錄資料時不命中。</td></tr>
+          <tr><td><code>device_class</code></td><td>目前 state attributes.device_class</td><td>精確比對，例如 <code>temperature</code>、<code>motion</code>；不是 entity domain，也不是 Matter device type。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>名詞：</strong>schema 把 <code>pattern</code> 稱為 wildcard pattern，把 <code>regex</code> 定義為 entity ID regex。介面沒有另一個名為 <code>entityIdRegex</code> 的 type；在 v2.0.55 中，需求所稱 entityIdRegex 就是 <code>type: "regex"</code>。</div>
     </section>
 
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="boundaries" data-nav="Regex 與標籤">
+      <h2 data-icon="advanced">正規表示式、標籤解析與 any-field</h2>
+      <p>標籤精確 matcher 會先以不分大小寫的顯示名稱查表；找到就轉成 label_id。找不到時，程式會正規化輸入：去除組合音標、轉小寫、非英數轉底線並清除頭尾底線。最可靠的方式仍是到側欄 <strong>Filter Reference</strong>（路由 <code>/labels</code>）複製實際 label_id，避免名稱變更影響規則。</p>
+      <p><code>any_field_regex</code> 的 haystack 是同一行、以空格串接的 key=value 欄位。你可以用 alternation 表達 OR，也可用正向 lookahead 表達同一實體同時符合多欄位，例如文件型示意 <code>(?=.*domain=light)(?=.*area=demo_room)</code>。標籤陣列以逗號串接，因此邊界寫法要依實際 slug 測試。引擎以 <code>new RegExp(pattern)</code> 建立規則，沒有另外加入不分大小寫旗標；需要時請在 pattern 明確涵蓋大小寫，最穩定仍是使用 Filter Reference 顯示的原值。</p>
+      <table class="data-table">
+        <thead><tr><th>需求</th><th>建議 matcher</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>一組已知 entity_id 前綴</td><td><code>pattern</code></td><td>比 regex 容易讀，且整段錨定。</td></tr>
+          <tr><td>兩個 domain 的 entity_id 結構</td><td><code>regex</code></td><td>只在 entity_id 上做 alternation，範圍明確。</td></tr>
+          <tr><td>一個實體標籤</td><td><code>entity_label</code></td><td>不會意外帶入整台裝置。</td></tr>
+          <tr><td>整台裝置與其所有實體</td><td><code>device_label</code></td><td>語意比多條 entity_id 規則穩定。</td></tr>
+          <tr><td>domain 與 area 同時成立</td><td>Include ALL 的兩列規則</td><td>較 any-field lookahead 容易維護。</td></tr>
+          <tr><td>跨欄位的複雜 OR／AND</td><td><code>any_field_regex</code></td><td>只有它能在單一 matcher 看完整 haystack。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><strong>注意：</strong>無效 regex 靜默變成「不命中」。在 ALL 模式會讓整個 Include 失敗；在 Exclude 則可能失去你以為存在的護欄。每次改 regex 都要看 Preview。</div>
+    </section>
+
+    <section id="steps" data-nav="設定與預覽">
+      <h2 data-icon="steps">用欄位編輯器建立並預覽篩選</h2>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>進入 Bridge 編輯頁</h3><p>從 <strong>Bridges</strong> 選取目標 Bridge，開啟 <strong>Edit</strong>。先記錄目前 Include、Exclude 與 <code>includeMode</code>，不要同時修改 feature flags。</p></li>
+        <li><h3>選擇 Include Mode</h3><p>在 <strong>Include or exclude entities</strong> 把 Include Mode 設為 <strong>any</strong> 或 <strong>all</strong>。ANY 適合「任一類別」，ALL 適合「同時滿足條件」。</p></li>
+        <li><h3>逐列加入 Include</h3><p>按 Include 的新增控制，為每列選 <strong>Type</strong> 並填 <strong>Value</strong>。標籤、area、platform 等值先從側欄 <strong>Filter Reference</strong> 複製，不憑顯示文字猜測。</p></li>
+        <li><h3>加入 Exclude 護欄</h3><p>在 Exclude 加入不應暴露的類別，例如 category 為 <code>diagnostic</code> 或明確的測試 entity pattern。Exclude 任一命中就勝過 Include。</p></li>
+        <li><h3>檢查 Preview Matching Entities</h3><p>等待約 800 ms 自動更新或按 <strong>Preview Matching Entities</strong>。確認總數、domain chips、名稱與 entity_id；預覽最多列出前 100 筆，<strong>total</strong> 才是完整命中數。</p></li>
+        <li><h3>儲存並驗證</h3><p>只有預覽符合預期且表單有效時才按 <strong>Save</strong>。再回到 Bridge／Devices 檢查實際 endpoint 與 failed entities；不要以 Controller 是否立即顯示作為唯一判準。</p></li>
       </ol>
+      <p>Filter Preview 會使用目前 Home Assistant entity、device、state 與 label registry 執行同一套 matcher 邏輯，並將結果依 entity_id 排序。預覽也會提示大量實體、未支援 domain 或 vacuum 情境；這些提示是規劃資訊，不會自行改寫設定。</p>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
-    </section>
-
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
+    <section id="scenario" data-nav="規則設計">
+      <h2 data-icon="plan">可維護的家庭與辦公室規則</h2>
+      <p><strong>房間專用 Bridge：</strong>Include Mode 選 ALL，第一列用 <code>area</code> 指定文件用區域 slug，第二列用 <code>domain</code> 限定 <code>light</code>。這與「area 或 light」完全不同。若還要開關，改用單一 entity ID regex 表達 light／switch 並與 area 一起 ALL，或以 entity/device label 重整分類。</p>
+      <p><strong>語音裝置白名單：</strong>在 Home Assistant 把可交給語音 Controller 的實體直接加 entity label，Include 用 <code>entity_label</code>。需要整台裝置全部實體才用 <code>device_label</code>。不要用 deprecated <code>label</code> 建立新設定。</p>
+      <p><strong>廣納入、精排除：</strong>Include 留空，Exclude 加 <code>entity_category=config</code>、<code>entity_category=diagnostic</code> 與測試命名 pattern。這種策略容易隨 Home Assistant 新增實體而擴張；每次新增整合後都應重看 Preview。</p>
+      <p><strong>品牌或型號分橋：</strong>用 <code>manufacturer</code>、<code>product_name</code> 或 <code>device_name</code>。這三者會不分大小寫做子字串，含 wildcard 才改成整段匹配。若 device registry 缺資料，該實體不會命中，應以 Preview 找出缺口，而不是假設 platform 等同 manufacturer。</p>
+      <div class="callout tip"><strong>維護原則：</strong>優先使用語意清楚的 domain、area、entity/device label，再用 pattern；只有無法用多列 ANY／ALL 表達時才用 any-field regex。規則越短，之後改名或換整合越容易判讀。</div>
     </section>
 
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">篩選結果不如預期時逐項返回</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>Include ALL 變成零筆</h3><p>逐列暫時只保留一條並看 Preview，確認每條都能獨立命中同一實體。最常見原因是把「area A 或 area B」誤設成 ALL，或 regex 語法無效。</p></li>
+        <li><h3>標籤只帶入一個實體</h3><p>確認你使用的是 <code>entity_label</code>。若目標是整台裝置，應在 Home Assistant 對 device 指派標籤並改用 <code>device_label</code>；不要期待 entity label 自動傳播。</p></li>
+        <li><h3>Area 規則沒有命中</h3><p>到 Filter Reference 複製 area slug。引擎先看 entity area，沒有才看 device area；若 entity 自己被放到另一 area，它會覆蓋 device area。</p></li>
+        <li><h3>Preview 有、實際 Bridge 沒有</h3><p>檢查 hidden 狀態、<code>includeHiddenEntities</code>、Entity Mapping 的 disabled、domain/type 是否支援，以及 Bridge 的 failed entities。Filter Preview 只證明篩選判定。</p></li>
+        <li><h3>Exclude 沒擋住項目</h3><p>Exclude 固定 ANY，先檢查 type 是否對到正確欄位。<code>regex</code> 只看 entity_id；若你想查 manufacturer 或 labels，應換專用 matcher 或 any-field regex。</p></li>
+        <li><h3>預覽只看到 100 筆</h3><p>這是介面截斷，不是篩選上限。讀取 total，縮小規則或分拆 Bridge 後再預覽，避免因前 100 筆看似正常就漏掉尾端項目。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <h2 data-icon="faq">Filter Engine 常見問題</h2>
+      <details class="faq"><summary>Include 留空是否代表一個實體都不納入？</summary><div class="body">不是。v2.0.55 的判定把 Include 空陣列視為全部 included，再套用 Exclude。若想白名單，至少加入一條 Include。</div></details>
+      <details class="faq"><summary>Exclude 也能設成 ALL 嗎？</summary><div class="body">不能。schema 只有 <code>includeMode</code>，而 backend 對 Exclude 使用預設 ANY。任何一條 Exclude 命中就排除。</div></details>
+      <details class="faq"><summary><code>pattern</code> 與 <code>regex</code> 哪個不分大小寫？</summary><div class="body">兩者都沒有自動不分大小寫。pattern 是把 <code>*</code> 轉成 wildcard 並錨定；regex 是 JavaScript RegExp。device_name、product_name、manufacturer 才會先轉小寫比較。</div></details>
+      <details class="faq"><summary>Filter Reference 會改動標籤或 Area 嗎？</summary><div class="body">不會。它是查閱頁面，列出 labels、areas、domains、platforms、entity categories、device classes、device names 與 product names，並提供複製值的操作。</div></details>
+      <details class="faq"><summary>Controller 沒顯示，是否代表 matcher 錯誤？</summary><div class="body">不一定。先以 Preview 與 Devices 確認候選與 endpoint，再分開檢查 Matter device type 的 Controller 支援。Controller 能否呈現不是 Filter Engine 的判定欄位。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+      <h2 data-icon="url">Stable 2.0.55 固定版本來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-filter.ts">home-assistant-filter.ts：matcher 與 includeMode 型別</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/schemas/bridge-config-schema.ts">bridge-config-schema.ts：欄位說明與驗證</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/matcher/matches-entity-filter.ts">matches-entity-filter.ts：實際比對演算法</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/matter-api.ts">matter-api.ts：Filter Preview API 與 Include／Exclude 優先序</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/FilterPreview.tsx">FilterPreview.tsx：預覽、截斷與警告介面</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/labels/LabelsPage.tsx">LabelsPage.tsx：Filter Reference 可查欄位</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
+      <p>以上均固定到 v2.0.55 commit；本章描述的是 Stable channel。Filter Engine 本身為穩定功能，Controller 支援不參與 matcher 判定。</p>
     </section>
 
     <div class="pager">
