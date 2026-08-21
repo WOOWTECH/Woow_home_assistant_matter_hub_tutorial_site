@@ -84,69 +84,117 @@
     <div class="chapter-header">
       <div class="kicker">第 16 章</div>
       <h1>配對 Amazon Alexa</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「配對 Amazon Alexa」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">依 Stable 2.0.55 的 Alexa 相容規則規劃第一座 Bridge：首次 commissioning 使用 5540、控制裝置規模，並把 cover、light 與 vacuum 的專用 flags 當成可回退的 workaround。</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+    <section id="why" data-nav="Alexa 配對重點">
+      <h2 data-icon="why">Alexa 的第一座 Bridge 需要特別規劃</h2>
+      <p>Matter Hub 是 Bridge，Alexa 是 Matter Controller。Alexa 納管時不會理解 Home Assistant 的 Dashboard 或所有 domain，而是依 Bridge 宣告的 Matter device type 與 cluster 建立 Alexa 裝置。Stable 2.0.55 上游明確說明 Alexa 只會在埠 5540 完成配對；因此每座 Bridge 第一次交給 Alexa 納管時，目標 Bridge 都必須是當下使用 5540 的那一座。</p>
+      <p>埠規則、裝置規模、Feature Flags 是三件不同的事：5540 解決首次 commissioning 相容性；約 80–100 個 bridged devices 是上游文件所述的實務 Controller 規模規劃範圍，而非 Matter 協定硬上限；Alexa flags 則只針對特定 UI／命令差異。不要用其中一項解釋所有故障。</p>
+      <div class="callout warn"><strong>先做決定：</strong>最安全做法是把唯一使用 5540 的 Bridge 留給最核心、Alexa 已驗證的裝置。上游雖列出換埠後逐座配對的最後手段，但已配對後改埠需要完整驗證，不應當一般操作。</div>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    <section id="prerequisites" data-nav="配對前提">
+      <h2 data-icon="todo">開始前的 Alexa 檢查表</h2>
+      <table class="data-table"><thead><tr><th>項目</th><th>必要檢查</th><th>不符合時先做什麼</th></tr></thead><tbody>
+        <tr><td>Alexa App／帳號</td><td>App 已更新、登入目標 Amazon 帳號，且你可管理正確的 Home。</td><td>先修正帳號與家庭，不開 commissioning window。</td></tr>
+        <tr><td>相容 Echo／Controller</td><td>依 Amazon 官方 Matter 文件確認使用的 Echo 可作 Matter Controller。</td><td>不要只因有 Alexa 語音裝置就假設支援。</td></tr>
+        <tr><td>第一座 Bridge 埠</td><td>計畫給 Alexa 首次納管的 Bridge 使用 5540，且沒有其他程序占用。</td><td>停止建立重複 Bridge，先釐清埠占用與優先序。</td></tr>
+        <tr><td>本機網路</td><td>Echo、手機與 Matter Hub 可透過 IPv6 與 mDNS 在區域網路發現。</td><td>修正 VLAN／multicast／介面，不做 port forwarding。</td></tr>
+        <tr><td>規模與內容</td><td>先用遠低於實務上限的小量基本型別，Devices 與 Filter 可預覽。</td><td>分拆或排除 unsupported 類型，不一次暴露全部 HA。</td></tr>
+      </tbody></table>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+    <section id="concept" data-nav="首次使用 5540">
+      <h2 data-icon="network">為何首次 commissioning 要用 5540</h2>
+      <p>v2.0.55 固定文件明確指出：Alexa 在其他埠完成 AddNOC 後，配對仍會回復；只有當下位於 5540 的 Bridge 能完成 Alexa commissioning。實務策略是讓 Alexa 核心 Bridge 固定使用 UDP 5540 並以小規模納管；其他 Controller 可加入其他埠的 Bridge，或作為額外 Fabric 加入這座核心 Bridge。這不代表公開防火牆埠就能遠端配對。</p>
+      <ul>
+        <li>5540 是本機 Matter 服務埠；不應轉送到網際網路，也不應公開暴露。</li>
+        <li>同一主機若已有 Bridge 使用 5540，不要讓第二座搶同一埠；先決定哪一座是 Alexa 核心 Bridge。</li>
+        <li>已配對後改埠會擴大變因。先備份、評估所有 Fabric、選維護窗，而不是為測試隨意切換。</li>
+        <li>看到非 5540 警告時，先把它當 Alexa 相容性風險；不代表其他 Controller 一定失敗。</li>
+      </ul>
+      <div class="callout danger"><strong>不要做：</strong>不要為讓 Alexa 從外網「找到」Bridge 而設定公網轉送、分享 QR 或公開本機管理介面。Commissioning 應在受信任的本機網路完成。</div>
     </section>
 
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="scenario" data-nav="控制器規模">
+      <h2 data-icon="hardware">約 80–100 個裝置是實務規劃值</h2>
+      <p>上游文件對 Alexa 提供約 80–100 個 bridged devices 的實務 Controller 規模指引時，應把它當規劃區間，不是保證值、精確硬上限，也不是 Matter Hub 建立 Endpoint 的理論上限。實際容量會受 Echo 型號與軟體、Endpoint 複雜度、cluster 數量、訂閱、網路品質及同一 Alexa Home 既有裝置影響。</p>
+      <table class="data-table"><thead><tr><th>規模階段</th><th>做法</th><th>觀察</th></tr></thead><tbody>
+        <tr><td>基線</td><td>先加入少量基本燈／開關。</td><td>commissioning 時間、發現完整度、控制及狀態延遲。</td></tr>
+        <tr><td>逐批擴充</td><td>每批加入同類、有限數量 Endpoint。</td><td>Alexa App 是否全部出現、語音是否重名、subscription 是否穩定。</td></tr>
+        <tr><td>接近實務區間</td><td>在遠低於出問題的點就規劃 Bridge 分拆。</td><td>Echo 資源、重啟恢復、單一錯誤是否拖累全部。</td></tr>
+        <tr><td>超過區間</td><td>不要引用上游區間承諾可用；依區域／類型拆 Bridge 並逐座驗證。</td><td>多 Bridge 與埠策略也需 Alexa 實測。</td></tr>
+      </tbody></table>
+      <p>裝置數應以 Alexa 實際建立的 bridged devices／Endpoint 規模理解，不以 Home Assistant entity 數直接換算；組合裝置可能有多個 Endpoint，某些 HA 實體則不會成功映射。記錄時只用數量與類型，不記內部識別資料。</p>
+    </section>
+
+    <section id="reference" data-nav="Alexa 專用 Flags">
+      <h2 data-icon="advanced">Cover、light、vacuum 的相容 flags</h2>
+      <table class="data-table"><thead><tr><th>用途</th><th>Stable 2.0.55 行為意圖</th><th>代價／限制</th></tr></thead><tbody>
+        <tr><td>Cover as dimmable light</td><td>把 Alexa 不易呈現的 cover 以可調光燈語意暴露，讓開關／百分比控制可用。</td><td>裝置類型與語音語意不再是窗簾；其他 Controller 可能顯示成燈，適合 Alexa 專用 Bridge。</td></tr>
+        <tr><td>alexaPreserveBrightnessOnTurnOn</td><td>Alexa 開燈時保留既有亮度，避免 turn on 同時覆寫亮度。</td><td>manifest 明確標 Alexa yes、Apple／Google no；不要把它當跨 Controller 通用改善。</td></tr>
+        <tr><td>vacuumOnOff</td><td>為 Controller 提供較簡化的吸塵器開／關式控制路徑。</td><td>不等於完整房間清掃、模式、進度、返回充電座能力；需逐項驗證 Alexa 支援。</td></tr>
+        <tr><td>vacuumIncludeUnnamedRooms</td><td>將沒有可用名稱的房間也納入吸塵器服務區域映射。</td><td>可能產生難辨識項目；先在 HA 為區域建立乾淨名稱。</td></tr>
+      </tbody></table>
+      <p>Feature Flag 應一次只改一項，保存前截取不含秘密的設定紀錄，重啟後測 Alexa App、語音、HA 狀態及其他 Fabric。Cover-as-light 這類改變裝置語意的 workaround 最適合獨立 Alexa Bridge；如果同一 Bridge 同時給 Apple 或 Google，可能為解決 Alexa 而破壞其他 Controller 呈現。</p>
+    </section>
+
+    <section id="boundaries" data-nav="版本與 Alexa 支援">
+      <h2 data-icon="compare">Stable 不等於 Alexa 全型別支援</h2>
+      <table class="data-table"><thead><tr><th>事實層</th><th>結論</th><th>不能延伸的承諾</th></tr></thead><tbody>
+        <tr><td>Release channel</td><td>本章固定 Matter Hub Stable v2.0.55 與 pinned Stable Add-on。</td><td>不包含 Alpha／Testing 或後續 callback 架構。</td></tr>
+        <tr><td>產品成熟度</td><td>一般 Bridge 與上述既有 flags 位於 Stable。</td><td>Server Mode、Camera／Security Plugins、部分 Matter 1.4 類型仍為 Stable 內實驗性。</td></tr>
+        <tr><td>Alexa support</td><td>Amazon 官方列出 Alexa Matter 裝置支援；上游另提供少數 Alexa workaround。</td><td>不能因有 flag 就宣稱裝置獲 Amazon 認證或所有屬性完整。</td></tr>
+        <tr><td>規模</td><td>約 80–100 是有上游來源的實務 Controller 規劃區間。</td><td>不是最低保證、精確上限或所有 Echo 共通 SLA。</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="steps" data-nav="Alexa 配對流程">
+      <h2 data-icon="steps">建立並配對 Alexa 核心 Bridge</h2>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>保留 5540 與核心內容</h3><p>在 Matter Hub 建立或編輯預計最先給 Alexa 的 Bridge，確認使用 5540 且無衝突；Filter 先只含少量已知基本裝置。</p></li>
+        <li><h3>啟動並做 Matter Hub 端預檢</h3><p>確認 Bridge 執行、Devices 無映射失敗、HA 原始實體可操作。備份持久化資料，配對期間凍結埠、名稱與結構。</p></li>
+        <li><h3>開啟 commissioning window</h3><p>從目標 Bridge 顯示當次 QR。不要截圖、轉傳、記錄或把手動資料貼到 Amazon 支援內容。</p></li>
+        <li><h3>在 Alexa App 新增 Matter 裝置</h3><p>於 Devices 的新增流程選 Matter device 或當前 App 的同義入口，掃描本機 QR，選擇目標 Home 並保持 App 前景。</p></li>
+        <li><h3>等待探索 bridged devices</h3><p>納管完成後讓 Alexa 完成裝置探索，不在此時 Force Sync、改 Filter 或重啟 Echo。確認少量基線裝置出現。</p></li>
+        <li><h3>測 App、語音與雙向狀態</h3><p>從 Alexa App 與語音各操作一個裝置，再由 HA 操作並確認 Alexa 更新。記錄類型與結果，不記任何內部識別值。</p></li>
+        <li><h3>小批擴充或分拆</h3><p>一次增加同類少量裝置；若需要 cover-as-light 或 vacuum workaround，優先在 Alexa 專用 Bridge 測，避免改變其他 Fabric 的語意。</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
-    </section>
-
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
-    </section>
-
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">Alexa 常見卡關</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>出現非 5540 警告</h3><p>停止首次納管，確認這是否為第一座 Alexa Bridge。若尚未配對，重新規劃讓核心 Bridge 使用 5540；若已有 Fabric，不要直接換埠，先備份與評估影響。</p></li>
+        <li><h3>Alexa App 找不到 Bridge</h3><p>確認 Echo 支援 Matter、window 有效，以及 Echo／手機與 Matter Hub 間的 IPv6、mDNS 路徑。不要用公網轉送或分享 QR 繞過本機發現。</p></li>
+        <li><h3>只探索到部分裝置</h3><p>比較 Devices、Filter 與 Alexa 官方 device type 支援；檢查是否接近實務規模、名稱重複或 Endpoint 過於複雜。先分批，不 reset 全部。</p></li>
+        <li><h3>窗簾沒有可用控制</h3><p>先確認 Alexa 原生 cover 呈現限制；若評估 cover-as-dimmable-light，放在 Alexa 專用 Bridge 並接受類型變成燈的代價。</p></li>
+        <li><h3>開燈時亮度跳變</h3><p>只在可重現 Alexa turn-on 覆寫亮度時測 alexaPreserveBrightnessOnTurnOn；此 flag 的 Controller support 是 Alexa yes，不是跨平台設定。</p></li>
+        <li><h3>吸塵器只有開關或房間不完整</h3><p>基本 on/off 不代表完整 vacuum 支援。核對 vacuum flags、區域名稱及 Alexa 官方能力；房間／模式／進度逐項記為 yes、partial 或 unknown。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Alexa commissioning 一定要在 5540 嗎？</summary><div class="body">依 v2.0.55 固定文件，是。只有當下使用 5540 的 Bridge 能完成 Alexa 配對；最安全策略是讓 Alexa 核心 Bridge 固定占用 5540，而不是頻繁換埠。</div></details>
+      <details class="faq"><summary>80–100 個裝置是保證容量嗎？</summary><div class="body">不是。這是上游來源支持的實務 Controller 規劃區間；裝置複雜度、Echo、cluster、網路及既有裝置都會影響結果。</div></details>
+      <details class="faq"><summary>Cover as light 會影響 Apple 或 Google 嗎？</summary><div class="body">同一 Bridge 加入多 Fabric 時，其他 Controller 也可能把它看成燈。這是改變裝置語意的 workaround，較適合 Alexa 專用 Bridge。</div></details>
+      <details class="faq"><summary>開啟 alexaPreserveBrightnessOnTurnOn 能改善所有 Controller 嗎？</summary><div class="body">不能。feature manifest 對此 flag 標 Alexa yes、Apple no、Google no；只在 Alexa 問題可重現時使用。</div></details>
+      <details class="faq"><summary>Alexa 有吸塵器卡片就代表完整支援房間清掃嗎？</summary><div class="body">不代表。需分開驗證基本啟停、返回、模式、房間、進度與狀態；缺少證據的項目應標 partial 或 unknown。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+      <h2 data-icon="url">固定版本與 Amazon 官方來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/getting-started/bridge-configuration.md">v2.0.55 Bridge Configuration（5540 與約 80–100 實務規模）</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/README.md">Matter Hub v2.0.55 README 與 release notes</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Feature Flags</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/CHANGELOG.md">Pinned Add-on changelog</a></li>
+        <li><a href="https://developer.amazon.com/en-US/docs/alexa/smarthome/matter-support.html">Amazon Alexa Smart Home：Matter support</a></li>
+        <li><a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=TSWevX4nFnAq5iIgG6">Amazon Help：Connect Your Matter Device to Alexa</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
+      <p>約 80–100 的數字只應作上游實務規模規劃，不作 Amazon 官方硬上限或保證容量。</p>
     </section>
 
     <div class="pager">

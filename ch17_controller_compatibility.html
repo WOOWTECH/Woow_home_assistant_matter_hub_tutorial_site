@@ -84,69 +84,144 @@
     <div class="chapter-header">
       <div class="kicker">第 17 章</div>
       <h1>Aqara、SmartThings 與控制器相容性</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「Aqara、SmartThings 與控制器相容性」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">用可稽核的 yes／partial／no／unknown 矩陣規劃 Apple、Google、Alexa、Aqara 與 SmartThings；把協定可映射、產品成熟度及 Controller 呈現分開，避免承諾未被證實的完整支援。</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+    <section id="why" data-nav="為什麼需要矩陣">
+      <h2 data-icon="why">「支援 Matter」不是一個布林值</h2>
+      <p>Matter Hub 可以把 Home Assistant domain 映射成 Matter device type，但 Controller 是否接受 Bridge、是否顯示 Endpoint、是否提供命令、是否訂閱狀態，以及是否支援新 Matter 版本，是五個不同問題。Apple Home、Google Home、Alexa、Aqara Home 與 SmartThings 即使都使用 Matter，也不會有相同 UI 或 cluster 覆蓋。</p>
+      <p>本章矩陣是規劃起點，不是認證表。它綜合 v2.0.55 可達映射、feature manifest 與各 Controller 官方公開類型；「yes」只表示官方證據足以支持該類型的基本路徑，仍需在你的 Controller 版本實測；「partial」表示類型或基本能力可達，但進階功能、Bridge 呈現或版本有已知邊界；「unknown」表示沒有足夠固定證據，不能推測。</p>
+      <div class="callout warn"><strong>特別界線：</strong>本指南不承諾 Aqara 或 SmartThings 對 Matter Hub 的完整支援。兩者有 Matter 生態系統能力，不等於已逐型別驗證這個第三方 Bridge。</div>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    <section id="concept" data-nav="判讀方法">
+      <h2 data-icon="concept">yes、partial、no、unknown 的證據規則</h2>
+      <table class="data-table"><thead><tr><th>標記</th><th>意義</th><th>你仍要做的事</th></tr></thead><tbody>
+        <tr><td>yes</td><td>Controller 官方公開資料包含該 Matter 類型或基本能力，且 Matter Hub 有相應映射路徑。</td><td>實測發現、基本命令、狀態回報與重啟；不是完整 cluster 保證。</td></tr>
+        <tr><td>partial</td><td>只有部分子類型／命令／UI，需較新平台版本、workaround，或 Bridge-specific 證據不足。</td><td>記錄缺少的功能，必要時分拆 Controller 專用 Bridge。</td></tr>
+        <tr><td>no</td><td>固定來源明確排除，或專用 flag manifest 明確標該 Controller no。</td><td>不要靠 reset 或重配嘗試把 no 變成 yes。</td></tr>
+        <tr><td>unknown</td><td>官方資料未足以確認此 Bridge／類型組合，且沒有受控實測證據。</td><td>小規模測試並保守揭露；不要寫成支援或不支援。</td></tr>
+      </tbody></table>
+      <p>矩陣以「基本 device type 層級」呈現，不把每個 cluster 混在同一格。例如燈的 on/off 可能 yes，色彩或 transition 仍 partial；吸塵器出現可能 partial，房間清掃與進度仍 unknown。遇到這種情況以較保守狀態標示。</p>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+    <section id="boundaries" data-nav="版本與成熟度">
+      <h2 data-icon="compare">先套用三層邊界再看 Controller</h2>
+      <table class="data-table"><thead><tr><th>層級</th><th>本指南基準</th><th>對矩陣的影響</th></tr></thead><tbody>
+        <tr><td>Release channel</td><td>Home Assistant Matter Hub Stable v2.0.55 exact commit；Add-on 固定 mirror commit。</td><td>不把 Alpha、Testing 或後續功能列入。</td></tr>
+        <tr><td>產品成熟度</td><td>一般 Bridge 與多數既有映射為 Stable；Server Mode 多實體、Camera／Security Plugins、部分 Matter 1.4 類型是 Stable 內實驗性。</td><td>即使 Controller 支援類型，實驗性產品路徑仍不能標成穩定承諾。</td></tr>
+        <tr><td>Controller 支援</td><td>依各官方 supported devices／Matter 說明；上游 manifest 多數 Controller 格為 unknown。</td><td>沒有逐型別證據就保留 unknown；不以品牌宣傳頁補成 yes。</td></tr>
+      </tbody></table>
+      <p>Matrix 的 yes 不會覆蓋成熟度。例如 Apple 新版家庭 App 可能支援某個較新 Matter 類型，但 Matter Hub 對該型別若仍是 Stable channel 中的實驗性映射，整體建議仍是小量試驗。反過來，Matter Hub 穩定映射也不會讓 Controller 自動新增 UI。</p>
     </section>
 
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="reference" data-nav="相容性矩陣">
+      <h2 data-icon="records">Type-level Controller 相容性矩陣</h2>
+      <table class="data-table"><thead><tr><th>Matter 類型群</th><th>Apple Home</th><th>Google Home</th><th>Alexa</th><th>Aqara Home</th><th>SmartThings</th></tr></thead><tbody>
+        <tr><td>On/Off、dimmable、color light</td><td>yes：基本燈</td><td>yes：官方類型</td><td>yes：官方類型；亮度行為可需專用 flag</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>On/Off plug-in unit／switch</td><td>yes：呈現通常是插座／燈，不保證原生 switch tile</td><td>yes：同樣有 tile 語意限制</td><td>yes：基本開關</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>Window covering</td><td>yes：位置／方向仍逐項測</td><td>yes：但 Home Automations action 有已知限制</td><td>partial：官方類型可用，routine 可需 cover-as-light</td><td>yes：官方類型；HAMH quirk 仍需實測</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>Thermostat</td><td>yes：模式／setpoint 依 HA 能力</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>Fan</td><td>yes：速度、模式另測</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>partial：上游記錄已知限制</td></tr>
+        <tr><td>Door lock</td><td>yes：安全操作另測</td><td>yes：語音解鎖受 Google 政策限制</td><td>yes：命令受 Alexa 安全政策限制</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>Temperature／humidity sensor</td><td>yes</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>Pressure／flow sensor</td><td>no：上游 Controller 矩陣</td><td>yes：官方類型</td><td>no：官方類型未支援</td><td>pressure yes；flow unknown</td><td>pressure yes；flow unknown</td></tr>
+        <tr><td>Contact／occupancy sensor</td><td>yes</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
+        <tr><td>Water leak／freeze detector override</td><td>leak yes；freeze no，且需平台版本</td><td>no：官方清單未列</td><td>leak partial；freeze no，且可能拖垮 Bridge</td><td>yes：官方類型</td><td>unknown</td></tr>
+        <tr><td>Water valve</td><td>no</td><td>no：官方清單未列</td><td>no：官方清單未列</td><td>yes：官方類型</td><td>unknown</td></tr>
+        <tr><td>Generic switch／button event</td><td>yes：上游有 Apple event 修正</td><td>unknown</td><td>yes：官方類型</td><td>unknown</td><td>unknown</td></tr>
+        <tr><td>Robot vacuum</td><td>partial：類型 yes，但 bridged RVC 應改用實驗性 Server Mode</td><td>partial：類型 yes，房間／模式依版本</td><td>partial：需 standalone 與 vacuumOnOff</td><td>yes：官方類型；仍需 HAMH 實測</td><td>unknown</td></tr>
+        <tr><td>Standalone ModeSelect</td><td>no</td><td>no：官方類型未列</td><td>no：只在特定裝置型別辨識 cluster</td><td>unknown</td><td>unknown</td></tr>
+        <tr><td>Electrical meter／energy overrides</td><td>ElectricalMeter no</td><td>ElectricalMeter yes；其他新型別 no／unknown</td><td>ElectricalMeter no；EVSE 可能破壞 Bridge</td><td>BatteryStorage／EVSE yes；其他 unknown</td><td>ElectricalMeter／UtilityMeter yes；其他 unknown</td></tr>
+        <tr><td>Water heater、EVSE 等 Matter 1.4 類型</td><td>unknown／no；且 Matter Hub 路徑可能為實驗性</td><td>unknown／no；產品成熟度另標</td><td>unknown／no；不得以規格存在推定</td><td>部分 yes，仍不可推成全支援</td><td>部分 yes／unknown，依型別</td></tr>
+        <tr><td>Camera／Security Plugin 裝置</td><td>unknown；Plugin 為 Stable 內實驗性</td><td>unknown；Plugin 為 Stable 內實驗性</td><td>unknown；Plugin 為 Stable 內實驗性</td><td>unknown</td><td>partial／unknown；Camera 路徑仍為實驗性</td></tr>
+      </tbody></table>
+      <p>此表的 no 只在 v2.0.55 固定相容矩陣或 Controller 官方類型清單有排除證據時使用；unknown 不會因一次配對失敗改成 no。另有 Controller-specific flag：<code>alexaPreserveBrightnessOnTurnOn</code> 對 Alexa 是 yes、對 Apple 與 Google 是 no；那是 flag 支援，不是整個 light 類型的 no。</p>
+    </section>
+
+    <section id="controller_notes" data-nav="各 Controller 預期">
+      <h2 data-icon="integration">五個生態系統的合理期待</h2>
+      <ul>
+        <li><strong>Apple Home：</strong>家庭 App 與家庭中樞提供 Matter Controller；基本類型可先建基線。對感測器卡片、事件、吸塵器與較新類型要依 Apple 平台版本驗證，「無回應」先查 IPv6、mDNS、session 與 subscription。</li>
+        <li><strong>Google Home：</strong>依 Google 官方 supported device types 與相容 Hub；optimized template 是 Matter Hub 起始設定，不是 Google 認證。room/name 不等同 HA Area/name。</li>
+        <li><strong>Alexa：</strong>第一座 commissioning Bridge 優先使用 5540；規模約 80–100 只作上游實務規劃。Cover-as-light、亮度保留、vacuum flags 是 workaround，宜放 Alexa 專用 Bridge。</li>
+        <li><strong>Aqara Home：</strong>Aqara 官方公開清單涵蓋許多類型，v2.0.55 也包含 Aqara quirks；矩陣可對有來源的基本類型標 yes，但未列出的類型保持 unknown，且不因此承諾 Matter Hub 全型別完整支援。</li>
+        <li><strong>SmartThings：</strong>官方列出 Matter 支援與相容 Hub，但第三方 bridge 的 device type／cluster 呈現仍依平台與 driver。先小量驗證，不把 SmartThings 支援 Matter 寫成 Matter Hub 全支援。</li>
+      </ul>
+      <p>Controller 的帳號、房間、名稱、自動化與分享權限彼此獨立。Multi-Fabric 讓同一 Bridge 受多個 Fabric 管理，不是讓五個生態系統的管理資料互相同步。</p>
+    </section>
+
+    <section id="steps" data-nav="建立自家矩陣">
+      <h2 data-icon="steps">用小量測試建立你的相容證據</h2>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>列出需求而非全部 HA 實體</h3><p>按房間與 device type 列出真正要從各 Controller 操作的裝置，標示安全敏感、狀態唯讀與進階功能。紀錄中不包含任何內部識別資料。</p></li>
+        <li><h3>套用官方上限</h3><p>逐一查看 Apple、Google、Amazon、Aqara、SmartThings 官方 Matter 文件。未列或描述含糊的項目先標 unknown，不從其他品牌經驗類推。</p></li>
+        <li><h3>建立最小核心 Bridge</h3><p>只加入各目標 Controller 都有基本證據的燈、開關等低風險型別，備份後納管第一個 Fabric。</p></li>
+        <li><h3>逐一新增 Fabric</h3><p>每次重新開啟 commissioning window，只加一個 Controller；完成後驗證顯示、命令、狀態與重啟，不分享或保存配對資料。</p></li>
+        <li><h3>一次測一種特殊類型</h3><p>新增一個窗簾、風扇、感測器或吸塵器代表，將每項功能記為 yes／partial／no／unknown。不要只記「配對成功」。</p></li>
+        <li><h3>按證據分拆 Bridge</h3><p>若某 Controller 需要不同 device type 或 flag，建立專用 Bridge；例如 Alexa cover-as-light 不要污染 Apple／Google 的窗簾語意。</p></li>
+        <li><h3>版本升級後重測</h3><p>Controller firmware、App 或 Matter Hub 更新都可能改變矩陣。保留版本與日期，但不記任何 Fabric／Node 內部值或 live 網路資料。</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
+    <section id="scenario" data-nav="Multi-Fabric 策略">
+      <h2 data-icon="plan">共享核心或 Controller 專用 Bridge</h2>
+      <table class="data-table"><thead><tr><th>策略</th><th>適合情境</th><th>優點</th><th>風險</th></tr></thead><tbody>
+        <tr><td>一座共享核心 Bridge</td><td>少量基本燈、開關，各 Controller 的基本類型已驗證。</td><td>Endpoint 單一、HA 篩選簡單、多 Fabric 看同一狀態。</td><td>一個 Controller 的 workaround 可能影響全部；故障範圍較大。</td></tr>
+        <tr><td>按 Controller 分拆</td><td>Alexa 需要 cover-as-light，或 Aqara／SmartThings 只接受較小子集。</td><td>可獨立選型別、flags、規模與維護窗。</td><td>可能重複暴露同一 HA 實體，造成使用者混淆與自動化競態。</td></tr>
+        <tr><td>按類型分拆</td><td>吸塵器、窗簾、鎖、感測與新 Matter 類型需要隔離。</td><td>特殊類型失敗不拖累基本照明，測試證據清楚。</td><td>Bridge 數量、埠與 commissioning 管理增加。</td></tr>
+        <tr><td>按區域分拆</td><td>大型住宅或小型辦公室需限制故障及 Controller 規模。</td><td>命名與責任範圍清楚，單座 Endpoint 較少。</td><td>跨區裝置與房間命名需一致規則。</td></tr>
+      </tbody></table>
+      <p>不要把同一實體同時放進共享 Bridge 與 Controller 專用 Bridge，除非你刻意測試且能承受重複卡片與競態。若必須重複，先用一個非安全關鍵裝置驗證，並清楚命名來源。</p>
     </section>
 
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
+    <section id="splitting" data-nav="Bridge 分拆準則">
+      <h2 data-icon="assign">四個可執行的分拆觸發條件</h2>
+      <ol>
+        <li><strong>型別觸發：</strong>同一 Matter device type 在某 Controller 是 partial／unknown，且會拖慢或阻止整座 Bridge 探索。</li>
+        <li><strong>語意觸發：</strong>需要 cover-as-light、簡化 vacuum on/off 等會改變其他 Controller UI 的 workaround。</li>
+        <li><strong>規模觸發：</strong>接近 Controller 實務容量或納管、重啟、訂閱延遲明顯增加；Alexa 的約 80–100 只作規劃訊號，不等問題發生才拆。</li>
+        <li><strong>風險觸發：</strong>鎖、安全、實驗性 Plugin 或新 Matter 類型不應和核心照明共享故障範圍。</li>
+      </ol>
+      <p>分拆前先備份與輸出不含秘密的設定摘要，從原 Bridge 的 Filter 排除目標實體，再確認 Controller 端舊配件處理方式。不要同時 delete、reset、建立新 Bridge 與加入五個 Fabric；每個階段都要有可驗證返回點。</p>
+      <div class="callout danger"><strong>安全裝置：</strong>門鎖、警報與任何 Security Plugin 不應只靠矩陣的類型欄決定上線。還要驗證授權、語音政策、狀態回報、失聯行為與人工備援；產品成熟度若為實驗性，就不能視為主要安全控制。</div>
     </section>
 
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">跨 Controller 常見卡關</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>同一 Bridge 在 Apple 可用、Aqara 看不到</h3><p>保留 Apple Fabric，不 reset。把 Aqara 組合標 unknown，核對 Aqara Hub 型號、區域、firmware 及 bridged device type；用只含一個基本燈的專用 Bridge 試驗。</p></li>
+        <li><h3>SmartThings 配對成功但功能很少</h3><p>將該 device type 標 partial，對照 SmartThings 官方 Matter 支援與實際 UI／driver；分開記命令與狀態，不宣稱整體支援。</p></li>
+        <li><h3>Alexa workaround 讓 Apple 類型變錯</h3><p>這是共享 Bridge 的語意衝突。回復該 flag，建立 Alexa 專用 Bridge 測試；不要刪除 Apple Fabric 來遷就 Alexa。</p></li>
+        <li><h3>Google 有控制、Apple 只有狀態</h3><p>把命令層標 partial，核對 Apple 支援的 cluster 與平台版本。先用同型別基本裝置對照，不修改所有映射。</p></li>
+        <li><h3>新增特殊類型後整座探索變慢</h3><p>回退最近一批 Filter／Mapping 變更，將特殊類型分拆。檢查 Controller 規模與 Endpoint 複雜度，不用 reset 清空證據。</p></li>
+        <li><h3>不知道該填 no 還是 unknown</h3><p>沒有明確官方排除或受控失敗證據時填 unknown；一次失敗通常只證明當下環境失敗，不足以宣告 Controller 全面 no。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Aqara Hub 支援 Matter，是否代表完整支援 Matter Hub Bridge？</summary><div class="body">不代表。Hub 的 Matter Controller 能力、可接受的 bridged device types 與 Aqara Home UI 都要逐項證明；本固定來源沒有足夠證據承諾完整支援。</div></details>
+      <details class="faq"><summary>SmartThings 官網列出某 device type，就能標 yes 嗎？</summary><div class="body">只能支持生態系統基本類型，仍需確認第三方 Bridge Endpoint、cluster、命令與狀態。若只有部分功能，應標 partial。</div></details>
+      <details class="faq"><summary>Multi-Fabric 會讓五個 Controller 顯示完全相同嗎？</summary><div class="body">不會。它們共享同一 Bridge 的 Matter 能力與狀態，但各自決定 UI、房間、名稱、自動化、權限及 cluster 使用方式。</div></details>
+      <details class="faq"><summary>矩陣的 yes 是產品保證嗎？</summary><div class="body">不是。yes 是基本類型有官方與上游路徑證據，仍需在指定版本實測；進階 cluster 與重啟恢復可能是 partial。</div></details>
+      <details class="faq"><summary>Stable 內的實驗性功能要怎麼填？</summary><div class="body">同時標出 release channel=Stable、maturity=experimental，再另填 Controller support。Controller 類型為 yes 也不會把產品成熟度變成 stable。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+      <h2 data-icon="url">固定版本與 Controller 官方來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/controller-compatibility.md">v2.0.55 Controller Compatibility Matrix</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">v2.0.55 支援的 Home Assistant domains</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Bridge flags 與 Controller-specific 設定</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on 設定</a></li>
+        <li><a href="https://support.apple.com/en-us/102135">Apple：Pair and manage Matter accessories</a></li>
+        <li><a href="https://developers.home.google.com/matter/supported-devices">Google：Supported Matter device types</a></li>
+        <li><a href="https://developer.amazon.com/en-US/docs/alexa/smarthome/matter-support.html">Amazon Alexa：Matter support</a></li>
+        <li><a href="https://www.aqara.com/en/explore/everything-matter/">Aqara 官方 Matter 說明</a></li>
+        <li><a href="https://developer.smartthings.com/docs/devices/hub-connected/matter/matter-device-types">SmartThings 官方 Matter 說明</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
+      <p>官方頁面會隨生態系統版本更新；本章把無法由固定上游與官方類型共同證實的組合保留為 partial 或 unknown。</p>
     </section>
 
     <div class="pager">

@@ -84,69 +84,119 @@
     <div class="chapter-header">
       <div class="kicker">第 15 章</div>
       <h1>配對 Google Home</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「配對 Google Home」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">用最小 Bridge 與 Google-optimized 設定建立可驗證基線，完成 Google Home App 納管、同步、房間與名稱整理，並正確解讀 Google Controller 的類型限制。</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+    <section id="why" data-nav="使用目標">
+      <h2 data-icon="why">Google Home 是 Controller，不是 HA 同步服務</h2>
+      <p>Home Assistant Matter Hub 將選定實體映射成 Matter Bridge；Google Home 將這座 Bridge 納入 Google 的 Matter Fabric。這條路徑與傳統雲端 Works with Google Home 連結不同：你不是把整個 Home Assistant 帳號同步給 Google，而是讓 Google Controller 在本機 Matter 網路中管理 Bridge 宣告的 Endpoint。</p>
+      <p>因此，「同步」有兩個不同語意：Matter subscription 負責裝置狀態持續回報；Google Home App 的房間、顯示名稱與家庭資料則由 Google 生態系統管理。不要期待 HA Area、Dashboard 或自動化完整複製，也不要把語音重新同步指令當成修復 Fabric 的萬用步驟。</p>
+      <div class="callout"><strong>成功基線：</strong>先用一個基本燈或開關確認 Google Home 可顯示、控制、接收 HA 狀態變化，且 Matter Hub 正常重啟後不會重複新增。</div>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    <section id="prerequisites" data-nav="配對前提">
+      <h2 data-icon="todo">開始前確認 App、Hub 與本機網路</h2>
+      <table class="data-table"><thead><tr><th>前提</th><th>檢查方式</th><th>風險</th></tr></thead><tbody>
+        <tr><td>Google Home App</td><td>更新 App，登入目標 Google 帳號，確認你可在目標家庭新增裝置。</td><td>加到錯誤家庭或缺少管理權限。</td></tr>
+        <tr><td>Matter Hub／Thread border router</td><td>依 Google 官方支援清單確認家中有相容的 Google Hub；Matter Hub Bridge 本身走區域網路，並非 Thread 終端。</td><td>遠端與長期連線不穩，或誤把 Thread 問題套到 Ethernet／Wi-Fi Bridge。</td></tr>
+        <tr><td>IPv6 與 mDNS</td><td>手機、Google Hub 與 Matter Hub 之間有可達的本機 IPv6 與 multicast 服務發現。</td><td>找不到、加入逾時、裝置離線。</td></tr>
+        <tr><td>Bridge 內容</td><td>Bridge 正在執行，Devices 映射與篩選預覽只含預期實體。</td><td>加入成功後大量 unsupported 或重複裝置。</td></tr>
+        <tr><td>持久化備份</td><td>確認 Stable Add-on 或容器的資料路徑已備份且重啟後保留。</td><td>身分遺失造成 Google Home 出現舊、新兩份 Bridge。</td></tr>
+      </tbody></table>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
-    </section>
-
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="concept" data-nav="Google 最佳化設定">
+      <h2 data-icon="profile">Google-optimized template／profile 的定位</h2>
+      <p>若 Stable 2.0.55 建立 Bridge 的 Wizard 提供 Google-oriented 或 optimized template／profile，應把它視為「適合 Google Controller 的起始設定集合」，不是 Google 認證，也不是永久鎖定。範本可協助選擇較保守的預設、命名或相容設定；最終仍由 Filter、Entity Mapping、Feature Flags 與 Google 支援的 Matter device types 共同決定結果。</p>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>在建立流程選 Google 導向範本</h3><p>只在新 Bridge 使用；先閱讀預覽中的實體範圍與設定差異，不直接以範本名稱推斷全部相容。</p></li>
+        <li><h3>縮小 Filter</h3><p>先納入少量基本燈、開關或插座；排除 unavailable、診斷實體與尚未驗證的新型別。</p></li>
+        <li><h3>預覽映射</h3><p>逐項確認 Matter device type、名稱及失敗原因。範本不會把 Google 尚未呈現的類型變成可用 UI。</p></li>
+        <li><h3>保存並建立基線</h3><p>啟動 Bridge 後先在 Matter Hub 測試 HA 狀態，再進入 Google Home commissioning。納管後避免同時切換多個 profile／flag。</p></li>
+      </ol>
+      <div class="callout warn"><strong>界線：</strong>optimized 是相容性起點，不是「所有 Google Home 功能最佳化」的承諾。若目前介面沒有該選項，先核對你是否確實使用 Stable 2.0.55，不要套用其他 channel 的畫面。</div>
+    </section>
+
+    <section id="boundaries" data-nav="版本與 Google 支援">
+      <h2 data-icon="compare">Release channel、成熟度、Google 支援</h2>
+      <table class="data-table"><thead><tr><th>面向</th><th>可確認事實</th><th>保守解讀</th></tr></thead><tbody>
+        <tr><td>Release channel</td><td>本章只使用 Matter Hub Stable v2.0.55 與 pinned Stable Add-on。</td><td>不引用 Testing／Alpha 的 callback 行為或未固定畫面。</td></tr>
+        <tr><td>產品成熟度</td><td>一般 Bridge、Filter、Mapping 與 commissioning 屬 Stable 流程。</td><td>Server Mode 多實體、Camera／Security Plugins 與部分 Matter 1.4 類型仍是 Stable 內實驗性。</td></tr>
+        <tr><td>Google Controller</td><td>Google 官方列出 Google Home 的 Matter device type 支援與相容 Hub。</td><td>upstream manifest 未逐型別認證 Google；裝置出現、控制與狀態回報要實測。</td></tr>
+      </tbody></table>
+      <p>版本號也分層：Matter Hub 的 v2.0.55 不是 Matter 規格版本；Google Home App、Google Hub firmware 與 Matter device type 支援又各自演進。寫排錯紀錄時分開記，不要只寫「都是最新版」。</p>
+    </section>
+
+    <section id="steps" data-nav="Google Home 配對">
+      <h2 data-icon="steps">在 Google Home App 納管 Bridge</h2>
+      <ol class="steps">
+        <li><h3>凍結 Bridge 設定</h3><p>在 Matter Hub 的 Bridges 與 Devices 確認目標 Bridge 執行中、內容精簡，配對期間不變更埠、網路介面、Filter、名稱或映射。</p></li>
+        <li><h3>顯示當次配對入口</h3><p>在 Bridge 配對區開啟 commissioning window。只讓 Google Home App 直接掃描本機 QR；不要拍照保存、轉傳或記錄任何手動配對資料。</p></li>
+        <li><h3>在 Google Home 新增 Matter 裝置</h3><p>開啟 Google Home App 的新增裝置流程，選擇 Matter-enabled device 或畫面中的同義入口，掃描 QR，確認加入的是目標家庭。</p></li>
+        <li><h3>保持 App 前景並等待完成</h3><p>讓手機留在可達本機網路，避免 VPN 改變路徑；期間不重啟 Google Hub、Matter Hub 或路由器。若逾時，先確認是否其實已建立 Fabric。</p></li>
+        <li><h3>指派初始房間與名稱</h3><p>依 App 提示指派代表裝置；大量 Endpoint 可在配對後逐房整理。使用簡短唯一名稱，避免與房間或其他生態系統的語音名稱衝突。</p></li>
+        <li><h3>驗證控制與 subscription</h3><p>Google Home 操作一個低風險裝置並看 HA 狀態；再從 HA 操作並確認 Google Home 更新。控制成功但狀態停舊值要查 subscription，而非重配。</p></li>
+        <li><h3>在穩定後才擴充</h3><p>經過 Matter Hub 重啟與日常觀察仍正常，再一次加入少量同型別 Endpoint。每次保留可回退的 Filter 與設定紀錄。</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
+    <section id="scenario" data-nav="同步、房間與名稱">
+      <h2 data-icon="rename">Google Home 的 sync、room、name 行為</h2>
+      <table class="data-table"><thead><tr><th>資料</th><th>主要管理處</th><th>是否應期待跨系統同步</th></tr></thead><tbody>
+        <tr><td>HA 實體狀態</td><td>Home Assistant；經 Matter Hub 映射與 Matter subscription 回報。</td><td>應驗證雙向更新，但不是複製 HA 歷史或 Dashboard。</td></tr>
+        <tr><td>Google 顯示名稱</td><td>Google Home App。</td><td>不保證回寫 HA，也不會自動同步 Apple／Alexa。</td></tr>
+        <tr><td>Google 房間</td><td>Google 家庭內。</td><td>不等同 HA Area；Multi-Fabric 不複製房間。</td></tr>
+        <tr><td>語音別名</td><td>Google Assistant／Home 的名稱解析。</td><td>需避免同音與重複，不靠修改 HA entity_id 解決。</td></tr>
+        <tr><td>新增／移除 Endpoint</td><td>Matter Hub Bridge 結構。</td><td>Controller 對動態 Bridge 變更的反應可能不同；大量變更前先測。</td></tr>
+      </tbody></table>
+      <p>Google 生態系統的「同步我的裝置」語音命令常與雲端帳號連結一起討論；Matter Fabric 的裝置發現與訂閱不是同一機制。若新 Endpoint 沒出現，先看 Bridge 結構、Controller 對 bridged endpoint 動態變更的處理與 Matter Hub Force Sync 說明，不要只重複語音同步。</p>
     </section>
 
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
+    <section id="reference" data-nav="已驗證限制">
+      <h2 data-icon="warning">用官方 device type 清單界定限制</h2>
+      <p>Google 官方文件列出的 Matter 支援類型，是判斷 Google Controller 能力的第一層證據；未列出、只在較新 Matter 規格出現或需要特定 cluster 的類型，應標「unknown」或「partial」，而非依 Matter Hub 可映射就寫成支援。即使列出，也可能只有基本命令，進階模式、能源資料、事件、服務區域或通知未被 Google Home UI 使用。</p>
+      <ul>
+        <li><strong>房間不會自動指派：</strong>v2.0.55 會透過 FixedLabel 傳送 HA area 名稱，但 Google Home 等主要 Controller 目前不讀它來自動分房；你要在 App 手動指派。</li>
+        <li><strong>Standalone ModeSelect 無控制 UI：</strong>Google 公開 device type 清單沒有獨立 ModeSelect，App 只會顯示通用資訊而沒有 options 控制；雲端 Google Assistant 的 Modes 是另一條非 Matter 路徑。</li>
+        <li><strong>窗簾不能作 Google Home Automation action：</strong>WindowCovering 可基本控制，但上游固定文件記錄在 Automation 選動作時沒有可用 action；可改由 HA automation 或語音 routine。</li>
+        <li><strong>Robot vacuum 是部分支援：</strong>基本 start／stop 可用，room selection 與 cleaning modes 依 Google 版本而異，不應因卡片出現就宣稱完整。</li>
+        <li><strong>較新 Matter 1.4 類型：</strong>Water heater、energy override 等在 Google 清單可能是 no 或 unknown；Matter Hub 端若標實驗性，還要另揭露產品成熟度。</li>
+      </ul>
+      <div class="callout"><strong>證據格式：</strong>每種 device type 分別記發現、卡片、命令、狀態、進階功能與重啟恢復。沒有官方或實測證據就寫 unknown，不用猜測補齊。</div>
     </section>
 
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">Google Home 常見卡關</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>App 掃描後找不到裝置</h3><p>確認 window 尚有效、Bridge 正在執行、手機與 Google Hub 可達 Matter Hub 的 IPv6／mDNS。停用會改路徑的 VPN 後再試，不公開配對資料。</p></li>
+        <li><h3>停在連線或準備裝置</h3><p>保持 App 前景並停止其他網路變更；查看 Matter Hub 是否已出現 Google Fabric。若已建立，不要立即重掃造成重複與不明狀態。</p></li>
+        <li><h3>有些 Endpoint 未出現</h3><p>先看 Devices 映射與 Filter，再對照 Google 官方 supported device types。以同 Bridge 的基本燈作對照；特殊型別可分拆測試。</p></li>
+        <li><h3>可操作但狀態延遲</h3><p>比較 HA 與 Google Home，觀察 session／subscription；查上游 v2.0.55 已固定的 Google subscription 行為，不以移除 Fabric 當第一步。</p></li>
+        <li><h3>房間或名稱沒有跟 HA 一致</h3><p>這不是同步失敗。Google room/name 是 Controller 資料；在 Google Home 整理，避免同時改 HA、Bridge 與 Google 三層名稱。</p></li>
+        <li><h3>重啟後出現重複 Bridge</h3><p>停止再次配對，確認持久化資料與 Stable Identity，保留現有 Fabric。先備份並比對 Bridge 是否失去原身分，再規劃 Controller 端清理。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Google-optimized template 代表 Google 官方認證嗎？</summary><div class="body">不代表。它是 Matter Hub 端的起始設定或 profile；是否呈現某個 device type 仍由 Google Controller、版本與實際 cluster 決定。</div></details>
+      <details class="faq"><summary>HA Area 會變成 Google Home room 嗎？</summary><div class="body">不要假設會完整同步。配對後在 Google Home App 指派房間；Google 房間是該 Fabric 生態系統自己的管理資料。</div></details>
+      <details class="faq"><summary>說「同步我的裝置」能修好 Matter subscription 嗎？</summary><div class="body">不能把兩者視為同一件事。Matter 狀態更新依賴 session 與 subscription；先從 Matter Hub Health、HA 狀態與網路檢查。</div></details>
+      <details class="faq"><summary>Google Home 不顯示某種感測器，可以 reset 嗎？</summary><div class="body">不要。先核對 Google 官方支援類型與 UI 限制，再檢查映射。Reset 不會讓 Controller 新增原本不支援的類型，反而會破壞 Fabric。</div></details>
+      <details class="faq"><summary>Stable 代表所有新 Matter 類型都可用嗎？</summary><div class="body">不是。Release channel、產品成熟度與 Google 支援是三個事實；Server Mode、多個 Plugin 與部分 Matter 1.4 類型需標 Stable 內實驗性。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+      <h2 data-icon="url">固定版本與 Google 官方來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/controller-compatibility.md">v2.0.55 Controller Compatibility Matrix</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/faq.md">v2.0.55 FAQ（room assignment）</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">Matter Hub v2.0.55 exact-commit packages</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/README.md">Matter Hub v2.0.55 README 與 release notes</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on 設定</a></li>
+        <li><a href="https://developers.home.google.com/matter/supported-devices">Google Home Developers：Supported Matter device types</a></li>
+        <li><a href="https://support.google.com/googlenest/answer/12391458">Google Nest Help：Matter and Google Home</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
     </section>
 
     <div class="pager">
