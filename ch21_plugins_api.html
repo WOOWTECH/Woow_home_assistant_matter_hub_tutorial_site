@@ -84,69 +84,121 @@
     <div class="chapter-header">
       <div class="kicker">第 21 章</div>
       <h1>Plugin System、API 與 WebSocket</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「Plugin System、API 與 WebSocket」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">在標準 Bridge 上安全管理 Plugin 生命週期，明確標示內建 Camera／Security 的實驗性，評估 npm、tgz 與 symlink 供應鏈風險，並把 REST、WebSocket、logs、metrics 與 health 視為 v2.0.55 可驗證介面，而非永久公開合約。</p>
     </div>
 
     <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+      <h2 data-icon="why">Plugin 是同程序程式碼，不只是 UI 擴充</h2>
+      <p>Plugin 可以註冊 Matter device、更新 cluster state、接收 Controller attribute write、呼叫外部服務並使用持久化 storage。v2.0.55 的 Plugin 直接在 HAMH backend 程序內執行，沒有 OS-level sandbox；錯誤 wrapper、timeout 與 circuit breaker 能降低故障擴散，不能把惡意套件變安全。安裝第三方 Plugin 等同授權它在 HAMH 程序權限內執行程式碼。</p>
+      <p>Plugin 只支援<strong>標準 Bridge</strong>。啟用 Server Mode 的 Bridge 不建立 Plugin manager，連內建 Plugin 都不承載；若所有 Bridge 都是 Server Mode，Plugins 頁會顯示相對應空狀態。這項規則與 release channel 無關：Server Mode 本身仍是<strong>實驗性（experimental-in-Stable）</strong>。</p>
+      <div class="callout danger"><strong>安裝前先備份：</strong>先建立含 identity 的完整備份、下載到受控離線位置並記錄現行 Bridge／Plugin 狀態。Uninstall、套件升級、symlink 失效或 Plugin 寫入錯誤都可能讓 endpoint 消失；Controller 的房間、自動化與 endpoint identity 可能受到影響。</div>
+      <table class="data-table"><thead><tr><th>來源</th><th>更新／載入</th><th>主要風險</th><th>適用</th></tr></thead><tbody>
+        <tr><td>Built-in</td><td>隨 HAMH 版本</td><td>仍可能實驗性；需看 Controller 支援</td><td>Camera／Security 特定能力</td></tr>
+        <tr><td>npm package</td><td>安裝後重啟 Bridge 載入</td><td>名稱混淆、依賴與 install script 供應鏈</td><td>經審查、鎖定版本的正式測試</td></tr>
+        <tr><td>uploaded tgz</td><td>上傳安裝後重啟</td><td>來源、完整性與內容不透明</td><td>可驗證建置產物</td></tr>
+        <tr><td>local symlink</td><td>來源變更於 Bridge 重啟後生效</td><td>路徑替換、權限、非可攜與持久性</td><td>隔離開發，不適合生產</td></tr>
+      </tbody></table>
     </section>
 
     <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+      <h2 data-icon="concept">生命週期、裝置註冊與 circuit breaker</h2>
+      <p>Plugin 的必要 hook 是 <code>onStart(context)</code>，Bridge 啟動時探索／註冊 device 與建立連線；可選 <code>onConfigure()</code> 在裝置註冊後恢復狀態，<code>onShutdown(reason)</code> 清理 timer／socket，<code>getConfigSchema()</code> 提供 UI schema，<code>onConfigChanged(config)</code> 套用更新。Context 提供 register／unregister device、update state、domain mapping、plugin-scoped storage、logger、bridge ID 與可選 HA connection。</p>
+      <p>Enable／Disable 是每座 Bridge、每個 Plugin 的狀態。Disable 會卸載其 mounted devices 並持久化選擇；Enable 重新啟動 Plugin。設定在 Plugin disabled 時可先保存，之後 enable 才生效。Install／Uninstall 則是套件層級，通常需要重啟 Bridge 才套用；不要混淆「套件已安裝」與「某座 Bridge 上 Plugin 已啟用」。</p>
+      <p>SafePluginRunner 對一般 lifecycle call 採預設 timeout，連續失敗達門檻會開啟 circuit breaker 並停用 Plugin；成功操作會重置 failure count。Reset 按鈕只清 breaker 讓它可再嘗試，不會修正根因。Shutdown cleanup 即使 breaker 已開仍會嘗試執行，避免資源洩漏。</p>
+      <div class="callout"><strong>隔離界線：</strong>Plugin 與 backend 同程序，wrapper 只是 defensive boundary。Fire-and-forget promise 可能逃離單次 runner scope；程序層 unhandled rejection handler 只能記錄／避免直接崩潰，不構成安全沙箱。</div>
     </section>
 
     <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+      <h2 data-icon="compare">Stable 中的實驗性 Plugin 與 Controller 邊界</h2>
+      <table class="data-table"><thead><tr><th>能力</th><th>Release channel</th><th>產品成熟度</th><th>Controller 支援</th></tr></thead><tbody>
+        <tr><td>Plugins 頁與 Plugin manager</td><td>Stable 2.0.55</td><td>Plugin system 可用；第三方品質各自負責</td><td>取決於註冊 device type</td></tr>
+        <tr><td>內建 Camera Plugin</td><td>Stable 內建</td><td><strong>實驗性（experimental-in-Stable）</strong>；media path 尚未完成真機端到端驗證</td><td>官方同版文件指出 Apple Home 不呈現；當時以 SmartThings 為主要目標，不可外推</td></tr>
+        <tr><td>內建 Security Plugin</td><td>Stable 內建</td><td><strong>實驗性（experimental-in-Stable）</strong>，自有 state machine</td><td>mode switch／contact sensor 的呈現依 Controller</td></tr>
+        <tr><td>Server Mode Bridge 上 Plugin</td><td>Stable 內有 Server Mode</td><td>不支援；Server Mode 本身實驗性</td><td>無 Plugin endpoint</td></tr>
+        <tr><td>REST／WebSocket</td><td>v2.0.55 程式碼可驗證</td><td>供 Web UI 與整合使用</td><td>與 Matter Controller 支援無直接關係</td></tr>
+      </tbody></table>
+      <p><strong>API 合約聲明：</strong>v2.0.55 程式碼與 pinned docs 列出 REST route、WebSocket message 與 response shape，但 repo 沒有在這些來源中承諾永久相容的公開 API 版本策略。除非另有來源保證，不要把它描述為 guaranteed stable public contract。自動化應 pin 版本、驗證 status／schema、設定 timeout，升級前跑 smoke test。</p>
+      <p>Plugin manifest 可宣告 <code>hamhPluginApiVersion</code>；目前 manager 常數為版本一，不匹配時記錄 warning。Warning 不是相容保證，也不會替第三方套件升級。Live matter.js EndpointType 還必須來自同一 matter.js instance，外部套件通常更適合使用可序列化的 deviceType 與 cluster data。</p>
     </section>
 
     <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+      <h2 data-icon="steps">Plugin 上線的最小風險流程</h2>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>確認標準 Bridge 與隔離範圍</h3><p>在 Bridges 選一座未啟用 Server Mode 的標準 Bridge，先確認 running、Fabric 與 Health 正常。為實驗性 Camera／Security 或第三方 Plugin 使用專用 Bridge，可縮小 Controller 相容與故障範圍。</p></li>
+        <li><h3>備份並審查來源</h3><p>建立完整身份備份與 Plugin 狀態紀錄。npm 要鎖定明確版本並核對 package owner、來源 repo、manifest、依賴與發行完整性；tgz 要由可信 CI 產生並校驗；symlink 僅在隔離開發環境使用。</p></li>
+        <li><h3>安裝或選擇 built-in</h3><p>Built-in 不要在 npm 欄輸入名稱，直接於 Plugins 頁啟用／設定；程式會拒絕保留的 built-in 名稱。第三方 package 使用相應 npm／Upload／Local tab，成功後依提示重啟目標 Bridge，再 Refresh 列表。</p></li>
+        <li><h3>以 schema 設定最小資料</h3><p>先填 required 欄位，number 必須可解析，未知 schema key 應保留既有設定。標示 secret 的欄位由 backend redaction，不回傳已存值；留用遮蔽 placeholder 代表保持原值。任何 token／password 都只能從 secret 管理流程輸入，不進文件或 log。</p></li>
+        <li><h3>驗證 endpoint 與 Controller</h3><p>確認 Plugin metadata、enabled、devices 與 breaker state，再到 Bridge endpoint tree 檢查 device type／clusters。以一個低風險 device 做狀態與 Controller write 測試；Camera 另需評估 operational port TCP firewall，Security 不用安全關鍵實體做首次測試。</p></li>
+        <li><h3>建立失敗返回點</h3><p>若錯誤增加，先 Disable Plugin 讓 mounted device 移除，保留 log 與設定。修正外部服務／schema 後才 Reset breaker 再 Enable；若要 Uninstall，先確認沒有 Bridge 正在使用並保留備份，完成後重啟與驗證其他 Plugin。</p></li>
       </ol>
     </section>
 
     <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
+      <h2 data-icon="records">Built-ins、schema、REST 與即時介面</h2>
+      <h3>Camera Plugin</h3>
+      <p>Camera 把指定 Home Assistant camera entity 以 Matter Camera device 暴露，使用 WebRTC transport flow。未設定 camera entity 前不註冊裝置；設定後可動態 mount。可選自訂 HA URL 與秘密，但最小設定應重用 Bridge 既有 HA connection。專用 Bridge 可隔離 Matter over TCP capability 對其他 Controller 的影響。</p>
+      <p>它在 Stable 2.0.55 仍是實驗性；不能宣稱 Apple Home 支援，也不能宣稱任何 Controller 上已完整驗證 live view。Camera stream 牽涉隱私、網路與防火牆，Plugin 頁可用不等於符合你的監控法規或存取政策。</p>
+      <h3>Security Plugin</h3>
+      <p>Security 建立 Home／Away／Night／Vacation mode switch 與 Alarm contact sensor，以 exit／entry delay、trigger list、alert list、setters 與持久化 armed state 運作。它不是既有 Alarmo／alarm integration 的同步前端；若兩者使用同一批 sensor，會形成彼此不知道的兩套 state machine。</p>
+      <p>此實驗性 Plugin 沒有獨立驗證碼流程；能操作 mode switch 的 Controller 也可能 disarm。因此只暴露給可信 Controller，不把它當符合認證的入侵警報。HA 中斷期間的 trigger event 可能遺失，這也是不能把它當 safety system 的原因。</p>
+      <h3>Schema secret 與 breaker</h3>
+      <p>v2.0.55 backend schema property 有明確 <code>secret</code> flag：已存 secret 在 listing 中替換為 sentinel，save 時若仍是 sentinel 就保留原值。前端也以欄位名稱 fallback 遮蔽舊 schema，但真正的保護應依 backend secret flag。第三方 Plugin 若沒有正確標示 secret，平台不能自動知道某字串敏感。</p>
+      <h3>REST surface</h3>
+      <p><code>/api/plugins</code> 提供各標準 Bridge plugin metadata、redacted config、breaker 與 devices；另有 installed list、npm install、binary tgz upload、local install、uninstall、enable／disable／reset、config schema 與 config update。整個 <code>/api</code> 還掛載 matter、health、bridges export、images、mappings、settings、backup、HA、logs、system、diagnostic、metrics 與 network。這是管理平面，必須套用第 20 章的存取控制。</p>
+      <h3>WebSocket、logs、metrics、live／ready</h3>
+      <p>WebSocket 路徑隨 base path 掛在 <code>/api/ws</code>，連線時送初始 Bridge state，之後可 broadcast bridge update；client 可 ping／pong、subscribe／unsubscribe diagnostics，訂閱時收到 snapshot 與後續 diagnostic event。Proxy 必須轉送 upgrade，client 要能處理未知 message type 與重連。</p>
+      <p>Logs API 支援 level、search、category、facility、limit／offset，另有 level count、clear 與 Server-Sent Events stream；低記憶體系統使用較小 buffer。Metrics 有 JSON 與 Prometheus。Health live 回答程序存活，ready 只看 HA connected。這些端點的範圍不同，不能用單一 200 回應宣稱整個 Matter topology 健康。</p>
+      <table class="data-table"><thead><tr><th>介面</th><th>用途</th><th>安全注意</th></tr></thead><tbody>
+        <tr><td>Plugin REST</td><td>安裝、生命週期、設定</td><td>具變更能力，限制到管理者</td></tr>
+        <tr><td>WebSocket</td><td>Bridge update 與 diagnostics</td><td>沿用 base path／驗證；proxy upgrade</td></tr>
+        <tr><td>Logs／stream</td><td>查詢與即時 log</td><td>可能含環境資訊；clear 是破壞性診斷動作</td></tr>
+        <tr><td>Metrics</td><td>資源、Bridge、HA 趨勢</td><td>label／版本屬營運資訊</td></tr>
+        <tr><td>live／ready</td><td>程序與 HA readiness probe</td><td>程式碼略過 Basic Auth；靠網路限制</td></tr>
+      </tbody></table>
     </section>
 
     <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
+      <h2 data-icon="plan">安全採用與自動化情境</h2>
+      <p><strong>內建 Camera 試驗：</strong>建立專用標準 Bridge，只放一個非敏感測試 camera，限制到測試 Controller 與 VLAN，確認 TCP policy、Health 與 Disable 回復。結果只代表該 Controller／版本／網路，不外推到 Apple、Google、Alexa 或其他產品。</p>
+      <p><strong>第三方雲端 Plugin：</strong>在隔離環境以最小 scope credential 測試，schema secret 正確標示，log 不得輸出 request header 或 token。先觀察一段 failure／memory／network 趨勢，才考慮生產；套件升級仍按新程式碼重新審查。</p>
+      <p><strong>外部監控：</strong>monitor 透過受控網路讀 ready、metrics 與必要 logs，不使用能安裝／刪除 Plugin 的管理帳號。升級前 pin v2.0.55 response fixture；升級後驗證 content type、required field 與 WebSocket message，再調整 parser。</p>
+      <div class="callout warn"><strong>避免自動「修復」：</strong>不要在監控看到一次 breaker error 就自動 Reset／Enable，也不要在 ready 失敗就 Factory Reset。自動化最多告警與採集；有狀態變更的 API 應保留人工核准。</div>
     </section>
 
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">常見卡關與安全修復</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>Plugins 頁空白或看不到 built-in</h3><p><strong>檢查：</strong>是否沒有 Bridge、全部為 Server Mode、或標準 Bridge 未 running。<strong>安全修復：</strong>建立／啟動專用標準 Bridge；不要去 npm 安裝同名 built-in。</p></li>
+        <li><h3>安裝成功但 Plugin 沒載入</h3><p><strong>檢查：</strong>installed list、manifest main／API version、Bridge 是否已 restart、log import error。<strong>安全修復：</strong>確認 package 完整性與相容後單座 restart；不可信 package 直接移除並輪替可能接觸的秘密。</p></li>
+        <li><h3>Circuit breaker tripped</h3><p><strong>檢查：</strong>last error、連續 failure、外部服務與 schema。<strong>安全修復：</strong>先 Disable，修根因，再 Reset 與 Enable；單純 Reset 會再次失敗。</p></li>
+        <li><h3>設定頁沒有遮蔽秘密</h3><p><strong>檢查：</strong>Plugin schema 是否把欄位標成 secret。<strong>安全修復：</strong>停止使用並向維護者修 schema；已暴露值立即輪替，前端欄名猜測不是充分保證。</p></li>
+        <li><h3>Web UI 狀態不更新但 REST 正常</h3><p><strong>檢查：</strong>proxy WebSocket upgrade、base path 與瀏覽器 socket。<strong>安全修復：</strong>修 proxy 後重連，不重設 Bridge Fabric。</p></li>
+        <li><h3>Uninstall 後 Controller 留下裝置</h3><p><strong>檢查：</strong>Bridge 是否重啟、Plugin endpoint 是否仍在、Controller cache。<strong>安全修復：</strong>先讓 Bridge 正常重建且 endpoint 消失，再依 Controller 安全移除；不要為單一 Plugin 直接災難 reset。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Plugin 可以跑在 Server Mode Bridge 嗎？</summary><div class="body">不可以。v2.0.55 程式明確跳過 Server Mode Bridge 的 pluginInfo；built-in 也不例外。請用標準 Bridge。</div></details>
+      <details class="faq"><summary>Stable 內建 Camera 就是正式成熟功能嗎？</summary><div class="body">不是。它是 Stable 通道中的實驗性功能，media path 與 Controller 支援必須分開標示，不能承諾 Apple Home 或所有平台可用。</div></details>
+      <details class="faq"><summary>Circuit breaker 是安全沙箱嗎？</summary><div class="body">不是。它限制 timeout 與連續失敗後停用；Plugin 仍在 backend 同程序執行，具供應鏈與資料存取風險。</div></details>
+      <details class="faq"><summary>REST API 是保證永遠相容的公開合約嗎？</summary><div class="body">本版來源能證明 v2.0.55 route 與 shape，沒有足夠來源保證永久相容。整合應 pin 版本、容錯並在升級前測試。</div></details>
+      <details class="faq"><summary>Local symlink 適合生產嗎？</summary><div class="body">不適合。它依賴主機絕對路徑與 symlink 持續存在，來源變動可在重啟後直接執行；應只用於隔離開發。</div></details>
+      <details class="faq"><summary>readiness 成功代表 Plugin 都健康嗎？</summary><div class="body">不是。ready 只看 HA connected；Plugin breaker、Bridge failed、session 與 Controller 支援要另外監控。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
       <h2 data-icon="url">固定版本來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/plugin-system.md">v2.0.55 Plugin lifecycle、built-ins、限制與官方文件</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/plugin-api.ts">v2.0.55 Plugin REST、secret redaction 與安裝限制原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/plugins/safe-plugin-runner.ts">v2.0.55 timeout、circuit breaker 與 in-process 限制</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/plugins/types.ts">v2.0.55 schema secret、context 與 lifecycle types</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/websocket-api.ts">v2.0.55 WebSocket 路徑與 message handling</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/logs-api.ts">v2.0.55 logs query、buffer 與 stream 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/metrics-api.ts">v2.0.55 JSON／Prometheus metrics 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/health-api.ts">v2.0.55 liveness 與 readiness 定義</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
     </section>
 
     <div class="pager">

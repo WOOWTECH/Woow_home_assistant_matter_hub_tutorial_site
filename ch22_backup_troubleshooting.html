@@ -84,69 +84,119 @@
     <div class="chapter-header">
       <div class="kicker">第 22 章</div>
       <h1>備份、復原、遷移與完整疑難排解</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「備份、復原、遷移與完整疑難排解」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">先分清 Bridge 設定備份與完整 identity snapshot 的精確範圍，再演練 preview、選擇性 restore、遷移與回退；最後用「症狀 → 檢查 → 安全修復」處理配對、No Response、mDNS、failed entities、低資源與災難重設。</p>
     </div>
 
     <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+      <h2 data-icon="why">能下載檔案，不等於能復原</h2>
+      <p>Matter Bridge 的可復原狀態至少包含 Bridge config、entity mappings、Matter identity／Fabric credential、每座 Bridge 的 Plugin manager state 與部分管理資產。遺漏 identity 時，Bridge 設定雖可重建，Controller 仍需重新 commissioning；同一份 identity 同時在兩台主機啟動，又會造成重複服務與難以預測的 session／mDNS 行為。</p>
+      <p>Stable 2.0.55 Settings 的 Backup &amp; Restore 同時提供下載式 config／full backup、restore preview、選擇 Bridge、overwrite、include mappings、restore identity、內部 snapshots、auto backup 與 retention。Restore 可能覆寫目前設定並要求應用程式 restart；因此每次復原前還要先下載「目前」備份，保留明確回退點。</p>
+      <div class="callout danger"><strong>完整備份是秘密：</strong>含 identity 的 archive 保存 Matter key material 與 Fabric credential，可維持既有配對，也因此不得分享、提交版本控制或放在公開雲端。只用加密、受控、可撤銷存取的離線儲存，並定期驗證檔案完整性。</div>
+      <table class="data-table"><thead><tr><th>問題</th><th>需要的證據</th><th>安全返回點</th></tr></thead><tbody>
+        <tr><td>只是設定誤改</td><td>Bridge export／config backup、diff</td><td>選擇性 restore，不碰 identity</td></tr>
+        <tr><td>主機或 volume 故障</td><td>Full backup、版本與校驗</td><td>停止舊端後完整 restore</td></tr>
+        <tr><td>Controller No Response</td><td>Health、session、mDNS、log</td><td>修網路／單座 restart，不先 reset</td></tr>
+        <tr><td>確定 identity 無法使用</td><td>備份不可用與 Controller 清理計畫</td><td>最後手段 Factory／disaster reset</td></tr>
+      </tbody></table>
     </section>
 
     <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+      <h2 data-icon="concept">四種匯出物與精確範圍</h2>
+      <p><strong>Bridge export JSON</strong>（第 18 章）主要包含 Bridge definitions，用來搬 Filter 與基本設定。<strong>Config backup ZIP</strong>包含 backup.json 中的 Bridges 與 entityMappings，也會明確標示不含 identity；其 archive 會帶存在的 per-Bridge Plugin manager state，但不含 bridge icon，復原後仍需重新 commissioning。</p>
+      <p><strong>Full backup ZIP</strong>在 config backup 基礎上加入每座 Bridge identity directory 與匹配 Bridge 的 icon，也包含 Plugin manager state。<strong>Stored snapshot</strong>由 BackupService 建立，固定包含 Bridges、entityMappings、identity、匹配 icon 與 Plugin manager state；可分 manual／auto 並依 retention 刪除舊檔。</p>
+      <p>程式碼沒有把所有 storage 資產都封入這些 archive：<strong>device-images 不在備份範圍</strong>；獨立的 mapping profile 匯出檔也不是額外自動收集資產。App Settings（例如 Basic Auth、auto recovery、backup preference）也沒有出現在 backup.json restore scope。你要另行記錄非秘密設定，資產保存可信原檔；任何秘密只進專用 secret 管理與加密備份，不寫進維運筆記。</p>
+      <div class="callout"><strong>Mapping 的含義：</strong>Entity mappings 會放入 config／full backup，restore 可選擇是否套用；Mapping profile 是另一路徑的可攜規則檔。兩者都不能取代 Matter identity。</div>
     </section>
 
     <section id="boundaries" data-nav="版本邊界">
       <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+      <table class="data-table"><thead><tr><th>能力</th><th>Release channel</th><th>產品成熟度</th><th>Controller 支援</th></tr></thead><tbody>
+        <tr><td>Backup／preview／restore／snapshots</td><td>Stable 2.0.55</td><td>Stable 維運能力；破壞性操作需演練</td><td>identity 正確可保留 Fabric，但 Controller reconnect 仍受網路影響</td></tr>
+        <tr><td>Auto Recovery</td><td>Stable 2.0.55</td><td>Stable 設定</td><td>只重試 failed Bridge，不干預 running Bridge</td></tr>
+        <tr><td>Update Checker</td><td>Stable 2.0.55</td><td>資訊功能</td><td>依 Add-on／Docker／npm 顯示不同更新指引</td></tr>
+        <tr><td>Server Mode、Camera／Security 的復原</td><td>Stable 內可備份其相關狀態</td><td><strong>實驗性（experimental-in-Stable）</strong></td><td>恢復資料不等於 Controller 完整支援</td></tr>
+      </tbody></table>
+      <p>Update Checker 從 release 資訊比較 current／latest，顯示 release notes 與偵測到的執行環境；它不會自動安裝更新。更新方法必須依你的 Add-on、Docker 或 npm 部署，不要把「有新版本」寫成「已安全升級」。先讀 release notes、備份、確認回退映像／套件，再在維護窗口更新。</p>
+      <p>Auto Recovery 週期設定範圍由 UI 限制在十秒到一小時。它只週期性重啟 failed Bridge，也會在 HA reconnect 後觸發恢復；running Bridge 不會被碰。若根因是連接埠衝突、設定錯誤或記憶體不足，Recovery 只會產生重試紀錄，不會修好配置。</p>
+      <div class="callout warn"><strong>跨版本還原：</strong>Archive 內帶版本 metadata，但來源沒有承諾任意新舊版本皆可無風險往返。最安全是以相同 Stable 版本先復原成功，再按 release notes 升級；跨版本前保留原 archive 與可啟動的舊版環境。</div>
     </section>
 
     <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+      <h2 data-icon="steps">建立、驗證、復原與回退</h2>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>建立備份清冊</h3><p>在 Settings → Backup &amp; Restore 建立 manual snapshot，另下載 config backup 與 full backup；記錄 HAMH 版本、日期、Bridge 數、mapping 數、是否含 identity／icon。不要在清冊抄錄任何身份或秘密值。</p></li>
+        <li><h3>移出主機並驗證</h3><p>把 archive 複製到加密離線位置，計算校驗摘要並測試能否開啟 ZIP、讀取 README 與 backup metadata。不要解壓 identity 到共用資料夾；測試完清除暫存。</p></li>
+        <li><h3>在變更前建立回退點</h3><p>升級、Plugin 安裝、遷移或 restore 前，再建立一份 current full snapshot。記錄現行 image／package 版本、storage mount 與必要非秘密 settings；確保舊版本映像仍可取得。</p></li>
+        <li><h3>先做 Restore Preview</h3><p>上傳可信 archive，檢查版本、建立時間、includes identity、每座 Bridge 是否 exists、mapping count。只選要復原的 Bridge；overwrite 預設保持關閉，include mappings 與 restore identity 依計畫選擇。</p></li>
+        <li><h3>停止衝突來源再復原</h3><p>遷移時先停止舊 HAMH，確保同一 identity 只有一個 active instance。執行 Restore，閱讀 restored／skipped／errors 計數；若 UI 要求 restart，使用 graceful restart，等待 HA 與 Bridge 穩定。</p></li>
+        <li><h3>逐層驗證身份穩定</h3><p>確認版本、HA connected、Bridge running、device／Fabric count、failed entities、session／subscription、mDNS interface；再用低風險 endpoint 做 Controller 到 HA 與 HA 到 Controller 的雙向測試。不要以「頁面能開」當完整成功。</p></li>
+        <li><h3>失敗就回退，不連續覆寫</h3><p>停止新端，保存已遮蔽 log，還原變更前 snapshot 或重新啟動舊端；一次只保留一個 active instance。若 archive 有 errors，不要接著覆寫更多 Bridge，先釐清版本、storage permission 與缺少檔案。</p></li>
       </ol>
     </section>
 
     <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
+      <h2 data-icon="restore">遷移、身份穩定與低資源操作</h2>
+      <h3>遷移與 identity stability</h3>
+      <p>安全遷移順序是「完整備份 → 驗證 archive → 停止舊端 → 以相同 storage／完整 identity 復原新端 → 啟動單一新端 → 驗證」。Bridge ID、identity directory 與 endpoint identity 一起保留，才有機會讓 Controller 不需重新 commissioning。只複製 Bridge config，或讓 storage volume 變成空目錄，都無法達成。</p>
+      <p>Stable identity feature 與持久化 entity identity 可降低重新啟動後 endpoint 改號，但 Filter、mapping、Plugin device set 大幅改變仍可能改變 Controller 所見。遷移同時不要重命名、大改 Filter、切 Server Mode 與升級多個版本；先證明 identity 原樣可用，再逐項變更。</p>
+      <h3>Settings 與 assets 清冊</h3>
+      <p>另存非秘密 settings checklist：Basic Auth 由 environment 或 stored settings 提供、Auto Recovery enabled／interval、backup auto／retention、mDNS start options、base path 與 log level。秘密值只記錄「已由 secret manager 提供」，不記內容。Bridge icon 在 full backup；device image 準備原始素材；translation local override 需由原瀏覽器另外 export。</p>
+      <h3>低資源操作</h3>
+      <p>官方同版 Low-Resource 文件指出 HAMH 啟動會載入 Matter cluster definitions、HA registry 與 V8 overhead，endpoint 數會增加記憶體。資源有限時優先縮小 Filter、減少 endpoint、停用不需要的 auto composed、把非必要大型 Add-on 移開，並看 metrics 的 heap／RSS 趨勢與主機 OOM 訊號。</p>
+      <p>Force Sync 在 heap pressure 下可跳過；程序無 stack trace 重啟、最後只見 Killed 或 container exit 顯示 OOM 是典型線索。Plain Docker／npm 可依官方指引調整 Node heap；Add-on 由 entrypoint 動態設定，不應自行杜撰 UI 選項。Swap 是緩衝，不是解決無上限 endpoint 的方法。</p>
+      <table class="data-table"><thead><tr><th>資源壓力訊號</th><th>先做</th><th>避免</th></tr></thead><tbody>
+        <tr><td>heap 長期接近上限</td><td>縮小 entity／Bridge、檢查 Plugin</td><td>頻繁 Force Sync</td></tr>
+        <tr><td>exit code／host OOM</td><td>查主機事件、提高可用 RAM 或降低負載</td><td>只開 debug 增加負荷</td></tr>
+        <tr><td>大型 HA request timeout</td><td>查 HA 負載與 message timeout 設定</td><td>直接 reset Fabric</td></tr>
+        <tr><td>多 Bridge 同時啟動尖峰</td><td>調 Startup priority</td><td>一再 Restart All</td></tr>
+      </tbody></table>
     </section>
 
     <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
+      <h2 data-icon="plan">更新、主機遷移與災難復原</h2>
+      <p><strong>例行更新：</strong>Update Checker 只提示版本。你先讀 release notes、建立 full snapshot、保存目前 image、更新單一環境，逐層驗證。若出現 schema／Controller regression，停止新版本並以舊版本與原 snapshot 回退，不在失敗環境繼續重設。</p>
+      <p><strong>搬到新主機：</strong>新端先準備 host networking、IPv6、mDNS 與持久化 storage，但不要啟動同一 identity。停止舊端後復原 full backup，保持 Bridge config 與 network identity 穩定；成功後才關閉舊端回退窗口。</p>
+      <p><strong>storage 遺失：</strong>若有驗證過的 full backup，以相同 Stable 版本復原；若只有 config backup，接受需要重新 commissioning，先在 Controller 端清理舊關係再配對。若完全沒有可用備份，才進入 disaster reset，並把 Controller、HAMH 與自動化重建列為完整專案。</p>
+      <div class="callout danger"><strong>災難重設不是排錯快捷鍵：</strong>它會破壞既有 Fabric 關係與 Controller 端整理。只有 identity 已遺失／損壞、完整備份不可用且網路／session 問題已排除時才執行。</div>
     </section>
 
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">症狀 → 檢查 → 安全修復</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>配對失敗或找不到 Bridge</h3><p><strong>檢查：</strong>Bridge running、未 commissioned 狀態、手機／hub 同區段、IPv6、mDNS bound interface、multicast 與 operational firewall。<strong>安全修復：</strong>先回簡單同網段，修正介面與 firewall，重新開 commissioning window；不要連續 Factory Reset。</p></li>
+        <li><h3>配對完成後 No Response</h3><p><strong>檢查：</strong>HA connected、Fabric 是否存在、session／subscription、mDNS 是否宣告錯誤介面、Controller hub。<strong>安全修復：</strong>修共同網路，必要時單座 restart／Force Sync；其他 Controller 正常時優先查該 hub 與支援。</p></li>
+        <li><h3>mDNS 間歇消失或重複紀錄</h3><p><strong>檢查：</strong>AP multicast／IGMP、mDNS reflector、多介面、是否曾非正常斷電、Fabric 實際數。<strong>安全修復：</strong>綁 LAN 介面、修 multicast、graceful restart 並等待 cache TTL；只有真實多餘 Fabric 才按配對清理流程。</p></li>
+        <li><h3>Bridge 顯示 Failed</h3><p><strong>檢查：</strong>status reason、HA、port、storage permission、memory、Plugin。<strong>安全修復：</strong>修根因後讓 Auto Recovery 或單座 restart 重試；Recovery history 反覆失敗就停用重試並人工處理。</p></li>
+        <li><h3>只有部分 entity failed</h3><p><strong>檢查：</strong>failed reason、HA unavailable、Filter、device class、mapping／composed links。<strong>安全修復：</strong>修來源或 mapping 後 refresh／restart；不要把整座 Bridge reset。</p></li>
+        <li><h3>Restore Preview 正常但 Restore 有 errors</h3><p><strong>檢查：</strong>每座 Bridge error、exists／overwrite、版本、archive 完整性、storage 權限。<strong>安全修復：</strong>停止後續覆寫，回復 current snapshot；在隔離副本重現，確認後只重試失敗項。</p></li>
+        <li><h3>遷移後 Controller 找到兩個服務</h3><p><strong>檢查：</strong>舊主機或舊 container 是否仍 active、mDNS cache。<strong>安全修復：</strong>立刻保留單一 active instance，正常停止另一端，等待／清理 Controller cache；不要同時 reset 兩端。</p></li>
+        <li><h3>低資源主機無預警重啟</h3><p><strong>檢查：</strong>metrics、host OOM、container exit、endpoint 數與大型 Plugin。<strong>安全修復：</strong>降低 entity、錯開 Bridge 啟動、增加 RAM／合適 heap；不要用更密集 Recovery 製造 restart loop。</p></li>
+        <li><h3>最後手段：disaster reset</h3><p><strong>檢查：</strong>已證明 full backup 無法復原、identity 不可用，且網路／Controller 問題已排除。<strong>安全修復：</strong>保存現況 archive 與遮蔽 log，逐座在 Controller 移除舊 Bridge，再對 HAMH Factory Reset／重建並逐座重新 commissioning；最後重建房間與自動化。任何配對資料都只在本機 UI 顯示，不抄錄到文件。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Config backup 能保留 Controller 配對嗎？</summary><div class="body">不能。它明確不含 Matter identity；Bridge 會需要重新 commissioning。要保留既有 Fabric，使用受保護的 full backup／snapshot。</div></details>
+      <details class="faq"><summary>Full backup 包含 device images 與所有 Settings 嗎？</summary><div class="body">不包含。v2.0.55 archive code 包含 Bridge、entity mappings、identity、matching bridge icons 與 Plugin manager state；device-images 與一般 App Settings 不在 restore scope。</div></details>
+      <details class="faq"><summary>Auto Recovery 會重啟正常 Bridge 嗎？</summary><div class="body">不會。其設定提示與 BridgeService 行為是只處理 failed Bridge；running Bridge 不被干擾。</div></details>
+      <details class="faq"><summary>Update Checker 會自動升級嗎？</summary><div class="body">不會。它比較版本並依部署環境顯示指引；備份、更新與回退仍由你執行。</div></details>
+      <details class="faq"><summary>搬家時可以讓新舊主機同時跑來測試嗎？</summary><div class="body">不可以使用同一 Matter identity 同時啟動。先停止舊端再啟動新端；需要回退時也先停止新端。</div></details>
+      <details class="faq"><summary>何時才應 Factory Reset？</summary><div class="body">只有配對身份確實必須清除、完整備份無法復原，或你明確要重新 commissioning，且已有 Controller 清理與重建計畫時。一般 No Response、mDNS 或 failed entity 不需要先 reset。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
       <h2 data-icon="url">固定版本來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/backup-api.ts">v2.0.55 config／full backup、preview、selective restore 精確範圍</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/backup/backup-service.ts">v2.0.55 snapshots、auto backup、retention、identity／icons／Plugin state</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/backup/BackupRestore.tsx">v2.0.55 Backup &amp; Restore UI、preview 與 restart flow</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/settings/RecoverySettingsCard.tsx">v2.0.55 Auto Recovery interval 與 UI 說明</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/system/UpdateChecker.tsx">v2.0.55 Update Checker 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/low-resource-devices.md">v2.0.55 Low-Resource 官方指南</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/connectivity-issues.md">v2.0.55 配對、No Response、mDNS 與 Recovery 官方排錯</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on version、storage map 與網路設定</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
     </section>
 
     <div class="pager">
