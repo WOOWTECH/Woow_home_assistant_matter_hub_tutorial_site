@@ -100,13 +100,13 @@
 
     <section id="concept" data-nav="配對心智模型">
       <h2 data-icon="concept">從 Bridge 到狀態回報的心智模型</h2>
-      <table class="data-table"><thead><tr><th>層級</th><th>代表意義</th><th>故障時常見表現</th><th>安全檢查</th></tr></thead><tbody>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>層級</th><th>代表意義</th><th>故障時常見表現</th><th>安全檢查</th></tr></thead><tbody>
         <tr><td>Bridge／Endpoint</td><td>Bridge 是被納管的 Matter 節點，Home Assistant 實體映射為其下 Endpoint。</td><td>全部裝置消失或型別不符。</td><td>先看 Bridge 執行狀態、Devices 映射與篩選預覽。</td></tr>
         <tr><td>Commissioning window</td><td>允許新的 Controller 在有限期間建立信任；第一個由 Matter Hub 提供，後續由已在 Fabric 內的 Controller 開啟配對模式。</td><td>App 找不到配件、配對資料被拒。</td><td>先分清初次納管或新增 Fabric；不要先 reset。</td></tr>
         <tr><td>Fabric</td><td>一個管理網域及其憑證關係。同一 Bridge 可屬於多個 Fabric。</td><td>只有某個生態系統離線，其他仍正常。</td><td>在 Bridge 詳細資料或 Health 對照每個 Controller 的狀態。</td></tr>
         <tr><td>Session</td><td>Controller 與 Bridge 之間可恢復的安全通訊工作階段。</td><td>控制暫時逾時，稍後可能恢復。</td><td>先觀察 session 是否重建與網路是否可達。</td></tr>
         <tr><td>Subscription</td><td>Controller 訂閱屬性或事件變動，讓狀態主動更新。</td><td>控制可成功，但 App 狀態延遲或停在舊值。</td><td>比較 HA 狀態與 Controller 顯示，檢查訂閱而非重新配對。</td></tr>
-      </tbody></table>
+      </tbody></table></div>
       <p>Fabric 不是「同一家庭裡的使用者帳號」，session 也不是 Fabric。多個家人共用 Apple 家庭通常仍是同一個 Apple Fabric；再加入 Google Home 才是另一個 Fabric。Controller App 中的房間、名稱、家庭成員及自動化屬於該 Controller，不會因 Multi-Fabric 自動複製到另一個生態系統。</p>
     </section>
 
@@ -124,12 +124,12 @@
 
     <section id="boundaries" data-nav="版本與支援邊界">
       <h2 data-icon="compare">Release channel、成熟度、Controller 支援分開看</h2>
-      <table class="data-table"><thead><tr><th>事實</th><th>Stable 2.0.55 結論</th><th>不要推論成</th></tr></thead><tbody>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>事實</th><th>Stable 2.0.55 結論</th><th>不要推論成</th></tr></thead><tbody>
         <tr><td>Release channel</td><td>本章以 tag v2.0.55、固定 commit 的 Stable 程式與 pinned Add-on 為基準。</td><td>Alpha、Testing 或後續版本也有相同行為。</td></tr>
         <tr><td>產品成熟度</td><td>Bridge commissioning、Fabric 健康資訊與 orphan cleanup 工作流程存在於 Stable；一般 Bridge 流程按穩定功能說明。</td><td>Stable 內每個裝置型別都同樣成熟。</td></tr>
         <tr><td>實驗性功能</td><td>Server Mode 多實體雖在 Stable 出現，仍是「Stable 內的實驗性功能」。</td><td>可用來承諾正式生產支援或與 Bridge 完全相同。</td></tr>
         <tr><td>Controller 支援</td><td>是否接受 Bridge、某個 device type／cluster，仍由 Controller 與其版本決定。</td><td>成功納管就保證每個 Endpoint、屬性與事件都呈現。</td></tr>
-      </tbody></table>
+      </tbody></table></div>
       <p>因此，看到 Fabric 已建立只能證明信任關係已加入；看到 session 只能證明目前存在通訊工作階段；看到 subscription 才更接近持續回報。最終仍要對每個代表性型別實測「顯示、控制、狀態回報」三件事。</p>
     </section>
 
@@ -149,12 +149,12 @@
 
     <section id="reference" data-nav="移除與重設">
       <h2 data-icon="warning">移除、reset 與 orphan cleanup 不是同一件事</h2>
-      <table class="data-table"><thead><tr><th>動作</th><th>適用時機</th><th>主要影響</th><th>何時不要做</th></tr></thead><tbody>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>動作</th><th>適用時機</th><th>主要影響</th><th>何時不要做</th></tr></thead><tbody>
         <tr><td>從 Controller 移除配件</td><td>你確定只退出該生態系統，其他 Fabric 要保留。</td><td>該 Controller 的房間、名稱、自動化關聯可能失效。</td><td>只是短暫 No Response、session 可恢復時。</td></tr>
         <tr><td>移除 Fabric</td><td>已確認某個管理關係不再使用，且能辨識正確對象。</td><td>該 Fabric 無法再控制 Bridge；其他 Fabric 理論上獨立，但仍須驗證。</td><td>無法辨識哪個 Fabric、沒有備份或仍有家庭成員依賴時。</td></tr>
         <tr><td>Reset Bridge</td><td>持久化信任資料不可恢復、計畫完整重建且接受所有 Controller 重配。</td><td>可能切斷全部 Fabric，Controller 端留下需另行移除的舊配件。</td><td>單一 Endpoint 異常、單一 Controller 離線、名稱或房間錯誤時。</td></tr>
         <tr><td>Orphan cleanup</td><td>Dry-run 顯示已從 HA 刪除、且 tombstone 至少經過七天保護期的 entity identity／mapping 殘留。</td><td>只清實體身分與映射殘留，不是清 Fabric；誤刪仍可能讓重新出現的實體失去原映射身分。</td><td>HA registry 尚未完整載入、部署磁碟未掛載、還原尚未完成或你看不懂候選項目時。</td></tr>
-      </tbody></table>
+      </tbody></table></div>
       <div class="callout danger"><strong>危險：</strong>執行 reset 或 orphan cleanup 前，先停止結構變更、取得可回復的持久化備份、列出受影響 Controller，並準備在每個 Controller 端清理舊配件。不要以「先按看看」驗證。</div>
       <p>Orphan cleanup 是清理由 HA registry 永久刪除之實體留下的 identity／mapping 資料，不是清除 Matter Fabric，也不是一般連線修復。v2.0.55 先以 dry-run 預覽，並用七天 tombstone 降低短暫消失造成的誤判。若 HA 尚未完整載入或持久化磁碟未正確掛載，先恢復正常部署與資料路徑，再評估候選項目。</p>
     </section>

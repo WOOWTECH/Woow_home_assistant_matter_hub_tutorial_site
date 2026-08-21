@@ -95,7 +95,7 @@
       <p>Matter Bridge 是 Home Assistant 實體與外部 Matter Controller 之間的長期邊界。Home Assistant 連線、Bridge 程序、Matter Fabric、Controller session 與裝置 endpoint 各自有生命週期；其中一層異常，不代表其他層都壞了。若每次看到「No Response」就重設，反而會破壞仍然有效的配對身份，增加重新整理房間、名稱與自動化的成本。</p>
       <p>Stable 2.0.55 的 <strong>Bridges</strong> 頁面可對所有 Bridge 執行 Start All、Stop All、Restart All，也能匯入或匯出 Bridge 設定；個別 Bridge 詳細頁則顯示狀態、配對摘要、失敗實體、Entity Mapping、endpoint 與 cluster。<strong>Startup Order</strong> 頁面把啟動優先序獨立出來。你應先選最小影響範圍：單一裝置顯示異常，先查映射與失敗原因；單一 Bridge 卡住，才重啟該 Bridge；只有共同維護窗口才考慮批次動作。</p>
       <div class="callout"><strong>角色界線：</strong>Matter Hub 把 Home Assistant 實體暴露給 Apple Home、Google Home、Alexa 等外部 Controller，本身不是 Home Assistant 的 Matter Controller。這一章說的「同步到 Controller」是更新已暴露 endpoint 的狀態，不是把 Matter 裝置加入 Home Assistant。</div>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>觀察到的範圍</th><th>先看哪裡</th><th>優先動作</th><th>不要先做</th></tr></thead>
         <tbody>
           <tr><td>單一實體失敗</td><td>Bridge 詳細頁的 failed entity reason、Mapping</td><td>修正來源實體或映射後重新整理</td><td>整座 Bridge Factory Reset</td></tr>
@@ -103,7 +103,7 @@
           <tr><td>單一 Bridge Failed</td><td>status reason 與 log</td><td>排除原因後 Restart</td><td>Restart All</td></tr>
           <tr><td>主機重啟後資源尖峰</td><td>Startup priority、記憶體與 HA 連線</td><td>調整啟動順序、縮小 Bridge</td><td>同時啟動所有大型 Bridge</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
     <section id="concept" data-nav="核心觀念">
@@ -117,7 +117,7 @@
     <section id="boundaries" data-nav="版本邊界">
       <h2 data-icon="compare">Stable、成熟度與 Controller 支援分開看</h2>
       <p>本章的 Bridges、Bridge 詳細頁與 Startup Order 都是 Stable 2.0.55 可到達路由，批次啟停、Force Sync、匯入預覽、Startup priority、裝置樹、mapping profile 與 device image 也是同版程式碼中的功能。這只說明<strong>發布通道為 Stable</strong>，不代表所有經由 Bridge 暴露的裝置類型都已成熟，也不代表每個 Controller 都支援每個 cluster。</p>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>事項</th><th>Release channel</th><th>產品成熟度</th><th>Controller 支援</th></tr></thead>
         <tbody>
           <tr><td>標準 Bridge 日常啟停、設定匯出與詳細頁</td><td>Stable 2.0.55</td><td>Stable</td><td>維運 UI 與 Controller 無關；暴露結果另看裝置類型</td></tr>
@@ -125,7 +125,7 @@
           <tr><td>Camera／Security Plugin endpoint</td><td>Stable 內建</td><td><strong>實驗性（experimental-in-Stable）</strong></td><td>Camera 並非所有 Controller 呈現；Security 行為也不可外推</td></tr>
           <tr><td>Matter 1.4 部分裝置類型</td><td>可能出現在 Stable</td><td>依映射逐項判斷</td><td>Controller 未知或有限時，不宣稱完整支援</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>Startup priority 只是 HAMH 內部的 Bridge 啟動順序，不是網路 QoS、Matter Fabric 優先權，也不會命令 Controller 先連哪一座 Bridge。程式碼以數值由小到大排序；Startup Order 頁拖曳儲存時依畫面順序寫入間隔化的數值。沒有設定時顯示預設優先值，因此你應以畫面順序為主，不需要手算。</p>
       <div class="callout warn"><strong>重設界線：</strong>v2.0.55 只有 Bridge status 為 Running 時才真正呼叫 identity Factory Reset；Stopped／Failed 時可能直接返回，API 隨後只把 Bridge start 起來。操作前先確認 Running，操作後再核對 Fabric 與 commissioning 狀態，不可只信成功通知。真正執行時會移除 commissioned fabrics，讓既有 Controller 關係失效；Delete Bridge 還會移除 Bridge 設定。這兩個動作都不是普通「重新啟動」，執行前必須有可驗證備份與重新配對計畫。</div>
     </section>
@@ -154,7 +154,7 @@
       <p>Bridge 詳細頁的 Entity Mapping section 可匯出 mapping profile、匯入預覽並套用。Profile 適合把相同裝置型號的映射規則移到另一座 Bridge，但匯入前仍要檢查目標 entity 是否存在、裝置能力是否相同、舊 mapping 是否會被覆寫。Profile 不包含 Fabric 身份，也不是 Bridge Filter 的替代品。</p>
       <h3>Endpoint、cluster 與失敗實體</h3>
       <p>Endpoint 卡把來源 entity、device type、clusters、cluster state 與自動映射線索集中呈現。先看 failed entities 的 reason，再比對 endpoint tree：若來源 entity 根本不在樹中，查 Filter、disabled mapping 與 HA registry；若 endpoint 在但缺能力，查 device class、override 與 composed entities；若 cluster 在但 Controller 不顯示，查 Controller 支援，不要任意改成不相符的 device type。</p>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>維護物</th><th>用途</th><th>不包含／不保證</th><th>安全驗證</th></tr></thead>
         <tbody>
           <tr><td>Bridge export JSON</td><td>複製 Bridge 基本設定與 Filter</td><td>身份、mapping、資產、設定</td><td>Import Preview 與連接埠檢查</td></tr>
@@ -163,7 +163,7 @@
           <tr><td>Device image</td><td>Devices／endpoint 視覺辨識</td><td>Matter 能力變更</td><td>看解析來源與移除回退</td></tr>
           <tr><td>Full backup</td><td>設定、映射、身份與指定資產復原</td><td>任意跨版本都零風險</td><td>隔離環境預覽、校驗與復原演練</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
     <section id="scenario" data-nav="使用情境">

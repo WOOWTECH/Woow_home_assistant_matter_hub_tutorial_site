@@ -81,6 +81,23 @@ record('global links meet 4.5:1 contrast on paper', globalLinkContrast >= 4.5, g
 record('sidebar part labels use the accessible dark neutral token', sidebarPartLabelColor === 'var(--ink-500)', sidebarPartLabelColor || 'missing');
 record('11px sidebar part labels meet 4.5:1 contrast on white', sidebarPartLabelContrast >= 4.5, sidebarPartLabelContrast.toFixed(3));
 record('brand spot token remains #6183FC', sharedCssVariables['--ww-blue'] === '#6183FC', sharedCssVariables['--ww-blue']);
+const chapterPreRule = sharedCss.match(/\.content pre,\s*pre\.code-block\s*\{([^}]*)\}/);
+record('chapter pre blocks own horizontal scrolling',
+  Boolean(chapterPreRule && /overflow-x\s*:\s*auto/.test(chapterPreRule[1]) && /max-width\s*:\s*100%/.test(chapterPreRule[1])),
+  chapterPreRule ? chapterPreRule[1].replace(/\s+/g, ' ').trim() : 'missing rule');
+const tableScrollRule = sharedCss.match(/^\.table-scroll\s*\{([^}]*)\}/m);
+record('table wrapper contains wide tables without document overflow',
+  Boolean(tableScrollRule && /overflow-x\s*:\s*auto/.test(tableScrollRule[1]) && /max-width\s*:\s*100%/.test(tableScrollRule[1])),
+  tableScrollRule ? tableScrollRule[1].replace(/\s+/g, ' ').trim() : 'missing rule');
+record('mobile resource navigation uses a wrapped two-column grid',
+  /@media\s*\(max-width\s*:\s*720px\)[\s\S]*?\.topnav\s*\{[^}]*display\s*:\s*grid[^}]*grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)/.test(sharedCss));
+for (const file of ['ch1_overview.html', 'ch2_install.html', 'ch13_commissioning_multifabric.html', 'ch18_bridge_operations.html']) {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const tables = (html.match(/<table class="data-table"/g) || []).length;
+  const wrappedTables = (html.match(/<div class="table-scroll"><table class="data-table"/g) || []).length;
+  record(`${file} keeps every responsive data table semantic inside a scroll wrapper`, tables > 0 && wrappedTables === tables,
+    `${wrappedTables}/${tables}`);
+}
 
 run('valid chapter fixture passes', ['scripts/check_content.js', '--fixture=tests/fixtures/valid-chapter.html'], 0);
 run('listed positional chapter passes', ['scripts/check_content.js', 'ch1_overview.html'], 0);

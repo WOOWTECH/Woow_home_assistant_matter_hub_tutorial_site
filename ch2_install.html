@@ -95,14 +95,14 @@
     <section id="why" data-nav="先選安裝方式">
       <h2 data-icon="compare">先選安裝方式，不要預設人人都該手動部署</h2>
       <p>上游安裝文件把 Home Assistant OS Add-on 列為偏好的方式。若你已使用 Home Assistant OS，通常先選 Add-on：Supervisor 管理啟停與 Ingress，且 Add-on 透過 Home Assistant API 取得必要連線資訊。Docker 與 global npm 是給能自行維護容器或 Node.js 服務、資料目錄、網路與秘密注入方式的讀者，不是「功能比較完整」的必然升級。</p>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>方式</th><th>適用情境</th><th>你要自行負責</th></tr></thead>
         <tbody>
           <tr><td>Stable Add-on 2.0.55</td><td>Home Assistant OS；希望透過 Supervisor 與 Ingress 管理</td><td>加入正確 repository、確認 add-on 設定、備份 addon_config、網路與版本升級</td></tr>
           <tr><td>Docker image</td><td>已有容器維運、能使用 host network 並管理持久 volume</td><td>HA URL/token 注入、映像版本、重啟策略、<code>/data</code>、IPv6/mDNS、Web UI 存取控制</td></tr>
           <tr><td>global npm</td><td>能管理相容 Node.js、system service、權限與日誌的進階環境</td><td>套件版本、程序常駐、storage location、更新回復與所有 start options</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="callout"><strong>版本範圍：</strong>本章只描述 Stable 2.0.55。Alpha 與 Testing 是不同 release channel；即使可以並存，也不應用本章指令把它們當成 Stable 升級目標。</div>
     </section>
 
@@ -122,7 +122,7 @@
     <section id="steps" data-nav="Stable Add-on">
       <h2 data-icon="addons">安裝 pinned Stable 2.0.55 Add-on</h2>
       <p>本指南的 Add-on 事實固定於 WOOWTECH mirror commit <code>a68dc435da8eb206e9efd51388d5d1ce798aefe0</code>。其中 <code>hamh/config.yaml</code> 宣告版本 2.0.55、slug <code>hamh</code>、最低 Home Assistant 2024.1.0，支援 <code>aarch64</code> 與 <code>amd64</code>。它啟用 Home Assistant API、host network 與 Ingress，Ingress port 為動態值，並將 <code>addon_config</code> 以讀寫方式掛載。</p>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>pinned config 欄位</th><th>值／意義</th></tr></thead>
         <tbody>
           <tr><td><code>version</code></td><td><code>2.0.55</code>，本章指定 Stable 版本</td></tr>
@@ -133,7 +133,7 @@
           <tr><td><code>map</code></td><td><code>addon_config:rw</code>，資料可持久化且應納入備份</td></tr>
           <tr><td>可見 options</td><td><code>app_log_level</code>、<code>disable_log_colors</code>、<code>mdns_network_interface</code>、<code>mdns_strip_global_ipv6</code></td></tr>
         </tbody>
-      </table>
+      </table></div>
       <ol class="steps">
         <li><h3>加入 Stable repository</h3><p>在 Home Assistant 依序開啟「設定 → 附加元件 → 附加元件商店」，從右上角 repository 管理加入你核准的 Stable Add-on repository。確認顯示的是 Stable <code>hamh</code>，不要誤選 Alpha 或 Testing slug。</p></li>
         <li><h3>核對版本與架構</h3><p>在安裝卡片先確認版本為 2.0.55，主機架構是 pinned config 列出的 <code>aarch64</code> 或 <code>amd64</code>。若不符，停止安裝，不以未知映像替代。</p></li>
@@ -170,7 +170,7 @@ home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   -
     <section id="reference" data-nav="全部 start options">
       <h2 data-icon="records">Stable 2.0.55 全部 yargs CLI／environment start options</h2>
       <p>以下逐項來自 exact commit 的 <code>start-options-builder.ts</code>，是完整的 yargs CLI／environment 清單。這些環境變數由 yargs <code>.env("HAMH")</code> 產生：長 option 轉大寫、連字號轉底線並加前綴。Boolean、number 與 array 仍要符合型別；其中 IP allowlist 在環境變數形式只能提供一個值。</p>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>CLI option</th><th>Environment</th><th>用途與預設</th></tr></thead>
         <tbody>
           <tr><td><code>--config</code></td><td><code>HAMH_CONFIG</code></td><td>JSON 設定檔路徑，可用 kebabcase 或 camelcase key；空字串等同無檔案，路徑不存在或 JSON 無效會失敗</td></tr>
@@ -193,7 +193,7 @@ home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   -
           <tr><td><code>--http-base-path</code></td><td><code>HAMH_HTTP_BASE_PATH</code></td><td>反向代理子路徑 base path，預設 /；需與代理 WebSocket/API 路徑一致</td></tr>
           <tr><td>無 CLI 對應</td><td><code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code></td><td>Bridge runtime 直接讀取，不經 yargs；<code>0</code> 停用，非零值夾在 1–168。未設定時標準 Bridge 預設 0（停用），Server Mode 預設 4 小時</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p><code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code> 是 runtime-only 例外，不是 yargs option，也沒有 CLI 對應。<code>--http-port</code> 的舊 alias <code>--web-port</code> 仍可到達，但 exact source 明確標示 deprecated，新的部署應使用 <code>http-port</code>。啟動選項不等於 Add-on 設定頁全部可見；pinned Add-on 只暴露其 schema 中列出的 options，其餘由 Add-on entrypoint、Supervisor 或固定封裝管理。</p>
     </section>
 
@@ -213,14 +213,14 @@ home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   -
     <section id="scenario" data-nav="低資源主機">
       <h2 data-icon="hardware">2–4 GB 主機的保守配置</h2>
       <p>上游 low-resource guide 估計：Node.js 與 Matter cluster definitions 約 200–300 MB；HA registry 約 50–150 MB 且隨實體數增加；每個 Matter Endpoint 約 1–3 MB；中等安裝的典型 steady state 約 400–600 MB。這是估計值，不是保證或硬性最低規格。</p>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead><tr><th>可用 RAM 情境</th><th>上游建議起點</th><th>觀察重點</th></tr></thead>
         <tbody>
           <tr><td>2 GB</td><td>1–2 座 Bridge、總計不超過約 50 個 entity；非必要先停用 autoComposedDevices</td><td>swap、OOM/exit 137、啟動低記憶體警告</td></tr>
           <tr><td>4 GB</td><td>2–4 座 Bridge、約 100–200 entities 的指引範圍</td><td>memory pressure log、與其他大型 Add-on 競爭</td></tr>
           <tr><td>8 GB 以上</td><td>文件稱通常不需特殊配置，但仍應監控實際 Endpoint 與工作負載</td><td>不要把 RAM 足夠誤解成 Controller 或網路沒有規模限制</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>自 v2.0.25 起，應用會以可用記憶體 25% 動態設定 Node heap，並限制在 256–1024 MB。Add-on entrypoint 自動處理，不能從 Add-on 設定頁直接覆寫；Docker/npm 可用 <code>NODE_OPTIONS</code> 調整，但必須留足系統與 HA 空間。若最後一行是 <code>Killed</code>、容器 exit 137 或 OOMKilled，先減少實體與停用高負載 Add-on，再評估 RAM／swap，不要靠無限制提高 heap。</p>
     </section>
 
