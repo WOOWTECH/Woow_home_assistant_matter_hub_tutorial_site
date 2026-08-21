@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 3 章 · Dashboard 與介面導覽 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Dashboard 與介面導覽：Widget 自訂、狀態摘要、捷徑、語言、深淺色模式、系統紀錄與連線警告。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch3_dashboard.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 3 章 · Dashboard 與介面導覽 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Dashboard 與介面導覽：Widget 自訂、狀態摘要、捷徑、語言、深淺色模式、系統紀錄與連線警告。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -167,7 +170,7 @@
           <tr><td>頂端 Status</td><td>hover/tap tooltip</td><td>版本、uptime、Bridge running、HA 與 WebSocket 綜合狀態</td></tr>
         </tbody>
       </table>
-      <p>Status icon 在 health error/unhealthy 時為 error；Bridge 未全部 running 或 WebSocket 斷線時可能是 warning；全部 running 且連線健康才是 success。沒有 Bridge 時也會顯示對應狀態，而不是假裝「全部執行」。</p>
+      <p>Status icon 在 health error/unhealthy，或任一 Bridge stopped／failed 時為 error。Health 仍 healthy 但 WebSocket 斷線，或 healthy 且沒有 Bridge／不是全部 running 的 fallback，才可能是 warning；全部 running 且連線健康才是 success。沒有 Bridge 時也會顯示對應狀態，而不是假裝「全部執行」。</p>
       <div class="callout tip"><strong>判讀順序：</strong>先等一個 refresh 週期，再比較 Dashboard 與 Status tooltip；仍不一致時前往 Health，而不是反覆重新整理或重啟全部 Bridge。</div>
     </section>
 

@@ -8,7 +8,7 @@
     "repoUrl": "https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site",
     "locale": "zh_TW",
     "description": "Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。",
-    "ogImage": "assets/og/matter-hub-guide.svg",
+    "ogImage": "assets/og/matter-hub-guide.png",
     "license": {
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/deed.zh-hant",

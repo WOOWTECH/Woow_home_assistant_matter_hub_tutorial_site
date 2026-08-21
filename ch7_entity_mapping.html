@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 7 章 · Devices 與 Entity Mapping · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Devices 與 Entity Mapping 教學：搜尋、失敗篩選、Matter override、自訂識別、mapping profile 與 device image。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch7_entity_mapping.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 7 章 · Devices 與 Entity Mapping · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Devices 與 Entity Mapping 教學：搜尋、失敗篩選、Matter override、自訂識別、mapping profile 與 device image。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,7 +107,7 @@
           <tr><td>Bridge filter</td><td>所有已載入 Bridge</td><td>只顯示選定 Bridge 的 leaf endpoints，適合避免在同名裝置間改錯 mapping。</td></tr>
           <tr><td>Type filter</td><td>目前 endpoints 出現的 type name</td><td>清單由實際裝置類型去重並排序，不是所有可覆寫 Matter type 的完整目錄。</td></tr>
           <tr><td>Sort</td><td>name、type、bridge；升冪／降冪</td><td>type 與 bridge 相同時再以名稱排序。</td></tr>
-          <tr><td>Page size</td><td>10、25、50、100、自訂或 All</td><td>選擇寫入瀏覽器 local storage；All 以 0 表示並取消分頁切片。</td></tr>
+          <tr><td>Page size</td><td>預設 12；可選 10、25、50、100、自訂或 All</td><td>選擇寫入瀏覽器 local storage；All 以 0 表示並取消分頁切片。</td></tr>
           <tr><td>Refresh</td><td>重新載入 Bridge metadata</td><td>裝置 state 會按 bridges 載入；它不是 Force Sync，也不會變更 Controller。</td></tr>
           <tr><td><code>?showFailed=true</code></td><td>所有 Bridge 的 failed entity 摘要</td><td>Dashboard 可導向此焦點檢視，列出 entity_id、Bridge、reason 與可選 failed time；v2.0.55 仍會在下方顯示一般 cards，並非把 cards 真正過濾成失敗項目。</td></tr>
         </tbody>

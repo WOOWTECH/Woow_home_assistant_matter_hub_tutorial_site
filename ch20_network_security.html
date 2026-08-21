@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 20 章 · 網路與安全部署 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub 網路與安全部署：IPv6、mDNS、VLAN、OTBR、防火牆、Ingress、base path、Basic Auth、IP allowlist 與 Lock Credentials。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch20_network_security.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 20 章 · 網路與安全部署 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub 網路與安全部署：IPv6、mDNS、VLAN、OTBR、防火牆、Ingress、base path、Basic Auth、IP allowlist 與 Lock Credentials。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -134,7 +137,7 @@
         <li><h3>先驗證 IPv6 與 mDNS</h3><p>在 Health → Network Diagnostics 只讀確認可用 LAN 介面、IPv6 類型與目前 bound interface。跨 VLAN 必須有可路由 ULA、mDNS forwarding 與雙向 firewall；只有 link-local 時先不要跨 VLAN。</p></li>
         <li><h3>限制 mDNS 到正確介面</h3><p>Add-on 在 Configuration 設定 <code>mdns_network_interface</code> 為唯讀畫面確認的 LAN 介面；plain 部署使用對應 start option。只有 global IPv6 回程不可靠時才啟用 strip global IPv6；只有 IPv4 宣告確定不可達且所有 Controller 支援 IPv6 時才 disable IPv4。</p></li>
         <li><h3>建立最小 firewall 規則</h3><p>允許必要網段間的 mDNS、HAMH Bridge 實際配置之 operational port 與回程，管理 HTTP 只允許管理 VLAN／proxy。不要從文件預設固定 Bridge port 清單；以 Bridges 頁實際設定為準。Camera Plugin 專用 Bridge 若啟用，另評估同一 operational port 的 TCP。</p></li>
-        <li><h3>保護 Web UI、API 與 WebSocket</h3><p>優先使用 Add-on Ingress或可信反向代理；proxy 必須覆寫而不是信任任意 client 提供的 ingress／forwarded prefix header，並轉送 WebSocket upgrade。plain 部署設定 base path 時，讓 proxy path rewrite、前端資產、REST 與 WebSocket 使用相同前綴。</p></li>
+        <li><h3>保護 Web UI、API 與 WebSocket</h3><p>優先使用 Add-on Ingress 或可信反向代理。v2.0.55 WebSocket 路徑會套用 base path，但 upgrade 直接掛在 raw HTTP server，繞過 HAMH Express Basic Auth 與 application IP allowlist；proxy 必須自行驗證並限制 upgrade，後端不可直接暴露到不可信網路。plain 部署仍要讓 path rewrite、前端資產、REST 與 WebSocket 使用相同前綴。</p></li>
         <li><h3>再加 Basic Auth 與 allowlist</h3><p>透過 secret manager／受限環境設定提供帳密，不把值寫進 compose 範例或 command history；allowlist 只列必要管理來源。保留 health live／ready 的監控需求，了解程式碼讓這兩個 probe 略過 Basic Auth，因此更應限制網路可達範圍。</p></li>
         <li><h3>單變更驗證與回復</h3><p>每次只改一項，重啟後檢查 Network Diagnostics、Health ready、WebSocket live status、Bridge session 與一個低風險 endpoint。若失敗，回復上一個已知設定；不要把 mDNS、VLAN、proxy 與驗證同時改動。</p></li>
       </ol>
@@ -144,12 +147,12 @@
       <h2 data-icon="security">Ingress、Basic Auth、Lock Credentials 與秘密</h2>
       <h3>Ingress 與 base path</h3>
       <p>WebApi 在設定非根 base path 時把根路徑 redirect 到該前綴，並把 API 與 Web UI 掛在同一 app router。另支援 Home Assistant Ingress 與 proxy location header。因前綴 header 會影響 URL 重建，應由可信 proxy 移除外部同名 header 後寫入固定值；HAMH 後端最好不對不可信網段直接 listen。</p>
-      <p>反向代理必須同時代理一般 HTTP 與 WebSocket upgrade。若頁面能載入但狀態不更新、Live Event 顯示 Offline，常見原因是 WebSocket 沒有轉送或 base path 不一致，而不是 Matter session 壞掉。</p>
+      <p>反向代理必須同時代理一般 HTTP 與 WebSocket upgrade。<strong>安全例外：</strong>v2.0.55 的 upgrade 不會繼承 HAMH Express Basic Auth 或 application IP allowlist；必須由可信 proxy／網路邊界驗證並限制 WebSocket，且阻止直接連到 backend。若頁面能載入但狀態不更新、Live Event 顯示 Offline，常見原因是 WebSocket 沒有轉送或 base path 不一致，而不是 Matter session 壞掉。</p>
       <h3>Basic Auth 與 IP allowlist</h3>
       <p>Basic Auth 可由環境選項或 Settings 儲存設定提供；若環境設定存在，程式以環境來源為準。它只有一組 username／password 語意，不是多使用者權限分級。未搭配 TLS 時，Basic Auth 不提供足夠的傳輸保密；在 proxy 後還需處理來源 IP，否則 allowlist 可能只看到 proxy 或受 spoofed header 影響。</p>
       <p><code>http-ip-whitelist</code> 接受 IPv4、IPv6 或 CIDR，可重複指定；ENV 模式只能指定一個值，且未設定時預設允許所有來源。它是網路篩選，不替代驗證、TLS、CSRF／瀏覽器風險管理或 application-level authorization。</p>
       <h3>Lock Credentials</h3>
-      <p><strong>Lock Credentials</strong> 是 Stable 2.0.55 可到達頁面，用於把特定 Home Assistant lock entity 與遠端 lock／unlock 需要的秘密憑證關聯。列表回應採遮蔽形式，UI 不回顯秘密；可新增、更新、啟用／停用或刪除。這不是 Matter commissioning credential，也不是一般網站登入密碼。</p>
+      <p><strong>Lock Credentials</strong> 是 Stable 2.0.55 可到達頁面，用於把特定 Home Assistant lock entity 與 Matter PIN credential 關聯；當 <code>requirePinForRemoteOperation</code> 啟用時，遠端 unlock／unbolt 需要驗證 PIN，但 lock 仍允許不帶 PIN。列表回應採遮蔽形式，UI 不回顯秘密；持久化資料是 PBKDF2 hash 與 salt，不是可取回明文，但短 PIN 熵低，仍須防範離線猜測。可新增、更新、啟用／停用或刪除。這不是 Matter commissioning credential，也不是一般網站登入密碼。</p>
       <div class="callout danger"><strong>安全影響：</strong>Lock Credentials 會隨控制命令使用，storage 與備份都必須視為高敏感。不要在截圖、log、翻譯檔、支援工單或版本控制出現值；輪替後以低風險、受監督情境驗證，且不要用本文提供任何實際碼值。</div>
       <h3>HA token 與 secret handling</h3>
       <p>HA access token、Basic Auth password、Plugin secret、Lock Credential 與完整 Matter identity 備份都需使用 secret manager、受限環境或 root-only config，最小化 HA 權限與備份讀取者。Protocol debug、HTTP access log 與診斷匯出要有短保留期，分享前人工檢查。完整備份加密離線保存，復原後若懷疑外洩就執行對應輪替，而不是只刪檔。</p>
@@ -189,7 +192,10 @@
       <h2 data-icon="url">固定版本來源</h2>
       <ul>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts">v2.0.55 Stable start options 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts">v2.0.55 Web API、Basic Auth、allowlist、base path 與 probes 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts">v2.0.55 Web API、Express Basic Auth／allowlist、base path 與 raw-server WebSocket 掛載原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/websocket-api.ts">v2.0.55 WebSocket raw upgrade 與未套用 application auth 的依據</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/behaviors/lock-server.ts">v2.0.55 remote unlock PIN 驗證與不帶 PIN lock 行為</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/storage/lock-credential-storage.ts">v2.0.55 Lock PIN PBKDF2 hash／salt 儲存</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/network-diagnostic-api.ts">v2.0.55 網路介面與 mDNS diagnostics 原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/lock-credentials/LockCredentialsPage.tsx">v2.0.55 Lock Credentials UI 與遮蔽顯示原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/reverse-proxy.md">v2.0.55 反向代理與 WebSocket 官方文件</a></li>

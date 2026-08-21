@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 6 章 · Bridge 進階設定與 Feature Flags · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Bridge 進階設定：Stable 2.0.55 Feature Flags、cover、fan、vacuum、身份穩定、同步、session recovery 與 watchdog。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch6_bridge_settings.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 6 章 · Bridge 進階設定與 Feature Flags · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Bridge 進階設定：Stable 2.0.55 Feature Flags、cover、fan、vacuum、身份穩定、同步、session recovery 與 watchdog。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,7 +105,7 @@
         <tbody>
           <tr><td><code>name</code></td><td>必填字串，1–32 字元</td><td>Bridge 在介面中的名稱；Server Mode 第一個實體另會驅動 node 身份與類型，不要混淆。</td></tr>
           <tr><td><code>port</code></td><td>必填 number，最小 1</td><td>Bridge 監聽埠。編輯器另做「不能與其他 Bridge 重複」驗證；建立流程可由 backend 找下一個可用埠，但既有 BridgeConfig 要有值。</td></tr>
-          <tr><td><code>filter</code></td><td>必填 object</td><td>包含必填 <code>include</code>、<code>exclude</code> 陣列與可選 <code>includeMode</code>。完整 matcher 見第 5 章。</td></tr>
+          <tr><td><code>filter</code></td><td>必填 object</td><td>包含必填 <code>include</code>、<code>exclude</code> 陣列與可選 <code>includeMode</code>。完整 matcher 見<a href="ch5_filters.html#reference">第 5 章</a>。</td></tr>
           <tr><td><code>featureFlags</code></td><td>可選 object</td><td>本章後續逐項列出。多數布林預設 false；有例外與「未寫入」語意。</td></tr>
           <tr><td><code>countryCode</code></td><td>可選字串，2–3 字元</td><td>schema 說明為 ISO 3166-1 alpha-2 國別碼，只在 commissioning 因缺國別碼失敗時需要。使用文件占位符 <code>&lt;COUNTRY_CODE&gt;</code>，不要抄實機資料。</td></tr>
           <tr><td><code>icon</code></td><td>可選 enum</td><td>介面顯示用，可選 light、switch、climate、cover、fan、lock、sensor、media_player、vacuum、remote、humidifier、speaker、garage、door、window、motion、battery、power、camera、default；不改 Matter device type。</td></tr>

@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 4 章 · 建立第一個 Matter Bridge · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Bridge 建立教學：Wizard 範本、Area Setup、network preflight、自動埠、批次建立、優先序與匯入預覽。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch4_create_bridge.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 4 章 · 建立第一個 Matter Bridge · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Bridge 建立教學：Wizard 範本、Area Setup、network preflight、自動埠、批次建立、優先序與匯入預覽。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -135,10 +138,10 @@
         <li><h3>開啟 Wizard 並選範本</h3><p>在 Dashboard 按「Bridge Wizard」。選擇與目標最接近的十個範本之一，或按 Skip Template 從空白設定開始。不要只因名稱含 Controller 就推論所有裝置都受支援。</p></li>
         <li><h3>選 Controller profile</h3><p>從 Apple Home、Google Home、Amazon Alexa、Multi-Controller 擇一，或 Skip。Profile 只合併推薦 feature flags，不會自動完成配對或驗證 Device Type。</p></li>
         <li><h3>填 Bridge Info</h3><p>輸入可辨識且不含敏感位置資訊的名稱。保留自動取得的 next free port；若目標是 Alexa，第一座務必規劃 5540。一般 Bridge 不勾 Server Mode。</p></li>
-        <li><h3>設定明確 Filter</h3><p>可用 Pattern、Domain、Area 或 Label。首次測試選單一 Area／Domain 或明確 pattern；加入 exclude 排除不需暴露的實體。Label 必須至少選一個，其他類型也至少填一個值。</p></li>
+        <li><h3>設定明確 Filter</h3><p>只有選 Skip Template 時，Wizard 才能編輯 Pattern、Domain、Area、Label 與 exclude；選非 Server Mode 範本時，範本 filter 在 Wizard 內是唯讀，需建立後到完整 editor 修改。空白設定可用 Pattern、Domain、Area 或 Label。首次測試選單一 Area／Domain 或明確 pattern；加入 exclude 排除不需暴露的實體。Label 必須至少選一個，其他類型也至少填一個值。</p></li>
         <li><h3>檢視四個 Wizard flags</h3><p>依需求調整 Auto Compose Devices、Auto Force Sync、Invert Cover Direction、Include Hidden Entities。Controller profile 已推薦的 flags 會合併顯示；不要為了「功能最多」全部開啟。</p></li>
         <li><h3>Review 與 preflight</h3><p>核對名稱、port、include、exclude、Server Mode 與 flags。展開 network remediation，先處理 fail/warn；Alexa port 警告存在時返回 Bridge Info 修正。</p></li>
-        <li><h3>Create 或 Add Another</h3><p>只有摘要與 preflight 符合計畫才按 Create Bridge。Add Another 會先建立目前 Bridge，再重設表單並為下一座增加 port；批次規劃時要逐座確認成功。</p></li>
+        <li><h3>Create 或 Add Another</h3><p>只有摘要與 preflight 符合計畫才按 Create Bridge。v2.0.55 的 Add Another 即使建立失敗也會重設表單，因此每次都要回 Bridges 確認 Bridge 確實存在；下一個建議 port 依最初取得的 nextPort 加上佇列數推算，不一定是你手動輸入的目前 port 加一。</p></li>
       </ol>
     </section>
 
@@ -171,7 +174,7 @@
           <tr><td>Exclude</td><td>Wizard 以 pattern 列表建立</td><td>先 include 再 exclude；過廣規則可能排除所有預期裝置</td></tr>
         </tbody>
       </table>
-      <p>完整 Manual Editor 會顯示 Filter Preview，並提醒 labels 的正確用法。Preview 是建立前重要 guard：確認預期實體數、unsupported/failed 提示與敏感裝置是否誤入。若結果為零，不要把 include 改成空白試運氣；回到 Area/Label/Pattern 識別逐項修正。</p>
+      <p>完整 Manual Editor 會顯示 Filter Preview，並提醒 labels 的正確用法。Preview 是建立前重要 guard：確認預期實體數、vacuum／大量命中／unsupported-domain 警告與敏感裝置是否誤入。若結果為零，不要把 include 改成空白試運氣；回到 Area/Label/Pattern 識別逐項修正。</p>
     </section>
 
     <section id="preflight" data-nav="網路預檢與 port">
@@ -189,7 +192,7 @@
 
     <section id="scenario" data-nav="Area Setup">
       <h2 data-icon="location">Area Setup：按 HA Area 批次建立多座 Bridge</h2>
-      <p>Area Setup 從 <code>api/matter/areas/summary</code> 載入有實體的 Area，卡片顯示 area name、entity count 與最多四個主要 domains。你可 Select All／Clear、逐 Area 勾選，並可選四個 Controller profile 之一。沒有實體的 Area 會被排除。</p>
+      <p>Area Setup 從 <code>api/matter/areas/summary</code> 載入至少含一個「已啟用、目前不是 unavailable，且屬 API 支援 domain」實體的 Area；卡片 entity count 也採同一 eligibility 規則，並顯示最多四個主要 domains。你可 Select All／Clear、逐 Area 勾選，並可選四個 Controller profile 之一。不符合 eligibility 的 Area 會被排除。</p>
       <p>建立時每個 Area 形成一個 Area matcher、無 exclude，預設啟用 auto battery/humidity/pressure mapping，再合併 Controller profile flags。程式依序建立，port 從 next free port 起逐一增加；即使某一個失敗，後續 Area 仍會繼續，最後分別顯示 success/error 與 partial summary。</p>
       <ol class="steps">
         <li><h3>先整理 Home Assistant Areas</h3><p>在 HA 確認需要暴露的實體已放入正確 Area，且 Area 不包含不應外露的敏感裝置。Area Setup 本身沒有逐實體 exclude。</p></li>
@@ -215,7 +218,7 @@
           <tr><td><code>priority</code></td><td>啟動優先序，較小先啟動；預設 100</td><td>多 Bridge 才需規劃，並非效能權重</td></tr>
           <tr><td><code>serialNumberSuffix</code></td><td>附加到各 entity serial，協助避開某些 Controller stale cache</td><td>會改身分觀察，可能造成裝置視為新項目；不應常態亂改</td></tr>
           <tr><td><code>uniqueIdSuffix</code></td><td>混入標準 Bridge 的 device uniqueId</td><td>可 mint fresh identities，影響 Controller cache；只在明確復原計畫下用</td></tr>
-          <tr><td><code>sessionMaxAgeHours</code></td><td>標準／Server Mode session age rotation；0 停用，範圍 0–168</td><td>是特定 session recovery 工具，不是越小越好；fallback 為環境值再到 4</td></tr>
+          <tr><td><code>sessionMaxAgeHours</code></td><td>標準／Server Mode session age rotation；0 停用，範圍 0–168</td><td>Config 優先於 <code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code>；兩者都沒有時，標準 Bridge 預設停用，只有 Server Mode 預設 4 小時</td></tr>
         </tbody>
       </table>
       <p>Editor 會對 Server Mode、多實體、Vacuum OnOff 與 Auto Force Sync 加 Auto Composed Devices 顯示警告。這些不是無條件禁止，但必須讀完再保存。切換 Fields/JSON 時 icon 由獨立元件保留；JSON 編輯仍應避免貼入任何秘密，BridgeConfig 本身也不應包含 HA token 或 pairing data。</p>

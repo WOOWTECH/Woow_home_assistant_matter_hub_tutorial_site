@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 9 章 · 裝置映射一：控制設備 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub 控制設備映射參考：light、switch、lock、cover、climate、fan、air purifier、humidifier 與控制器差異。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch9_device_mapping_controls.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 9 章 · 裝置映射一：控制設備 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub 控制設備映射參考：light、switch、lock、cover、climate、fan、air purifier、humidifier 與控制器差異。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,7 +93,7 @@
     <section id="why" data-nav="為什麼要學">
       <h2 data-icon="why">映射不是改個圖示而已</h2>
       <p>Home Assistant Matter Hub 不是 Matter Controller；它讀取 Home Assistant 實體的 domain、<code>device_class</code>、<code>supported_features</code> 與屬性，建立 Matter endpoint，再由 Apple Home、Google Home、Alexa、Aqara 或 SmartThings 等外部 Controller 決定是否顯示控制介面。相同的實體若映射成不同 Matter device type，Controller 可能給你完全不同的磁磚、滑桿與語音能力。</p>
-      <p>以牆面繼電器為例：<code>on_off_plugin_unit</code> 表示可切換的負載，<code>on_off_switch</code> 表示開關類型，<code>on_off_light</code> 則表示燈。三者都能帶 On/Off，卻不保證 Controller 用相同方式呈現。正確做法是先保留自動映射，確認 Home Assistant 能力，再針對明確的 Controller 缺口使用 Matter override。</p>
+      <p>以牆面繼電器為例：<code>on_off_plugin_unit</code> 表示可切換的負載；名稱容易誤導的 <code>on_off_switch</code> 在 v2.0.55 實作成 Matter On/Off Light（0x0100），Controller 會以燈呈現，不是牆面控制器；<code>mounted_on_off_control</code> 才是實驗性的 Matter 1.4 牆面控制類型。<code>on_off_light</code> 同樣表示燈。三者都能帶 On/Off，卻不保證 Controller 用相同方式呈現。正確做法是先保留自動映射，確認 Home Assistant 能力，再針對明確的 Controller 缺口使用 Matter override。</p>
       <div class="callout"><strong>三個事實要分開：</strong>本章項目都存在於 Stable 2.0.55 release channel；多數映射成熟度為 stable，但 <code>mounted_on_off_control</code> 是 Stable 內的實驗性類型；Controller 支援則逐類型不同，不能把「在 Stable」推論成「每個家庭平台都會顯示」。</div>
       <p>完成本章後，你應能回答三件事：原始 domain 預設會走哪一條路、實體能力會加入哪些 Matter 功能，以及某個 Controller 不顯示時應改類型、啟用 workaround，還是維持現況等待平台支援。</p>
     </section>
@@ -119,7 +122,7 @@
           <tr><td><code>extended_color_light</code></td><td>亮度、色溫與色彩燈</td><td>stable；四個主要 Controller 為 yes。</td></tr>
           <tr><td><code>on_off_plugin_unit</code></td><td>可切換插座或一般負載</td><td>stable；四個主要 Controller 為 yes。</td></tr>
           <tr><td><code>dimmable_plugin_unit</code></td><td>可調輸出的插接負載</td><td>stable；Google 為 no，其餘列出的主要平台為 yes。</td></tr>
-          <tr><td><code>on_off_switch</code></td><td>持續狀態開關</td><td>stable；四個主要 Controller 為 yes。</td></tr>
+          <tr><td><code>on_off_switch</code></td><td>名稱雖是 switch，實作輸出 Matter On/Off Light 0x0100</td><td>stable；Controller 以燈呈現，不是可暴露的牆面控制裝置。</td></tr>
           <tr><td><code>mounted_on_off_control</code></td><td>Matter 1.4 牆面控制類型</td><td><strong>Stable 內實驗性</strong>；Apple、Google、Alexa 為 no，Aqara 為 yes；不可當通用替代品。</td></tr>
           <tr><td><code>door_lock</code></td><td>門鎖</td><td>stable；Google partial，Apple、Alexa、Aqara yes。</td></tr>
           <tr><td><code>window_covering</code></td><td>窗簾、捲簾、百葉、門或車庫門</td><td>stable；四個主要 Controller 為 yes，但位置方向仍需驗證。</td></tr>
@@ -136,7 +139,7 @@
       <h2 data-icon="what">燈、開關與插座如何決定能力</h2>
       <p><code>light</code> 的自動路徑會檢查 <code>supported_color_modes</code>。只有 <code>onoff</code> 時建立 On/Off Light；任何非 unknown、非 onoff 模式可帶亮度；HS、RGB、XY、RGBW、RGBWW 代表彩色能力；<code>color_temp</code> 代表色溫能力。色彩或色溫燈在此版本以 Extended Color Light 組合必要 feature，避免 Color Temperature Light 初始化問題。這不表示沒有色溫，而是 endpoint 基底的實作選擇。</p>
       <p><code>switch</code> 預設為 On/Off Plug-in Unit，附有 Groups 與 Scenes Management。若有 <code>battery</code>／<code>battery_level</code> 屬性或 Entity Mapping 指定 <code>batteryEntity</code>，可加入 Power Source。燈與開關也可關聯 <code>powerEntity</code>、<code>energyEntity</code>、<code>voltageEntity</code>、<code>currentEntity</code>；電壓或電流即使沒有獨立 power entity，仍會啟用 Electrical Power Measurement。</p>
-      <div class="callout tip"><strong>選型原則：</strong>會長期保持 on／off 的繼電器適合 plug unit 或 switch；由第 11 章處理的按鈕、場景與腳本是瞬時動作，不應只因 Controller 喜歡插座磁磚，就假裝成持續供電設備。</div>
+      <div class="callout tip"><strong>選型原則：</strong>會長期保持 on／off 的繼電器適合 plug unit；若要燈磁磚可用 <code>on_off_switch</code>，真正牆面控制才評估實驗性 <code>mounted_on_off_control</code>；由<a href="ch11_device_mapping_special.html#momentary">第 11 章</a>處理的按鈕、場景與腳本是瞬時動作，不應只因 Controller 喜歡插座磁磚，就假裝成持續供電設備。</div>
       <p>若 Alexa 在「開燈」時把先前亮度改掉，Bridge feature flag <code>alexaPreserveBrightnessOnTurnOn</code> 是 Alexa 專用 workaround：Stable、成熟度 stable，manifest 標示 Alexa yes、Apple no。它不增加燈具原本沒有的亮度能力，也不該為其他 Controller 預先啟用。Google 房間關閉與燈狀態同步在此版有原始碼修正，但你仍應以 Home Assistant 狀態回報是否正確作為成功標準。</p>
     </section>
 

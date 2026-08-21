@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 10 章 · 裝置映射二：感測與能源 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub 感測與能源映射參考：sensor、binary_sensor、weather、空氣品質、contact、motion、energy、battery 與 EVSE。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch10_device_mapping_sensors.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 10 章 · 裝置映射二：感測與能源 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub 感測與能源映射參考：sensor、binary_sensor、weather、空氣品質、contact、motion、energy、battery 與 EVSE。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,7 +95,7 @@
       <h2 data-icon="why">感測值能建立，不代表 Controller 會呈現</h2>
       <p>感測實體不像燈具只有幾個明顯控制。Home Assistant 的 <code>sensor</code> 可能是溫度、壓力、照度、流量、污染物、即時功率、累積能源或電池百分比；<code>binary_sensor</code> 可能是門窗、移動、佔用、煙霧、漏水或一般布林狀態。Matter Hub 先依 <code>device_class</code> 選 endpoint，再由 Controller 決定是否顯示該 device type 與 cluster。</p>
       <p>這會產生三種不同結果：一是 Matter Hub 根本略過不支援的 device class；二是 endpoint 健康，但 Controller 不支援該類型；三是 Controller 有磁磚，卻因來源單位、狀態或關聯實體錯誤而顯示不合理數值。排錯前先辨別是哪一層。</p>
-      <div class="callout"><strong>版本界線：</strong>本章所有 domain 與 override 都在 Stable 2.0.55 release channel。<code>electrical_utility_meter</code> 是 Stable 內的實驗性 Matter 1.4 類型；其餘 manifest 項目成熟度為 stable。Controller 支援另列，不能由 release channel 或成熟度推導。</div>
+      <div class="callout"><strong>版本界線：</strong>本章所有 domain 與 override 都在 Stable 2.0.55 release channel。<code>electrical_utility_meter</code> 是 Stable 內 opt-in Matter 1.4 override，固定來源未標為 experimental；Controller 支援另列，不能由 release channel 或規格版本推導。</div>
       <p>安全感測器只提供通知與自動化訊號，不能取代法規要求的煙霧、瓦斯、漏水或凍結保護設備。能源與 EVSE 類型也只是橋接 Home Assistant 狀態與命令，不是計費認證或充電安全控制器。</p>
     </section>
 
@@ -161,7 +164,7 @@
         <tr><td><code>electrical_meter</code></td><td>功率、能源、電壓、電流的消耗量裝置</td><td>stable；Google yes、Apple/Alexa no、Aqara unknown；SmartThings 在 source note 為可呈現。</td></tr>
         <tr><td><code>electrical_sensor</code></td><td>legacy SolarPower 類型</td><td>stable；Apple/Google no，Alexa/Aqara unknown。</td></tr>
         <tr><td><code>solar_power</code></td><td>發電</td><td>stable；Apple/Google no，Alexa/Aqara unknown；source note 指 SmartThings 可獨立呈現。</td></tr>
-        <tr><td><code>electrical_utility_meter</code></td><td>Matter 1.4 Meter Identification 加量測 clusters</td><td><strong>Stable 內實驗性</strong>；Apple/Google/Alexa no、Aqara unknown；主流平台支援薄。</td></tr>
+        <tr><td><code>electrical_utility_meter</code></td><td>Matter 1.4 Meter Identification 加量測 clusters</td><td>Stable opt-in、非來源指定 experimental；Apple/Google/Alexa no、Aqara unknown、SmartThings yes。</td></tr>
         <tr><td><code>battery_storage</code></td><td>有充放電功率／能源的儲能；單純百分比則是較輕量電池來源</td><td>stable；Aqara yes，其餘三個主要平台 no。</td></tr>
         <tr><td><code>evse</code></td><td>電動車供電設備</td><td>stable；Aqara yes，Apple/Google/Alexa no；bridged EVSE 可能破壞 Alexa 辨識，應排除 Alexa Bridge。</td></tr>
       </tbody></table>
@@ -198,7 +201,7 @@
       <details class="faq"><summary>weather 會把完整預報送到 Matter Controller 嗎？</summary><div class="body">不要這樣假設。v2.0.55 的 WeatherDevice 使用可取得的目前量測組合；Controller 是否顯示每個 cluster 與預報 UI 是另一件事。</div></details>
       <details class="faq"><summary>moisture sensor 為何映射成 humidity？</summary><div class="body">對 0–100% 的 HA moisture device class，程式採用 Relative Humidity 相同百分比語意，避免被略過。它不代表空氣相對濕度；命名應清楚標成土壤或材料濕度。</div></details>
       <details class="faq"><summary>CO sensor 與 Smoke/CO Alarm 可以互換嗎？</summary><div class="body">不應互換。前者是濃度讀值，後者是二元安全警報。來源 device class 與實際設備能力必須匹配。</div></details>
-      <details class="faq"><summary>electrical_utility_meter 在 Stable 中為何仍標實驗性？</summary><div class="body">release channel 是 Stable，但它是 Matter 1.4 類型，產品 maturity 為 experimental，主流 Controller 又多為 no 或 unknown。三項事實彼此獨立。</div></details>
+      <details class="faq"><summary>electrical_utility_meter 為何不能推成普遍支援？</summary><div class="body">它是 Stable 內 opt-in Matter 1.4 override，固定來源沒有標為 experimental；但 Apple、Google、Alexa no，Aqara unknown，只有 SmartThings yes。release channel、規格版本與 Controller 支援要分開看。</div></details>
       <details class="faq"><summary>可以把 Controller 不支援的感測器改成 contact sensor 嗎？</summary><div class="body">只有來源本來就是二元接觸語意時才合理。把壓力、AQI 或能源硬改成 contact 會丟失數值與正確語意，應保留在 HA 或選支援的平台。</div></details>
     </section>
 

@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 21 章 · Plugin System、API 與 WebSocket · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Plugin System 與 API：實驗性 Camera、Security、npm、tgz、symlink、schema、secret、circuit breaker、REST、WebSocket 與 metrics。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch21_plugins_api.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 21 章 · Plugin System、API 與 WebSocket · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Plugin System 與 API：實驗性 Camera、Security、npm、tgz、symlink、schema、secret、circuit breaker、REST、WebSocket 與 metrics。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -144,13 +147,13 @@
       <h3>Schema secret 與 breaker</h3>
       <p>v2.0.55 backend schema property 有明確 <code>secret</code> flag：已存 secret 在 listing 中替換為 sentinel，save 時若仍是 sentinel 就保留原值。前端也以欄位名稱 fallback 遮蔽舊 schema，但真正的保護應依 backend secret flag。第三方 Plugin 若沒有正確標示 secret，平台不能自動知道某字串敏感。</p>
       <h3>REST surface</h3>
-      <p><code>/api/plugins</code> 提供各標準 Bridge plugin metadata、redacted config、breaker 與 devices；另有 installed list、npm install、binary tgz upload、local install、uninstall、enable／disable／reset、config schema 與 config update。整個 <code>/api</code> 還掛載 matter、health、bridges export、images、mappings、settings、backup、HA、logs、system、diagnostic、metrics 與 network。這是管理平面，必須套用第 20 章的存取控制。</p>
+      <p><code>/api/plugins</code> 提供各標準 Bridge plugin metadata、redacted config、breaker 與 devices；另有 installed list、npm install、binary tgz upload、local install、uninstall、enable／disable／reset、config schema 與 config update。整個 <code>/api</code> 還掛載 matter、health、bridges export、images、mappings、settings、backup、HA、logs、system、diagnostic、metrics 與 network。這是管理平面，必須套用<a href="ch20_network_security.html#reference">第 20 章的存取控制</a>；但 WebSocket 有同版 auth bypass 邊界，不能把 REST 保護外推到 upgrade。</p>
       <h3>WebSocket、logs、metrics、live／ready</h3>
-      <p>WebSocket 路徑隨 base path 掛在 <code>/api/ws</code>，連線時送初始 Bridge state，之後可 broadcast bridge update；client 可 ping／pong、subscribe／unsubscribe diagnostics，訂閱時收到 snapshot 與後續 diagnostic event。Proxy 必須轉送 upgrade，client 要能處理未知 message type 與重連。</p>
+      <p>WebSocket 路徑隨 base path 掛在 <code>/api/ws</code>，連線時送初始 Bridge state，之後可 broadcast bridge update；client 可 ping／pong、subscribe／unsubscribe diagnostics，訂閱時收到 snapshot 與後續 diagnostic event。<strong>關鍵安全邊界：</strong>v2.0.55 upgrade 直接掛在 raw HTTP server，繞過 HAMH Express Basic Auth 與 application IP allowlist。可信 proxy／網路邊界必須自行驗證、限制 upgrade 並阻止直接 backend reachability；client 也要能處理未知 message type 與重連。</p>
       <p>Logs API 支援 level、search、category、facility、limit／offset，另有 level count、clear 與 Server-Sent Events stream；低記憶體系統使用較小 buffer。Metrics 有 JSON 與 Prometheus。Health live 回答程序存活，ready 只看 HA connected。這些端點的範圍不同，不能用單一 200 回應宣稱整個 Matter topology 健康。</p>
       <table class="data-table"><thead><tr><th>介面</th><th>用途</th><th>安全注意</th></tr></thead><tbody>
         <tr><td>Plugin REST</td><td>安裝、生命週期、設定</td><td>具變更能力，限制到管理者</td></tr>
-        <tr><td>WebSocket</td><td>Bridge update 與 diagnostics</td><td>沿用 base path／驗證；proxy upgrade</td></tr>
+        <tr><td>WebSocket</td><td>Bridge update 與 diagnostics</td><td>沿用 base path，但不繼承 HAMH Basic Auth／allowlist；proxy 必須驗證並限制 upgrade</td></tr>
         <tr><td>Logs／stream</td><td>查詢與即時 log</td><td>可能含環境資訊；clear 是破壞性診斷動作</td></tr>
         <tr><td>Metrics</td><td>資源、Bridge、HA 趨勢</td><td>label／版本屬營運資訊</td></tr>
         <tr><td>live／ready</td><td>程序與 HA readiness probe</td><td>程式碼略過 Basic Auth；靠網路限制</td></tr>

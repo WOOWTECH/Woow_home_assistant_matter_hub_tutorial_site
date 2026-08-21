@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 11 章 · 裝置映射三：特殊設備 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub 特殊設備映射參考：media player、valve、water heater、select、alarm、event、siren、vacuum、mower、button 與 script。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch11_device_mapping_special.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 11 章 · 裝置映射三：特殊設備 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub 特殊設備映射參考：media player、valve、water heater、select、alarm、event、siren、vacuum、mower、button 與 script。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,11 +101,11 @@
 
     <section id="concept" data-nav="完整 Domain 清單">
       <h2 data-icon="records">本章 17 個 HomeAssistantDomain</h2>
-      <p>Stable 2.0.55 的完整 HomeAssistantDomain 共 27 個；第 9 章涵蓋 7 個，第 10 章涵蓋 3 個，本章涵蓋餘下 17 個，合計不遺漏 rare domain。</p>
+      <p>Stable 2.0.55 的完整 HomeAssistantDomain 共 27 個；<a href="ch9_device_mapping_controls.html#reference">第 9 章</a>涵蓋 7 個，<a href="ch10_device_mapping_sensors.html#reference">第 10 章</a>涵蓋 3 個，本章涵蓋餘下 17 個，合計不遺漏 rare domain。</p>
       <table class="data-table"><thead><tr><th>domain</th><th>預設路徑</th><th>主要語意</th></tr></thead><tbody>
         <tr><td><code>media_player</code></td><td>speaker；TV 自動走 basic_video_player</td><td>電源／靜音、音量、來源、播放暫停依 supported features。</td></tr>
         <tr><td><code>valve</code></td><td>water_valve；亦可 on_off_plugin_unit</td><td>持續開／關與 transitioning。</td></tr>
-        <tr><td><code>water_heater</code></td><td>water_heater、water_heater_management、thermostat</td><td>模式、溫控與可選 boost。</td></tr>
+        <tr><td><code>water_heater</code></td><td>預設 <code>thermostat</code>；可手動 override 為 <code>water_heater</code> 或 <code>water_heater_management</code></td><td>預設是加熱 Thermostat；後者是 Matter 1.4 Water Heater，加入 Boost／CancelBoost。</td></tr>
         <tr><td><code>select</code></td><td>mode_select</td><td>持續選項；可 workaround 成 on/off 兩個選項。</td></tr>
         <tr><td><code>input_select</code></td><td>mode_select</td><td>HA helper 的持續選項。</td></tr>
         <tr><td><code>alarm_control_panel</code></td><td>mode_select；可 on_off_plugin_unit fallback</td><td>解除與支援的布防模式。</td></tr>
@@ -147,7 +150,7 @@
     <section id="scenario" data-nav="家電與自走設備">
       <h2 data-icon="hardware">dishwasher、vacuum、lawn_mower 與 Service Area</h2>
       <p><code>dishwasher</code> 是 <code>switch</code> 可選的 Matter override，maturity stable，但 Apple、Google 為 no，Alexa、Aqara unknown；固定 source note 指家電類平台支援很薄。把任意開關標成洗碗機不會新增行程、門鎖或完成時間，只會改 device type。</p>
-      <p><code>vacuum</code> 建立 Robotic Vacuum Cleaner，包含 operational state、run mode、Power Source、Service Area 與永遠存在的 clean mode。OnOff 不屬於標準 RVC device type，預設不加入，因為非 conformant endpoint 會讓 Alexa 拒絕；只有 <code>vacuumOnOff</code> feature flag 明確啟用時加入。<code>robot_vacuum_cleaner</code> 在 Apple、Google、Alexa、Aqara 都為 yes，但 Apple 語音與 Alexa discovery 適合使用第 12 章 Server Mode。</p>
+      <p><code>vacuum</code> 建立 Robotic Vacuum Cleaner，包含 operational state、run mode、Power Source、Service Area 與永遠存在的 clean mode。OnOff 不屬於標準 RVC device type，預設不加入，因為非 conformant endpoint 會讓 Alexa 拒絕；只有 <code>vacuumOnOff</code> feature flag 明確啟用時加入。<code>robot_vacuum_cleaner</code> 在 Apple、Google、Alexa、Aqara 都為 yes，但 Apple 語音與 Alexa discovery 適合使用<a href="ch12_standalone_devices.html#concept">第 12 章 Server Mode</a>。</p>
       <p>Service Area 可來自 <code>cleanAreaRooms</code>、<code>customServiceAreas</code>、解析到的房間或 <code>roomEntities</code>；沒有任何房間時仍建立預設單一區域。<code>vacuumIncludeUnnamedRooms</code> 控制是否納入無名房；<code>vacuumRoomSwitches</code> 可為不會渲染陣列命令的平台建立每區瞬時 switch。<code>cleaningModeEntity</code>、<code>suctionLevelEntity</code>、<code>mopIntensityEntity</code> 等關聯選項決定清潔模式，不該用名稱相近就自動假設正確。</p>
       <p><code>lawn_mower</code> 沒有原生 Matter mower type，v2.0.55 以 Robotic Vacuum Cleaner 表示，並使用割草機 run／operational state；<code>robotic_lawn_mower</code> 固定矩陣為 Apple、Alexa yes，Google、Aqara unknown，且 UI 會像掃地機器人。只有存在電池屬性或 mapping 時才加 Power Source。</p>
       <table class="data-table"><thead><tr><th>類型</th><th>最佳用途</th><th>不可誤解</th></tr></thead><tbody>
@@ -170,7 +173,7 @@
         <tr><td><code>input_boolean</code></td><td>turn_on</td><td>turn_off；這是持續狀態，不 auto-reset。</td></tr>
         <tr><td><code>remote</code></td><td>remote.turn_on</td><td>remote.turn_off；持續狀態。</td></tr>
       </tbody></table>
-      <p>正常 momentary 行為會樂觀回報 on，再約一秒回 off，避免 Controller 看起來卡住。部分 Echo 裝置會因未請求的 on→off report pair 卡住；entity mapping 的 <code>disableMomentaryFlip</code> 可讓狀態始終維持 off、不送這組翻轉，但底層 HA action 仍會觸發。這是特定 Controller workaround，不是把瞬時動作改成 persistent，也不應全域盲開。</p>
+      <p><code>script</code>、<code>scene</code>、<code>automation</code> 與 <code>input_button</code> 的 momentary 行為會樂觀回報 on，再約一秒回 off，避免 Controller 看起來卡住；<code>button</code> 不同，永遠回報 off，從不設為 true。部分 Echo 裝置會因未請求的 on→off report pair 卡住；entity mapping 的 <code>disableMomentaryFlip</code> 對前四者可實質略過翻轉，但對 <code>button</code> 只略過原本就不改狀態的 timer。底層 HA action 仍會觸發。這是特定 Controller workaround，不是把瞬時動作改成 persistent，也不應全域盲開。</p>
       <div class="callout tip"><strong>判斷方式：</strong>若「按一下後執行一次」就是成功，應使用 momentary；若使用者需要看目前開關或模式，就使用 persistent domain。不要靠 auto-reset 模擬真正的設備狀態。</div>
     </section>
 
@@ -190,10 +193,10 @@
       <h2 data-icon="troubleshoot">特殊設備卡關與返回點</h2>
       <ol class="steps">
         <li><h3>Mode Select 完全不出現</h3><p>Apple、Google、Alexa 對固定矩陣皆為 no。只有兩個明確選項時可用 select-as-switch；多選項應保留在 HA，不要犧牲語意硬折成開關。</p></li>
-        <li><h3>按鈕或 script 在 Controller 卡在 on</h3><p>先確認 action 是否只觸發一次及稍後是否回 off。若是特定 Echo 對 on→off report 卡住，再針對該 entity 啟用 <code>disableMomentaryFlip</code>，狀態將始終顯示 off。</p></li>
+        <li><h3>script／scene／automation／input_button 在 Controller 卡在 on</h3><p>先確認 action 是否只觸發一次及稍後是否回 off。若是特定 Echo 對 on→off report 卡住，再針對該 entity 啟用 <code>disableMomentaryFlip</code>。一般 <code>button</code> 永遠回報 off，不應以翻轉排錯。</p></li>
         <li><h3>automation 的 off 沒有停用自動化</h3><p>這是預期行為：此映射是 momentary trigger，不是 automation enable switch。若要持續啟停，應在 HA 建立明確、安全的 input_boolean 流程。</p></li>
         <li><h3>TV 或 speaker 只顯示部分控制</h3><p>核對 TURN_ON/OFF、VOLUME_MUTE、VOLUME_SET、SELECT_SOURCE、PLAY、PAUSE feature bits，再查 Controller 是否顯示該 cluster。override 不會新增來源設備未提供的能力。</p></li>
-        <li><h3>Alexa 拒絕 vacuum</h3><p>確認沒有不必要的 <code>vacuumOnOff</code>，因 OnOff 不屬於 RVC spec；再考慮以第 12 章 Server Mode 建立專用節點，避免和其他不支援類型混在同 Bridge。</p></li>
+        <li><h3>Alexa 拒絕 vacuum</h3><p>確認沒有不必要的 <code>vacuumOnOff</code>，因 OnOff 不屬於 RVC spec；再考慮以<a href="ch12_standalone_devices.html#concept">第 12 章 Server Mode</a> 建立專用節點，避免和其他不支援類型混在同 Bridge。</p></li>
         <li><h3>割草機顯示成掃地機器人</h3><p>這是 v2.0.55 的相容設計，因 Matter 尚無 mower type。若名稱與遠端啟動風險不可接受，就不要暴露給該 Controller，保留 HA 操作。</p></li>
       </ol>
     </section>
@@ -201,7 +204,7 @@
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
       <details class="faq"><summary>automation endpoint 可以控制啟用／停用嗎？</summary><div class="body">不行；on 呼叫 <code>automation.trigger</code>，off 沒有 action。這是瞬時觸發器。</div></details>
-      <details class="faq"><summary>disableMomentaryFlip 會讓按鈕不執行嗎？</summary><div class="body">不會。它只避免 Controller 收到樂觀 on 與稍後 off 的回報；底層 button、script、scene、automation 或 input_button action 仍觸發。</div></details>
+      <details class="faq"><summary>disableMomentaryFlip 會讓瞬時 action 不執行嗎？</summary><div class="body">不會。script、scene、automation、input_button 仍執行，但可略過樂觀 on→off；一般 button 本來就永遠回報 off，這個 flag 對它只略過 no-op timer。</div></details>
       <details class="faq"><summary>doorbell 是否包含影像與雙向語音？</summary><div class="body">不包含。本章的 doorbell 是 Stable 內實驗性的 Matter 1.4 switch/event 類型，和 Camera Plugin 是不同功能；Server Mode 又不提供 plugins。</div></details>
       <details class="faq"><summary>vacuum 一定要 Server Mode 嗎？</summary><div class="body">不是所有 Controller 都強制，但固定 source 指 Apple Siri 與 Alexa discovery 適合 standalone node。一般 Bridge 仍可建立 RVC；Controller fit 應另行判斷。</div></details>
       <details class="faq"><summary>為什麼 siren 不使用 momentary？</summary><div class="body">警笛有持續啟動與停止狀態，on/off 都有 HA action；把它當 momentary 會失去可靠停止介面。</div></details>

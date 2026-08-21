@@ -7,6 +7,7 @@ HA_TOKEN="YOUR_TOKEN"
 "HA_TOKEN": "<redacted>"
 HA_PASS=replace-me
 HAMH_HOME_ASSISTANT_ACCESS_TOKEN='example-token'
+HAMH_HOME_ASSISTANT_ACCESS_TOKEN="&lt;HA_LONG_LIVED_ACCESS_TOKEN&gt;"
 Authorization: Bearer <redacted>
 "Authorization": "<redacted>"
 Cookie: session=<redacted>

@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 19 章 · Health、Network Map 與診斷 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Health 與 Network Map：HA、Bridge、Fabric、session、subscription、mDNS test、system log、metrics、translation editor 與拓撲圖。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch19_health_network_map.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 19 章 · Health、Network Map 與診斷 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Health 與 Network Map：HA、Bridge、Fabric、session、subscription、mDNS test、system log、metrics、translation editor 與拓撲圖。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,13 +87,13 @@
     <div class="chapter-header">
       <div class="kicker">第 19 章</div>
       <h1>Health、Network Map 與診斷</h1>
-      <p class="lead">用 Health 把 Home Assistant、Bridge、Fabric、session、subscription 與網路分層判讀，再用 Network Map、live events、system log、metrics 與 System Information 建立不洩漏環境資料的診斷證據。</p>
+      <p class="lead">用 Health &amp; Diagnostics 把 Home Assistant、Bridge、Fabric、session、subscription 與網路分層判讀，再用 Network Map、live events、system log、metrics 與 System Information 建立不洩漏環境資料的診斷證據。</p>
     </div>
 
     <section id="why" data-nav="為什麼要學">
       <h2 data-icon="why">同一個「離線」可能有六種原因</h2>
       <p>Controller 顯示 No Response，只代表它目前不能可靠使用某個 Matter endpoint；原因可能是 Home Assistant WebSocket 中斷、Bridge stopped／failed、Fabric 尚未 commissioned、Controller session 不活躍、subscription 消失、mDNS 宣告到錯誤介面，或 endpoint 自身映射失敗。Health 的價值是把這些層次同時呈現，讓你先定位再動作，而不是反覆重配對。</p>
-      <p>Stable 2.0.55 有可到達的 <strong>/health</strong> 與 <strong>/network-map</strong> 路由。HealthPage 組合 Health Dashboard、Live Event Log、Network Diagnostics、System Information 與 Translation Editor；Network Map 則把 Controller／Fabric、Hub、Bridge、Device 與 Failed 節點視覺化。這些頁面屬 Stable 維運功能，但它們描述 HAMH 所知的狀態，不是對 Controller UI 行為的保證。</p>
+      <p>Stable 2.0.55 有可到達的 <strong>/health</strong> 與 <strong>/network-map</strong> 路由。HealthPage 組合 Health Dashboard、Live Event Log、Network Diagnostics、System Information 與 Translation Editor；Network Map 則把依 <code>rootVendorId</code> 合併的 Controller vendor group、Hub、Bridge、Device 與 Failed 節點視覺化；它不是一個節點對一個 Fabric。這些頁面屬 Stable 維運功能，但它們描述 HAMH 所知的狀態，不是對 Controller UI 行為的保證。</p>
       <div class="callout warn"><strong>診斷資料也是敏感資料：</strong>匯出的診斷可能包含實體名稱、Bridge 名稱、網路介面、錯誤內容與 Matter 識別資訊。只在可信管道分享經人工檢查與遮蔽的最小片段；本指南不提供也不要求任何真實環境值。</div>
       <table class="data-table"><thead><tr><th>層級</th><th>正常訊號</th><th>異常訊號</th><th>下一個檢查</th></tr></thead><tbody>
         <tr><td>Home Assistant</td><td>connected</td><td>disconnected／ready 失敗</td><td>HA URL、權限、WebSocket 與延遲</td></tr>
@@ -98,7 +101,7 @@
         <tr><td>Fabric</td><td>預期 Controller Fabric 存在</td><td>零 Fabric 或不預期紀錄</td><td>配對歷史與 Controller 端狀態</td></tr>
         <tr><td>Session</td><td>peer active、有最近活動</td><td>活動長期停滯</td><td>網路可達性與 Controller hub</td></tr>
         <tr><td>Subscription</td><td>有 wildcard 或 endpoint-specific 訂閱</td><td>數量為零或頻繁重建</td><td>live events、session 健康</td></tr>
-        <tr><td>mDNS／介面</td><td>綁定可達 LAN 介面</td><td>Docker／Thread／多餘介面警告</td><td>第 20 章網路設定</td></tr>
+        <tr><td>mDNS／介面</td><td>綁定可達 LAN 介面</td><td>Docker／Thread／多餘介面警告</td><td><a href="ch20_network_security.html#concept">第 20 章網路設定</a></td></tr>
       </tbody></table>
     </section>
 
@@ -112,7 +115,7 @@
 
     <section id="boundaries" data-nav="版本邊界">
       <h2 data-icon="compare">DiagnosticsPage 存在，但 v2.0.55 沒有路由</h2>
-      <p><strong>重要版本事實：</strong><code>DiagnosticsPage.tsx</code> 在 v2.0.55 程式碼中存在，HealthPage 也重用其中的 <code>LiveEventLog</code>；然而 <code>routes.tsx</code> 沒有註冊獨立 DiagnosticsPage 路由。因此你不能在 Stable 2.0.55 教學中聲稱側欄有一個獨立 Diagnostics 頁或提供杜撰網址。可操作入口是 <strong>Health</strong> 頁內嵌的即時事件區與 <strong>Export Diagnostic</strong>。</p>
+      <p><strong>重要版本事實：</strong><code>DiagnosticsPage.tsx</code> 在 v2.0.55 程式碼中存在，HealthPage 也重用其中的 <code>LiveEventLog</code>；然而 <code>routes.tsx</code> 沒有註冊獨立 DiagnosticsPage 路由。因此你不能在 Stable 2.0.55 教學中聲稱側欄有一個獨立 Diagnostics 頁或提供杜撰網址。可操作入口是 <strong>Health &amp; Diagnostics</strong> 頁內嵌的即時事件區與 <strong>Export Diagnostic</strong>。</p>
       <table class="data-table"><thead><tr><th>功能</th><th>Release channel</th><th>成熟度</th><th>Controller 支援</th></tr></thead><tbody>
         <tr><td>Health、Network Map 路由</td><td>Stable 2.0.55</td><td>Stable 維運 UI</td><td>不依特定 Controller；資料完整度取決於實際連線</td></tr>
         <tr><td>Health 內 Live Event Log</td><td>Stable 2.0.55</td><td>Stable 診斷元件</td><td>事件類型由 HAMH 觀測，不保證 Controller 暴露細節</td></tr>
@@ -120,18 +123,18 @@
         <tr><td>Translation Editor</td><td>Stable 2.0.55 Health 內嵌</td><td>本機 UI 覆寫工具</td><td>不影響 Controller 語言</td></tr>
         <tr><td>Server Mode 與實驗性 endpoint 健康</td><td>Stable 內可觀察</td><td><strong>實驗性（experimental-in-Stable）</strong></td><td>依 Controller 類型而異</td></tr>
       </tbody></table>
-      <p>Network Map 是從 Bridge 與 device API 建圖，不是封包擷取，也不是路由器的實體拓撲。Fabric 節點表示 Bridge 目前記錄的 commissioned 關係；線條不代表即時封包方向或訊號強度。Failed 節點則是 HAMH 建置 endpoint 時的失敗項目，不等同 Controller 宣告的故障。</p>
+      <p>Network Map 是從 Bridge 與 device API 建圖，不是封包擷取，也不是路由器的實體拓撲。圖上的 Controller vendor group 由 commissioned Fabric records 的 <code>rootVendorId</code> 建立並去重；同 vendor 的多個 Fabric 會合併成一個節點，因此節點數與邊線不能當精確 Fabric 數或一對一拓撲。精確 Fabric records 請看 Detailed Health；線條也不代表即時封包方向或訊號強度。Failed 節點則是 HAMH 建置 endpoint 時的失敗項目，不等同 Controller 宣告的故障。</p>
     </section>
 
     <section id="steps" data-nav="操作步驟">
       <h2 data-icon="steps">從摘要走到可驗證根因</h2>
       <ol class="steps">
-        <li><h3>開啟 Health，先讀全域摘要</h3><p>確認版本、uptime、Home Assistant connected，以及 running／total Bridge 比例。不要先按 Restart。若 HA disconnected，先處理共同上游；若只有一座 Bridge failed，縮小到該 Bridge。</p></li>
+        <li><h3>開啟 Health &amp; Diagnostics，先讀全域摘要</h3><p>確認版本、uptime、Home Assistant connected，以及 running／total Bridge 比例。不要先按 Restart。若 HA disconnected，先處理共同上游；若只有一座 Bridge failed，縮小到該 Bridge。</p></li>
         <li><h3>逐座展開 Bridge 與 Fabric health</h3><p>比對 device count、fabric count、failed entity count、Controller warning。再查看每個 Fabric 的 session 與 subscription 彙整。只記錄「有／無、近期／停滯、數量趨勢」，公開紀錄不要抄出 Fabric 或 Node 識別值。</p></li>
         <li><h3>用 Live Event Log 建立時間線</h3><p>保留 state update、command received、entity error／warning、session opened／closed、subscription changed、bridge started／stopped 所需類型；用 filter chip 隔離症狀，先重現一個低風險操作。Clear Events 只清前端觀察清單，不是修復。</p></li>
         <li><h3>執行 Network Diagnostics</h3><p>閱讀 pass／warn／fail 與建議，再展開 interface 表。確認 bound interface 是可達 LAN 介面、IPv4 開關符合部署、IPv6 存在且不是只靠不可跨網段的 link-local。不要把畫面中的真實位址貼到工單。</p></li>
         <li><h3>切換 Network Map 交叉比對</h3><p>確認 Hub 到各 Bridge、Fabric 與 Device 節點是否符合預期；點 Refresh 重新載入資料。拖曳位置只改瀏覽器 local storage 的版面；Undo 可撤回移動，Reset Layout 清除保存位置，Fullscreen 只改檢視。</p></li>
-        <li><h3>最後才匯出診斷或調整設定</h3><p>若仍無法定位，按 Export Diagnostic，先離線檢查內容並遮蔽所有識別、網路、entity name 與錯誤中的秘密片段。需改 mDNS、Firewall 或 VLAN 時轉第 20 章；需重啟或重設時回第 18／22 章的備份與回復流程。</p></li>
+        <li><h3>最後才匯出診斷或調整設定</h3><p>若仍無法定位，按 Export Diagnostic，先離線檢查內容並遮蔽所有識別、網路、entity name 與錯誤中的秘密片段。需改 mDNS、Firewall 或 VLAN 時轉<a href="ch20_network_security.html#steps">第 20 章</a>；需重啟或重設時回<a href="ch18_bridge_operations.html#steps">第 18 章</a>／<a href="ch22_backup_troubleshooting.html#steps">第 22 章</a>的備份與回復流程。</p></li>
       </ol>
     </section>
 
@@ -147,7 +150,7 @@
       <p>Translation Editor 可選語言、搜尋 key、篩選 missing／edited、編輯本機覆寫、逐 key reset、reset all、複製／匯出 JSON、匯入 JSON，也能建立與移除 custom language。覆寫與 custom language 由瀏覽器 local storage 還原，影響的是此瀏覽器上的 HAMH UI，不會改 Home Assistant 翻譯，也不會推送到 Controller。</p>
       <p>匯入翻譯前先確認 JSON 只含字串 key／value，不含環境描述或秘密。Reset key 回到內建字串；Reset All 清除此語言的本機編輯。Custom language 若刪除，該瀏覽器不再提供它；要跨瀏覽器搬移，先 Export JSON，再在目標端 Import，並保留可回復副本。</p>
       <table class="data-table"><thead><tr><th>工具</th><th>回答的問題</th><th>不會做的事</th></tr></thead><tbody>
-        <tr><td>Health</td><td>HA／Bridge／Fabric／session／subscription 是否健康</td><td>證明所有 Controller UI 支援</td></tr>
+        <tr><td>Health &amp; Diagnostics</td><td>HA／Bridge／Fabric／session／subscription 是否健康</td><td>證明所有 Controller UI 支援</td></tr>
         <tr><td>Live Event</td><td>症狀前後發生哪些事件</td><td>長期取代 server log</td></tr>
         <tr><td>Network Diagnostics</td><td>介面與 mDNS 組態是否可疑</td><td>自動改路由器或 firewall</td></tr>
         <tr><td>Network Map</td><td>HAMH 目前邏輯關係</td><td>顯示封包路徑或 Wi-Fi 訊號</td></tr>
@@ -191,6 +194,7 @@
       <ul>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">v2.0.55 路由清單：Health 與 Network Map，以及未註冊 DiagnosticsPage 的依據</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/health/HealthPage.tsx">v2.0.55 HealthPage 組成原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/network-map/NetworkMapPage.tsx">v2.0.55 Network Map 以 rootVendorId 合併 Controller vendor group</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/health-api.ts">v2.0.55 health、detailed、live、ready 定義</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/diagnostics/DiagnosticsPage.tsx">v2.0.55 DiagnosticsPage 與 LiveEventLog 原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/network-map/NetworkMapPage.tsx">v2.0.55 Network Map 互動與 local storage 原始碼</a></li>

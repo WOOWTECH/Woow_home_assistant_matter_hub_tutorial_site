@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 2 章 · 安裝 Stable 2.0.55 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Home Assistant Matter Hub Stable 2.0.55 安裝指南：Add-on、Docker、npm、Ingress、Host Network、持久化、升級與啟動選項。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch2_install.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 2 章 · 安裝 Stable 2.0.55 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Home Assistant Matter Hub Stable 2.0.55 安裝指南：Add-on、Docker、npm、Ingress、Host Network、持久化、升級與啟動選項。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -111,7 +114,7 @@
         <li>Controller/Home Hub 與 Matter Hub 所在主機有可用的 IPv6 與 mDNS 路徑；AP/client isolation 關閉。</li>
         <li>Docker 使用 host network；Add-on pinned config 也啟用 <code>host_network: true</code>。</li>
         <li>預先決定持久化位置與備份方式。Docker 固定掛載容器 <code>/data</code>；npm 預設使用使用者家目錄下的應用資料夾，或以 start option 指定。</li>
-        <li>Web UI 不應直接暴露到不受信任網路。需要反向代理、Basic Auth 或 IP allowlist 時，先讀第 20 章；Basic Auth 不是多帳號、RBAC 或 SSO。</li>
+        <li>Web UI 不應直接暴露到不受信任網路。需要反向代理、Basic Auth 或 IP allowlist 時，先讀<a href="ch20_network_security.html#reference">第 20 章</a>；Basic Auth 不是多帳號、RBAC 或 SSO。</li>
       </ul>
       <div class="callout warn"><strong>秘密處理：</strong>以下命令一律只示範 <code>&lt;HA_BASE_URL&gt;</code>、<code>&lt;HA_LONG_LIVED_ACCESS_TOKEN&gt;</code>、<code>&lt;PERSISTENT_DATA_PATH&gt;</code> 等 placeholder。執行時在受控的 secret/environment 機制填值，不把 shell history、compose 檔或診斷輸出公開。</div>
     </section>
@@ -143,7 +146,7 @@
     <section id="docker" data-nav="Docker 部署">
       <h2 data-icon="docker">Docker：鎖定映像、host network 與 /data</h2>
       <p>Docker 適合已有容器維運能力的讀者。Stable 2.0.55 需要 host network 以避開 Matter/mDNS 受一般 bridge network 限制；資料寫入容器 <code>/data</code>，必須掛載持久 volume。為可重現性，本章使用明確版本 tag，而不是會移動的 <code>latest</code>。</p>
-      <pre><code>docker run -d   --name home-assistant-matter-hub   --restart unless-stopped   --network host   -v &lt;PERSISTENT_DATA_PATH&gt;:/data   -e HAMH_HOME_ASSISTANT_URL="&lt;HA_BASE_URL&gt;"   -e HAMH_HOME_ASSISTANT_ACCESS_TOKEN="REDACTED_TOKEN"   -e HAMH_LOG_LEVEL="info"   ghcr.io/riddix/home-assistant-matter-hub:2.0.55</code></pre>
+      <pre><code>docker run -d   --name home-assistant-matter-hub   --restart unless-stopped   --network host   -v &lt;PERSISTENT_DATA_PATH&gt;:/data   -e HAMH_HOME_ASSISTANT_URL="&lt;HA_BASE_URL&gt;"   -e HAMH_HOME_ASSISTANT_ACCESS_TOKEN="&lt;HA_LONG_LIVED_ACCESS_TOKEN&gt;"   -e HAMH_LOG_LEVEL="info"   ghcr.io/riddix/home-assistant-matter-hub:2.0.55</code></pre>
       <p>不要把實際 token 寫進可提交的 Compose 檔；改用受權限保護的 env file、container secret 或部署平台的 secret store。<code>&lt;HA_BASE_URL&gt;</code> 應是容器可抵達的 Home Assistant HTTP(S) base URL，不要照抄別人的主機名稱或私有位址。</p>
       <ol class="steps">
         <li><h3>建立受限資料目錄</h3><p>在主機建立 <code>&lt;PERSISTENT_DATA_PATH&gt;</code>，設定只有執行服務所需帳號可讀寫，並將它加入備份。不要把該目錄同步到公開空間。</p></li>
@@ -157,16 +160,16 @@
     <section id="npm" data-nav="global npm 部署">
       <h2 data-icon="enter">Global npm：只給能管理常駐服務的環境</h2>
       <p>global npm 安裝不提供 Supervisor 或容器層的常駐、網路隔離與資料掛載。你要自行維護相容 Node.js、服務帳號、systemd 或其他 process manager、重啟策略、日誌輪替及 storage location。若這些責任不熟悉，回到 Add-on 或 Docker。</p>
-      <pre><code>npm install -g home-assistant-matter-hub@2.0.55
+      <pre><code>npm install -g @riddix/hamh@2.0.55
 
 home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   --home-assistant-access-token="&lt;HA_LONG_LIVED_ACCESS_TOKEN&gt;"   --storage-location="&lt;PERSISTENT_DATA_PATH&gt;"   --log-level=info</code></pre>
-      <p>命令列參數可能出現在 shell history 或 process listing，因此實際長期服務建議以 <code>HAMH_HOME_ASSISTANT_ACCESS_TOKEN</code> 從受保護的 service environment／secret file 注入，而不是把 token 直接留在命令列。環境變數規則為把 option 轉成大寫底線並加 <code>HAMH_</code> 前綴，例如 <code>--storage-location</code> 對應 <code>HAMH_STORAGE_LOCATION</code>。</p>
+      <p>v2.0.55 同版安裝文件仍使用舊 package 名稱，但 release workflow 在發布時改寫為 <code>@riddix/hamh</code>；以上游 release workflow 與已發布 package 為準。安裝後的 executable 仍是 <code>home-assistant-matter-hub</code>。命令列參數可能出現在 shell history 或 process listing，因此實際長期服務建議以 <code>HAMH_HOME_ASSISTANT_ACCESS_TOKEN</code> 從受保護的 service environment／secret file 注入，而不是把 token 直接留在命令列。環境變數規則為把 option 轉成大寫底線並加 <code>HAMH_</code> 前綴，例如 <code>--storage-location</code> 對應 <code>HAMH_STORAGE_LOCATION</code>。</p>
       <div class="callout warn"><strong>權限原則：</strong>服務帳號只需讀取設定、寫入 storage、連線 HA 與開啟所需網路服務。不要因權限錯誤就改用 root 常駐；先修正目錄擁有者與 service unit。</div>
     </section>
 
     <section id="reference" data-nav="全部 start options">
-      <h2 data-icon="records">Stable 2.0.55 全部 CLI／environment start options</h2>
-      <p>以下逐項來自 exact commit 的 <code>start-options-builder.ts</code>。所有環境變數都由 yargs <code>.env("HAMH")</code> 產生：長 option 轉大寫、連字號轉底線並加前綴。Boolean、number 與 array 仍要符合型別；其中 IP allowlist 在環境變數形式只能提供一個值。</p>
+      <h2 data-icon="records">Stable 2.0.55 全部 yargs CLI／environment start options</h2>
+      <p>以下逐項來自 exact commit 的 <code>start-options-builder.ts</code>，是完整的 yargs CLI／environment 清單。這些環境變數由 yargs <code>.env("HAMH")</code> 產生：長 option 轉大寫、連字號轉底線並加前綴。Boolean、number 與 array 仍要符合型別；其中 IP allowlist 在環境變數形式只能提供一個值。</p>
       <table class="data-table">
         <thead><tr><th>CLI option</th><th>Environment</th><th>用途與預設</th></tr></thead>
         <tbody>
@@ -188,9 +191,10 @@ home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   -
           <tr><td><code>--http-auth-username</code></td><td><code>HAMH_HTTP_AUTH_USERNAME</code></td><td>可選 HTTP Basic Auth 使用者名稱；不是多帳號系統</td></tr>
           <tr><td><code>--http-auth-password</code></td><td><code>HAMH_HTTP_AUTH_PASSWORD</code></td><td>可選 HTTP Basic Auth 密碼；用 secret 注入並與 username 一起規劃</td></tr>
           <tr><td><code>--http-base-path</code></td><td><code>HAMH_HTTP_BASE_PATH</code></td><td>反向代理子路徑 base path，預設 /；需與代理 WebSocket/API 路徑一致</td></tr>
+          <tr><td>無 CLI 對應</td><td><code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code></td><td>Bridge runtime 直接讀取，不經 yargs；<code>0</code> 停用，非零值夾在 1–168。未設定時標準 Bridge 預設 0（停用），Server Mode 預設 4 小時</td></tr>
         </tbody>
       </table>
-      <p><code>--http-port</code> 的舊 alias <code>--web-port</code> 仍可到達，但 exact source 明確標示 deprecated，新的部署應使用 <code>http-port</code>。啟動選項不等於 Add-on 設定頁全部可見；pinned Add-on 只暴露其 schema 中列出的 options，其餘由 Add-on entrypoint、Supervisor 或固定封裝管理。</p>
+      <p><code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code> 是 runtime-only 例外，不是 yargs option，也沒有 CLI 對應。<code>--http-port</code> 的舊 alias <code>--web-port</code> 仍可到達，但 exact source 明確標示 deprecated，新的部署應使用 <code>http-port</code>。啟動選項不等於 Add-on 設定頁全部可見；pinned Add-on 只暴露其 schema 中列出的 options，其餘由 Add-on entrypoint、Supervisor 或固定封裝管理。</p>
     </section>
 
     <section id="boundaries" data-nav="持久化與升級">
@@ -245,8 +249,10 @@ home-assistant-matter-hub start   --home-assistant-url="&lt;HA_BASE_URL&gt;"   -
     <section id="sources" data-nav="固定版本來源">
       <h2 data-icon="url">固定版本官方與原始碼來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/getting-started/installation.md">v2.0.55 官方 Installation 文件</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts">v2.0.55 全部 start options 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/.github/workflows/release.yml">v2.0.55 release workflow：npm 發布 package 改名為 @riddix/hamh</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/getting-started/installation.md">v2.0.55 官方 Installation 文件（npm package 名稱已由 release workflow 覆蓋）</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts">v2.0.55 全部 yargs start options 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/session-rotation.ts">v2.0.55 runtime-only session age parser、clamp 與 Server Mode default</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/low-resource-devices.md">v2.0.55 低資源裝置指南</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/README.md">v2.0.55 README：Stable 發行與 Docker 入口</a></li>
         <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Add-on Stable config.yaml</a></li>

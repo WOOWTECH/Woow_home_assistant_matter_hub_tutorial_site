@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 18 章 · Bridge、Device 與啟動管理 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Bridge 維運：start、stop、restart、批次操作、Startup Priority、Force Sync、匯入匯出、裝置樹與失敗原因。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch18_bridge_operations.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 18 章 · Bridge、Device 與啟動管理 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Bridge 維運：start、stop、restart、批次操作、Startup Priority、Force Sync、匯入匯出、裝置樹與失敗原因。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,13 +93,13 @@
     <section id="why" data-nav="為什麼要學">
       <h2 data-icon="why">維運的目標不是「一直重開」</h2>
       <p>Matter Bridge 是 Home Assistant 實體與外部 Matter Controller 之間的長期邊界。Home Assistant 連線、Bridge 程序、Matter Fabric、Controller session 與裝置 endpoint 各自有生命週期；其中一層異常，不代表其他層都壞了。若每次看到「No Response」就重設，反而會破壞仍然有效的配對身份，增加重新整理房間、名稱與自動化的成本。</p>
-      <p>Stable 2.0.55 的 <strong>Bridges</strong> 頁面可對所有 Bridge 執行 Start All、Stop All、Restart All，也能匯入或匯出 Bridge 設定；個別 Bridge 詳細頁則顯示狀態、配對摘要、失敗實體、Entity Mapping、endpoint 與 cluster。<strong>Startup</strong> 頁面把啟動優先序獨立出來。你應先選最小影響範圍：單一裝置顯示異常，先查映射與失敗原因；單一 Bridge 卡住，才重啟該 Bridge；只有共同維護窗口才考慮批次動作。</p>
+      <p>Stable 2.0.55 的 <strong>Bridges</strong> 頁面可對所有 Bridge 執行 Start All、Stop All、Restart All，也能匯入或匯出 Bridge 設定；個別 Bridge 詳細頁則顯示狀態、配對摘要、失敗實體、Entity Mapping、endpoint 與 cluster。<strong>Startup Order</strong> 頁面把啟動優先序獨立出來。你應先選最小影響範圍：單一裝置顯示異常，先查映射與失敗原因；單一 Bridge 卡住，才重啟該 Bridge；只有共同維護窗口才考慮批次動作。</p>
       <div class="callout"><strong>角色界線：</strong>Matter Hub 把 Home Assistant 實體暴露給 Apple Home、Google Home、Alexa 等外部 Controller，本身不是 Home Assistant 的 Matter Controller。這一章說的「同步到 Controller」是更新已暴露 endpoint 的狀態，不是把 Matter 裝置加入 Home Assistant。</div>
       <table class="data-table">
         <thead><tr><th>觀察到的範圍</th><th>先看哪裡</th><th>優先動作</th><th>不要先做</th></tr></thead>
         <tbody>
           <tr><td>單一實體失敗</td><td>Bridge 詳細頁的 failed entity reason、Mapping</td><td>修正來源實體或映射後重新整理</td><td>整座 Bridge Factory Reset</td></tr>
-          <tr><td>狀態沒有更新</td><td>Health、session／subscription、系統紀錄</td><td>確認 HA 與 Controller 連線，再 Force Sync</td><td>刪除 Fabric</td></tr>
+          <tr><td>狀態沒有更新</td><td>Health、session／subscription、系統紀錄</td><td>確認 running 與 <code>autoForceSync</code>，再 Force Sync</td><td>刪除 Fabric</td></tr>
           <tr><td>單一 Bridge Failed</td><td>status reason 與 log</td><td>排除原因後 Restart</td><td>Restart All</td></tr>
           <tr><td>主機重啟後資源尖峰</td><td>Startup priority、記憶體與 HA 連線</td><td>調整啟動順序、縮小 Bridge</td><td>同時啟動所有大型 Bridge</td></tr>
         </tbody>
@@ -106,14 +109,14 @@
     <section id="concept" data-nav="核心觀念">
       <h2 data-icon="concept">Bridge 與 Device 生命週期</h2>
       <p><strong>Bridge 設定</strong>定義名稱、連接埠、Filter、Feature Flags、基本識別與優先序；<strong>Matter identity storage</strong>保存已配對 Fabric 所依賴的身份資料；<strong>Endpoint tree</strong>則是 Bridge 啟動後，依目前 Home Assistant registry、Filter 與 Entity Mapping 建出的 Matter 裝置樹。三者不是同一份資料。只匯出 Bridge JSON 不等於完整備份身份，也不保證復原後免重新配對。</p>
-      <p>Start 會從持久化設定建立 Bridge 與 endpoint；Stop 會關閉這座 Bridge 的 Matter 運作，但不等於刪除設定；Restart 是依序停止再啟動。Refresh devices 用於重新取得與重建裝置資料，Force Sync 則把目前狀態推給已連線 Controller。後兩者解決的問題不同：裝置集合或映射改變時偏向 refresh／restart；endpoint 已存在但 Controller 顯示舊狀態時，才考慮 Force Sync。</p>
+      <p>Start 會從持久化設定建立 Bridge 與 endpoint；Stop 會關閉這座 Bridge 的 Matter 運作，但不等於刪除設定；Restart 是依序停止再啟動。v2.0.55 前端沒有 Refresh Devices 控制；裝置集合或映射改變時，正常 UI 路徑是編輯後單座 Restart。後端另有 authenticated <code>POST /api/matter/bridges/:bridgeId/actions/refresh</code>，但這不是頁面按鈕，也不同於畫面定期刷新。Force Sync 只在 Bridge running 且 <code>autoForceSync</code> 已啟用時執行，否則回報同步零個；它只推送相對記憶體 last-sync snapshot 已變更的狀態。</p>
       <p>Bridge 詳細頁的裝置樹由根 endpoint 向下呈現 parts。常見根節點是 Aggregator，底下每張 endpoint 卡顯示裝置類型、來源 Home Assistant 實體、Matter clusters 與展開後的 cluster state。Cluster 是能力集合，不是 Controller UI 的保證；同一個 cluster 即使在樹中存在，Controller 仍可能不呈現、只呈現部分屬性，或因產品成熟度而行為不同。</p>
       <div class="callout tip"><strong>判讀技巧：</strong>先用「設定存在、Bridge running、endpoint 存在、cluster 存在、session／subscription 活躍、Controller UI 呈現」這六層逐層定位。越靠前的層級失敗，越不應先在 Controller 端反覆刪除與重加。</div>
     </section>
 
     <section id="boundaries" data-nav="版本邊界">
       <h2 data-icon="compare">Stable、成熟度與 Controller 支援分開看</h2>
-      <p>本章的 Bridges、Bridge 詳細頁與 Startup 都是 Stable 2.0.55 可到達路由，批次啟停、Force Sync、匯入預覽、Startup priority、裝置樹、mapping profile 與 device image 也是同版程式碼中的功能。這只說明<strong>發布通道為 Stable</strong>，不代表所有經由 Bridge 暴露的裝置類型都已成熟，也不代表每個 Controller 都支援每個 cluster。</p>
+      <p>本章的 Bridges、Bridge 詳細頁與 Startup Order 都是 Stable 2.0.55 可到達路由，批次啟停、Force Sync、匯入預覽、Startup priority、裝置樹、mapping profile 與 device image 也是同版程式碼中的功能。這只說明<strong>發布通道為 Stable</strong>，不代表所有經由 Bridge 暴露的裝置類型都已成熟，也不代表每個 Controller 都支援每個 cluster。</p>
       <table class="data-table">
         <thead><tr><th>事項</th><th>Release channel</th><th>產品成熟度</th><th>Controller 支援</th></tr></thead>
         <tbody>
@@ -123,8 +126,8 @@
           <tr><td>Matter 1.4 部分裝置類型</td><td>可能出現在 Stable</td><td>依映射逐項判斷</td><td>Controller 未知或有限時，不宣稱完整支援</td></tr>
         </tbody>
       </table>
-      <p>Startup priority 只是 HAMH 內部的 Bridge 啟動順序，不是網路 QoS、Matter Fabric 優先權，也不會命令 Controller 先連哪一座 Bridge。程式碼以數值由小到大排序；Startup 頁拖曳儲存時依畫面順序寫入間隔化的數值。沒有設定時顯示預設優先值，因此你應以畫面順序為主，不需要手算。</p>
-      <div class="callout warn"><strong>重設界線：</strong>Factory Reset 會移除 Bridge 的 commissioned fabrics，讓既有 Controller 關係失效；Delete Bridge 還會移除 Bridge 設定。這兩個動作都不是普通「重新啟動」，執行前必須有可驗證備份與重新配對計畫。</div>
+      <p>Startup priority 只是 HAMH 內部的 Bridge 啟動順序，不是網路 QoS、Matter Fabric 優先權，也不會命令 Controller 先連哪一座 Bridge。程式碼以數值由小到大排序；Startup Order 頁拖曳儲存時依畫面順序寫入間隔化的數值。沒有設定時顯示預設優先值，因此你應以畫面順序為主，不需要手算。</p>
+      <div class="callout warn"><strong>重設界線：</strong>v2.0.55 只有 Bridge status 為 Running 時才真正呼叫 identity Factory Reset；Stopped／Failed 時可能直接返回，API 隨後只把 Bridge start 起來。操作前先確認 Running，操作後再核對 Fabric 與 commissioning 狀態，不可只信成功通知。真正執行時會移除 commissioned fabrics，讓既有 Controller 關係失效；Delete Bridge 還會移除 Bridge 設定。這兩個動作都不是普通「重新啟動」，執行前必須有可驗證備份與重新配對計畫。</div>
     </section>
 
     <section id="steps" data-nav="操作步驟">
@@ -132,21 +135,21 @@
       <ol class="steps">
         <li><h3>在 Bridges 先記錄基準</h3><p>開啟 <strong>Bridges</strong>，確認目標 Bridge 的名稱、Running／Stopped／Failed 狀態、裝置數與是否只有一座受影響。若是 Failed，先進入詳細頁抄錄一般化的 status reason；分享紀錄前刪除身份、網路與秘密資料。</p></li>
         <li><h3>縮小到單一 Bridge</h3><p>點選目標 Bridge，展開 failed entities，逐項看來源實體與 reason。往下檢查 Entity Mapping 與 endpoint tree：確認裝置是否存在、Matter device type 是否合理、預期 cluster 是否存在。先修正 Home Assistant unavailable、Filter 排除或 mapping 設定，不要用批次重啟掩蓋原因。</p></li>
-        <li><h3>選擇最小生命週期動作</h3><p>只是停止維護，使用 Stop；排除 Failed 原因後使用 Restart；新增／移除實體或映射後，用 refresh 或單座 Restart 讓 endpoint 集合重新建立；只有 endpoint 與 session 都正常但 Controller 狀態仍舊時，從更多選單執行 <strong>Force Sync</strong>。完成後等 Health 與 log 穩定再做下一步。</p></li>
+        <li><h3>選擇最小生命週期動作</h3><p>只是停止維護，使用 Stop；排除 Failed 原因後使用 Restart；新增／移除實體或映射後，用單座 Restart 讓 endpoint 集合重新建立；只有 Bridge running、<code>autoForceSync</code> 已開，而且 endpoint 與 session 都正常但 Controller 狀態仍舊時，才從更多選單執行 <strong>Force Sync</strong>。完成後等 Health 與 log 穩定再做下一步。</p></li>
         <li><h3>需要整批維護時才用批次按鈕</h3><p>回到 Bridges，確認維護窗口與所有 Controller 可能短暫離線，再使用 Start All、Stop All 或 Restart All。畫面會顯示處理數量，但成功通知不取代逐座驗證；批次結束後逐一確認狀態與 failed entity count。</p></li>
-        <li><h3>安排重啟後的啟動順序</h3><p>進入 <strong>Startup</strong>，把依賴較少、規模較小或最關鍵的標準 Bridge 拖到前面，把 endpoint 很多或實驗性工作負載放後面。按 <strong>Save Changes／Save Order</strong>；看到未儲存提示消失後才離開。這會保存 priority，不會當場重啟 Bridge。</p></li>
+        <li><h3>安排重啟後的啟動順序</h3><p>進入 <strong>Startup Order</strong>，把依賴較少、規模較小或最關鍵的標準 Bridge 拖到前面，把 endpoint 很多或實驗性工作負載放後面。有未儲存變更提示時按 <strong>Save Changes</strong>，下方操作按 <strong>Save Startup Order</strong>；看到未儲存提示消失後才離開。這會保存 priority，不會當場重啟 Bridge。</p></li>
         <li><h3>留下可回復交付物</h3><p>在 Bridges 選 <strong>Export All</strong> 下載設定 JSON；若只搬一部分，也可透過個別匯出 API／介面產物保存。另在 Settings 建立包含身份的完整備份並離線保護。記錄版本、匯出日期、Bridge 數、映射維護與預期 Controller，檔案中不得加上任何配對碼或憑證。</p></li>
       </ol>
-      <div class="callout warn"><strong>Force Sync 的成本：</strong>它會巡覽 endpoint，推送有變更的狀態；程式在記憶體壓力下可跳過同步。不要把它當固定輪詢按鈕。若持續需要手動同步，應回頭查 HA 連線、subscription、資源壓力與映射，而不是增加操作頻率。</div>
+      <div class="callout warn"><strong>Force Sync 的前提與成本：</strong>Bridge 必須 running 且已啟用 <code>autoForceSync</code>，否則會回報零個。它會巡覽 endpoint，只推送相對記憶體 last-sync snapshot 有變更的狀態；程式在記憶體壓力下可跳過同步。不要把它當固定輪詢按鈕。若持續需要手動同步，應回頭查 HA 連線、subscription、資源壓力與映射，而不是增加操作頻率。</div>
     </section>
 
     <section id="reference" data-nav="完整參考">
       <h2 data-icon="records">匯入、圖示、映射與裝置樹維護</h2>
       <h3>Bridge 設定匯入／匯出</h3>
       <p>Export All 產物是版本化 JSON，包含 Bridge 設定陣列與匯出時間。Import 會先 Preview，列出名稱、連接埠、Filter rule 數、是否已存在，允許選擇 Bridge 與是否覆寫。舊格式可在預覽時標示 migration。安全做法是先預覽、只勾需要項目、預設不覆寫；確認目標環境沒有連接埠衝突後才套用。</p>
-      <p>設定匯出不包含 Matter identity、entity mappings、bridge image 資產與所有應用設定，因此它適合複製 Bridge 定義，不是災難復原檔。完整範圍請依第 22 章使用 Backup。匯入保留 Bridge 識別欄位可能影響既有資料對應；不要把同一份設定同時啟動在兩個主機上，避免同名服務與身份衝突。</p>
+      <p>設定匯出不包含 Matter identity、entity mappings、bridge image 資產與所有應用設定，因此它適合複製 Bridge 定義，不是災難復原檔。完整範圍請依<a href="ch22_backup_troubleshooting.html#concept">第 22 章</a>使用 Backup。匯入保留 Bridge 識別欄位可能影響既有資料對應；不要把同一份設定同時啟動在兩個主機上，避免同名服務與身份衝突。</p>
       <h3>Bridge icon 與 device image</h3>
-      <p>Bridge icon 存在專用儲存目錄，支援常見點陣與向量格式，後端有檔案大小上限；Startup 卡片若找到自訂 icon 就顯示它，否則依 Bridge 設定選預設 icon。Device image 則按 Home Assistant entity 維護，Devices 與 endpoint 卡可批次解析是否有自訂或自動來源，也可上傳與移除。圖片是管理介面資產，不會神奇改變 Controller 端圖示；Controller 仍依 Matter device type 自行渲染。</p>
+      <p>Bridge icon 存在專用儲存目錄，支援常見點陣與向量格式，後端有檔案大小上限；Startup Order 卡片若找到自訂 icon 就顯示它，否則依 Bridge 設定選預設 icon。Device image 則按 Home Assistant entity 維護，Devices 與 endpoint 卡可批次解析是否有自訂或自動來源，也可上傳與移除。圖片是管理介面資產，不會神奇改變 Controller 端圖示；Controller 仍依 Matter device type 自行渲染。</p>
       <h3>Mapping profile</h3>
       <p>Bridge 詳細頁的 Entity Mapping section 可匯出 mapping profile、匯入預覽並套用。Profile 適合把相同裝置型號的映射規則移到另一座 Bridge，但匯入前仍要檢查目標 entity 是否存在、裝置能力是否相同、舊 mapping 是否會被覆寫。Profile 不包含 Fabric 身份，也不是 Bridge Filter 的替代品。</p>
       <h3>Endpoint、cluster 與失敗實體</h3>
@@ -156,7 +159,7 @@
         <tbody>
           <tr><td>Bridge export JSON</td><td>複製 Bridge 基本設定與 Filter</td><td>身份、mapping、資產、設定</td><td>Import Preview 與連接埠檢查</td></tr>
           <tr><td>Mapping profile</td><td>重用 entity mapping</td><td>來源 entity 一定存在</td><td>預覽變更並抽查 endpoint</td></tr>
-          <tr><td>Bridge icon</td><td>管理頁辨識</td><td>Controller 圖示</td><td>重新載入 Bridges／Startup</td></tr>
+          <tr><td>Bridge icon</td><td>管理頁辨識</td><td>Controller 圖示</td><td>重新載入 Bridges／Startup Order</td></tr>
           <tr><td>Device image</td><td>Devices／endpoint 視覺辨識</td><td>Matter 能力變更</td><td>看解析來源與移除回退</td></tr>
           <tr><td>Full backup</td><td>設定、映射、身份與指定資產復原</td><td>任意跨版本都零風險</td><td>隔離環境預覽、校驗與復原演練</td></tr>
         </tbody>
@@ -165,7 +168,7 @@
 
     <section id="scenario" data-nav="使用情境">
       <h2 data-icon="plan">家庭與小型辦公室的操作節奏</h2>
-      <p><strong>家庭情境：</strong>客廳照明 Bridge 正常，只有一個窗簾 endpoint 失敗。你先在 failed entities 看 reason，回 Home Assistant 確認來源 entity，再修正 mapping。其他 Bridge 與 Controller 都維持運作；只有修正後單座 refresh／restart，避免全屋裝置同時離線。</p>
+      <p><strong>家庭情境：</strong>客廳照明 Bridge 正常，只有一個窗簾 endpoint 失敗。你先在 failed entities 看 reason，回 Home Assistant 確認來源 entity，再修正 mapping。其他 Bridge 與 Controller 都維持運作；只有修正後單座 Restart，避免全屋裝置同時離線。</p>
       <p><strong>小型辦公室：</strong>照明、空調與門鎖分成三座 Bridge。主機重啟時，先讓較小且關鍵的照明 Bridge 啟動，再啟動空調，最後才是 endpoint 多、負載較高的其他 Bridge。Startup priority 幫你固定這個順序，但網路、防火牆與 Controller 可達性仍需獨立管理。</p>
       <p><strong>改版維護：</strong>先 Export All 供設定差異比對，再建立完整身份備份。升級後逐座啟動：確認 Health、裝置數、Fabric 數與 failed count，再測一個低風險 endpoint 的雙向狀態。設定匯出可協助重建 Bridge；只有完整身份備份才可能保留既有 commissioned Fabric。</p>
       <div class="callout danger"><strong>不可並行複製身份：</strong>不要把含 Matter identity 的同一份備份同時在舊主機與新主機啟動。遷移時採「備份、停止舊端、復原新端、驗證」的單一活躍實例流程；需要回退時也先停止新端。</div>
@@ -175,9 +178,9 @@
       <h2 data-icon="troubleshoot">症狀、檢查與安全修復</h2>
       <ol class="steps">
         <li><h3>Start 後立刻變成 Failed</h3><p><strong>檢查：</strong>詳細頁 status reason、系統紀錄、HA connected、連接埠與儲存權限。<strong>安全修復：</strong>先排除明確原因，單座 Restart；若仍失敗，保留 log 與設定，不要 Factory Reset。Auto Recovery 只會重試 failed Bridge，不能修正配置錯誤。</p></li>
-        <li><h3>Force Sync 顯示同步很少或被跳過</h3><p><strong>檢查：</strong>endpoint 是否真的有變更、Health 的 session／subscription，以及 metrics 記憶體。<strong>安全修復：</strong>先恢復 HA 與 Controller 連線、降低資源壓力，再只執行一次；未變更 endpoint 被略過屬正常。</p></li>
+        <li><h3>Force Sync 顯示零個、很少或被跳過</h3><p><strong>檢查：</strong>Bridge 是否 running、<code>autoForceSync</code> 是否啟用、endpoint 是否相對記憶體 snapshot 真的有變更、Health 的 session／subscription，以及 metrics 記憶體。<strong>安全修復：</strong>先恢復 HA 與 Controller 連線、降低資源壓力，再只執行一次；未變更 endpoint 被略過屬正常。</p></li>
         <li><h3>匯入預覽顯示已存在</h3><p><strong>檢查：</strong>Bridge 名稱、識別、連接埠與目標環境現有設定。<strong>安全修復：</strong>預設保持 overwrite 關閉，只選真正缺少的 Bridge；需要覆寫時先完整備份並安排停止衝突 Bridge。</p></li>
-        <li><h3>裝置在 Home Assistant 存在但裝置樹沒有</h3><p><strong>檢查：</strong>Filter Preview、hidden／disabled 狀態、mapping disabled、device class 與 failed reason。<strong>安全修復：</strong>修正 Filter 或 mapping 後 refresh／restart；不要為了「出現」而指定不相符 Matter type。</p></li>
+        <li><h3>裝置在 Home Assistant 存在但裝置樹沒有</h3><p><strong>檢查：</strong>Filter Preview、hidden／disabled 狀態、mapping disabled、device class 與 failed reason。<strong>安全修復：</strong>修正 Filter 或 mapping 後單座 Restart；不要為了「出現」而指定不相符 Matter type。</p></li>
         <li><h3>裝置樹有 cluster，Controller 卻沒有控制項</h3><p><strong>檢查：</strong>Controller 對該 Matter device type／cluster 的支援與本功能成熟度。<strong>安全修復：</strong>保留正確映射、分拆給相容 Controller 或採 Controller 支援的較保守類型；不要宣稱跨 Controller 等價。</p></li>
         <li><h3>重啟後自訂圖示或圖片消失</h3><p><strong>檢查：</strong>持久化 storage 是否掛載、資產是否包含在所用備份範圍。<strong>安全修復：</strong>修正持久化後由可信原檔重新上傳；圖示遺失不應觸發 Fabric Reset。</p></li>
       </ol>
@@ -187,10 +190,10 @@
       <h2 data-icon="faq">常見問題</h2>
       <details class="faq"><summary>Stop Bridge 會移除 Controller 配對嗎？</summary><div class="body">Stop 是停止運作，不是 Factory Reset。設定與身份應留在持久化 storage；重新 Start 後既有關係可恢復連線。不過硬關機、storage 遺失或另有破壞性操作是不同風險。</div></details>
       <details class="faq"><summary>何時可以使用 Restart All？</summary><div class="body">只有多座 Bridge 都需要相同維護、你已安排短暫離線窗口，且知道如何逐座驗證時。單座或單一 entity 問題應使用最小範圍。</div></details>
-      <details class="faq"><summary>Export All 可以取代完整 Backup 嗎？</summary><div class="body">不可以。Bridge export 主要是設定 JSON，不含 Matter identity 與完整映射／資產範圍。需要保留已 commissioned Fabric 時使用第 22 章的完整備份流程。</div></details>
-      <details class="faq"><summary>Force Sync 會新增漏掉的裝置嗎？</summary><div class="body">它以現有 endpoint 狀態為主，不是 Filter 或 mapping 修復器。裝置不在樹中時先處理 HA registry、Filter、mapping 與 refresh／restart。</div></details>
-      <details class="faq"><summary>調整 Startup 順序會立即重啟嗎？</summary><div class="body">Startup 頁儲存的是啟動 priority；程式碼中的儲存操作不等於按下 Restart。新順序在後續啟動流程產生效果。</div></details>
-      <details class="faq"><summary>Factory Reset 與 Delete Bridge 有何差別？</summary><div class="body">Factory Reset 的核心風險是清除 Matter 配對 Fabric；Delete 還會移除 Bridge 設定。兩者都應先備份並確認 Controller 端清理與重新配對計畫。</div></details>
+      <details class="faq"><summary>Export All 可以取代完整 Backup 嗎？</summary><div class="body">不可以。Bridge export 主要是設定 JSON，不含 Matter identity 與完整映射／資產範圍。需要保留已 commissioned Fabric 時使用<a href="ch22_backup_troubleshooting.html#steps">第 22 章的完整備份流程</a>。</div></details>
+      <details class="faq"><summary>Force Sync 會新增漏掉的裝置嗎？</summary><div class="body">它以現有 endpoint 狀態為主，不是 Filter 或 mapping 修復器。裝置不在樹中時先處理 HA registry、Filter、mapping，接著單座 Restart。</div></details>
+      <details class="faq"><summary>調整 Startup Order 會立即重啟嗎？</summary><div class="body">Startup Order 頁儲存的是啟動 priority；程式碼中的儲存操作不等於按下 Restart。新順序在後續啟動流程產生效果。</div></details>
+      <details class="faq"><summary>Factory Reset 與 Delete Bridge 有何差別？</summary><div class="body">v2.0.55 Factory Reset 只有 Running Bridge 才真正清除 Matter 配對 Fabric；Stopped／Failed 可能沒有 reset 就被 start。先確認 Running 並於動作後核對 Fabric／commissioning。Delete 還會移除 Bridge 設定；兩者都要先備份。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
@@ -200,6 +203,7 @@
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/startup/StartupPage.tsx">v2.0.55 Startup priority 排序原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/bridge-details/BridgeDetailsPage.tsx">v2.0.55 Bridge 詳細頁、失敗實體與 endpoint tree 原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/bridge-details/BridgeMoreMenu.tsx">v2.0.55 Force Sync、Factory Reset 與 Delete 選單原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge.ts">v2.0.55 Force Sync flag／snapshot 條件與 Running-only Factory Reset 行為</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/bridge-export-api.ts">v2.0.55 Bridge export、preview、migration 與 import 原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/entity-mapping/EntityMappingSection.tsx">v2.0.55 Mapping profile 匯入／匯出原始碼</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/bridge-icon-api.ts">v2.0.55 Bridge icon 儲存與格式限制原始碼</a></li>

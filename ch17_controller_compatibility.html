@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 17 章 · Aqara、SmartThings 與控制器相容性 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub 控制器相容性矩陣：Apple Home、Google Home、Alexa、Aqara、SmartThings、Matter type 差異與多 Fabric 策略。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch17_controller_compatibility.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 17 章 · Aqara、SmartThings 與控制器相容性 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub 控制器相容性矩陣：Apple Home、Google Home、Alexa、Aqara、SmartThings、Matter type 差異與多 Fabric 策略。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -118,27 +121,63 @@
     </section>
 
     <section id="reference" data-nav="相容性矩陣">
-      <h2 data-icon="records">Type-level Controller 相容性矩陣</h2>
-      <table class="data-table"><thead><tr><th>Matter 類型群</th><th>Apple Home</th><th>Google Home</th><th>Alexa</th><th>Aqara Home</th><th>SmartThings</th></tr></thead><tbody>
-        <tr><td>On/Off、dimmable、color light</td><td>yes：基本燈</td><td>yes：官方類型</td><td>yes：官方類型；亮度行為可需專用 flag</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>On/Off plug-in unit／switch</td><td>yes：呈現通常是插座／燈，不保證原生 switch tile</td><td>yes：同樣有 tile 語意限制</td><td>yes：基本開關</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>Window covering</td><td>yes：位置／方向仍逐項測</td><td>yes：但 Home Automations action 有已知限制</td><td>partial：官方類型可用，routine 可需 cover-as-light</td><td>yes：官方類型；HAMH quirk 仍需實測</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>Thermostat</td><td>yes：模式／setpoint 依 HA 能力</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>Fan</td><td>yes：速度、模式另測</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>partial：上游記錄已知限制</td></tr>
-        <tr><td>Door lock</td><td>yes：安全操作另測</td><td>yes：語音解鎖受 Google 政策限制</td><td>yes：命令受 Alexa 安全政策限制</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>Temperature／humidity sensor</td><td>yes</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>Pressure／flow sensor</td><td>no：上游 Controller 矩陣</td><td>yes：官方類型</td><td>no：官方類型未支援</td><td>pressure yes；flow unknown</td><td>pressure yes；flow unknown</td></tr>
-        <tr><td>Contact／occupancy sensor</td><td>yes</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：官方類型</td><td>yes：上游測試矩陣</td></tr>
-        <tr><td>Water leak／freeze detector override</td><td>leak yes；freeze no，且需平台版本</td><td>no：官方清單未列</td><td>leak partial；freeze no，且可能拖垮 Bridge</td><td>yes：官方類型</td><td>unknown</td></tr>
-        <tr><td>Water valve</td><td>no</td><td>no：官方清單未列</td><td>no：官方清單未列</td><td>yes：官方類型</td><td>unknown</td></tr>
-        <tr><td>Generic switch／button event</td><td>yes：上游有 Apple event 修正</td><td>unknown</td><td>yes：官方類型</td><td>unknown</td><td>unknown</td></tr>
-        <tr><td>Robot vacuum</td><td>partial：類型 yes，但 bridged RVC 應改用實驗性 Server Mode</td><td>partial：類型 yes，房間／模式依版本</td><td>partial：需 standalone 與 vacuumOnOff</td><td>yes：官方類型；仍需 HAMH 實測</td><td>unknown</td></tr>
-        <tr><td>Standalone ModeSelect</td><td>no</td><td>no：官方類型未列</td><td>no：只在特定裝置型別辨識 cluster</td><td>unknown</td><td>unknown</td></tr>
-        <tr><td>Electrical meter／energy overrides</td><td>ElectricalMeter no</td><td>ElectricalMeter yes；其他新型別 no／unknown</td><td>ElectricalMeter no；EVSE 可能破壞 Bridge</td><td>BatteryStorage／EVSE yes；其他 unknown</td><td>ElectricalMeter／UtilityMeter yes；其他 unknown</td></tr>
-        <tr><td>Water heater、EVSE 等 Matter 1.4 類型</td><td>unknown／no；且 Matter Hub 路徑可能為實驗性</td><td>unknown／no；產品成熟度另標</td><td>unknown／no；不得以規格存在推定</td><td>部分 yes，仍不可推成全支援</td><td>部分 yes／unknown，依型別</td></tr>
-        <tr><td>Camera／Security Plugin 裝置</td><td>unknown；Plugin 為 Stable 內實驗性</td><td>unknown；Plugin 為 Stable 內實驗性</td><td>unknown；Plugin 為 Stable 內實驗性</td><td>unknown</td><td>partial／unknown；Camera 路徑仍為實驗性</td></tr>
+      <h2 data-icon="records">52 種 Matter override 的 Controller 相容性矩陣</h2>
+      <table class="data-table"><thead><tr><th>Matter override identifier</th><th>Apple Home</th><th>Google Home</th><th>Alexa</th><th>Aqara Home</th><th>SmartThings</th></tr></thead><tbody>
+        <tr data-matter-type="air_purifier"><td><code>air_purifier</code></td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="air_quality_sensor"><td><code>air_quality_sensor</code></td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="dishwasher"><td><code>dishwasher</code></td><td>no</td><td>no</td><td>unknown</td><td>unknown</td><td>yes</td></tr>
+        <tr data-matter-type="basic_video_player"><td><code>basic_video_player</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="battery_storage"><td><code>battery_storage</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="carbon_monoxide_sensor"><td><code>carbon_monoxide_sensor</code></td><td>partial</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="color_temperature_light"><td><code>color_temperature_light</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="contact_sensor"><td><code>contact_sensor</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="dimmable_light"><td><code>dimmable_light</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="dimmable_plugin_unit"><td><code>dimmable_plugin_unit</code></td><td>yes</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="door_lock"><td><code>door_lock</code></td><td>yes</td><td>partial</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="doorbell"><td><code>doorbell</code></td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr>
+        <tr data-matter-type="electrical_meter"><td><code>electrical_meter</code></td><td>no</td><td>yes</td><td>no</td><td>unknown</td><td>yes</td></tr>
+        <tr data-matter-type="electrical_sensor"><td><code>electrical_sensor</code></td><td>no</td><td>no</td><td>unknown</td><td>unknown</td><td>yes</td></tr>
+        <tr data-matter-type="electrical_utility_meter"><td><code>electrical_utility_meter</code></td><td>no</td><td>no</td><td>no</td><td>unknown</td><td>yes</td></tr>
+        <tr data-matter-type="evse"><td><code>evse</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="extended_color_light"><td><code>extended_color_light</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="fan"><td><code>fan</code></td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>partial</td></tr>
+        <tr data-matter-type="flow_sensor"><td><code>flow_sensor</code></td><td>no</td><td>yes</td><td>no</td><td>unknown</td><td>unknown</td></tr>
+        <tr data-matter-type="formaldehyde_sensor"><td><code>formaldehyde_sensor</code></td><td>no</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="generic_switch"><td><code>generic_switch</code></td><td>partial</td><td>no</td><td>yes</td><td>unknown</td><td>unknown</td></tr>
+        <tr data-matter-type="humidifier_dehumidifier"><td><code>humidifier_dehumidifier</code></td><td>unknown</td><td>no</td><td>yes</td><td>unknown</td><td>unknown</td></tr>
+        <tr data-matter-type="humidity_sensor"><td><code>humidity_sensor</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="light_sensor"><td><code>light_sensor</code></td><td>yes</td><td>yes</td><td>yes</td><td>unknown</td><td>yes</td></tr>
+        <tr data-matter-type="mode_select"><td><code>mode_select</code></td><td>no</td><td>no</td><td>no</td><td>unknown</td><td>unknown</td></tr>
+        <tr data-matter-type="motion_sensor"><td><code>motion_sensor</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="nitrogen_dioxide_sensor"><td><code>nitrogen_dioxide_sensor</code></td><td>no</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="occupancy_sensor"><td><code>occupancy_sensor</code></td><td>partial</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="on_off_light"><td><code>on_off_light</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="on_off_plugin_unit"><td><code>on_off_plugin_unit</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="on_off_switch"><td><code>on_off_switch</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="mounted_on_off_control"><td><code>mounted_on_off_control</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="ozone_sensor"><td><code>ozone_sensor</code></td><td>no</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="pm1_sensor"><td><code>pm1_sensor</code></td><td>no</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="pressure_sensor"><td><code>pressure_sensor</code></td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="pump"><td><code>pump</code></td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="rain_sensor"><td><code>rain_sensor</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="radon_sensor"><td><code>radon_sensor</code></td><td>no</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="robot_vacuum_cleaner"><td><code>robot_vacuum_cleaner</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="robotic_lawn_mower"><td><code>robotic_lawn_mower</code></td><td>yes</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td></tr>
+        <tr data-matter-type="smoke_co_alarm"><td><code>smoke_co_alarm</code></td><td>yes</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="solar_power"><td><code>solar_power</code></td><td>no</td><td>no</td><td>unknown</td><td>unknown</td><td>yes</td></tr>
+        <tr data-matter-type="speaker"><td><code>speaker</code></td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="temperature_sensor"><td><code>temperature_sensor</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="thermostat"><td><code>thermostat</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr data-matter-type="tvoc_sensor"><td><code>tvoc_sensor</code></td><td>no</td><td>no</td><td>partial</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="water_heater"><td><code>water_heater</code></td><td>no</td><td>no</td><td>unknown</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="water_heater_management"><td><code>water_heater_management</code></td><td>no</td><td>no</td><td>unknown</td><td>unknown</td><td>unknown</td></tr>
+        <tr data-matter-type="water_freeze_detector"><td><code>water_freeze_detector</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="water_leak_detector"><td><code>water_leak_detector</code></td><td>yes</td><td>no</td><td>yes</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="water_valve"><td><code>water_valve</code></td><td>no</td><td>no</td><td>no</td><td>yes</td><td>unknown</td></tr>
+        <tr data-matter-type="window_covering"><td><code>window_covering</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
       </tbody></table>
-      <p>此表的 no 只在 v2.0.55 固定相容矩陣或 Controller 官方類型清單有排除證據時使用；unknown 不會因一次配對失敗改成 no。另有 Controller-specific flag：<code>alexaPreserveBrightnessOnTurnOn</code> 對 Alexa 是 yes、對 Apple 與 Google 是 no；那是 flag 支援，不是整個 light 類型的 no。</p>
+      <div class="callout warn"><strong>名稱陷阱：</strong><code>on_off_switch</code> 的 yes 代表它以 Matter On/Off Light 呈現，不是原生 switch tile；真正牆面控制類型是實驗性的 <code>mounted_on_off_control</code>。表格的「可呈現」不等於 UI 名稱符合 identifier。</div>
+      <p>此表逐列對應 v2.0.55 的 52 個 <code>MatterDeviceType</code> identifier；Apple／Google／Alexa／Aqara 以固定 picker snapshot 為準，SmartThings 依同版 compatibility 文件，沒有逐型別證據就保留 unknown。此表的 no 只在 v2.0.55 固定相容矩陣或 Controller 官方類型清單有排除證據時使用；unknown 不會因一次配對失敗改成 no。另有 Controller-specific flag：<code>alexaPreserveBrightnessOnTurnOn</code> 對 Alexa 是 yes、對 Apple 與 Google 是 no；那是 flag 支援，不是整個 light 類型的 no。</p>
     </section>
 
     <section id="controller_notes" data-nav="各 Controller 預期">

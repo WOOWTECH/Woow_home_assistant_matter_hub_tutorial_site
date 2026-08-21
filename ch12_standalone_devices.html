@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 12 章 · Standalone Devices 與 Server Mode · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Standalone Devices 與實驗性 Server Mode 指南：主實體、最多十個關聯實體、排序、配對、控制器與 Plugin 限制。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch12_standalone_devices.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 12 章 · Standalone Devices 與 Server Mode · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Standalone Devices 與實驗性 Server Mode 指南：主實體、最多十個關聯實體、排序、配對、控制器與 Plugin 限制。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -147,7 +150,7 @@
         <tr><td><code>air_purifier</code>／<code>fan</code></td><td>Apple no；Google、Alexa、Aqara yes。</td><td>獨立 node 仍無法改變 Apple no。</td></tr>
         <tr><td><code>mode_select</code></td><td>Apple、Google、Alexa no；Aqara unknown。</td><td>Standalone 不解決 UI 缺口；需要兩態 switch fallback 或保留 HA。</td></tr>
       </tbody></table>
-      <p>Vacuum 的 Service Area、Clean Mode、Operational State 與 Power Source 沿用第 11 章邏輯。房間、按鈕、吸力、拖地與充電關聯仍可能吸收其他實體；若把那些關聯實體又列成 sibling，後端會拒絕重複暴露。Mower 只有存在電池資訊才加 Power Source，且 Controller 可能稱它為 robot vacuum。</p>
+      <p>Vacuum 的 Service Area、Clean Mode、Operational State 與 Power Source 沿用<a href="ch11_device_mapping_special.html#scenario">第 11 章</a>邏輯。房間、按鈕、吸力、拖地與充電關聯仍可能吸收其他實體；若把那些關聯實體又列成 sibling，後端會拒絕重複暴露。Mower 只有存在電池資訊才加 Power Source，且 Controller 可能稱它為 robot vacuum。</p>
       <div class="callout tip"><strong>建議：</strong>為 vacuum 或 mower 建立專用 standalone node，比混入十個不同 device type 更容易定位 discovery、語音與區域問題。這是架構建議，不是宣稱 Server Mode 已脫離 experimental。</div>
     </section>
 
@@ -155,14 +158,14 @@
       <h2 data-icon="integration">Commissioning 與 Multi-Fabric 概念</h2>
       <p>每個 Standalone Device 都是自己的 Matter node，因此有獨立的 commissioning 入口、Fabric 關係、session 與 Controller 裝置紀錄。清單卡片的 Open details and pairing 只是一個入口；你仍需先確認網路、IPv6、mDNS、Controller 帳號權限與維護窗口。</p>
       <p>安全流程分成四段：先建立並啟動 node、再查看其 commissioning 狀態、在 Controller 端加入、最後回到 Matter Hub 驗證 Fabric 與 subscription health。QR 與手動資料都是秘密；只在你自己的受控畫面臨時顯示，不截圖、不貼到工單、不寫入本指南，也不使用任何真實示例。</p>
-      <p>Multi-Fabric 是把同一 node 加入第二個 Controller 生態，不是再建一份 Standalone。是否能開啟新的 commissioning window、Controller 如何分享，以及移除 Fabric 的影響，應依第 13 章固定流程；不要用 Delete Standalone Device 來移除單一 Controller，因為 Delete 會移除整個 node。</p>
+      <p>Multi-Fabric 是把同一 node 加入第二個 Controller 生態，不是再建一份 Standalone。是否能開啟新的 commissioning window、Controller 如何分享，以及移除 Fabric 的影響，應依<a href="ch13_commissioning_multifabric.html#steps">第 13 章固定流程</a>；不要用 Delete Standalone Device 來移除單一 Controller，因為 Delete 會移除整個 node。</p>
       <div class="callout warn"><strong>Controller 分拆：</strong>有些 workaround（例如 Alexa 專用 vacuum 或不相容類型排除）適合不同 node／Bridge，而 Multi-Fabric 適合同一裝置由多平台控制。這兩種設計不能互換。</div>
     </section>
 
     <section id="plugins" data-nav="Plugin 與功能限制">
       <h2 data-icon="warning">Server Mode 沒有 Plugins</h2>
       <p>Stable 2.0.55 的 Server Mode bridge 不提供 <code>pluginInfo</code>，也沒有 plugin enable／disable 等方法。Plugin API 會在清單略過 Server Mode，對單一 Server Mode bridge 的 plugin 操作回覆不支援，而不是安裝 plugin。</p>
-      <p>因此 Camera 與 Security Plugins 即使在 Stable channel 內有路由，產品成熟度仍是 experimental，且<strong>不可用於 Standalone／Server Mode</strong>。不要把第 11 章 experimental doorbell 當成 Camera Plugin；doorbell 只提供事件／switch 類型，不含影像。也不要用多實體 Standalone 嘗試「組合」camera、doorbell、lock 來繞過限制。</p>
+      <p>因此 Camera 與 Security Plugins 即使在 Stable channel 內有路由，產品成熟度仍是 experimental，且<strong>不可用於 Standalone／Server Mode</strong>。不要把<a href="ch11_device_mapping_special.html#reference">第 11 章 experimental doorbell</a> 當成 Camera Plugin；doorbell 只提供事件／switch 類型，不含影像。也不要用多實體 Standalone 嘗試「組合」camera、doorbell、lock 來繞過限制。</p>
       <p>Server Mode 同樣不支援 composed mappings：若設定 <code>composedEntities</code> 或 <code>climateExposeFan</code>，程式會警告並把 primary 回退為 flat endpoint。自動關聯電池、vacuum mode 等仍可附著在該 endpoint，但不等於任意 composed device parent。</p>
       <table class="data-table"><thead><tr><th>功能</th><th>一般 Bridge</th><th>Server Mode</th></tr></thead><tbody>
         <tr><td>Legacy entity mapping</td><td>可用</td><td>可用，改成 standalone endpoint type。</td></tr>
@@ -180,7 +183,7 @@
         <li><h3>指定 primary 與順序</h3><p>把應主導名稱、vendor identity 與 advertised type 的實體放第一列；在變更單記錄原順序與預期順序，評估 Controller 快取影響。</p></li>
         <li><h3>在 UI 做唯讀定位</h3><p>確認導覽列有 Standalone Devices，查看既有卡片的名稱、實體摘要、status 與 entity problem；可開啟 details 查看狀態，但不要在本次演練按 Create、Pair、Delete 或儲存編輯。</p></li>
         <li><h3>完成備份與回復計畫</h3><p>記錄需備份的 Matter Hub storage／設定、已配對 Controller 類別、停止與重啟窗口，以及若 primary 變更失敗時恢復原 include 順序的方法。</p></li>
-        <li><h3>把實際執行交給 commissioning 流程</h3><p>取得核准後依第 13 章在受控時段執行；秘密資料只留在本機畫面。沒有核准或備份時，本章的安全完成點就是「規劃完成、未提交」。</p></li>
+        <li><h3>把實際執行交給 commissioning 流程</h3><p>取得核准後依<a href="ch13_commissioning_multifabric.html#steps">第 13 章</a>在受控時段執行；秘密資料只留在本機畫面。沒有核准或備份時，本章的安全完成點就是「規劃完成、未提交」。</p></li>
       </ol>
     </section>
 

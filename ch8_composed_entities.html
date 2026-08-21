@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 8 章 · 組合裝置與關聯實體 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub Composed Devices 指南：battery、power、energy、humidity、pressure、utility meter、EVSE、linked entities 與 debounce。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch8_composed_entities.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 8 章 · 組合裝置與關聯實體 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub Composed Devices 指南：battery、power、energy、humidity、pressure、utility meter、EVSE、linked entities 與 debounce。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,7 +95,7 @@
       <h2 data-icon="why">HA 的多個實體不一定要變成多張 Controller 卡片</h2>
       <p>許多整合把一台實體裝置拆成主控制 entity、電池、溫濕度、功率、累積能源、模式 select 與動作 button。若每個 entity 都各自成為 Matter endpoint，Controller 可能顯示大量碎片，或無法把輔助數值放到正確 cluster。Entity Mapping 的 linked fields 讓你指定「哪個 entity 是哪一種資料來源」；<code>composedEntities</code> 則把額外 entities 建成同一 BridgedNodeEndpoint 下的 sub-endpoints。</p>
       <p>組合前要先確認 unit、device_class、state 語意與更新頻率。把 current sensor 填進 voltage 欄位不會因為欄位名稱而自動轉換正確；把不同實體設備的電池 sensor 接到主 entity 也會造成錯誤警告。每次只建立一組 link，回到 Devices card 檢查 mapping 與 cluster。</p>
-      <div class="callout warn"><strong>版本邊界：</strong>本章欄位位於 Stable 2.0.55。<code>electrical_utility_meter</code> 是 Stable channel 中的<strong>實驗性 Matter 1.4 類型</strong>；Controller support manifest 對 Apple、Google、Alexa、Aqara、SmartThings 均為 unknown。EVSE 在 manifest 的成熟度為 stable，但上述 Controller support 仍是 unknown，不能寫成普遍可呈現。</div>
+      <div class="callout warn"><strong>版本邊界：</strong>本章欄位位於 Stable 2.0.55。<code>electrical_utility_meter</code> 是 Stable 內可選用的 Matter 1.4 override，固定來源沒有把它標為實驗性：Apple／Google／Alexa 不支援、Aqara 未驗證、SmartThings 支援。EVSE 是 Stable override：Apple／Google／Alexa 不支援、Aqara 支援、SmartThings 未驗證；bridged EVSE 可能破壞 Alexa 裝置辨識，不可放進 Alexa Bridge。</div>
     </section>
 
     <section id="concept" data-nav="三種組合模型">
@@ -145,7 +148,7 @@
         </tbody>
       </table>
       <p>一般 switch/light/plugin unit 可連 power 與 energy；<code>on_off_switch</code> 被呈現為 plain On/Off Light，UI 不提供電力欄位。electrical_meter、solar_power、electrical_sensor、electrical_utility_meter 會顯示完整 power/energy/voltage/current 群組。EVSE 顯示 charging switch、current limit 與可選 power/energy，避免與一般群組重複。</p>
-      <div class="callout warn"><strong>成熟度與支援：</strong>Utility Meter 是 Stable channel 中實驗性 Matter 1.4 類型；EVSE 成熟度標為 stable。兩者在固定 manifest 的五個 Controller 支援皆 unknown。能建立 endpoint 不等於 Controller 一定顯示。</div>
+      <div class="callout warn"><strong>成熟度與支援：</strong>Utility Meter 是 Stable 內 opt-in Matter 1.4 override，並非來源指定的 experimental；Apple／Google／Alexa no、Aqara unknown、SmartThings yes。EVSE 為 Stable opt-in override；Apple／Google／Alexa no、Aqara yes、SmartThings unknown。能建立 endpoint 不等於 Controller 一定顯示，EVSE 也不得放入 Alexa Bridge。</div>
     </section>
 
     <section id="scenario" data-nav="裝置 Helpers">
@@ -219,7 +222,7 @@
         <li><h3>手動 link 儲存後沒有數值</h3><p>檢查 linked entity state 是否可用、device_class 與 unit 是否符合欄位。autocomplete 選得到不代表數值語意正確；先清除該 link，確認主 endpoint 恢復。</p></li>
         <li><h3>Composed Entities 沒有成為 sub-endpoint</h3><p>確認 Bridge 已開 <code>autoComposedDevices</code>，每筆 composed entityId 非空且 type 可支援。再看 failed entities；不要把一般 linked field 誤當 composed sub-endpoint。</p></li>
         <li><h3>市電裝置在 Controller 顯示低電量</h3><p>檢查是否由 auto battery、手動 batteryEntity 或 entity 自身 battery attribute 加入。對該主 entity 開 <code>disableBatteryMapping</code>，不要全域關閉所有裝置的 battery。</p></li>
-        <li><h3>Utility Meter／EVSE endpoint 不顯示</h3><p>先讀 maturity 與 Controller support：utility meter 是 experimental-in-Stable，兩者在固定 manifest 的 Controller 支援均 unknown。還原為 Controller 支援的 type，不要反覆改 identity 或 commissioning。</p></li>
+        <li><h3>Utility Meter／EVSE endpoint 不顯示</h3><p>先讀固定矩陣：Utility Meter 為 Stable opt-in override，只有 SmartThings yes；EVSE 只有 Aqara yes，且不得加入 Alexa Bridge。其他 no／unknown 平台應還原為 Controller 支援的 type，不要反覆改 identity 或 commissioning。</p></li>
         <li><h3>Vacuum room progress 錯位</h3><p>確認 currentRoomEntity、cleanedAreaEntity、每區 sizeSqm 與實際 dispatch 順序。若機器按 area ID 排序，才開 vacuumAscendingRoomOrder；否則維持 Controller 選取順序。</p></li>
         <li><h3>Slider 操作延遲或裝置連續動作</h3><p>分辨方向：連續 command 用 cover/fan debounce；過密 state report 用 update throttle。逐步調小／清空 per-entity 值回退 Bridge 預設，不要同時改全域與單體。</p></li>
         <li><h3>找得到 faultEntity 說明但 UI 沒欄位</h3><p>這是 v2.0.55 型別與 request/dialog 的落差。不要手改 storage 或杜撰操作；保留預設 smoke/CO mapping，等待有正式 API/UI 支援的版本。</p></li>

@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 1 章 · Matter Hub 是什麼 · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Home Assistant Matter Hub Stable 2.0.55 概觀：認識 Bridge、Fabric、Controller、Endpoint、與 Home Assistant Matter 整合差異及版本邊界。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch1_overview.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 1 章 · Matter Hub 是什麼 · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Home Assistant Matter Hub Stable 2.0.55 概觀：認識 Bridge、Fabric、Controller、Endpoint、與 Home Assistant Matter 整合差異及版本邊界。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -171,7 +174,7 @@
       <table class="data-table">
         <thead><tr><th>形態</th><th>適合誰</th><th>主要限制與責任</th></tr></thead>
         <tbody>
-          <tr><td>Home Assistant OS Add-on</td><td>使用 HA OS 且希望由 Supervisor 管理生命週期的多數讀者</td><td>只有 HA OS 可用；Add-on 仍需正確 LAN、IPv6 與 mDNS，詳細 pinned mirror 特性見第 2 章</td></tr>
+          <tr><td>Home Assistant OS Add-on</td><td>使用 HA OS 且希望由 Supervisor 管理生命週期的多數讀者</td><td>只有 HA OS 可用；Add-on 仍需正確 LAN、IPv6 與 mDNS，詳細 pinned mirror 特性見<a href="ch2_install.html#steps">第 2 章</a></td></tr>
           <tr><td>Docker host network</td><td>自行管理容器、備份與更新的使用者</td><td>需持久化 <code>/data</code>、妥善注入 HA URL/token，並由你維護 host networking 與 IPv6</td></tr>
           <tr><td>Global npm</td><td>能維護 Node.js 執行環境、服務管理與資料目錄的進階使用者</td><td>需自行處理常駐、重啟、權限、版本鎖定與備份；不是一般讀者的預設建議</td></tr>
           <tr><td>多座標準 Bridge</td><td>想按房間、領域或 Controller 限制拆分裝置</td><td>每座 Bridge 要有不同 port；更多 Bridge、Endpoint 與同步會增加記憶體及網路負載</td></tr>

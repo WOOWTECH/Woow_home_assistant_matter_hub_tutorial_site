@@ -1979,13 +1979,13 @@
       "source": "https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts",
       "chapter": 10,
       "releaseChannel": "stable",
-      "maturity": "experimental",
+      "maturity": "stable",
       "controllerSupport": {
-        "apple": "unknown",
-        "google": "unknown",
-        "alexa": "unknown",
+        "apple": "no",
+        "google": "no",
+        "alexa": "no",
         "aqara": "unknown",
-        "smartThings": "unknown"
+        "smartThings": "yes"
       }
     },
     {
@@ -1997,10 +1997,10 @@
       "releaseChannel": "stable",
       "maturity": "stable",
       "controllerSupport": {
-        "apple": "unknown",
-        "google": "unknown",
-        "alexa": "unknown",
-        "aqara": "unknown",
+        "apple": "no",
+        "google": "no",
+        "alexa": "no",
+        "aqara": "yes",
         "smartThings": "unknown"
       }
     },

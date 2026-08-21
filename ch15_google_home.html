@@ -14,11 +14,14 @@
   <meta property="og:title" content="第 15 章 · 配對 Google Home · Home Assistant Matter Hub 完整指南" />
   <meta property="og:description" content="Matter Hub 配對 Google Home 教學：Google Home App、optimized template、裝置同步、房間整理、支援範圍與限制。" />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/ch15_google_home.html" />
-  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="第 15 章 · 配對 Google Home · Home Assistant Matter Hub 完整指南" />
   <meta name="twitter:description" content="Matter Hub 配對 Google Home 教學：Google Home App、optimized template、裝置同步、房間整理、支援範圍與限制。" />
-  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.svg" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -107,10 +110,10 @@
     </section>
 
     <section id="concept" data-nav="Google 最佳化設定">
-      <h2 data-icon="profile">Google-optimized template／profile 的定位</h2>
-      <p>若 Stable 2.0.55 建立 Bridge 的 Wizard 提供 Google-oriented 或 optimized template／profile，應把它視為「適合 Google Controller 的起始設定集合」，不是 Google 認證，也不是永久鎖定。範本可協助選擇較保守的預設、命名或相容設定；最終仍由 Filter、Entity Mapping、Feature Flags 與 Google 支援的 Matter device types 共同決定結果。</p>
+      <h2 data-icon="profile">Google Home Optimized 範本與 Google Home profile</h2>
+      <p>Stable 2.0.55 有兩個不同概念。<strong>Google Home Optimized</strong> 是 Bridge template：include all entities，並開啟 <code>autoForceSync</code>、battery、humidity、pressure mapping。<strong>Google Home</strong> 是 Controller profile：除了同一組 flags，還額外開啟 <code>autoComposedDevices</code>。兩者都只是起始設定，不是 Google 認證或永久鎖定；選其中一個不等於也選了另一個，最終仍由 Filter、Entity Mapping、Feature Flags 與 Google 支援的 Matter device types 共同決定結果。</p>
       <ol class="steps">
-        <li><h3>在建立流程選 Google 導向範本</h3><p>只在新 Bridge 使用；先閱讀預覽中的實體範圍與設定差異，不直接以範本名稱推斷全部相容。</p></li>
+        <li><h3>分開選範本與 profile</h3><p>新 Bridge 可選 Google Home Optimized template；Controller 階段再獨立選 Google Home profile。先閱讀兩者 flags，不直接以名稱推斷全部相容，也不要假設選一個會連動另一個。</p></li>
         <li><h3>縮小 Filter</h3><p>先納入少量基本燈、開關或插座；排除 unavailable、診斷實體與尚未驗證的新型別。</p></li>
         <li><h3>預覽映射</h3><p>逐項確認 Matter device type、名稱及失敗原因。範本不會把 Google 尚未呈現的類型變成可用 UI。</p></li>
         <li><h3>保存並建立基線</h3><p>啟動 Bridge 後先在 Matter Hub 測試 HA 狀態，再進入 Google Home commissioning。納管後避免同時切換多個 profile／flag。</p></li>
@@ -180,7 +183,7 @@
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>Google-optimized template 代表 Google 官方認證嗎？</summary><div class="body">不代表。它是 Matter Hub 端的起始設定或 profile；是否呈現某個 device type 仍由 Google Controller、版本與實際 cluster 決定。</div></details>
+      <details class="faq"><summary>Google Home Optimized template 代表 Google 官方認證嗎？</summary><div class="body">不代表。它是 Matter Hub 的 Bridge 範本；Google Home Controller profile 是另一個設定入口，額外啟用 autoComposedDevices。是否呈現 device type 仍由 Google Controller、版本與 cluster 決定。</div></details>
       <details class="faq"><summary>HA Area 會變成 Google Home room 嗎？</summary><div class="body">不要假設會完整同步。配對後在 Google Home App 指派房間；Google 房間是該 Fabric 生態系統自己的管理資料。</div></details>
       <details class="faq"><summary>說「同步我的裝置」能修好 Matter subscription 嗎？</summary><div class="body">不能把兩者視為同一件事。Matter 狀態更新依賴 session 與 subscription；先從 Matter Hub Health、HA 狀態與網路檢查。</div></details>
       <details class="faq"><summary>Google Home 不顯示某種感測器，可以 reset 嗎？</summary><div class="body">不要。先核對 Google 官方支援類型與 UI 限制，再檢查映射。Reset 不會讓 Controller 新增原本不支援的類型，反而會破壞 Fabric。</div></details>

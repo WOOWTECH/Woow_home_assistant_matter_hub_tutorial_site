@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const TEXT_EXT = new Set(['.html', '.js', '.json', '.md', '.yml', '.yaml', '.txt', '.xml', '.css', '.svg']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'artifacts']);
 const FIXTURE_PREFIX = path.join('tests', 'fixtures', 'sensitive-');
-const PLACEHOLDER = /(?:your[-_ ]?(?:password|token)|example|placeholder|replace[-_ ]?me|change[-_ ]?me|redacted|x{3,}|<[^>]+>|\.{3}|你的(?:密碼|權杖)|假值|例如|範例|示例)/i;
+const PLACEHOLDER = /(?:your[-_ ]?(?:password|token)|example|placeholder|replace[-_ ]?me|change[-_ ]?me|redacted|x{3,}|<[^>]+>|&lt;[^&]+&gt;|\.{3}|你的(?:密碼|權杖)|假值|例如|範例|示例)/i;
 const ALLOWED_PRIVATE = new Set([
   '192.168.0.1', '192.168.1.1', '192.168.1.10', '192.168.1.50', '192.168.1.100',
   '10.0.0.1', '10.0.0.10', '10.0.0.50', '10.0.0.100', '172.16.0.1',
