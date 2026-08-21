@@ -32,6 +32,55 @@ function run(label, args, expectedStatus, expectedText = []) {
   } else console.log(`✓ ${label}`);
   return { result, output };
 }
+function cssRuleProperty(css, selector, property) {
+  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rule = css.match(new RegExp(`^\\s*${escapeRegex(selector)}\\s*\\{([^}]*)\\}`, 'm'));
+  if (!rule) return null;
+  const declaration = rule[1].match(new RegExp(`(?:^|;)\\s*${escapeRegex(property)}\\s*:\\s*([^;]+)`));
+  return declaration ? declaration[1].trim() : null;
+}
+function cssVariables(css) {
+  return Object.fromEntries([...css.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-f]{6}|var\(--[\w-]+\))/gi)]
+    .map((match) => [match[1], match[2]]));
+}
+function resolveCssColor(value, variables, seen = new Set()) {
+  const variable = value && value.match(/^var\((--[\w-]+)\)$/);
+  if (!variable) return /^#[0-9a-f]{6}$/i.test(value || '') ? value : null;
+  if (seen.has(variable[1]) || !variables[variable[1]]) return null;
+  seen.add(variable[1]);
+  return resolveCssColor(variables[variable[1]], variables, seen);
+}
+function relativeLuminance(hex) {
+  const channel = (offset) => {
+    const normalized = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255;
+    return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+function contrastRatio(foreground, background) {
+  const foregroundLuminance = relativeLuminance(foreground);
+  const backgroundLuminance = relativeLuminance(background);
+  return (Math.max(foregroundLuminance, backgroundLuminance) + 0.05)
+    / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05);
+}
+
+const sharedCss = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'style.css'), 'utf8');
+const sharedCssVariables = cssVariables(sharedCss);
+const globalLinkColor = cssRuleProperty(sharedCss, 'a', 'color');
+const sidebarPartLabelColor = cssRuleProperty(sharedCss, '.sidebar ol li.part-label', 'color');
+const globalLinkContrast = contrastRatio(
+  resolveCssColor(globalLinkColor, sharedCssVariables),
+  resolveCssColor('var(--paper)', sharedCssVariables),
+);
+const sidebarPartLabelContrast = contrastRatio(
+  resolveCssColor(sidebarPartLabelColor, sharedCssVariables),
+  resolveCssColor('var(--surface)', sharedCssVariables),
+);
+record('global link selector uses the darker brand blue token', globalLinkColor === 'var(--ww-blue-700)', globalLinkColor || 'missing');
+record('global links meet 4.5:1 contrast on paper', globalLinkContrast >= 4.5, globalLinkContrast.toFixed(3));
+record('sidebar part labels use the accessible dark neutral token', sidebarPartLabelColor === 'var(--ink-500)', sidebarPartLabelColor || 'missing');
+record('11px sidebar part labels meet 4.5:1 contrast on white', sidebarPartLabelContrast >= 4.5, sidebarPartLabelContrast.toFixed(3));
+record('brand spot token remains #6183FC', sharedCssVariables['--ww-blue'] === '#6183FC', sharedCssVariables['--ww-blue']);
 
 run('valid chapter fixture passes', ['scripts/check_content.js', '--fixture=tests/fixtures/valid-chapter.html'], 0);
 run('listed positional chapter passes', ['scripts/check_content.js', 'ch1_overview.html'], 0);

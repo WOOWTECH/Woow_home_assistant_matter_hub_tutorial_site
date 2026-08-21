@@ -60,7 +60,7 @@ html, body {
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.005em; }
 
 a {
-  color: var(--ww-blue-600);
+  color: var(--ww-blue-700);
   text-decoration: none;
   transition: color 0.15s;
 }
@@ -813,7 +813,7 @@ section h2[data-icon="zigbee"]::before          { content: "\F0D41"; }  /* zigbe
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-300);
+  color: var(--ink-500);
 }
 .sidebar ol li.part-label:first-child { margin-top: 0; }
 

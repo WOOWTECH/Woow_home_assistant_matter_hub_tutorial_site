@@ -168,7 +168,7 @@
         <tr><td><code>automation</code></td><td><code>automation.trigger</code></td><td>沒有 turn off；顯示回到 off，不等於停用 automation。</td></tr>
         <tr><td><code>scene</code></td><td><code>scene.turn_on</code></td><td>沒有 turn off；scene 永遠呈現 off。</td></tr>
         <tr><td><code>script</code></td><td><code>script.turn_on</code></td><td>沒有 turn off；不追蹤腳本是否仍在執行。</td></tr>
-        <tr><td><code>button</code></td><td><code>button.press</code></td><td>約一秒 auto-reset；off 命令只安排快速 reset。</td></tr>
+        <tr><td><code>button</code></td><td><code>button.press</code></td><td>永遠回報 off，從不設為 true；timer／reset 路徑是 no-op。</td></tr>
         <tr><td><code>input_button</code></td><td><code>input_button.press</code></td><td>沒有真正 off action。</td></tr>
         <tr><td><code>input_boolean</code></td><td>turn_on</td><td>turn_off；這是持續狀態，不 auto-reset。</td></tr>
         <tr><td><code>remote</code></td><td>remote.turn_on</td><td>remote.turn_off；持續狀態。</td></tr>

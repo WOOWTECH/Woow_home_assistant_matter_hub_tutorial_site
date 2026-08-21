@@ -133,7 +133,7 @@
         <li><h3>逐座展開 Bridge 與 Fabric health</h3><p>比對 device count、fabric count、failed entity count、Controller warning。再查看每個 Fabric 的 session 與 subscription 彙整。只記錄「有／無、近期／停滯、數量趨勢」，公開紀錄不要抄出 Fabric 或 Node 識別值。</p></li>
         <li><h3>用 Live Event Log 建立時間線</h3><p>保留 state update、command received、entity error／warning、session opened／closed、subscription changed、bridge started／stopped 所需類型；用 filter chip 隔離症狀，先重現一個低風險操作。Clear Events 只清前端觀察清單，不是修復。</p></li>
         <li><h3>執行 Network Diagnostics</h3><p>閱讀 pass／warn／fail 與建議，再展開 interface 表。確認 bound interface 是可達 LAN 介面、IPv4 開關符合部署、IPv6 存在且不是只靠不可跨網段的 link-local。不要把畫面中的真實位址貼到工單。</p></li>
-        <li><h3>切換 Network Map 交叉比對</h3><p>確認 Hub 到各 Bridge、Fabric 與 Device 節點是否符合預期；點 Refresh 重新載入資料。拖曳位置只改瀏覽器 local storage 的版面；Undo 可撤回移動，Reset Layout 清除保存位置，Fullscreen 只改檢視。</p></li>
+        <li><h3>切換 Network Map 交叉比對</h3><p>確認 Hub 到各 Bridge、依 <code>rootVendorId</code> 建立並去重的 Controller vendor group，以及 Device 節點是否符合預期；個別 Fabric records 請回 Detailed Health 核對。點 Refresh Data 重新載入資料。拖曳位置只改瀏覽器 local storage 的版面；Undo 可撤回移動，Reset Layout 清除保存位置，Fullscreen 只改檢視。</p></li>
         <li><h3>最後才匯出診斷或調整設定</h3><p>若仍無法定位，按 Export Diagnostic，先離線檢查內容並遮蔽所有識別、網路、entity name 與錯誤中的秘密片段。需改 mDNS、Firewall 或 VLAN 時轉<a href="ch20_network_security.html#steps">第 20 章</a>；需重啟或重設時回<a href="ch18_bridge_operations.html#steps">第 18 章</a>／<a href="ch22_backup_troubleshooting.html#steps">第 22 章</a>的備份與回復流程。</p></li>
       </ol>
     </section>
@@ -141,7 +141,7 @@
     <section id="reference" data-nav="完整參考">
       <h2 data-icon="records">Network Map、log、metrics 與翻譯工具</h2>
       <h3>Network Map 互動</h3>
-      <p>Network Map 支援縮放、平移、MiniMap、Controls、節點拖曳、單步 Undo、Reset Layout、Refresh Data 與 Fullscreen。拖曳後位置保存於目前瀏覽器 local storage；換瀏覽器、清除網站資料或按 Reset Layout 後不會保留。Refresh 重新抓 Bridge，接著載入每座 Bridge devices；它不進行 Matter Factory Reset，也不會修復失敗實體。</p>
+      <p>Network Map 支援縮放、平移、MiniMap、Controls、節點拖曳、單步 Undo、Reset Layout、Refresh Data 與 Fullscreen。拖曳後位置保存於目前瀏覽器 local storage；換瀏覽器、清除網站資料或按 Reset Layout 後不會保留。Refresh Data 重新抓 Bridge，接著載入每座 Bridge devices；它不進行 Matter Factory Reset，也不會修復失敗實體。</p>
       <h3>System log 與 Live Event</h3>
       <p>System log 適合看啟動、mDNS、HA 連線、Bridge failure、Plugin 與資源警告；Live Event 偏向執行期間的 state、command、session 與 subscription 時序。把兩者對齊：先標記症狀時間，再看相鄰事件與 log。Protocol debug 可能包含逐封包資訊，只能暫時啟用並嚴格保護，完成後回復正常等級。</p>
       <h3>Metrics 與 System Information</h3>
@@ -163,7 +163,7 @@
       <h2 data-icon="plan">三種診斷路徑</h2>
       <p><strong>全部 Controller 同時異常：</strong>先看 HA connected 與所有 Bridge 是否一起 degraded；若 HA disconnected，先修共同連線。若 Bridge 都 running，再看 Network Diagnostics 的 bound interface 與 mDNS warning。這比逐座重配對更能命中共同根因。</p>
       <p><strong>只有一個 Controller 異常：</strong>Fabric 仍存在，但對應 session 或 subscription 停滯；其他 Controller session 正常。此時優先檢查該 Controller hub 與 VLAN／mDNS 路徑，不要 Factory Reset 整座 Bridge。Controller 支援差異也可能造成單一 device type 缺失。</p>
-      <p><strong>只有一個 entity 異常：</strong>Bridge 與 session 健康，Network Map 出現 failed device 或 Health entity diagnostic 提供 reason。回到 Bridge 詳細頁修正 HA 狀態、Filter 或 mapping；Network Map Refresh 用於確認結果，不是修復按鈕。</p>
+      <p><strong>只有一個 entity 異常：</strong>Bridge 與 session 健康，Network Map 出現 failed device 或 Health entity diagnostic 提供 reason。回到 Bridge 詳細頁修正 HA 狀態、Filter 或 mapping；Network Map 的 Refresh Data 用於確認結果，不是修復按鈕。</p>
       <div class="callout tip"><strong>最小重現：</strong>選一個不涉及門鎖、警報或高功率設備的低風險 endpoint，做一次 Controller 指令與一次 HA 狀態變更，觀察 command、state update 與 subscription。不要用安全關鍵設備做診斷測試。</div>
     </section>
 
@@ -172,7 +172,7 @@
       <ol class="steps">
         <li><h3>Health 顯示 unhealthy</h3><p><strong>檢查：</strong>HA connected 與 ready；unhealthy 首先反映 HA 未連線。<strong>安全修復：</strong>確認 HA 服務、URL、權限與 WebSocket，不先重設 Fabric；連線恢復後再看 Bridge recovery。</p></li>
         <li><h3>Health 是 healthy，但 Controller 仍 No Response</h3><p><strong>檢查：</strong>對應 Fabric 的 session 活動、subscription、Network Diagnostics 與 Controller hub。<strong>安全修復：</strong>先修 mDNS／IPv6／multicast 或 Controller hub，必要時單座 restart；healthy 不是 endpoint 支援保證。</p></li>
-        <li><h3>Network Map 一直載入</h3><p><strong>檢查：</strong>Bridges API 與每座 devices 是否都能完成、瀏覽器 console／WebSocket、是否有大型 Bridge。<strong>安全修復：</strong>回 Bridges 找失敗者、Refresh 一次；不要連續按 Reset Layout，因為它只清位置。</p></li>
+        <li><h3>Network Map 一直載入</h3><p><strong>檢查：</strong>Bridges API 與每座 devices 是否都能完成、瀏覽器 console／WebSocket、是否有大型 Bridge。<strong>安全修復：</strong>回 Bridges 找失敗者、按一次 Refresh Data；不要連續按 Reset Layout，因為它只清位置。</p></li>
         <li><h3>Live Event 顯示 Offline</h3><p><strong>檢查：</strong>反向代理是否轉送 WebSocket upgrade、base path 是否一致。<strong>安全修復：</strong>修正 proxy 後重新載入 Health；不要因前端 socket 斷線推論 Matter Fabric 已遺失。</p></li>
         <li><h3>Network Diagnostics 綁到多餘介面</h3><p><strong>檢查：</strong>介面用途，特別是 container 與 Thread 介面。<strong>安全修復：</strong>在啟動選項綁定真正 LAN 介面，重啟服務後重跑診斷；名稱必須取自你自己的唯讀畫面。</p></li>
         <li><h3>翻譯覆寫換瀏覽器就消失</h3><p><strong>檢查：</strong>是否在原瀏覽器 local storage、是否曾 Export。<strong>安全修復：</strong>由可信 JSON Import；若資料已清除且沒有匯出，就回到內建翻譯，不要把翻譯檔誤當系統備份。</p></li>
