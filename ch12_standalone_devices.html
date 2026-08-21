@@ -84,69 +84,140 @@
     <div class="chapter-header">
       <div class="kicker">第 12 章</div>
       <h1>Standalone Devices 與 Server Mode</h1>
-      <p class="lead">本章目前是結構草稿，內容作者會依 Stable 2.0.55 固定來源完成「Standalone Devices 與 Server Mode」的操作、限制與安全說明。草稿不代表產品行為。</p>
+      <p class="lead">理解 Stable 2.0.55 內的實驗性 Server Mode：每個設定都是獨立 Matter node、最多十個平面實體、第一個實體主導身份；在不執行 live 建立、配對或刪除的前提下，完成架構與 Controller 適配規劃。</p>
     </div>
 
     <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">為什麼要學這個</h2>
-      <p><strong>待作者替換：</strong>依本章能力目標補上讀者情境、前置條件與完成後可以判斷的結果；只採用 Stable 2.0.55 可查證內容。</p>
+      <h2 data-icon="why">Bridge 裡的裝置與獨立 node 不一樣</h2>
+      <p>一般 Bridge 以 Aggregator endpoint 掛載多個 bridged devices；Server Mode 則把設備 endpoint 直接放在 Matter ServerNode 上，移除 bridged device identity，讓它看起來像獨立 Matter 裝置。這對掃地機器人等 Controller 只願意在獨立 node 上提供語音或 discovery 的類型特別重要。</p>
+      <p>Dashboard 的 <code>/standalone-devices</code> 頁面把每個 Server Mode 設定稱為 Standalone Device。它本質上仍使用一份 bridge data、filter、port、持久化身份與 commissioning 狀態，但啟動的執行路徑是 ServerModeBridge，而不是一般 Aggregator Bridge。</p>
+      <div class="callout warn"><strong>務必明確標示：</strong>Server Mode 路由與 feature flag 都存在於 <strong>Stable 2.0.55 release channel</strong>，但產品成熟度是 <strong>experimental（實驗性）</strong>。Controller 支援則是 per-device-type 的第三項事實；manifest 對 Server Mode 本身的 Apple、Google、Alexa、Aqara、SmartThings 都標 unknown，不能寫成所有平台正式支援。</div>
+      <p>本章是規劃與風險導覽，不要求你在 live 系統按 Create、Pair 或 Delete，也不展示任何 QR、手動配對碼或識別資料。實際 commissioning 與 Multi-Fabric 安全流程由下一章處理。</p>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">先建立核心觀念</h2>
-      <p><strong>待作者替換：</strong>從固定版本原始碼與官方文件整理本章名詞，不把 Alpha 或 Testing 行為混入 Stable。</p>
+    <section id="concept" data-nav="核心架構">
+      <h2 data-icon="protocol">Server Mode 的 node、endpoint 與身份</h2>
+      <table class="data-table"><thead><tr><th>項目</th><th>一般 Bridge</th><th>Server Mode／Standalone</th></tr></thead><tbody>
+        <tr><td>Matter 結構</td><td>一個 node 下有 Aggregator 與 bridged child endpoints。</td><td>實體 endpoints 直接加到 ServerNode，沒有 Aggregator。</td></tr>
+        <tr><td>裝置身份</td><td>每個 child 有 Bridged Device Basic Information。</td><td>移除 bridged identity，root node 承載主要身份。</td></tr>
+        <tr><td>數量</td><td>依 Bridge 規模與 Controller 容量規劃。</td><td>每 node 硬上限十個實體。</td></tr>
+        <tr><td>主實體</td><td>Bridge 自身身份與各 child 分開。</td><td>第一個 include matcher 命中的可用實體是 primary，驅動 node identity 與 advertised device type。</td></tr>
+        <tr><td>組合裝置</td><td>可用 autoComposedDevices 與 user composed endpoint。</td><td>不支援 composed shape；回退成 flat standalone endpoint。</td></tr>
+        <tr><td>Plugins</td><td>一般 Bridge 可依功能與成熟度使用 plugin surface。</td><td>不可用；Server Mode bridge 沒有 pluginInfo 或 enable/disable methods。</td></tr>
+      </tbody></table>
+      <p>除 vacuum 外，多數 domain 先沿用第 9–11 章 LegacyEndpoint 的相同映射，再透過 <code>asStandaloneEndpointType</code> 移除 <code>bridgedDeviceBasicInformation</code>。Vacuum 使用專用 ServerModeVacuumDevice／endpoint，同樣不含 bridged identity，且預設不加入不符合 RVC spec 的 OnOff cluster。</p>
+      <p>這表示 Standalone 不是另一套 domain 支援清單。燈、sensor、fan、select 等仍受相同 HA device class、Matter override 與 Controller device-type 支援限制；Server Mode 只改 node 結構，不能讓 Controller 突然支援原本標為 no 的類型。</p>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">版本、成熟度與支援邊界</h2>
-      <p><strong>待作者替換：</strong>分開說明 release channel、產品成熟度與 Controller 支援；實驗性功能必須明確標示。</p>
+    <section id="boundaries" data-nav="多實體與排序">
+      <h2 data-icon="assign">最多十個、第一個 primary、其餘 sibling</h2>
+      <p>Standalone Devices 建立表單接受精確 entity ID，每列必須符合 <code>domain.object_id</code> 形狀，不允許 wildcard，重複值也無效。前端與後端都固定上限十列／十個 endpoint；後端若收到更多，會略過超額項目並在 failed entities 回報。</p>
+      <p>第一個 include matcher 命中的實體是 primary。它的 HA device、friendly name、Entity Mapping identity override 與 Matter device type會驅動 root node identity 和 advertised device type；其餘最多九個實體是直接掛在同 node 的平面 sibling endpoints。多於一個實體的模式在 Stable 內仍是實驗性。</p>
+      <div class="callout"><strong>排序是架構資料：</strong>調整順序不只改畫面清單。若另一個實體成為第一個可用 endpoint，node 對外身份與 advertised type 可能跟著改變；已配對 Controller 可能快取舊資訊。先備份設定並評估是否要重新整理 Controller，不能把 reorder 當成無害拖曳。</div>
+      <table class="data-table"><thead><tr><th>分組策略</th><th>適合</th><th>不適合</th></tr></thead><tbody>
+        <tr><td>一個 node 一個實體</td><td>Vacuum／mower、需要清楚獨立身份、問題隔離。</td><td>大量簡單 sensor，會增加 commissioning 與 node 管理成本。</td></tr>
+        <tr><td>一個 primary 加少量 sibling</td><td>同一用途、同 Controller 支援輪廓的設備。</td><td>混合 EVSE、稀有 detector、媒體與一般燈，可能讓 Controller discovery 失敗或 UI 混亂。</td></tr>
+        <tr><td>塞滿十個</td><td>經測試且 Controller 能穩定呈現的受控場景。</td><td>只為節省 node 數量；十個是硬上限，不是建議目標。</td></tr>
+      </tbody></table>
+      <p>某 sibling 若被 primary 的 mapping 吸收，例如 vacuum 自動關聯電池或模式 select，後端會把重複項目標成「Already exposed through …」，而不是建立第二份 endpoint。disabled entity 會保留身份號碼但列為失敗，避免可逆停用造成重新編號。</p>
     </section>
 
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">依安全界線完成操作</h2>
+    <section id="reference" data-nav="建立編輯刪除概念">
+      <h2 data-icon="plan">Create、Edit、Reorder、Delete 的影響</h2>
+      <p><strong>Create 概念：</strong>Standalone Devices 頁面的 Add device 表單收名稱與一到十個精確實體；送出後後端自動配置可用 port，建立 filter include rows 並把 <code>serverMode</code> 設為 true。這會新建 Matter node 與持久化資料，不是唯讀預覽。本章只教你在紙上或變更單準備名稱與順序，不要求在 live 系統提交。</p>
+      <p><strong>Edit／Reorder 概念：</strong>清單卡片的 Open details and pairing 進入既有設定；一般 Bridge 詳情／編輯路由可管理 filter 與 Entity Mapping。Standalone 建立對話框本身沒有已建立 node 的拖曳編輯器。要改 primary，就必須改 include matcher 的順序，並評估身份與 Controller 快取；要改 Matter 類型，使用 Entity Mapping，而不是改 HA entity ID。</p>
+      <p><strong>Delete 概念：</strong>清單有刪除按鈕與確認對話框。固定 UI 文案明確指出：刪除 Matter node 並從 Controller 取消配對，無法復原。刪除不是一般排錯步驟；執行前應備份持久化 storage 與設定、記錄所有已加入的 Controller、確認重建與重新 commissioning 的維護時段。</p>
+      <table class="data-table"><thead><tr><th>變更</th><th>可能影響</th><th>安全返回點</th></tr></thead><tbody>
+        <tr><td>新增 node</td><td>新 port、storage、commissioning 狀態與 Controller 裝置。</td><td>提交前取消；提交後先停止而非直接刪除，確認設定備份。</td></tr>
+        <tr><td>增加／移除 sibling</td><td>endpoint 結構改變、Controller 重新發現或留下快取。</td><td>一次只改一個，保留原 include 順序。</td></tr>
+        <tr><td>重排 primary</td><td>root identity 與 advertised device type 可能變動。</td><td>先恢復原順序；不要同時重命名或改 override。</td></tr>
+        <tr><td>刪除 node</td><td>取消配對且不可復原，需重新建立與 commissioning。</td><td>只有事前備份與重建計畫；按下確認後沒有 undo。</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="scenario" data-nav="Vacuum 與 Controller">
+      <h2 data-icon="compare">Vacuum、mower 與 Controller fit</h2>
+      <p>原始碼明確把 Server Mode vacuum 的目的寫為：避免 Bridged Device Basic Information，使它以 standalone device 出現，符合 Apple Home Siri 指令與 Alexa discovery 的需求。前端 Filter Preview 也會在一般 Bridge 包含 vacuum 時建議考慮 Server Mode。這是 device-specific 相容策略，不是 Server Mode 對所有 Controller 都有全面 yes。</p>
+      <table class="data-table"><thead><tr><th>類型</th><th>固定 device-type 支援</th><th>Server Mode 規劃</th></tr></thead><tbody>
+        <tr><td><code>robot_vacuum_cleaner</code></td><td>Apple、Google、Alexa、Aqara yes。</td><td>Apple 語音與 Alexa discovery 優先一 node 一 vacuum；保留標準 RVC，不盲開 OnOff。</td></tr>
+        <tr><td><code>robotic_lawn_mower</code></td><td>Apple、Alexa yes；Google、Aqara unknown。</td><td>仍以 RVC 類型顯示，獨立 node 有助隔離，但不會產生 mower 專用 UI。</td></tr>
+        <tr><td><code>evse</code></td><td>Aqara yes；Apple、Google、Alexa no。</td><td>不應因 Standalone 就放入 Alexa；來源註記 bridged EVSE 可能破壞 Alexa 辨識。</td></tr>
+        <tr><td><code>air_purifier</code>／<code>fan</code></td><td>Apple no；Google、Alexa、Aqara yes。</td><td>獨立 node 仍無法改變 Apple no。</td></tr>
+        <tr><td><code>mode_select</code></td><td>Apple、Google、Alexa no；Aqara unknown。</td><td>Standalone 不解決 UI 缺口；需要兩態 switch fallback 或保留 HA。</td></tr>
+      </tbody></table>
+      <p>Vacuum 的 Service Area、Clean Mode、Operational State 與 Power Source 沿用第 11 章邏輯。房間、按鈕、吸力、拖地與充電關聯仍可能吸收其他實體；若把那些關聯實體又列成 sibling，後端會拒絕重複暴露。Mower 只有存在電池資訊才加 Power Source，且 Controller 可能稱它為 robot vacuum。</p>
+      <div class="callout tip"><strong>建議：</strong>為 vacuum 或 mower 建立專用 standalone node，比混入十個不同 device type 更容易定位 discovery、語音與區域問題。這是架構建議，不是宣稱 Server Mode 已脫離 experimental。</div>
+    </section>
+
+    <section id="commissioning" data-nav="配對規劃">
+      <h2 data-icon="integration">Commissioning 與 Multi-Fabric 概念</h2>
+      <p>每個 Standalone Device 都是自己的 Matter node，因此有獨立的 commissioning 入口、Fabric 關係、session 與 Controller 裝置紀錄。清單卡片的 Open details and pairing 只是一個入口；你仍需先確認網路、IPv6、mDNS、Controller 帳號權限與維護窗口。</p>
+      <p>安全流程分成四段：先建立並啟動 node、再查看其 commissioning 狀態、在 Controller 端加入、最後回到 Matter Hub 驗證 Fabric 與 subscription health。QR 與手動資料都是秘密；只在你自己的受控畫面臨時顯示，不截圖、不貼到工單、不寫入本指南，也不使用任何真實示例。</p>
+      <p>Multi-Fabric 是把同一 node 加入第二個 Controller 生態，不是再建一份 Standalone。是否能開啟新的 commissioning window、Controller 如何分享，以及移除 Fabric 的影響，應依第 13 章固定流程；不要用 Delete Standalone Device 來移除單一 Controller，因為 Delete 會移除整個 node。</p>
+      <div class="callout warn"><strong>Controller 分拆：</strong>有些 workaround（例如 Alexa 專用 vacuum 或不相容類型排除）適合不同 node／Bridge，而 Multi-Fabric 適合同一裝置由多平台控制。這兩種設計不能互換。</div>
+    </section>
+
+    <section id="plugins" data-nav="Plugin 與功能限制">
+      <h2 data-icon="warning">Server Mode 沒有 Plugins</h2>
+      <p>Stable 2.0.55 的 Server Mode bridge 不提供 <code>pluginInfo</code>，也沒有 plugin enable／disable 等方法。Plugin API 會在清單略過 Server Mode，對單一 Server Mode bridge 的 plugin 操作回覆不支援，而不是安裝 plugin。</p>
+      <p>因此 Camera 與 Security Plugins 即使在 Stable channel 內有路由，產品成熟度仍是 experimental，且<strong>不可用於 Standalone／Server Mode</strong>。不要把第 11 章 experimental doorbell 當成 Camera Plugin；doorbell 只提供事件／switch 類型，不含影像。也不要用多實體 Standalone 嘗試「組合」camera、doorbell、lock 來繞過限制。</p>
+      <p>Server Mode 同樣不支援 composed mappings：若設定 <code>composedEntities</code> 或 <code>climateExposeFan</code>，程式會警告並把 primary 回退為 flat endpoint。自動關聯電池、vacuum mode 等仍可附著在該 endpoint，但不等於任意 composed device parent。</p>
+      <table class="data-table"><thead><tr><th>功能</th><th>一般 Bridge</th><th>Server Mode</th></tr></thead><tbody>
+        <tr><td>Legacy entity mapping</td><td>可用</td><td>可用，改成 standalone endpoint type。</td></tr>
+        <tr><td>Vacuum 專用 endpoint</td><td>Bridged RVC</td><td>Standalone RVC，適合 Apple Siri／Alexa discovery。</td></tr>
+        <tr><td>User composed device</td><td>需 autoComposedDevices 等條件</td><td>不可用，回退 flat。</td></tr>
+        <tr><td>Camera／Security Plugins</td><td>功能本身為 Stable 內 experimental</td><td>不可用。</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="steps" data-nav="唯讀規劃步驟">
+      <h2 data-icon="steps">不碰 live node 的規劃演練</h2>
       <ol class="steps">
-        <li><h3>確認固定來源</h3><p>待作者依 exact-tag source 核對頁面、欄位與限制。</p></li>
-        <li><h3>確認前置條件</h3><p>待作者列出執行前必須成立的網路、權限或 Controller 條件。</p></li>
-        <li><h3>執行最小操作</h3><p>待作者提供不擴大風險的逐步操作；破壞性動作要先說明備份與影響。</p></li>
-        <li><h3>驗證結果</h3><p>待作者補上不洩漏秘密資料的成功判斷與失敗返回點。</p></li>
+        <li><h3>列出目標實體與 Controller</h3><p>在離線變更單中使用 <code>vacuum.example_cleaner</code> 等文件 placeholder，標記每個 device type 的 yes／partial／no／unknown；不要貼入 live entity 清單或網路資料。</p></li>
+        <li><h3>決定一 node 一實體或小型群組</h3><p>Vacuum／mower 優先獨立 node。若規劃群組，限制在十個以內，且只放支援輪廓相近的實體。</p></li>
+        <li><h3>指定 primary 與順序</h3><p>把應主導名稱、vendor identity 與 advertised type 的實體放第一列；在變更單記錄原順序與預期順序，評估 Controller 快取影響。</p></li>
+        <li><h3>在 UI 做唯讀定位</h3><p>確認導覽列有 Standalone Devices，查看既有卡片的名稱、實體摘要、status 與 entity problem；可開啟 details 查看狀態，但不要在本次演練按 Create、Pair、Delete 或儲存編輯。</p></li>
+        <li><h3>完成備份與回復計畫</h3><p>記錄需備份的 Matter Hub storage／設定、已配對 Controller 類別、停止與重啟窗口，以及若 primary 變更失敗時恢復原 include 順序的方法。</p></li>
+        <li><h3>把實際執行交給 commissioning 流程</h3><p>取得核准後依第 13 章在受控時段執行；秘密資料只留在本機畫面。沒有核准或備份時，本章的安全完成點就是「規劃完成、未提交」。</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Stable 2.0.55 完整參考</h2>
-      <p><strong>待作者替換：</strong>把 feature manifest 指派給本章的項目逐一落地，避免只列名稱而沒有用途、限制與驗證方式。</p>
-    </section>
-
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">家庭與小型辦公室情境</h2>
-      <p><strong>待作者替換：</strong>使用客廳、玄關或辦公室等具體情境，說明何時適用與何時不應使用。</p>
-    </section>
-
     <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+      <h2 data-icon="troubleshoot">Server Mode 卡關與安全返回點</h2>
       <ol class="steps">
-        <li><h3>畫面或功能不存在</h3><p>待作者先核對版本與實際可到達路由，不以未註冊元件杜撰操作。</p></li>
-        <li><h3>狀態不符合預期</h3><p>待作者從唯讀狀態、Health 或已遮蔽的 log 判斷，不直接重設。</p></li>
-        <li><h3>Controller 沒有顯示</h3><p>待作者核對 Controller 支援與功能成熟度，再決定是否分拆 Bridge。</p></li>
-        <li><h3>需要高風險處理</h3><p>待作者先說明備份、影響範圍與回復方式，才列出 reset 或 restore。</p></li>
+        <li><h3>Standalone Devices 路由不存在</h3><p>先核對版本確為 Stable 2.0.55 與前端 routes；不要用其他 channel 截圖或假設路由名稱。路由存在不等於功能 maturity 已 stable。</p></li>
+        <li><h3>顯示 no entity 或 entity problem</h3><p>查看 include 是否為精確 entity ID、實體是否更名／移除／disabled，以及 HA registry 是否可用。空 registry 在 HA 重啟時會延後 reconcile，不應立刻刪 endpoint。</p></li>
+        <li><h3>第十一個實體沒有建立</h3><p>每 node 硬上限十個；超額會列 failed entity。把額外實體移到另一個 node，而不是用 wildcard 規避，前端本來就禁止 wildcard。</p></li>
+        <li><h3>Controller 名稱或類型由錯誤實體主導</h3><p>檢查第一個 include matcher 與第一個實際成功建立的 endpoint。規劃恢復原順序；不要同時刪 node、改 custom name 與重新配對。</p></li>
+        <li><h3>Vacuum 建立但語音或 discovery 不工作</h3><p>確認它真的在 Server Mode、使用標準 RVC clusters、沒有不必要的 OnOff，並查 Controller device-type 支援。Server Mode 自身仍是 experimental，不保證每個平台版本。</p></li>
+        <li><h3>找不到 Plugin 操作</h3><p>這是設計限制，不是權限錯誤。Server Mode 不 host plugins；改用一般 Bridge 評估 experimental plugin，或保留功能在原平台。</p></li>
+        <li><h3>準備刪除來解決快取問題</h3><p>停止。Delete 會移除 node 並取消所有 Controller 配對且不可復原。先備份、收集已遮蔽診斷、恢復最近 mapping／順序；只有核准的重建計畫才進入刪除。</p></li>
       </ol>
     </section>
 
     <section id="faq" data-nav="常見問題">
       <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>這份草稿可以直接當成操作依據嗎？</summary><div class="body">不可以。待作者替換標記表示內容尚未完成事實查證。</div></details>
-      <details class="faq"><summary>功能出現在 Stable 就一定是正式功能嗎？</summary><div class="body">不一定。作者必須另外查核產品成熟度並標示實驗性項目。</div></details>
-      <details class="faq"><summary>可以引用 Alpha 或 Testing 的畫面嗎？</summary><div class="body">不可以把其他 channel 的畫面或行為寫成 Stable 2.0.55。</div></details>
-      <details class="faq"><summary>遇到無法證實的行為怎麼處理？</summary><div class="body">採用較保守的說法或刪除，不以推測補齊。</div></details>
+      <details class="faq"><summary>Server Mode 在 Stable 2.0.55 算正式穩定功能嗎？</summary><div class="body">它在 Stable release channel，但 maturity 是 experimental。這兩個標籤要同時保留；Controller 支援又是第三項獨立事實。</div></details>
+      <details class="faq"><summary>一個 Standalone Device 只能放一個實體嗎？</summary><div class="body">不是。可放一到十個平面 sibling endpoints，但第一個是 primary，超過一個的模式明確標為 experimental。十個是硬上限，不是建議塞滿。</div></details>
+      <details class="faq"><summary>調整順序只是改列表嗎？</summary><div class="body">不是。第一個成功 endpoint 驅動 root identity 與 advertised device type，重排可能影響 Controller 快取與呈現。</div></details>
+      <details class="faq"><summary>Standalone 能讓 Apple 顯示 air purifier 或 fan 嗎？</summary><div class="body">不能這樣推論。固定 device-type 矩陣對 Apple 的 air_purifier 與獨立 fan 都是 no；node 結構不會改變 Controller 類型支援。</div></details>
+      <details class="faq"><summary>可以在 Standalone 裝 Camera 或 Security Plugin 嗎？</summary><div class="body">不可以。Server Mode 沒有 plugin surface；Camera／Security 本身也屬 Stable 內 experimental，不能混寫為可用於 Standalone。</div></details>
+      <details class="faq"><summary>刪除後可以按 Undo 恢復嗎？</summary><div class="body">不行。固定 UI 明示刪除 node、從 Controllers 取消配對且不可復原；只能靠事前備份與重建、重新 commissioning。</div></details>
     </section>
 
     <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+      <h2 data-icon="url">Stable 2.0.55 固定來源</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf">Home Assistant Matter Hub v2.0.55 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">本章查證入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">Standalone Devices 路由</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/standalone-devices/StandaloneDevicesPage.tsx">建立表單、十個上限、primary 與刪除警告</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/server-mode-endpoint-manager.ts">Server Mode endpoint manager、排序與上限</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/server-mode-bridge.ts">ServerModeBridge node、session 與 identity</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/standalone-endpoint-type.ts">移除 bridged identity 的 endpoint 轉換</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/plugin-api.ts">Server Mode 不提供 Plugin surface</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">serverMode feature flag 與 experimental 說明</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/tree/a68dc435da8eb206e9efd51388d5d1ce798aefe0">Pinned Add-on mirror</a></li>
       </ul>
-      <p><strong>待作者替換：</strong>補成精確檔案或同 tag 文件 URL，不以 branch HEAD 取代固定版本。</p>
+      <p>所有來源固定到 exact commit。本章不包含任何實際 commissioning 秘密、live node 識別或環境資料。</p>
     </section>
 
     <div class="pager">
