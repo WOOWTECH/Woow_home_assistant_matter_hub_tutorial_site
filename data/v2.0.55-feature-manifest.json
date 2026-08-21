@@ -10,6 +10,10 @@
     "read-only-live-observation"
   ],
   "forbiddenTestingTerms": [
+    "Callback-based Architecture",
+    "setStateOf()",
+    "notifyEndpoint()",
+    "New Callback-Behaviors",
     "testing callback architecture",
     "callback server mode",
     "HAMH_CALLBACK_URL",
@@ -24,9 +28,13 @@
       "chapter": 3,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/bridges",
@@ -36,9 +44,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/bridges/create",
@@ -48,9 +60,13 @@
       "chapter": 4,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/bridges/area-setup",
@@ -60,9 +76,13 @@
       "chapter": 4,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/bridges/:bridgeId",
@@ -72,9 +92,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/bridges/:bridgeId/edit",
@@ -84,9 +108,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/devices",
@@ -96,9 +124,13 @@
       "chapter": 7,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/standalone-devices",
@@ -108,9 +140,13 @@
       "chapter": 12,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/network-map",
@@ -120,9 +156,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/health",
@@ -132,9 +172,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/labels",
@@ -144,9 +188,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/lock-credentials",
@@ -156,9 +204,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/plugins",
@@ -168,9 +220,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/settings",
@@ -180,9 +236,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:/startup",
@@ -192,9 +252,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "route:*",
@@ -204,9 +268,13 @@
       "chapter": 3,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:dashboard-customize-dialog",
@@ -216,9 +284,13 @@
       "chapter": 3,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:system-log-dialog",
@@ -228,9 +300,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:bridge-import-dialog",
@@ -240,9 +316,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:network-preflight-panel",
@@ -252,9 +332,13 @@
       "chapter": 4,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:entity-mapping-dialog",
@@ -264,9 +348,13 @@
       "chapter": 7,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:mapping-profile-import-export",
@@ -276,9 +364,13 @@
       "chapter": 7,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:device-image-upload-remove-auto-resolution",
@@ -288,9 +380,13 @@
       "chapter": 7,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:translation-editor",
@@ -300,9 +396,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:orphan-cleanup-dialog",
@@ -312,9 +412,13 @@
       "chapter": 13,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "embeddedWorkflow:diagnostic-export",
@@ -324,9 +428,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:config",
@@ -336,9 +444,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:log-level",
@@ -348,9 +460,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:protocol-log-level",
@@ -360,9 +476,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:disable-log-colors",
@@ -372,9 +492,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:json-logs",
@@ -384,9 +508,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:storage-location",
@@ -396,9 +524,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:http-port",
@@ -408,9 +540,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:http-ip-whitelist",
@@ -420,9 +556,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:mdns-disable-ipv4",
@@ -432,9 +572,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:mdns-network-interface",
@@ -444,9 +588,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:mdns-strip-global-ipv6",
@@ -456,9 +604,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:home-assistant-url",
@@ -468,9 +620,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:home-assistant-access-token",
@@ -480,9 +636,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:home-assistant-refresh-interval",
@@ -492,9 +652,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:ha-message-timeout",
@@ -504,9 +668,13 @@
       "chapter": 2,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:http-auth-username",
@@ -516,9 +684,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:http-auth-password",
@@ -528,9 +700,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "startOption:http-base-path",
@@ -540,9 +716,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:pattern",
@@ -552,9 +732,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:regex",
@@ -564,9 +748,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:domain",
@@ -576,9 +764,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:platform",
@@ -588,9 +780,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:label",
@@ -600,9 +796,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "deprecated",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:entity_label",
@@ -612,9 +812,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:device_label",
@@ -624,9 +828,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:entity_label_regex",
@@ -636,9 +844,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:device_label_regex",
@@ -648,9 +860,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:any_field_regex",
@@ -660,9 +876,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:area",
@@ -672,9 +892,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:entity_category",
@@ -684,9 +908,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:device_name",
@@ -696,9 +924,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:product_name",
@@ -708,9 +940,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:manufacturer",
@@ -720,9 +956,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "filterMatcher:device_class",
@@ -732,9 +972,13 @@
       "chapter": 5,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "all"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:coverDoNotInvertPercentage",
@@ -744,13 +988,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:coverUseHomeAssistantPercentage",
@@ -760,13 +1004,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:coverSwapOpenClose",
@@ -776,13 +1020,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:includeHiddenEntities",
@@ -792,13 +1036,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:vacuumIncludeUnnamedRooms",
@@ -808,13 +1052,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:serverMode",
@@ -824,13 +1068,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:autoBatteryMapping",
@@ -840,13 +1084,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:autoHumidityMapping",
@@ -856,13 +1100,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:autoPressureMapping",
@@ -872,13 +1116,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:autoComposedDevices",
@@ -888,13 +1132,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:autoForceSync",
@@ -904,13 +1148,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:productNameFromNodeLabel",
@@ -920,13 +1164,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:preferEntityRegistryName",
@@ -936,13 +1180,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:vacuumOnOff",
@@ -952,13 +1196,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:alexaPreserveBrightnessOnTurnOn",
@@ -968,13 +1212,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "no",
+        "google": "no",
+        "alexa": "yes",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:useHaRegistrySerial",
@@ -984,13 +1228,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:coverSliderDebounceMs",
@@ -1000,13 +1244,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:fanSliderDebounceMs",
@@ -1016,13 +1260,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:fastSessionRecovery",
@@ -1032,13 +1276,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:stableIdentity",
@@ -1048,13 +1292,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "featureFlag:wedgeWatchdog",
@@ -1064,13 +1308,13 @@
       "chapter": 6,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:alarm_control_panel",
@@ -1080,13 +1324,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:automation",
@@ -1096,13 +1340,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:button",
@@ -1112,13 +1356,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:binary_sensor",
@@ -1128,13 +1372,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:climate",
@@ -1144,13 +1388,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:cover",
@@ -1160,13 +1404,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:event",
@@ -1176,13 +1420,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:fan",
@@ -1192,13 +1436,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:humidifier",
@@ -1208,13 +1452,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:input_boolean",
@@ -1224,13 +1468,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:input_button",
@@ -1240,13 +1484,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:input_select",
@@ -1256,13 +1500,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:lawn_mower",
@@ -1272,13 +1516,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:light",
@@ -1288,13 +1532,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:lock",
@@ -1304,13 +1548,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:media_player",
@@ -1320,13 +1564,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:remote",
@@ -1336,13 +1580,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:scene",
@@ -1352,13 +1596,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:select",
@@ -1368,13 +1612,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:script",
@@ -1384,13 +1628,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:sensor",
@@ -1400,13 +1644,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:siren",
@@ -1416,13 +1660,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:switch",
@@ -1432,13 +1676,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:vacuum",
@@ -1448,13 +1692,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:valve",
@@ -1464,13 +1708,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:water_heater",
@@ -1480,13 +1724,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "homeAssistantDomain:weather",
@@ -1496,13 +1740,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:air_purifier",
@@ -1512,13 +1756,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "no",
+        "google": "yes",
+        "alexa": "yes",
+        "aqara": "yes",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:air_quality_sensor",
@@ -1528,13 +1772,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:dishwasher",
@@ -1544,13 +1788,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:basic_video_player",
@@ -1560,13 +1804,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:battery_storage",
@@ -1576,13 +1820,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:carbon_monoxide_sensor",
@@ -1592,13 +1836,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:color_temperature_light",
@@ -1608,13 +1852,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:contact_sensor",
@@ -1624,13 +1868,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:dimmable_light",
@@ -1640,13 +1884,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:dimmable_plugin_unit",
@@ -1656,13 +1900,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:door_lock",
@@ -1672,13 +1916,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:doorbell",
@@ -1688,13 +1932,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:electrical_meter",
@@ -1704,13 +1948,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:electrical_sensor",
@@ -1720,13 +1964,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:electrical_utility_meter",
@@ -1736,13 +1980,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:evse",
@@ -1752,13 +1996,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:extended_color_light",
@@ -1768,13 +2012,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:fan",
@@ -1784,13 +2028,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:flow_sensor",
@@ -1800,13 +2044,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:formaldehyde_sensor",
@@ -1816,13 +2060,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:generic_switch",
@@ -1832,13 +2076,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:humidifier_dehumidifier",
@@ -1848,13 +2092,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:humidity_sensor",
@@ -1864,13 +2108,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:light_sensor",
@@ -1880,13 +2124,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:mode_select",
@@ -1896,13 +2140,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:motion_sensor",
@@ -1912,13 +2156,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:nitrogen_dioxide_sensor",
@@ -1928,13 +2172,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:occupancy_sensor",
@@ -1944,13 +2188,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:on_off_light",
@@ -1960,13 +2204,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:on_off_plugin_unit",
@@ -1976,13 +2220,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:on_off_switch",
@@ -1992,13 +2236,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:mounted_on_off_control",
@@ -2008,13 +2252,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:ozone_sensor",
@@ -2024,13 +2268,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:pm1_sensor",
@@ -2040,13 +2284,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:pressure_sensor",
@@ -2056,13 +2300,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:pump",
@@ -2072,13 +2316,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:rain_sensor",
@@ -2088,13 +2332,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:radon_sensor",
@@ -2104,13 +2348,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:robot_vacuum_cleaner",
@@ -2120,13 +2364,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:robotic_lawn_mower",
@@ -2136,13 +2380,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:smoke_co_alarm",
@@ -2152,13 +2396,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:solar_power",
@@ -2168,13 +2412,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:speaker",
@@ -2184,13 +2428,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:temperature_sensor",
@@ -2200,13 +2444,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:thermostat",
@@ -2216,13 +2460,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:tvoc_sensor",
@@ -2232,13 +2476,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:water_heater",
@@ -2248,13 +2492,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:water_heater_management",
@@ -2264,13 +2508,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:water_freeze_detector",
@@ -2280,13 +2524,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:water_leak_detector",
@@ -2296,13 +2540,13 @@
       "chapter": 10,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:water_valve",
@@ -2312,13 +2556,13 @@
       "chapter": 11,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "matterOverride:window_covering",
@@ -2328,13 +2572,13 @@
       "chapter": 9,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "apple",
-        "google",
-        "alexa",
-        "aqara",
-        "smartthings"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "plugin:camera",
@@ -2344,9 +2588,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "controller-dependent"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "plugin:security",
@@ -2356,9 +2604,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "controller-dependent"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "plugin:third-party-package",
@@ -2368,9 +2620,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "controller-dependent"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/matter",
@@ -2380,9 +2636,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/health",
@@ -2392,9 +2652,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/bridges",
@@ -2404,9 +2668,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/bridge-icons",
@@ -2416,9 +2684,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/device-images",
@@ -2428,9 +2700,13 @@
       "chapter": 18,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/entity-mappings",
@@ -2440,9 +2716,13 @@
       "chapter": 7,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/mapping-profiles",
@@ -2452,9 +2732,13 @@
       "chapter": 7,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/lock-credentials",
@@ -2464,9 +2748,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/settings",
@@ -2476,9 +2764,13 @@
       "chapter": 20,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/backup",
@@ -2488,9 +2780,13 @@
       "chapter": 22,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/home-assistant",
@@ -2500,9 +2796,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/logs",
@@ -2512,9 +2812,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/system",
@@ -2524,9 +2828,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/diagnostic",
@@ -2536,9 +2844,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/metrics",
@@ -2548,9 +2860,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/plugins",
@@ -2560,9 +2876,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "experimental",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/network",
@@ -2572,9 +2892,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:websocket",
@@ -2584,9 +2908,13 @@
       "chapter": 21,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/health/live",
@@ -2596,9 +2924,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     },
     {
       "id": "apiCapability:/api/health/ready",
@@ -2608,9 +2940,13 @@
       "chapter": 19,
       "releaseChannel": "stable",
       "maturity": "stable",
-      "controllerSupport": [
-        "not-applicable"
-      ]
+      "controllerSupport": {
+        "apple": "unknown",
+        "google": "unknown",
+        "alexa": "unknown",
+        "aqara": "unknown",
+        "smartThings": "unknown"
+      }
     }
   ]
 }

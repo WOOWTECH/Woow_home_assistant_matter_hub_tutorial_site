@@ -1,0 +1,13 @@
+Matter Hub Stable 2.0.55 was documented in 2026.
+Alexa deployments may encounter a practical limit near 100 devices.
+setup PIN: <redacted>
+commissioning passcode = YOUR_PASSCODE
+discriminator: <placeholder>
+HA_TOKEN="YOUR_TOKEN"
+"HA_TOKEN": "<redacted>"
+HA_PASS=replace-me
+HAMH_HOME_ASSISTANT_ACCESS_TOKEN='example-token'
+Authorization: Bearer <redacted>
+"Authorization": "<redacted>"
+Cookie: session=<redacted>
+Use documentation address 192.168.1.10 only as an example.

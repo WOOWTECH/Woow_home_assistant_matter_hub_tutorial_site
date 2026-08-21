@@ -1,24 +1,17 @@
-# 靜態站台 image — 只放實際要對外提供的檔案。
-# 建置流程用的檔案（scripts/、chapters.json、README）一律不進 image，
-# 避免內部資訊隨站台一起上線。另見 .dockerignore。
+# Static public site image. Authoring inputs remain excluded by .dockerignore.
 FROM nginx:alpine
 
 WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 
-# 內容頁與目錄
-COPY index.html 404.html ./
-COPY ch1_login.html ch2_system_settings.html ch3_floors_areas.html \
-     ch4_naming_labels.html ch5_users.html ch6_dashboard.html \
-     ch7_notifications.html ch8_first_automation.html ch9_backups.html \
-     ch10_scripts.html ch11_devices.html ch12_domains.html ./
-COPY appendix_hacs_addons.html appendix_scenes_helpers_groups.html ./
+# Hub, manuals, 404, and all 22 generated chapter pages.
+COPY *.html ./
 
-# 靜態資源與 SEO / 授權檔
+# Public assets and publication metadata only. scripts/, data/, chapters.json,
+# plans, credentials, and test fixtures are authoring inputs and stay outside.
 COPY assets ./assets
 COPY robots.txt sitemap.xml LICENSE ./
 
-# 自訂 404 與靜態資源快取
 RUN printf 'server {\n\
   listen 80;\n\
   root /usr/share/nginx/html;\n\

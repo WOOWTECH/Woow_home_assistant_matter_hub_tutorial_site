@@ -1,0 +1,13 @@
+# Synthetic scanner fixtures; none of these values are live credentials.
+HA_TOKEN="syntheticTokenValue987654321"
+"HA_TOKEN": "syntheticJsonTokenValue987654321"
+HAMH_HOME_ASSISTANT_ACCESS_TOKEN=syntheticMatterAccess987654321
+HA_PASS: 'syntheticPassword987654321'
+Authorization: Bearer syntheticBearerValue987654321
+"Authorization": "syntheticOpaqueAuthorization987654321"
+Cookie: session=syntheticCookieValue987654321
+setup PIN: 38492017
+commissioning passcode = "47582910"
+"discriminator": 3840
+manual pairing code: 12345678901
+MT:SYNTHETIC.PAYLOAD-9876

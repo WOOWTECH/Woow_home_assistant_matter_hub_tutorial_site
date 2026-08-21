@@ -5,10 +5,25 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const MANIFEST_PATH = path.join(ROOT, 'data', 'v2.0.55-feature-manifest.json');
 const EXPECTED_COMMIT = '6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf';
 const EXPECTED_ADDON = 'a68dc435da8eb206e9efd51388d5d1ce798aefe0';
+const CONTROLLERS = ['apple', 'google', 'alexa', 'aqara', 'smartThings'];
+const SUPPORT_VALUES = new Set(['yes', 'partial', 'no', 'unknown']);
+const CANONICAL_TESTING_TERMS = [
+  'Callback-based Architecture',
+  'Behaviors update themselves',
+  'Endpoint updates behaviors via setStateOf()',
+  'Behaviors call HA actions directly',
+  'Behaviors notify via notifyEndpoint()',
+  'New Callback-Behaviors: OnOff, LevelControl, Lock, Cover, Fan, ColorControl, VacuumRunMode, VacuumOperationalState',
+];
 const errors = [];
+const argv = process.argv.slice(2);
+const manifestArg = argv.find((arg) => arg.startsWith('--manifest='));
+const htmlFixtureArg = argv.find((arg) => arg.startsWith('--html-fixture='));
+const MANIFEST_PATH = manifestArg
+  ? path.resolve(ROOT, manifestArg.slice('--manifest='.length))
+  : path.join(ROOT, 'data', 'v2.0.55-feature-manifest.json');
 
 const expected = {
   route: ['/', '/bridges', '/bridges/create', '/bridges/area-setup', '/bridges/:bridgeId', '/bridges/:bridgeId/edit', '/devices', '/standalone-devices', '/network-map', '/health', '/labels', '/lock-credentials', '/plugins', '/settings', '/startup', '*'],
@@ -20,13 +35,19 @@ const expected = {
 };
 
 if (!fs.existsSync(MANIFEST_PATH)) {
-  console.error('✗ 缺少 data/v2.0.55-feature-manifest.json');
+  console.error(`✗ 缺少 ${path.relative(ROOT, MANIFEST_PATH)}`);
   process.exit(1);
 }
-const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+let manifest;
+try {
+  manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+} catch (error) {
+  console.error(`✗ manifest 不是有效 JSON：${error.message}`);
+  process.exit(1);
+}
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters.json'), 'utf8'));
 const chapterNumbers = new Set((cfg.chapters || []).map((chapter) => Number(chapter.num)));
-const laneArg = process.argv.slice(2).find((arg) => arg.startsWith('--chapters='));
+const laneArg = argv.find((arg) => arg.startsWith('--chapters='));
 let lane = null;
 if (laneArg) {
   const match = laneArg.match(/^--chapters=(\d+)-(\d+)$/);
@@ -52,20 +73,26 @@ for (const entry of entries) {
   if (!chapterNumbers.has(Number(entry.chapter))) errors.push(`${prefix}: chapter ${entry.chapter} 不存在`);
   if (entry.releaseChannel !== 'stable') errors.push(`${prefix}: Stable manifest 不可標成 ${entry.releaseChannel}`);
   if (!allowedMaturity.has(entry.maturity)) errors.push(`${prefix}: maturity 值無效`);
-  if (!Array.isArray(entry.controllerSupport) || entry.controllerSupport.length === 0) errors.push(`${prefix}: controllerSupport 必須是非空陣列`);
+
+  const support = entry.controllerSupport;
+  if (!support || typeof support !== 'object' || Array.isArray(support)) {
+    errors.push(`${prefix}: controllerSupport 必須是 per-controller object`);
+  } else {
+    const keys = Object.keys(support);
+    CONTROLLERS.filter((controller) => !keys.includes(controller)).forEach((controller) => errors.push(`${prefix}: controllerSupport 缺少 ${controller}`));
+    keys.filter((controller) => !CONTROLLERS.includes(controller)).forEach((controller) => errors.push(`${prefix}: controllerSupport 含未知 controller ${controller}`));
+    for (const controller of CONTROLLERS) {
+      if (controller in support && !SUPPORT_VALUES.has(support[controller])) errors.push(`${prefix}: ${controller} support 值無效`);
+    }
+  }
   if (typeof entry.source !== 'string' || !entry.source.includes(EXPECTED_COMMIT)) errors.push(`${prefix}: source 未固定 exact commit`);
 }
 
 for (const [category, names] of Object.entries(expected)) {
   const actual = new Set(entries.filter((entry) => entry.category === category).map((entry) => entry.name));
-  names.forEach((name) => {
-    if (!actual.has(name)) errors.push(`${category}: 缺少 ${name}`);
-  });
-  for (const name of actual) {
-    if (!names.includes(name)) errors.push(`${category}: 未知或跨版本項目 ${name}`);
-  }
+  names.forEach((name) => { if (!actual.has(name)) errors.push(`${category}: 缺少 ${name}`); });
+  for (const name of actual) if (!names.includes(name)) errors.push(`${category}: 未知或跨版本項目 ${name}`);
 }
-
 for (const category of ['embeddedWorkflow', 'plugin', 'apiCapability']) {
   if (!entries.some((entry) => entry.category === category)) errors.push(`${category}: 不可為空`);
 }
@@ -78,14 +105,27 @@ for (const plugin of ['plugin:camera', 'plugin:security']) {
 }
 const deprecatedLabel = entries.find((entry) => entry.id === 'filterMatcher:label');
 if (!deprecatedLabel || deprecatedLabel.maturity !== 'deprecated') errors.push('filterMatcher:label 必須標示 deprecated');
+const airPurifier = entries.find((entry) => entry.id === 'matterOverride:air_purifier');
+if (!airPurifier || airPurifier.controllerSupport?.apple !== 'no') errors.push('air_purifier 的 Apple controllerSupport 必須是 no');
+const alexaFlag = entries.find((entry) => entry.id === 'featureFlag:alexaPreserveBrightnessOnTurnOn');
+if (!alexaFlag || alexaFlag.controllerSupport?.alexa !== 'yes' || alexaFlag.controllerSupport?.apple !== 'no') {
+  errors.push('alexaPreserveBrightnessOnTurnOn 必須標為 Alexa yes、Apple no');
+}
 
-const forbidden = Array.isArray(manifest.forbiddenTestingTerms) ? manifest.forbiddenTestingTerms : [];
-if (!forbidden.length) errors.push('forbiddenTestingTerms 不可為空');
-const htmlFiles = fs.readdirSync(ROOT).filter((name) => name.endsWith('.html'));
+const manifestTerms = Array.isArray(manifest.forbiddenTestingTerms) ? manifest.forbiddenTestingTerms : [];
+if (!manifestTerms.length) errors.push('forbiddenTestingTerms 不可為空');
+const forbidden = [...new Set([...CANONICAL_TESTING_TERMS, ...manifestTerms].map(String))];
+let htmlFiles;
+if (htmlFixtureArg) {
+  htmlFiles = [path.resolve(ROOT, htmlFixtureArg.slice('--html-fixture='.length))];
+} else {
+  htmlFiles = fs.readdirSync(ROOT).filter((name) => name.endsWith('.html')).map((name) => path.join(ROOT, name));
+}
 for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  if (!fs.existsSync(file)) { errors.push(`${path.relative(ROOT, file)}: HTML fixture 不存在`); continue; }
+  const html = fs.readFileSync(file, 'utf8');
   for (const term of forbidden) {
-    if (html.toLowerCase().includes(String(term).toLowerCase())) errors.push(`${file}: 含 Testing-only 黑名單詞「${term}」`);
+    if (html.toLowerCase().includes(term.toLowerCase())) errors.push(`${path.relative(ROOT, file)}: 含 Testing-only 黑名單詞「${term}」`);
   }
 }
 
@@ -94,9 +134,7 @@ if (lane) {
   if (!selected.length) errors.push(`chapter lane ${lane[0]}-${lane[1]} 沒有 manifest 項目`);
   if (lane[0] <= 9 && lane[1] >= 11) {
     const selectedDomains = new Set(selected.filter((entry) => entry.category === 'homeAssistantDomain').map((entry) => entry.name));
-    expected.homeAssistantDomain.forEach((domain) => {
-      if (!selectedDomains.has(domain)) errors.push(`lane ${lane[0]}-${lane[1]} 缺少 HomeAssistantDomain ${domain}`);
-    });
+    expected.homeAssistantDomain.forEach((domain) => { if (!selectedDomains.has(domain)) errors.push(`lane ${lane[0]}-${lane[1]} 缺少 HomeAssistantDomain ${domain}`); });
   }
 }
 
@@ -105,4 +143,4 @@ if (errors.length) {
   errors.forEach((error) => console.error(`  · ${error}`));
   process.exit(1);
 }
-console.log(`✓ check_feature_manifest：${entries.length} 項 Stable 2.0.55 功能均有版本、成熟度、來源與章節落點${lane ? `；lane ${lane[0]}-${lane[1]} 已驗證` : ''}`);
+console.log(`✓ check_feature_manifest：${entries.length} 項 Stable 2.0.55 功能均有版本、成熟度、來源、per-controller 狀態與章節落點${lane ? `；lane ${lane[0]}-${lane[1]} 已驗證` : ''}`);

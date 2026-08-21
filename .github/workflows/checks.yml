@@ -30,3 +30,6 @@ jobs:
           node scripts/check_content.js
           node scripts/check_sensitive.js
           node scripts/check_feature_manifest.js
+          node scripts/check_dockerfile.js
+          node scripts/test_checks.js
+          docker build -t matter-hub-guide:ci .
