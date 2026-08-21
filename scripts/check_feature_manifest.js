@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const EXPECTED_COMMIT = '6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf';
 const EXPECTED_ADDON = 'a68dc435da8eb206e9efd51388d5d1ce798aefe0';
 const CATALOG_PATH = path.join(ROOT, 'data', 'v2.0.55-feature-catalog.json');
-const CATALOG_SHA256 = '4279945e8e633559e96ecf5c3f1b4580148730624c7db41c7b08400d729bad60';
+const CATALOG_SHA256 = '55728f85d169f2a6acc0ac5dad8138ea8f4a100331e191d4de5d6f6d05c86ae6';
 const CONTROLLERS = ['apple', 'google', 'alexa', 'aqara', 'smartThings'];
 const SUPPORT_VALUES = new Set(['yes', 'partial', 'no', 'unknown']);
 const CANONICAL_TESTING_TERMS = [
@@ -122,7 +122,7 @@ for (const entry of entries) {
   const canonical = canonicalById.get(entry.id);
   if (!canonical) errors.push(`${prefix}: 不在 immutable Stable catalog`);
   else {
-    for (const field of ['category', 'name', 'chapter']) {
+    for (const field of ['category', 'name', 'chapter', 'source']) {
       if (entry[field] !== canonical[field]) errors.push(`${prefix}: ${field} 與 immutable catalog 不符`);
     }
   }

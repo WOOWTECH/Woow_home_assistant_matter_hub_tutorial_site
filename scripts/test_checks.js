@@ -98,10 +98,23 @@ const badDockerPath = path.join(tempDir, 'Dockerfile.bad');
 fs.writeFileSync(badDockerPath, fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8').replace('COPY *.html ./', 'COPY . ./'));
 run('broad Docker COPY context is rejected', ['scripts/check_dockerfile.js', `--dockerfile=${badDockerPath}`], 1,
   ['COPY source 不可擴大或逃逸 context', '缺少 public COPY source：*.html']);
-const badIgnorePath = path.join(tempDir, '.dockerignore.bad');
-fs.writeFileSync(badIgnorePath, fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8').replace('artifacts/\n', ''));
-run('missing raw artifact Docker exclusion is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${badIgnorePath}`], 1,
-  ['.dockerignore 缺少 authoring/raw 排除規則：artifacts/']);
+const dockerignoreText = fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8');
+const missingDefaultDenyPath = path.join(tempDir, '.dockerignore.missing-default');
+fs.writeFileSync(missingDefaultDenyPath, dockerignoreText.split(/\r?\n/).filter((line) => line.trim() !== '*').join('\n'));
+run('missing Docker default-deny rule is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${missingDefaultDenyPath}`], 1,
+  ['必須以 * default-deny 規則開始']);
+const addDockerPath = path.join(tempDir, 'Dockerfile.add');
+fs.writeFileSync(addDockerPath, `${fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8')}\nADD .env /run/secret\n`);
+run('malicious Docker ADD is rejected', ['scripts/check_dockerfile.js', `--dockerfile=${addDockerPath}`], 1,
+  ['禁止 ADD instruction']);
+const extraNegationPath = path.join(tempDir, '.dockerignore.extra-negation');
+fs.writeFileSync(extraNegationPath, `${dockerignoreText}!/.env\n`);
+run('extra root secret allowlist is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${extraNegationPath}`], 1,
+  ['含未核准規則：!/.env']);
+const rawReincludePath = path.join(tempDir, '.dockerignore.raw-reinclude');
+fs.writeFileSync(rawReincludePath, `${dockerignoreText}!assets/screenshots/ch1/secret.raw.png\n`);
+run('raw screenshot re-inclusion is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${rawReincludePath}`], 1,
+  ['不得重新納入 raw screenshot']);
 
 run('current feature manifest passes canonical catalog', ['scripts/check_feature_manifest.js'], 0);
 run('canonical Testing term fails independently of manifest additions', ['scripts/check_feature_manifest.js', '--html-fixture=tests/fixtures/testing-blacklist.html'], 1,
@@ -128,6 +141,9 @@ mutatedManifest('unknown category is rejected', (copy) => { copy.entries[0].cate
 mutatedManifest('forged source URL is rejected', (copy) => {
   copy.entries[0].source = `https://evil.invalid/RiDDiX/home-assistant-matter-hub/blob/${copy.sourceCommit}/routes.tsx`;
 }, ['source 不是 allowlisted repository']);
+mutatedManifest('unrelated pinned source path is rejected', (copy) => {
+  copy.entries[0].source = `https://github.com/RiDDiX/home-assistant-matter-hub/blob/${copy.sourceCommit}/LICENSE`;
+}, ['source 與 immutable catalog 不符']);
 mutatedManifest('controller support array is rejected', (copy) => { copy.entries[0].controllerSupport = ['unknown']; },
   ['controllerSupport 必須是 per-controller object']);
 mutatedManifest('controller support keys and values are allowlisted', (copy) => {

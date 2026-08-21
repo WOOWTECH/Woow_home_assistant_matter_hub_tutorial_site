@@ -47,7 +47,11 @@ function parseCopy(line) {
 
 const dockerfile = readRequired(dockerPath, 'Dockerfile');
 const dockerignore = readRequired(ignorePath, '.dockerignore');
-const copies = logicalLines(dockerfile).filter((line) => /^COPY\s/i.test(line)).map(parseCopy).filter(Boolean);
+const instructions = logicalLines(dockerfile);
+for (const line of instructions.filter((candidate) => /^ADD(?:\s|$)/i.test(candidate))) {
+  errors.push(`Dockerfile 禁止 ADD instruction：${line}`);
+}
+const copies = instructions.filter((line) => /^COPY\s/i.test(line)).map(parseCopy).filter(Boolean);
 const allowedSources = new Set(['*.html', 'assets', 'robots.txt', 'sitemap.xml', 'LICENSE']);
 const seenSources = new Set();
 for (const copy of copies) {
@@ -69,15 +73,34 @@ if (!copies.some((copy) => copy.sources.length === 1 && copy.sources[0].replace(
   errors.push('Dockerfile 必須把 assets 複製到 ./assets');
 }
 
-const requiredIgnores = [
-  '.git', '.github', '.env', 'storage_state.json', 'node_modules/', 'artifacts/',
-  'assets/screenshots/**/*.raw.png', 'scripts/', 'data/', 'docs/', 'tests/',
-  'chapters.json', 'README.md', 'STYLE.md', 'package.json', 'package-lock.json',
+const expectedIgnoreRules = [
+  '*',
+  '!Dockerfile',
+  '!.dockerignore',
+  '!*.html',
+  '!assets/',
+  '!assets/**',
+  'assets/**/*.raw.png',
+  '!robots.txt',
+  '!sitemap.xml',
+  '!LICENSE',
 ];
-const ignoreRules = new Set(dockerignore.split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith('#')));
-for (const rule of requiredIgnores) if (!ignoreRules.has(rule)) errors.push(`.dockerignore 缺少 authoring/raw 排除規則：${rule}`);
-for (const forbiddenNegation of [...ignoreRules].filter((rule) => rule.startsWith('!'))) {
-  errors.push(`.dockerignore 不允許重新納入 authoring path：${forbiddenNegation}`);
+const ignoreRules = dockerignore.split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+if (ignoreRules[0] !== '*') errors.push('.dockerignore 必須以 * default-deny 規則開始');
+for (const rule of expectedIgnoreRules) {
+  if (!ignoreRules.includes(rule)) errors.push(`.dockerignore 缺少必要 default-deny allowlist 規則：${rule}`);
+}
+for (const rule of ignoreRules) {
+  if (!expectedIgnoreRules.includes(rule)) errors.push(`.dockerignore 含未核准規則：${rule}`);
+  if (rule.startsWith('!') && /\.raw\.png(?:$|\*)/i.test(rule)) errors.push(`.dockerignore 不得重新納入 raw screenshot：${rule}`);
+}
+if (ignoreRules.length === expectedIgnoreRules.length && ignoreRules.some((rule, index) => rule !== expectedIgnoreRules[index])) {
+  errors.push('.dockerignore default-deny allowlist 規則順序不符；raw 排除必須晚於 assets allowlist');
+}
+const assetsAllowIndex = ignoreRules.indexOf('!assets/**');
+const rawDenyIndex = ignoreRules.indexOf('assets/**/*.raw.png');
+if (assetsAllowIndex < 0 || rawDenyIndex <= assetsAllowIndex) {
+  errors.push('.dockerignore raw screenshot 排除必須位於 assets allowlist 之後');
 }
 
 for (const file of ['index.html', 'tutorial.html', 'sales.html', 'prompts.html', 'skills.html', '404.html', ...(cfg.chapters || []).map((chapter) => chapter.file)]) {
