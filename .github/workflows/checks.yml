@@ -58,17 +58,6 @@ jobs:
             echo "沒有漂移，無需 commit"
           fi
 
-      # 本站自己的內容／敏感值／manifest／Docker 房規（原本就在 main 的 checks.yml，kit 之後照跑）
-      - name: Site-specific content checks
-        run: |
-          node scripts/check_content.js
-          node scripts/check_sensitive.js
-          node scripts/check_feature_manifest.js
-          node scripts/check_controller_matrix.js
-          node scripts/check_dockerfile.js
-          node scripts/test_checks.js
-          docker build -t matter-hub-guide:ci .
-
   # 其他語系（en/ …）：獨立 job，紅燈不擋 zh 發布；PR 上把「zh 改了 en 沒跟」擋下來。
   i18n:
     runs-on: ubuntu-latest

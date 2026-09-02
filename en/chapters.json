@@ -19,7 +19,7 @@
       "lastmod": "none"
     },
     "chrome": {
-      "hideEmptyAppendices": false
+      "hideEmptyAppendices": "catalog"
     },
     "license": {
       "name": "CC BY 4.0",
