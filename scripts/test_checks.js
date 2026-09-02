@@ -142,7 +142,8 @@ const chapterOriginal = fs.readFileSync(chapterPath, 'utf8');
 try {
   fs.writeFileSync(chapterPath, chapterOriginal.replace('</main>', '<a href="missing-regression.html#none">bad</a></main>'));
   run('check_links integration rejects invalid file/fragment', ['scripts/check_links.js'], 1, ['missing-regression.html#none']);
-  run('build_nav shared resolver rejects invalid file/fragment', ['scripts/build_nav.js', '--check'], 1, ['missing-regression.html#none']);
+  // 共用解析器自 kit 化後住在 check_site_rules.js（build_nav.js 是 13 站共用的 kit 檔，不再掛本站的解析器）
+  run('check_site_rules shared resolver rejects invalid file/fragment', ['scripts/check_site_rules.js'], 1, ['missing-regression.html#none']);
 } finally {
   fs.writeFileSync(chapterPath, chapterOriginal);
 }

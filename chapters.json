@@ -9,6 +9,10 @@
     "locale": "zh_TW",
     "description": "Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。",
     "ogImage": "assets/og/matter-hub-guide.png",
+    "footerMeta": "截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。",
+    "ogImageMeta": {"type": "image/png", "width": 1200, "height": 630},
+    "sitemap": {"lastmod": "none"},
+    "chrome": {"hideEmptyAppendices": false},
     "license": {
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/deed.zh-hant",

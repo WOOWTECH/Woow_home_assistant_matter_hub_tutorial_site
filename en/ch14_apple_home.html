@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 14 · 配對 Apple Home · Home Assistant Matter Hub 完整指南</title>
+  <meta name="description" content="Matter Hub 配對 Apple Home 教學：配對前提、Home App 流程、橋接器整理、重新命名、No Response 與 Apple 相容限制。" />
+  <meta name="author" content="WoowTech" />
+  <link rel="canonical" href="https://matter-hub-guide.woowtech.io/en/ch14_apple_home.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Home Assistant Matter Hub 完整指南" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:title" content="Chapter 14 · 配對 Apple Home · Home Assistant Matter Hub 完整指南" />
+  <meta property="og:description" content="Matter Hub 配對 Apple Home 教學：配對前提、Home App 流程、橋接器整理、重新命名、No Response 與 Apple 相容限制。" />
+  <meta property="og:url" content="https://matter-hub-guide.woowtech.io/en/ch14_apple_home.html" />
+  <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.en.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chapter 14 · 配對 Apple Home · Home Assistant Matter Hub 完整指南" />
+  <meta name="twitter:description" content="Matter Hub 配對 Apple Home 教學：配對前提、Home App 流程、橋接器整理、重新命名、No Response 與 Apple 相容限制。" />
+  <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.en.png" />
+  <meta name="theme-color" content="#6183FC" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.en" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Yellowtail&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/i18n.css" />
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="tutorial.html">Matter Hub 指南</a>
+    <div class="brand-sub">Stable 2.0.55 完整功能</div>
+    <nav class="lang-switch" aria-label="Language"><a href="../ch14_apple_home.html" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="active" href="ch14_apple_home.html" lang="en" aria-current="page">EN</a></nav>
+    <a class="hub-link" href="index.html">◂ 資源總覽</a>
+    <h2>Chapters</h2>
+    <ol>
+      <li class="part-label">基礎：安裝與介面</li>
+      <li data-i18n="pending"><a href="ch1_overview.html">Matter Hub 概觀</a></li>
+      <li data-i18n="pending"><a href="ch2_install.html">安裝 Stable</a></li>
+      <li data-i18n="pending"><a href="ch3_dashboard.html">Dashboard 導覽</a></li>
+      <li data-i18n="pending"><a href="ch4_create_bridge.html">建立 Bridge</a></li>
+      <li class="part-label">核心：篩選與映射</li>
+      <li data-i18n="pending"><a href="ch5_filters.html">Filter Engine</a></li>
+      <li data-i18n="pending"><a href="ch6_bridge_settings.html">Bridge 進階設定</a></li>
+      <li data-i18n="pending"><a href="ch7_entity_mapping.html">Entity Mapping</a></li>
+      <li data-i18n="pending"><a href="ch8_composed_entities.html">組合與關聯實體</a></li>
+      <li data-i18n="pending"><a href="ch9_device_mapping_controls.html">控制設備映射</a></li>
+      <li data-i18n="pending"><a href="ch10_device_mapping_sensors.html">感測能源映射</a></li>
+      <li data-i18n="pending"><a href="ch11_device_mapping_special.html">特殊設備映射</a></li>
+      <li data-i18n="pending"><a href="ch12_standalone_devices.html">Standalone 裝置</a></li>
+      <li class="part-label">配對：控制器與 Fabric</li>
+      <li data-i18n="pending"><a href="ch13_commissioning_multifabric.html">配對與 Multi-Fabric</a></li>
+      <li data-i18n="pending"><a href="ch14_apple_home.html" class="active">Apple Home 配對</a></li>
+      <li data-i18n="pending"><a href="ch15_google_home.html">Google Home 配對</a></li>
+      <li data-i18n="pending"><a href="ch16_amazon_alexa.html">Alexa 配對</a></li>
+      <li data-i18n="pending"><a href="ch17_controller_compatibility.html">控制器相容性</a></li>
+      <li class="part-label">維運：監控、安全與復原</li>
+      <li data-i18n="pending"><a href="ch18_bridge_operations.html">Bridge 維運</a></li>
+      <li data-i18n="pending"><a href="ch19_health_network_map.html">Health 與拓撲</a></li>
+      <li data-i18n="pending"><a href="ch20_network_security.html">網路與安全</a></li>
+      <li data-i18n="pending"><a href="ch21_plugins_api.html">Plugins 與 API</a></li>
+      <li data-i18n="pending"><a href="ch22_backup_troubleshooting.html">備份與完整排錯</a></li>
+    </ol>
+    <div class="toc-in-chapter">
+      <h2>This chapter</h2>
+      <a href="#why">使用目標</a>
+      <a href="#concept">配對前提</a>
+      <a href="#boundaries">版本與 Apple 支援</a>
+      <a href="#steps">家庭 App 配對</a>
+      <a href="#scenario">房間與名稱整理</a>
+      <a href="#reference">Apple 類型預期</a>
+      <a href="#no_response">無回應診斷</a>
+      <a href="#troubleshoot">常見卡關</a>
+      <a href="#faq">常見問題</a>
+      <a href="#sources">官方來源</a>
+    </div>
+    <div class="toc-in-chapter">
+      <h2>Appendices</h2>
+
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch14_apple_home.html" hreflang="zh-Hant">Open the Chinese version</a></div>
+    <div class="chapter-header">
+      <div class="kicker">Chapter 14</div>
+      <h1>配對 Apple Home</h1>
+      <p class="lead">從配對前的 Apple 家庭中樞與本機網路檢查開始，完成家庭 App 納管、房間與名稱整理，再用分層方法診斷「無回應」而不破壞既有 Fabric。</p>
+    </div>
+
+    <section id="why" data-nav="使用目標">
+      <h2 data-icon="why">先定義 Apple Home 在架構中的角色</h2>
+      <p>Matter Hub 把 Home Assistant 實體以 Matter Bridge 暴露；Apple Home 是接收這座 Bridge 的 Matter Controller 生態系統。配對完成後，你可以在家庭 App 中看見 Controller 能理解的 Endpoint，並用 Siri、場景或自動化操作。Home Assistant 仍是原始實體的狀態來源，Matter Hub 仍負責映射與協定轉接。</p>
+      <p>這個流程不會把 Home Assistant 區域、名稱、Dashboard 或自動化完整搬到 Apple 家庭。Apple 的家庭、房間、顯示名稱、成員與自動化是另一套管理資料。你要先讓小量裝置穩定納管，再於家庭 App 整理，而不是一開始橋接所有實體。</p>
+      <div class="callout"><strong>完成標準：</strong>至少一個燈或開關可在家庭 App 顯示、可雙向控制、狀態能更新，且 Matter Hub 重啟後仍恢復。只看到配件卡片不算完整驗證。</div>
+    </section>
+
+    <section id="concept" data-nav="配對前提">
+      <h2 data-icon="todo">Apple Home 配對前檢查表</h2>
+      <table class="data-table"><thead><tr><th>項目</th><th>你要確認的事</th><th>未成立時的現象</th></tr></thead><tbody>
+        <tr><td>Apple 裝置與帳號</td><td>iPhone 或 iPad 已登入預計使用的 Apple 帳號，家庭 App 可正常開啟目標家庭。</td><td>加入錯誤家庭、沒有新增配件權限。</td></tr>
+        <tr><td>家庭中樞</td><td>目標家庭有 Apple 官方支援的家庭中樞，軟體已更新且在線。</td><td>遠端控制、自動化或長期連線不穩。</td></tr>
+        <tr><td>本機網路</td><td>手機、家庭中樞與 Matter Hub 之間可進行 IPv6 本機通訊與 mDNS 發現。</td><td>找不到配件、加入到最後逾時、間歇無回應。</td></tr>
+        <tr><td>Matter Hub</td><td>Stable 2.0.55 Bridge 正在執行，持久化資料已備份，基本 Endpoint 映射正確。</td><td>掃碼後沒有裝置或重啟後身分改變。</td></tr>
+        <tr><td>變更凍結</td><td>配對期間不改埠、網路介面、篩選、Bridge 名稱或大量映射。</td><td>無法判斷問題來自納管還是結構變更。</td></tr>
+      </tbody></table>
+      <p>Apple 官方會隨系統版本擴充 Matter 類型；「Apple Home 支援 Matter」不等於 Matter Hub 映射的每一種 device type 都會出現完整控制項。先選一個基本燈或開關建立基線，再測窗簾、風扇、感測器、吸塵器等型別。</p>
+    </section>
+
+    <section id="boundaries" data-nav="版本與 Apple 支援">
+      <h2 data-icon="compare">三種支援事實不可混在一起</h2>
+      <table class="data-table"><thead><tr><th>面向</th><th>本章結論</th><th>限制</th></tr></thead><tbody>
+        <tr><td>Release channel</td><td>Matter Hub Stable v2.0.55，來源固定至 exact commit。</td><td>不引用 Alpha、Testing 或後續 UI 行為。</td></tr>
+        <tr><td>產品成熟度</td><td>一般 Bridge 與 commissioning 流程按 Stable 功能使用。</td><td>Server Mode 多實體、Camera／Security Plugins 與部分 Matter 1.4 類型即使出現在 Stable，仍是實驗性。</td></tr>
+        <tr><td>Apple Controller 支援</td><td>Apple 官方列出家庭 App 可加入 Matter 配件，且支援類型依 Apple 平台版本。</td><td>上游 manifest 對多數逐型別 Apple 支援仍標 unknown；不能宣稱全部映射獲 Apple 認證。</td></tr>
+      </tbody></table>
+      <p>若某個 Endpoint 在 Apple Home 缺少按鈕或狀態，不代表 Matter Hub 整體故障。先查它的 Matter device type 與 cluster，再對照 Apple 當前支援；若是實驗性類型，要明確把結果當試驗，不當保證。</p>
+    </section>
+
+    <section id="steps" data-nav="家庭 App 配對">
+      <h2 data-icon="steps">在家庭 App 完成納管</h2>
+      <ol class="steps">
+        <li><h3>準備最小 Bridge</h3><p>在 Matter Hub 的 Bridges 頁開啟目標 Bridge，確認正在執行；用 Devices 核對只包含預期實體。先保留一個低風險燈或開關作驗證，不在此時新增特殊類型。</p></li>
+        <li><h3>開啟 commissioning window</h3><p>在 Bridge 配對區顯示當次 QR。不要下載、截圖、轉傳或把畫面放入支援工單；若相機無法掃描，才準備使用家庭 App 的手動輸入入口。</p></li>
+        <li><h3>從家庭 App 新增配件</h3><p>在 iPhone 開啟「家庭」，選擇新增配件，掃描 Matter Hub 本機畫面上的 QR。遇到「未認證配件」或安全提示時，先確認你連的是自己的 Bridge 與正確家庭，不要盲目略過。</p></li>
+        <li><h3>選擇家庭並等待納管完成</h3><p>依家庭 App 畫面選擇目標家庭與房間，保持 App 在前景、手機網路穩定；不要同時重啟 Matter Hub、家庭中樞或路由器。</p></li>
+        <li><h3>先完成基本命名</h3><p>為 Bridge 與代表性配件使用簡短、可口述且不重複的名稱。避免房間名稱與配件名稱完全相同，也避免一開始逐一改動所有 Endpoint。</p></li>
+        <li><h3>驗證兩個方向</h3><p>由家庭 App 切換測試燈，確認 Home Assistant 狀態改變；再由 Home Assistant 切換，確認家庭 App 卡片更新。等待狀態回報，不以連點掩蓋延遲。</p></li>
+        <li><h3>重啟後再驗證</h3><p>在維護時段正常重啟 Matter Hub，確認相同配件恢復而不是新增一份。若重複出現，先停止變更並檢查 Bridge 身分與持久化資料。</p></li>
+      </ol>
+    </section>
+
+    <section id="scenario" data-nav="房間與名稱整理">
+      <h2 data-icon="rename">名稱、房間與 Siri 語句的整理順序</h2>
+      <p>納管後先在家庭 App 逐房整理。Apple Home 的顯示名稱是 Controller 端資料；它不必與 Home Assistant entity_id 相同，也不應靠修改 entity_id 來整理語音體驗。先固定 Home Assistant 實體及 Matter Hub 映射，再改 Apple 端顯示名稱，能降低 Bridge 結構變動。</p>
+      <table class="data-table"><thead><tr><th>層級</th><th>建議</th><th>例子原則</th></tr></thead><tbody>
+        <tr><td>Bridge 名稱</td><td>用區域或用途辨識，不把版本、埠或秘密資料放進名稱。</td><td>「一樓核心橋接器」這類角色名稱。</td></tr>
+        <tr><td>房間</td><td>在家庭 App 指派實際空間；一次整理一個房間並測試。</td><td>客廳、廚房、會議室。</td></tr>
+        <tr><td>配件名稱</td><td>短、唯一、容易口述；房間資訊可交給房間欄位。</td><td>「立燈」優於重複冗長的全路徑名稱。</td></tr>
+        <tr><td>服務／子配件</td><td>組合裝置出現多卡片時先辨識功能，再命名。</td><td>不要因卡片多就刪除原始 HA 實體。</td></tr>
+      </tbody></table>
+      <p>名稱變更後用家庭 App 與 Siri 各測一次。若 Siri 誤判，先處理同音、重複或房間衝突；不要 reset Bridge。多 Fabric 環境中，Apple 端名稱不會同步至 Google 或 Alexa。</p>
+    </section>
+
+    <section id="reference" data-nav="Apple 類型預期">
+      <h2 data-icon="records">Apple-specific Matter 支援怎麼判讀</h2>
+      <p>Apple 官方支援頁列出的 Matter 類別可作生態系統上限，但實際呈現還取決於 Apple 平台版本、家庭中樞版本、Bridge 宣告的 device type／cluster，以及該 Endpoint 的映射品質。本章不把「Matter 規格有定義」寫成「家庭 App 一定有完整 UI」。</p>
+      <ul>
+        <li><strong>燈、插座、開關：</strong>適合作為第一批基線；仍需分別驗證開關、亮度、色溫與顏色。</li>
+        <li><strong>窗簾、鎖、恆溫器：</strong>涉及位置、方向、安全或模式語意；先小量驗證，不只看卡片是否出現。</li>
+        <li><strong>感測器：</strong>可能能在配件詳細資料中看到，卻不一定有主頁卡片、通知或自動化觸發入口。</li>
+        <li><strong>吸塵器及較新類型：</strong>支援與 UI 對 Apple 系統版本敏感；Matter Hub 端若為部分 Matter 1.4 映射，還要標示 Stable 內實驗性。</li>
+        <li><strong>Camera／Security Plugins：</strong>屬 Stable channel 中的實驗性 Plugin，不應因 Apple Home 有相似配件類別就宣稱完整支援。</li>
+      </ul>
+      <div class="callout tip"><strong>測試矩陣：</strong>每個型別至少記「發現、顯示、控制、狀態回報、重啟恢復」五欄。Apple Home 沒有 UI 的 cluster，不代表規格層一定沒資料；但對使用者而言仍應標示為部分支援。</div>
+    </section>
+
+    <section id="no_response" data-nav="無回應診斷">
+      <h2 data-icon="network">No Response 要從範圍與時間切入</h2>
+      <table class="data-table"><thead><tr><th>範圍</th><th>較可能層級</th><th>優先動作</th></tr></thead><tbody>
+        <tr><td>整座 Bridge 全部無回應</td><td>Matter Hub 程序、主機網路、IPv6／mDNS、家庭中樞路徑或 Bridge 身分。</td><td>看 Bridges、Health 與已遮蔽 log；確認程序及持久化掛載。</td></tr>
+        <tr><td>只有一個 Endpoint</td><td>HA 實體 unavailable、映射、型別或 Controller UI。</td><td>在 Home Assistant 核對原始狀態及 Matter Hub Devices。</td></tr>
+        <tr><td>只有離家時失效</td><td>Apple 家庭中樞或帳號家庭狀態。</td><td>在家庭 App 查看家庭中樞，不改 Matter Fabric。</td></tr>
+        <tr><td>控制有效、卡片停舊值</td><td>subscription 或狀態映射。</td><td>比較雙向狀態、等待訂閱恢復，避免反覆配對。</td></tr>
+        <tr><td>重啟後短暫出現</td><td>session 恢復、啟動順序或 HA 尚未就緒。</td><td>觀察穩定時間與啟動紀錄，不在恢復期連續重啟。</td></tr>
+      </tbody></table>
+      <p>Apple 裝置與 Matter Hub 分 VLAN 時，單純能上網不代表本機 Matter 可達。Matter 需要 IPv6 路徑與服務發現；不要用公開網路位址、port forwarding 或把 QR 貼到遠端機器作替代。網路修正後先讓 session 自行恢復，再評估移除配件。</p>
+    </section>
+
+    <section id="troubleshoot" data-nav="常見卡關">
+      <h2 data-icon="troubleshoot">Apple Home 常見卡關</h2>
+      <ol class="steps">
+        <li><h3>家庭 App 找不到配件</h3><p>確認 commissioning window 有效、Bridge 正在執行、手機與 Matter Hub 可進行 IPv6／mDNS 本機發現。關閉會改變路徑的 VPN 後重試，但不要 reset。</p></li>
+        <li><h3>加入流程最後逾時</h3><p>保持家庭 App 前景，確認家庭中樞在線及目標家庭正確；停止同時重啟或改 Bridge。回 Matter Hub 查看是否已新增 Apple Fabric，避免建立重複項目。</p></li>
+        <li><h3>只看到 Bridge，沒有預期配件</h3><p>查看 Devices 與 Filter，確認實體成功映射；再以 Apple 官方支援類型核對。先加入基本燈作對照，不用刪除 Fabric 測型別。</p></li>
+        <li><h3>卡片顯示「無回應」</h3><p>按整座、單一 Endpoint、僅遠端或僅狀態回報分類；先修 Home Assistant unavailable、網路、session 或 subscription，保留仍正常的 Fabric。</p></li>
+        <li><h3>名稱或房間又變回去</h3><p>釐清是 Apple 顯示名稱、Matter Hub Node Label 還是 HA 名稱；只在一層修改並驗證。不要同時重命名 HA entity_id 與 Bridge。</p></li>
+        <li><h3>移除後出現重複灰色卡片</h3><p>先在家庭 App 清理舊配件與自動化引用；Matter Hub reset 會影響其他 Fabric，不是清 App 快取的首選。</p></li>
+      </ol>
+    </section>
+
+    <section id="faq" data-nav="常見問題">
+      <h2 data-icon="faq">常見問題</h2>
+      <details class="faq"><summary>沒有 Apple 家庭中樞也能掃描嗎？</summary><div class="body">某些本機加入畫面可能仍可開始，但穩定遠端控制、自動化與完整 Matter 家庭體驗依賴 Apple 官方支援的家庭中樞。配對前應先依 Apple 官方需求確認。</div></details>
+      <details class="faq"><summary>改 Home Assistant 名稱會自動更新家庭 App 嗎？</summary><div class="body">不要假設會同步。Apple 顯示名稱與房間是 Controller 端資料；納管後建議在家庭 App 整理，並避免頻繁改 Bridge 身分與 Endpoint 結構。</div></details>
+      <details class="faq"><summary>家庭 App 有卡片就代表完整支援嗎？</summary><div class="body">不是。還要測控制命令、狀態回報、可用屬性及重啟恢復。只有部分 cluster 被 UI 使用時，應記為部分支援。</div></details>
+      <details class="faq"><summary>無回應時可以刪除再加回嗎？</summary><div class="body">先不要。刪除會影響房間、自動化與 Fabric，且無法修正底層 IPv6、mDNS、HA unavailable 或 subscription 問題。完成分層診斷後才評估移除。</div></details>
+      <details class="faq"><summary>Apple Home 能完整支援 Matter Hub 的實驗性 Plugin 嗎？</summary><div class="body">不能這樣承諾。Camera／Security Plugins 與部分新類型即使位於 Stable channel，產品成熟度仍是實驗性；Controller 支援也需另行驗證。</div></details>
+    </section>
+
+    <section id="sources" data-nav="官方來源">
+      <h2 data-icon="url">固定版本與 Apple 官方來源</h2>
+      <ul>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">Matter Hub v2.0.55 exact-commit packages</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Bridge Feature Flags</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on 設定</a></li>
+        <li><a href="https://support.apple.com/en-us/102135">Apple：Pair and manage your Matter accessories</a></li>
+        <li><a href="https://support.apple.com/en-us/HT207057">Apple：Set up your HomePod, HomePod mini, or Apple TV as a home hub</a></li>
+      </ul>
+    </section>
+
+    <div class="pager">
+      <a class="prev" href="ch13_commissioning_multifabric.html">
+        <span class="label">← Previous</span>
+        <span class="title">13 · 配對與 Multi-Fabric</span>
+      </a>
+      <a class="next" href="ch15_google_home.html">
+        <span class="label">Next →</span>
+        <span class="title">15 · Google Home 配對</span>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <p>Home Assistant Matter Hub 完整指南 is produced by <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> and released under <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> — share and adapt freely, with attribution.</p>
+      <p class="footer-meta">截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。 · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">Source &amp; errata</a></p>
+    </footer>
+  </main>
+</div>
+<script id="ui-strings" type="application/json">{"tocToggle":"Contents","tocExpand":"Expand chapter navigation","tocCollapse":"Collapse chapter navigation"}</script>
+<script src="../assets/js/toc.js"></script>
+</body>
+</html>

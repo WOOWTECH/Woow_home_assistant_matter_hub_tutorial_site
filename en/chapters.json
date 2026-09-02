@@ -1,0 +1,272 @@
+{
+  "_readme": "Single source for the en/ site root (nav, SEO, catalog, sitemap). Human-readable fields are translation units tracked in i18n/ledger.json. Rebuild with: SITE_ROOT=en node scripts/build_nav.js",
+  "site": {
+    "title": "Home Assistant Matter Hub 完整指南",
+    "brand": "Matter Hub 指南",
+    "subtitle": "Stable 2.0.55 完整功能",
+    "baseUrl": "https://matter-hub-guide.woowtech.io/en",
+    "repoUrl": "https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site",
+    "locale": "en_US",
+    "description": "Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。",
+    "ogImage": "assets/og/matter-hub-guide.en.png",
+    "footerMeta": "截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。",
+    "ogImageMeta": {
+      "type": "image/png",
+      "width": 1200,
+      "height": 630
+    },
+    "sitemap": {
+      "lastmod": "none"
+    },
+    "chrome": {
+      "hideEmptyAppendices": false
+    },
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/deed.en",
+      "holder": "WoowTech"
+    },
+    "assetBaseUrl": "https://matter-hub-guide.woowtech.io",
+    "assetBase": "../",
+    "lang": "en",
+    "localeCode": "en",
+    "localeAlternate": [
+      "zh_TW"
+    ],
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Yellowtail&display=swap"
+  },
+  "hub": {
+    "_readme": "index.html 是四卡資源總覽；tutorial.html 由 build_nav 產生；pages 是自帶 head 與樣式的獨立手冊。",
+    "catalog": "tutorial.html",
+    "navLabel": "資源總覽",
+    "pages": [
+      "sales.html",
+      "prompts.html",
+      "skills.html"
+    ]
+  },
+  "chapters": [
+    {
+      "file": "ch1_overview.html",
+      "num": "01",
+      "navLabel": "Matter Hub 概觀",
+      "title": "Matter Hub 是什麼",
+      "pagerTitle": "01 · Matter Hub 概觀",
+      "card": "先看懂 Bridge、Fabric、Controller 與 Endpoint，分清 Matter Hub 和 HA Matter 整合的角色。",
+      "description": "Home Assistant Matter Hub Stable 2.0.55 概觀：認識 Bridge、Fabric、Controller、Endpoint、與 Home Assistant Matter 整合差異及版本邊界。",
+      "part": "基礎：安裝與介面"
+    },
+    {
+      "file": "ch2_install.html",
+      "num": "02",
+      "navLabel": "安裝 Stable",
+      "title": "安裝 Stable 2.0.55",
+      "pagerTitle": "02 · 安裝 Stable",
+      "card": "比較 Add-on、Docker 與 npm，完成持久化、網路及首次啟動準備。",
+      "description": "Home Assistant Matter Hub Stable 2.0.55 安裝指南：Add-on、Docker、npm、Ingress、Host Network、持久化、升級與啟動選項。",
+      "part": "基礎：安裝與介面"
+    },
+    {
+      "file": "ch3_dashboard.html",
+      "num": "03",
+      "navLabel": "Dashboard 導覽",
+      "title": "Dashboard 與介面導覽",
+      "pagerTitle": "03 · Dashboard 導覽",
+      "card": "認識主要頁面、狀態摘要、Widget、語言、主題與系統紀錄入口。",
+      "description": "Matter Hub Dashboard 與介面導覽：Widget 自訂、狀態摘要、捷徑、語言、深淺色模式、系統紀錄與連線警告。",
+      "part": "基礎：安裝與介面"
+    },
+    {
+      "file": "ch4_create_bridge.html",
+      "num": "04",
+      "navLabel": "建立 Bridge",
+      "title": "建立第一個 Matter Bridge",
+      "pagerTitle": "04 · 建立 Bridge",
+      "card": "使用 Wizard、範本、Area Setup 與網路預檢，安全規劃第一座橋接器。",
+      "description": "Matter Hub Bridge 建立教學：Wizard 範本、Area Setup、network preflight、自動埠、批次建立、優先序與匯入預覽。",
+      "part": "基礎：安裝與介面"
+    },
+    {
+      "file": "ch5_filters.html",
+      "num": "05",
+      "navLabel": "Filter Engine",
+      "title": "完整 Filter Engine",
+      "pagerTitle": "05 · Filter Engine",
+      "card": "掌握 Include、Exclude、ANY、ALL、Regex、區域、標籤與完整 matcher。",
+      "description": "Matter Hub Filter Engine 完整指南：Include、Exclude、ANY、ALL、pattern、Regex、domain、platform、label、area 與預覽。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch6_bridge_settings.html",
+      "num": "06",
+      "navLabel": "Bridge 進階設定",
+      "title": "Bridge 進階設定與 Feature Flags",
+      "pagerTitle": "06 · Bridge 進階設定",
+      "card": "逐項理解 Stable 2.0.55 的 Feature Flags、身份、同步與控制器 workaround。",
+      "description": "Matter Hub Bridge 進階設定：Stable 2.0.55 Feature Flags、cover、fan、vacuum、身份穩定、同步、session recovery 與 watchdog。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch7_entity_mapping.html",
+      "num": "07",
+      "navLabel": "Entity Mapping",
+      "title": "Devices 與 Entity Mapping",
+      "pagerTitle": "07 · Entity Mapping",
+      "card": "搜尋、篩選與調整實體映射，管理名稱、識別資料、profile 與裝置圖片。",
+      "description": "Matter Hub Devices 與 Entity Mapping 教學：搜尋、失敗篩選、Matter override、自訂識別、mapping profile 與 device image。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch8_composed_entities.html",
+      "num": "08",
+      "navLabel": "組合與關聯實體",
+      "title": "組合裝置與關聯實體",
+      "pagerTitle": "08 · 組合與關聯實體",
+      "card": "把電量、能源、溫濕度與其他關聯實體組成控制器看得懂的裝置。",
+      "description": "Matter Hub Composed Devices 指南：battery、power、energy、humidity、pressure、utility meter、EVSE、linked entities 與 debounce。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch9_device_mapping_controls.html",
+      "num": "09",
+      "navLabel": "控制設備映射",
+      "title": "裝置映射一：控制設備",
+      "pagerTitle": "09 · 控制設備映射",
+      "card": "完整對照燈、開關、鎖、窗簾、空調、風扇與加濕器的 Matter 映射。",
+      "description": "Matter Hub 控制設備映射參考：light、switch、lock、cover、climate、fan、air purifier、humidifier 與控制器差異。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch10_device_mapping_sensors.html",
+      "num": "10",
+      "navLabel": "感測能源映射",
+      "title": "裝置映射二：感測與能源",
+      "pagerTitle": "10 · 感測能源映射",
+      "card": "整理感測器、二元感測器、天氣、空氣品質、電力、電池與 EVSE。",
+      "description": "Matter Hub 感測與能源映射參考：sensor、binary_sensor、weather、空氣品質、contact、motion、energy、battery 與 EVSE。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch11_device_mapping_special.html",
+      "num": "11",
+      "navLabel": "特殊設備映射",
+      "title": "裝置映射三：特殊設備",
+      "pagerTitle": "11 · 特殊設備映射",
+      "card": "涵蓋媒體、閥門、熱水器、警報、事件、按鈕、吸塵器與割草機。",
+      "description": "Matter Hub 特殊設備映射參考：media player、valve、water heater、select、alarm、event、siren、vacuum、mower、button 與 script。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch12_standalone_devices.html",
+      "num": "12",
+      "navLabel": "Standalone 裝置",
+      "title": "Standalone Devices 與 Server Mode",
+      "pagerTitle": "12 · Standalone 裝置",
+      "card": "理解實驗性 Server Mode、主實體、關聯實體、配對方式與限制。",
+      "description": "Matter Hub Standalone Devices 與實驗性 Server Mode 指南：主實體、最多十個關聯實體、排序、配對、控制器與 Plugin 限制。",
+      "part": "核心：篩選與映射"
+    },
+    {
+      "file": "ch13_commissioning_multifabric.html",
+      "num": "13",
+      "navLabel": "配對與 Multi-Fabric",
+      "title": "Commissioning 與 Multi-Fabric",
+      "pagerTitle": "13 · 配對與 Multi-Fabric",
+      "card": "安全使用 QR 與手動碼，理解 Fabric、session、重設與多控制器加入。",
+      "description": "Matter Hub Commissioning 與 Multi-Fabric：QR、手動配對碼、Fabric、session、subscription、加入多控制器、移除與 orphan cleanup。",
+      "part": "配對：控制器與 Fabric"
+    },
+    {
+      "file": "ch14_apple_home.html",
+      "num": "14",
+      "navLabel": "Apple Home 配對",
+      "title": "配對 Apple Home",
+      "pagerTitle": "14 · Apple Home 配對",
+      "card": "完成 Apple Home 配對、房間整理及 No Response 的安全檢查。",
+      "description": "Matter Hub 配對 Apple Home 教學：配對前提、Home App 流程、橋接器整理、重新命名、No Response 與 Apple 相容限制。",
+      "part": "配對：控制器與 Fabric"
+    },
+    {
+      "file": "ch15_google_home.html",
+      "num": "15",
+      "navLabel": "Google Home 配對",
+      "title": "配對 Google Home",
+      "pagerTitle": "15 · Google Home 配對",
+      "card": "使用 Google Home App 完成配對、同步與房間整理。",
+      "description": "Matter Hub 配對 Google Home 教學：Google Home App、optimized template、裝置同步、房間整理、支援範圍與限制。",
+      "part": "配對：控制器與 Fabric"
+    },
+    {
+      "file": "ch16_amazon_alexa.html",
+      "num": "16",
+      "navLabel": "Alexa 配對",
+      "title": "配對 Amazon Alexa",
+      "pagerTitle": "16 · Alexa 配對",
+      "card": "處理 5540 首次配對、規模限制與 Alexa 專用 Feature Flags。",
+      "description": "Matter Hub 配對 Amazon Alexa 教學：5540 首次配對限制、約 80 至 100 個裝置規模、cover、light、vacuum flags 與排錯。",
+      "part": "配對：控制器與 Fabric"
+    },
+    {
+      "file": "ch17_controller_compatibility.html",
+      "num": "17",
+      "navLabel": "控制器相容性",
+      "title": "Aqara、SmartThings 與控制器相容性",
+      "pagerTitle": "17 · 控制器相容性",
+      "card": "比較 Apple、Google、Alexa、Aqara 與 SmartThings，規劃多 Fabric 與分拆 Bridge。",
+      "description": "Matter Hub 控制器相容性矩陣：Apple Home、Google Home、Alexa、Aqara、SmartThings、Matter type 差異與多 Fabric 策略。",
+      "part": "配對：控制器與 Fabric"
+    },
+    {
+      "file": "ch18_bridge_operations.html",
+      "num": "18",
+      "navLabel": "Bridge 維運",
+      "title": "Bridge、Device 與啟動管理",
+      "pagerTitle": "18 · Bridge 維運",
+      "card": "操作啟停、批次動作、優先序、Force Sync、匯入匯出與裝置樹。",
+      "description": "Matter Hub Bridge 維運：start、stop、restart、批次操作、Startup Priority、Force Sync、匯入匯出、裝置樹與失敗原因。",
+      "part": "維運：監控、安全與復原"
+    },
+    {
+      "file": "ch19_health_network_map.html",
+      "num": "19",
+      "navLabel": "Health 與拓撲",
+      "title": "Health、Network Map 與診斷",
+      "pagerTitle": "19 · Health 與拓撲",
+      "card": "查看 HA、Bridge、Fabric、session、mDNS、系統紀錄、metrics 與網路拓撲。",
+      "description": "Matter Hub Health 與 Network Map：HA、Bridge、Fabric、session、subscription、mDNS test、system log、metrics、translation editor 與拓撲圖。",
+      "part": "維運：監控、安全與復原"
+    },
+    {
+      "file": "ch20_network_security.html",
+      "num": "20",
+      "navLabel": "網路與安全",
+      "title": "網路與安全部署",
+      "pagerTitle": "20 · 網路與安全",
+      "card": "規劃 IPv6、mDNS、VLAN、防火牆、反向代理、驗證與 Lock Credentials。",
+      "description": "Matter Hub 網路與安全部署：IPv6、mDNS、VLAN、OTBR、防火牆、Ingress、base path、Basic Auth、IP allowlist 與 Lock Credentials。",
+      "part": "維運：監控、安全與復原"
+    },
+    {
+      "file": "ch21_plugins_api.html",
+      "num": "21",
+      "navLabel": "Plugins 與 API",
+      "title": "Plugin System、API 與 WebSocket",
+      "pagerTitle": "21 · Plugins 與 API",
+      "card": "理解實驗性內建 Plugin、第三方套件、REST、WebSocket、health 與 metrics。",
+      "description": "Matter Hub Plugin System 與 API：實驗性 Camera、Security、npm、tgz、symlink、schema、secret、circuit breaker、REST、WebSocket 與 metrics。",
+      "part": "維運：監控、安全與復原"
+    },
+    {
+      "file": "ch22_backup_troubleshooting.html",
+      "num": "22",
+      "navLabel": "備份與完整排錯",
+      "title": "備份、復原、遷移與完整疑難排解",
+      "pagerTitle": "22 · 備份與完整排錯",
+      "card": "建立備份與復原策略，依症狀處理 No Response、配對失敗及遷移。",
+      "description": "Matter Hub 備份與完整疑難排解：Backup、Restore、assets、更新、Auto Recovery、遷移、低資源、No Response、配對失敗與災難復原。",
+      "part": "維運：監控、安全與復原"
+    }
+  ],
+  "appendices": [],
+  "sectionLabels": {}
+}
