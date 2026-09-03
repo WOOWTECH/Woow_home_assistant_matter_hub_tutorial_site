@@ -70,15 +70,15 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">核心觀念</a>
-      <a href="#boundaries">版本邊界</a>
-      <a href="#steps">操作步驟</a>
-      <a href="#reference">完整參考</a>
-      <a href="#scenario">使用情境</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Core concepts</a>
+      <a href="#boundaries">Version limits</a>
+      <a href="#steps">Steps</a>
+      <a href="#reference">Full reference</a>
+      <a href="#scenario">Scenarios</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -90,121 +90,121 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch20_network_security.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 20</div>
-      <h1>網路與安全部署</h1>
-      <p class="lead">讓 Matter 的 IPv6、mDNS 與 operational traffic 留在可控的本地路徑，正確處理 VLAN、OTBR、Ingress、base path、Basic Auth、IP allowlist 與秘密資料；先縮小暴露面，再談便利。</p>
+      <h1>Network and secure deployment</h1>
+      <p class="lead">Keep Matter's IPv6, mDNS and operational traffic on local paths you control, and handle VLANs, OTBR, Ingress, base path, Basic Auth, the IP allowlist and secret data correctly; shrink the exposed surface first, and talk about convenience after that.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">Matter 可達性與管理介面安全是兩條線</h2>
-      <p>Matter Controller 需要透過 mDNS 發現 Bridge，並以 IPv6 等路徑建立 operational session；管理瀏覽器則透過 HAMH HTTP、REST 與 WebSocket 操作。把 HTTP 放進反向代理不會自動轉送 Matter multicast，把 mDNS reflector 打通也不會替管理介面加上驗證。設計時必須把「Controller 到 Bridge」和「管理者到 Web UI／API」分開畫。</p>
-      <p>Home Assistant Add-on mirror 在 pinned Stable 2.0.55 設定 <strong>host_network: true</strong>、啟用 Ingress、掛載 addon_config 持久化，並公開 app log level、disable log colors、mDNS interface 與 strip global IPv6 選項。這些是 add-on 的固定事實；Plain Docker 或 npm 則由 start options 控制，不能假設兩種介面有完全相同欄位。</p>
-      <div class="callout danger"><strong>不要直接暴露到網際網路：</strong>Web UI 後面包含 Bridge 控制、備份、Plugin 安裝、Lock Credentials 與 API。Basic Auth 與 allowlist 是降低風險的單層控制，不是多帳號 RBAC、SSO、完整稽核或抗暴力破解平台。優先放在可信 LAN／VPN 與受控反向代理後方。</div>
-      <table class="data-table"><thead><tr><th>平面</th><th>流量</th><th>必要能力</th><th>主要風險</th></tr></thead><tbody>
-        <tr><td>HA 平面</td><td>HAMH 到 Home Assistant HTTP／WebSocket</td><td>可達 URL、有效 access token</td><td>秘密外洩、權限過大</td></tr>
-        <tr><td>Matter discovery</td><td>mDNS multicast</td><td>正確 LAN 介面、IPv4／IPv6 宣告</td><td>多介面錯誤、VLAN 阻斷</td></tr>
-        <tr><td>Matter operational</td><td>Bridge 指定連接埠的 UDP；Camera 情境另可能需 TCP</td><td>Controller 雙向可達</td><td>防火牆、OTBR 錯路由</td></tr>
-        <tr><td>管理平面</td><td>HTTP、REST、WebSocket</td><td>Ingress／proxy、驗證</td><td>未授權操作與資訊洩漏</td></tr>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">Matter reachability and admin-interface security are two separate lines</h2>
+      <p>A Matter controller has to discover the bridge over mDNS and then open an operational session over IPv6 or a similar path; the admin browser works through HAMH's HTTP, REST and WebSocket interfaces. Putting the HTTP side behind a reverse proxy does not forward Matter multicast for you, and getting an mDNS reflector working does not add authentication to the admin interface. When you design this, draw "controller to bridge" and "admin to the Web UI / API" as two separate paths.</p>
+      <p>In the pinned Stable 2.0.55, the Home Assistant add-on mirror sets <strong>host_network: true</strong>, turns on Ingress, mounts addon_config for persistence, and exposes the app log level, disable log colors, mDNS interface and strip global IPv6 options. Those are fixed facts about the add-on; a plain Docker or npm install is driven by start options instead, so do not assume the two interfaces have exactly the same fields.</p>
+      <div class="callout danger"><strong>Never expose it straight to the internet:</strong> behind the Web UI sit bridge controls, backups, plugin installation, Lock Credentials and the API. Basic Auth and the allowlist are a single layer of risk reduction, not multi-account RBAC, SSO, full auditing or a brute-force-resistant platform. Put it behind a trusted LAN / VPN and a controlled reverse proxy first.</div>
+      <table class="data-table"><thead><tr><th>Plane</th><th>Traffic</th><th>Required capability</th><th>Main risk</th></tr></thead><tbody>
+        <tr><td>HA plane</td><td>HAMH to Home Assistant HTTP / WebSocket</td><td>A reachable URL, a valid access token</td><td>Leaked secrets, excessive permissions</td></tr>
+        <tr><td>Matter discovery</td><td>mDNS multicast</td><td>The right LAN interface, IPv4 / IPv6 advertisements</td><td>Multi-interface mistakes, VLANs blocking it</td></tr>
+        <tr><td>Matter operational</td><td>UDP on the port the bridge is set to; a camera setup may also need TCP</td><td>The controller reachable in both directions</td><td>Firewalls, OTBR misrouting</td></tr>
+        <tr><td>Admin plane</td><td>HTTP, REST, WebSocket</td><td>Ingress / proxy, authentication</td><td>Unauthorized actions and information disclosure</td></tr>
       </tbody></table>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">IPv6、mDNS、VLAN 與 OTBR</h2>
-      <p>IPv6 link-local 只在同一 Layer 2 區段有效，不能當作跨 VLAN 路由方案；跨網段需要可路由的 Unique Local Address（ULA）與正確 firewall／route。mDNS 使用 multicast 來發布與查詢服務；多數路由器不會自然跨 VLAN 轉送，因此需要明確 mDNS reflector／gateway policy，而且 Controller 到 Bridge 的 operational traffic 仍要雙向允許。</p>
-      <p>多網卡主機若讓 mDNS 在所有介面宣告，Controller 可能選到 Docker bridge、虛擬介面、Thread 介面或不可回程的 global IPv6。<code>mdns-network-interface</code> 用來限制 mDNS 到真實 LAN 介面；<code>mdns-strip-global-ipv6</code> 從 mDNS address set 移除 global IPv6，保留本地可達地址；<code>mdns-disable-ipv4</code> 則完全不宣告 IPv4，只能在確認 Controller 與整條路徑都有 IPv6 時使用。</p>
-      <p>OpenThread Border Router（OTBR）與 HAMH 可以同主機，但 Thread 介面不是一般 LAN。除了不要把 mDNS 綁到 Thread 介面，還要檢查 OTBR 所加 IPv6 route 是否把跨 VLAN 的 ULA 回程導入 Thread mesh。若 request 能到、reply 回不去，配對可能呈現 peer unresponsive；解法是由網路管理者加更精確的 LAN ULA route，而不是停用 IPv6。</p>
-      <div class="callout"><strong>最小可行拓撲：</strong>首次配對讓手機、Controller hub 與 HAMH 位於 multicast 與 IPv6 都可雙向到達的受控網段。確認穩定後再逐項加入 VLAN policy；每次只改一層並以 Health Network Diagnostics 驗證。</div>
+    <section id="concept" data-nav="Core concepts">
+      <h2 data-icon="concept">IPv6, mDNS, VLANs and OTBR</h2>
+      <p>An IPv6 link-local address only works inside the same Layer 2 segment, so it is not a routing plan for crossing VLANs; going across subnets needs a routable Unique Local Address (ULA) and the right firewall and route entries. mDNS uses multicast to announce and query services; most routers will not forward it across VLANs on their own, so you need an explicit mDNS reflector / gateway policy, and the operational traffic from the controller to the bridge still has to be allowed in both directions.</p>
+      <p>On a host with several network cards, if you let mDNS advertise on every interface the controller may pick the Docker bridge, a virtual interface, the Thread interface or a global IPv6 address with no return path. <code>mdns-network-interface</code> limits mDNS to the real LAN interface; <code>mdns-strip-global-ipv6</code> removes global IPv6 from the mDNS address set and keeps the locally reachable addresses; <code>mdns-disable-ipv4</code> stops advertising IPv4 entirely, and you may only use it once you have confirmed that the controller and the whole path have IPv6.</p>
+      <p>An OpenThread Border Router (OTBR) can share a host with HAMH, but the Thread interface is not an ordinary LAN. Besides not binding mDNS to the Thread interface, check whether the IPv6 routes OTBR adds pull the cross-VLAN ULA return path into the Thread mesh. If the request arrives but the reply cannot get back, commissioning may show up as peer unresponsive; the fix is for the network admin to add a more specific LAN ULA route, not to turn IPv6 off.</p>
+      <div class="callout"><strong>The smallest workable topology:</strong> for the first commissioning, put the phone, the controller hub and HAMH on a controlled subnet where multicast and IPv6 both reach in each direction. Once that is stable, add VLAN policy one item at a time; change one layer per pass and verify it with Health Network Diagnostics.</div>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">Stable 2.0.55 的啟動選項與限制</h2>
-      <p>以下選項在 v2.0.55 <code>start-options-builder.ts</code> 可驗證。Release channel 為 Stable、命令列／環境組態成熟度為 Stable；它們不代表任何特定 Controller 對 IPv4、IPv6 或跨 VLAN 的支援。Server Mode、Camera 與 Security 即使在 Stable 出現，產品成熟度仍是<strong>實驗性（experimental-in-Stable）</strong>，不可與網路選項的穩定性混為一談。</p>
-      <table class="data-table"><thead><tr><th>選項</th><th>安全／網路意義</th><th>主要限制</th></tr></thead><tbody>
-        <tr><td><code>protocol-log-level</code></td><td>matter.js MessageChannel／Exchange log 細節</td><td>debug 會有逐封包 payload；只暫時使用並保護 log</td></tr>
-        <tr><td><code>http-ip-whitelist</code></td><td>只允許指定 IPv4、IPv6 或 CIDR</td><td>預設允許全部；proxy 後來源位址與可信 header 必須正確</td></tr>
-        <tr><td><code>mdns-disable-ipv4</code></td><td>只用 IPv6 做 mDNS 宣告</td><td>沒有 IPv6 能力的 Controller 無法發現</td></tr>
-        <tr><td><code>mdns-network-interface</code></td><td>限制 mDNS 介面</td><td>介面名稱依主機；選錯會完全找不到 Bridge</td></tr>
-        <tr><td><code>mdns-strip-global-ipv6</code></td><td>不在 mDNS 發布 GUA</td><td>不會排除 Thread ULA；仍需綁正確介面</td></tr>
-        <tr><td><code>http-auth-username</code>／<code>http-auth-password</code></td><td>啟用單一 HTTP Basic Auth</td><td>不是多帳號、RBAC 或 SSO；需要 TLS／可信 proxy 保護傳輸</td></tr>
-        <tr><td><code>http-base-path</code></td><td>Web UI 與 API 掛在子路徑</td><td>proxy rewrite、WebSocket 與前綴需一致</td></tr>
-        <tr><td><code>home-assistant-url</code>／<code>home-assistant-access-token</code></td><td>HAMH 到 HA 的信任與連線</td><td>token 必填且屬秘密；不可放進公開檔、log 或 URL</td></tr>
-        <tr><td><code>storage-location</code></td><td>身份、設定與備份持久化位置</td><td>需最小檔案權限、可靠 volume 與受控備份</td></tr>
-        <tr><td><code>http-port</code></td><td>管理 HTTP listen port</td><td>不是 Matter Bridge operational port，也不等於 firewall 已安全</td></tr>
-        <tr><td><code>log-level</code>／<code>json-logs</code></td><td>營運紀錄與集中化</td><td>集中 log 仍須存取控制、遮蔽與保留政策</td></tr>
+    <section id="boundaries" data-nav="Version limits">
+      <h2 data-icon="compare">Stable 2.0.55 start options and their limits</h2>
+      <p>You can verify the options below in v2.0.55's <code>start-options-builder.ts</code>. The release channel is Stable and the maturity of the command-line and environment configuration is Stable; neither of those says anything about whether a particular controller supports IPv4, IPv6 or crossing VLANs. Server Mode, Camera and Security appear in Stable, but their product maturity is still <strong>experimental (experimental-in-Stable)</strong>, and you must not confuse that with how settled the network options are.</p>
+      <table class="data-table"><thead><tr><th>Option</th><th>Security / network meaning</th><th>Main limit</th></tr></thead><tbody>
+        <tr><td><code>protocol-log-level</code></td><td>matter.js MessageChannel / Exchange log detail</td><td>debug gives you per-packet payloads; use it only temporarily and protect the log</td></tr>
+        <tr><td><code>http-ip-whitelist</code></td><td>Allows only the IPv4, IPv6 or CIDR entries you list</td><td>Allows everything by default; behind a proxy the source address and the trusted headers have to be right</td></tr>
+        <tr><td><code>mdns-disable-ipv4</code></td><td>Advertises mDNS over IPv6 only</td><td>A controller without IPv6 cannot discover it</td></tr>
+        <tr><td><code>mdns-network-interface</code></td><td>Limits which interface mDNS uses</td><td>Interface names depend on the host; pick the wrong one and the bridge is never found</td></tr>
+        <tr><td><code>mdns-strip-global-ipv6</code></td><td>Does not publish a GUA over mDNS</td><td>Does not exclude the Thread ULA; you still have to bind the right interface</td></tr>
+        <tr><td><code>http-auth-username</code> / <code>http-auth-password</code></td><td>Turns on a single HTTP Basic Auth credential</td><td>Not multi-account, RBAC or SSO; needs TLS or a trusted proxy to protect the transport</td></tr>
+        <tr><td><code>http-base-path</code></td><td>Mounts the Web UI and the API under a sub-path</td><td>The proxy rewrite, the WebSocket and the prefix all have to agree</td></tr>
+        <tr><td><code>home-assistant-url</code> / <code>home-assistant-access-token</code></td><td>Trust and connection from HAMH to HA</td><td>The token is required and is a secret; keep it out of public files, logs and URLs</td></tr>
+        <tr><td><code>storage-location</code></td><td>Where identity, settings and backups are persisted</td><td>Needs least-privilege file permissions, a reliable volume and controlled backups</td></tr>
+        <tr><td><code>http-port</code></td><td>The admin HTTP listen port</td><td>Not the Matter bridge operational port, and not proof that the firewall is safe</td></tr>
+        <tr><td><code>log-level</code> / <code>json-logs</code></td><td>Operational records and log centralization</td><td>Centralized logs still need access control, redaction and a retention policy</td></tr>
       </tbody></table>
-      <p>Add-on pinned mirror 只露出其 schema 所列選項；不要把 plain start option 都寫成 Add-on UI 欄位。相反地，Ingress URL 由 Supervisor 管理，不能硬編 ingress token 或 base path。文件與工單只使用 <code>&lt;INGRESS_PATH&gt;</code>、<code>&lt;LAN_INTERFACE&gt;</code>、<code>&lt;TRUSTED_PROXY&gt;</code> 等明確 placeholder。</p>
+      <p>The pinned add-on mirror only exposes the options its schema lists; do not write every plain start option up as an add-on UI field. The other way round, the Ingress URL is managed by the Supervisor, so never hard-code an ingress token or a base path. In documents and tickets, use explicit placeholders only, such as <code>&lt;INGRESS_PATH&gt;</code>, <code>&lt;LAN_INTERFACE&gt;</code> and <code>&lt;TRUSTED_PROXY&gt;</code>.</p>
     </section>
 
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">安全部署與變更流程</h2>
+    <section id="steps" data-nav="Steps">
+      <h2 data-icon="steps">A safe deployment and change process</h2>
       <ol class="steps">
-        <li><h3>畫出兩條資料路徑</h3><p>列出 HAMH 到 HA、Controller hub 到 HAMH、管理瀏覽器到 HAMH 的區段與邊界。標記 <code>&lt;LAN_INTERFACE&gt;</code>、VLAN、proxy 與 OTBR，但不要把真實位址、hostname 或識別資料放進共用文件。</p></li>
-        <li><h3>先驗證 IPv6 與 mDNS</h3><p>在 Health → Network Diagnostics 只讀確認可用 LAN 介面、IPv6 類型與目前 bound interface。跨 VLAN 必須有可路由 ULA、mDNS forwarding 與雙向 firewall；只有 link-local 時先不要跨 VLAN。</p></li>
-        <li><h3>限制 mDNS 到正確介面</h3><p>Add-on 在 Configuration 設定 <code>mdns_network_interface</code> 為唯讀畫面確認的 LAN 介面；plain 部署使用對應 start option。只有 global IPv6 回程不可靠時才啟用 strip global IPv6；只有 IPv4 宣告確定不可達且所有 Controller 支援 IPv6 時才 disable IPv4。</p></li>
-        <li><h3>建立最小 firewall 規則</h3><p>允許必要網段間的 mDNS、HAMH Bridge 實際配置之 operational port 與回程，管理 HTTP 只允許管理 VLAN／proxy。不要從文件預設固定 Bridge port 清單；以 Bridges 頁實際設定為準。Camera Plugin 專用 Bridge 若啟用，另評估同一 operational port 的 TCP。</p></li>
-        <li><h3>保護 Web UI、API 與 WebSocket</h3><p>優先使用 Add-on Ingress 或可信反向代理。v2.0.55 WebSocket 路徑會套用 base path，但 upgrade 直接掛在 raw HTTP server，繞過 HAMH Express Basic Auth 與 application IP allowlist；proxy 必須自行驗證並限制 upgrade，後端不可直接暴露到不可信網路。plain 部署仍要讓 path rewrite、前端資產、REST 與 WebSocket 使用相同前綴。</p></li>
-        <li><h3>再加 Basic Auth 與 allowlist</h3><p>透過 secret manager／受限環境設定提供帳密，不把值寫進 compose 範例或 command history；allowlist 只列必要管理來源。保留 health live／ready 的監控需求，了解程式碼讓這兩個 probe 略過 Basic Auth，因此更應限制網路可達範圍。</p></li>
-        <li><h3>單變更驗證與回復</h3><p>每次只改一項，重啟後檢查 Network Diagnostics、Health ready、WebSocket live status、Bridge session 與一個低風險 endpoint。若失敗，回復上一個已知設定；不要把 mDNS、VLAN、proxy 與驗證同時改動。</p></li>
+        <li><h3>Draw the two data paths</h3><p>List the segments and boundaries for HAMH to HA, controller hub to HAMH, and admin browser to HAMH. Mark <code>&lt;LAN_INTERFACE&gt;</code>, the VLANs, the proxy and OTBR, but keep real addresses, hostnames and identifying data out of a shared document.</p></li>
+        <li><h3>Verify IPv6 and mDNS first</h3><p>In Health → Network Diagnostics, read off the available LAN interfaces, the IPv6 types and the interface currently bound, without changing anything. Crossing VLANs requires a routable ULA, mDNS forwarding and firewall rules in both directions; while all you have is link-local, do not cross VLANs yet.</p></li>
+        <li><h3>Limit mDNS to the right interface</h3><p>On the add-on, set <code>mdns_network_interface</code> in Configuration to the LAN interface you confirmed on that read-only screen; on a plain deployment, use the matching start option. Only turn on strip global IPv6 when the global IPv6 return path is unreliable; only disable IPv4 when you are sure the IPv4 advertisement is unreachable and every controller supports IPv6.</p></li>
+        <li><h3>Build the smallest firewall rule set</h3><p>Allow mDNS between the subnets that need it, plus the operational port each HAMH bridge is actually configured with and its return path; let admin HTTP in only from the management VLAN / proxy. Do not assume a fixed list of bridge ports from a document; go by what the Bridges page actually says. If you run a bridge dedicated to the Camera Plugin, assess TCP on that same operational port as well.</p></li>
+        <li><h3>Protect the Web UI, the API and the WebSocket</h3><p>Prefer add-on Ingress or a trusted reverse proxy. In v2.0.55 the WebSocket path does apply the base path, but the upgrade is attached straight to the raw HTTP server and bypasses HAMH's Express Basic Auth and the application IP allowlist; the proxy has to authenticate and restrict the upgrade itself, and the backend must not be exposed directly to an untrusted network. On a plain deployment, the path rewrite, the frontend assets, REST and the WebSocket still all have to use the same prefix.</p></li>
+        <li><h3>Then add Basic Auth and the allowlist</h3><p>Supply the credentials through a secret manager or a restricted environment configuration; do not put the values in a compose example or your command history. List only the admin sources you need in the allowlist. Keep the monitoring requirement for health live / ready in mind: the code lets those two probes skip Basic Auth, which is all the more reason to restrict who can reach them on the network.</p></li>
+        <li><h3>Verify one change at a time, and roll back</h3><p>Change one thing at a time. After the restart, check Network Diagnostics, Health ready, the WebSocket live status, the bridge session and one low-risk endpoint. If it fails, roll back to the last known-good configuration; do not change mDNS, VLANs, the proxy and authentication all at once.</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="security">Ingress、Basic Auth、Lock Credentials 與秘密</h2>
-      <h3>Ingress 與 base path</h3>
-      <p>WebApi 在設定非根 base path 時把根路徑 redirect 到該前綴，並把 API 與 Web UI 掛在同一 app router。另支援 Home Assistant Ingress 與 proxy location header。因前綴 header 會影響 URL 重建，應由可信 proxy 移除外部同名 header 後寫入固定值；HAMH 後端最好不對不可信網段直接 listen。</p>
-      <p>反向代理必須同時代理一般 HTTP 與 WebSocket upgrade。<strong>安全例外：</strong>v2.0.55 的 upgrade 不會繼承 HAMH Express Basic Auth 或 application IP allowlist；必須由可信 proxy／網路邊界驗證並限制 WebSocket，且阻止直接連到 backend。若頁面能載入但狀態不更新、Live Event 顯示 Offline，常見原因是 WebSocket 沒有轉送或 base path 不一致，而不是 Matter session 壞掉。</p>
-      <h3>Basic Auth 與 IP allowlist</h3>
-      <p>Basic Auth 可由環境選項或 Settings 儲存設定提供；若環境設定存在，程式以環境來源為準。它只有一組 username／password 語意，不是多使用者權限分級。未搭配 TLS 時，Basic Auth 不提供足夠的傳輸保密；在 proxy 後還需處理來源 IP，否則 allowlist 可能只看到 proxy 或受 spoofed header 影響。</p>
-      <p><code>http-ip-whitelist</code> 接受 IPv4、IPv6 或 CIDR，可重複指定；ENV 模式只能指定一個值，且未設定時預設允許所有來源。它是網路篩選，不替代驗證、TLS、CSRF／瀏覽器風險管理或 application-level authorization。</p>
+    <section id="reference" data-nav="Full reference">
+      <h2 data-icon="security">Ingress, Basic Auth, Lock Credentials and secrets</h2>
+      <h3>Ingress and the base path</h3>
+      <p>When a non-root base path is configured, WebApi redirects the root path to that prefix and mounts the API and the Web UI on the same app router. It also supports Home Assistant Ingress and proxy location headers. Because prefix headers change how URLs are rebuilt, a trusted proxy should strip any incoming header of the same name and then write a fixed value; and the HAMH backend is best not listening directly on an untrusted subnet.</p>
+      <p>The reverse proxy has to proxy both ordinary HTTP and the WebSocket upgrade. <strong>Security exception:</strong> in v2.0.55 the upgrade does not inherit HAMH's Express Basic Auth or the application IP allowlist; a trusted proxy or network boundary has to authenticate and restrict the WebSocket, and block direct connections to the backend. If the page loads but the state never updates and Live Event shows Offline, the usual cause is that the WebSocket is not being forwarded or the base path does not match, not a broken Matter session.</p>
+      <h3>Basic Auth and the IP allowlist</h3>
+      <p>Basic Auth can come from an environment option or from the stored settings in Settings; when the environment setting exists, the code treats the environment as the source of truth. Its semantics are one username / password pair, not tiered permissions for several users. Without TLS, Basic Auth does not give you enough transport confidentiality; behind a proxy you also have to handle the source IP, or the allowlist may only ever see the proxy, or be swayed by a spoofed header.</p>
+      <p><code>http-ip-whitelist</code> accepts IPv4, IPv6 or CIDR and can be given more than once; in ENV mode you can only give one value, and when it is unset every source is allowed by default. It is a network filter. It does not replace authentication, TLS, CSRF / browser risk management or application-level authorization.</p>
       <h3>Lock Credentials</h3>
-      <p><strong>Lock Credentials</strong> 是 Stable 2.0.55 可到達頁面，用於把特定 Home Assistant lock entity 與 Matter PIN credential 關聯；當 <code>requirePinForRemoteOperation</code> 啟用時，遠端 unlock／unbolt 需要驗證 PIN，但 lock 仍允許不帶 PIN。列表回應採遮蔽形式，UI 不回顯秘密；持久化資料是 PBKDF2 hash 與 salt，不是可取回明文，但短 PIN 熵低，仍須防範離線猜測。可新增、更新、啟用／停用或刪除。這不是 Matter commissioning credential，也不是一般網站登入密碼。</p>
-      <div class="callout danger"><strong>安全影響：</strong>Lock Credentials 會隨控制命令使用，storage 與備份都必須視為高敏感。不要在截圖、log、翻譯檔、支援工單或版本控制出現值；輪替後以低風險、受監督情境驗證，且不要用本文提供任何實際碼值。</div>
-      <h3>HA token 與 secret handling</h3>
-      <p>HA access token、Basic Auth password、Plugin secret、Lock Credential 與完整 Matter identity 備份都需使用 secret manager、受限環境或 root-only config，最小化 HA 權限與備份讀取者。Protocol debug、HTTP access log 與診斷匯出要有短保留期，分享前人工檢查。完整備份加密離線保存，復原後若懷疑外洩就執行對應輪替，而不是只刪檔。</p>
+      <p><strong>Lock Credentials</strong> is a page you can reach in Stable 2.0.55, used to link a specific Home Assistant lock entity to a Matter PIN credential; when <code>requirePinForRemoteOperation</code> is on, a remote unlock / unbolt has to verify the PIN, while lock is still allowed without one. List responses come back redacted and the UI never echoes the secret; what is persisted is a PBKDF2 hash and a salt, not retrievable plaintext, but a short PIN has low entropy, so you still have to guard against offline guessing. You can add, update, enable / disable or delete entries. This is not a Matter commissioning credential, and it is not an ordinary website login password.</p>
+      <div class="callout danger"><strong>Security impact:</strong> Lock Credentials are used along with control commands, so both the storage and the backups have to be treated as highly sensitive. Never let a value appear in a screenshot, a log, a translation file, a support ticket or version control; after you rotate one, verify it in a low-risk, supervised situation, and do not use any real code value from this text.</div>
+      <h3>HA tokens and secret handling</h3>
+      <p>The HA access token, the Basic Auth password, plugin secrets, Lock Credentials and a full Matter identity backup all need a secret manager, a restricted environment or a root-only config, with the HA permissions and the set of people who can read the backups kept as small as possible. Protocol debug output, HTTP access logs and diagnostic exports need a short retention period and a manual check before you share them. Keep full backups encrypted and offline, and if you suspect a leak after a restore, run the matching rotation rather than only deleting a file.</p>
     </section>
 
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">單網段、VLAN 與 OTBR 情境</h2>
-      <p><strong>單一家庭 LAN：</strong>Add-on host networking、手機、Controller hub 與 HA 同一受控區段。你仍需確認 multicast 未被 AP isolation／IGMP 設定抑制，並把管理入口限制在 Ingress。簡單拓撲不等於可以關閉 IPv6或公開 Web UI。</p>
-      <p><strong>小型辦公室 VLAN：</strong>Controller hub 在 IoT VLAN，HAMH 在 Server VLAN，管理者從 Management VLAN 經 proxy。網路管理者配置 ULA routing、mDNS gateway、只允許 Bridge operational traffic 雙向；管理 HTTP 只進 proxy。Basic Auth 是額外保護，不是跨 VLAN firewall 的替代。</p>
-      <p><strong>同主機 OTBR：</strong>mDNS 固定綁 LAN 介面，Network Diagnostics 不應把 Thread interface 當廣告出口。跨 ULA VLAN 若只有單向可達，檢查 route selection；以更精確 LAN route 修正回程，避免粗暴刪除 Thread 路由或停用 IPv6。</p>
-      <div class="callout tip"><strong>安全曝露順序：</strong>先 LAN only、再 Ingress／VPN、再可信 proxy 與 TLS；只有具體需求才開跨 VLAN。不要把「Controller 需要本地存取」誤解為「任何外部用戶都要能存取 HTTP」。</div>
+    <section id="scenario" data-nav="Scenarios">
+      <h2 data-icon="plan">Single-subnet, VLAN and OTBR scenarios</h2>
+      <p><strong>A single home LAN:</strong> add-on host networking, with the phone, the controller hub and HA on the same controlled segment. You still have to confirm that multicast is not suppressed by AP isolation or an IGMP setting, and keep the admin entry point limited to Ingress. A simple topology is not the same as being free to turn IPv6 off or to make the Web UI public.</p>
+      <p><strong>A small-office VLAN:</strong> the controller hub sits on the IoT VLAN, HAMH on the Server VLAN, and admins come from the Management VLAN through a proxy. The network admin configures ULA routing and an mDNS gateway, and allows only the bridge operational traffic in both directions; admin HTTP only ever arrives through the proxy. Basic Auth is extra protection, not a substitute for the cross-VLAN firewall.</p>
+      <p><strong>OTBR on the same host:</strong> pin mDNS to the LAN interface, and Network Diagnostics should not be showing the Thread interface as the advertisement exit. If a ULA VLAN is only reachable one way, check route selection; fix the return path with a more specific LAN route instead of bluntly deleting the Thread routes or turning IPv6 off.</p>
+      <div class="callout tip"><strong>Expose things in this order:</strong> LAN only first, then Ingress / VPN, then a trusted proxy with TLS; open it up across VLANs only when there is a concrete need. Do not read "the controller needs local access" as "any outside user has to be able to reach the HTTP interface".</div>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">症狀、檢查與安全修復</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Symptom, check, safe fix</h2>
       <ol class="steps">
-        <li><h3>配對找不到 Bridge</h3><p><strong>檢查：</strong>手機／hub 區段、mDNS forwarding、bound interface、IPv6 與 AP isolation。<strong>安全修復：</strong>先回同一受控 Layer 2 驗證，再逐項恢復 VLAN policy；不要先 Factory Reset 多次。</p></li>
-        <li><h3>配對成功後 No Response</h3><p><strong>檢查：</strong>mDNS 是否發布不可達介面／GUA、operational port 雙向 firewall、session health。<strong>安全修復：</strong>綁 LAN 介面，必要時 strip global IPv6，修正 firewall 後單座 restart。</p></li>
-        <li><h3>OTBR 啟動後跨 VLAN 失聯</h3><p><strong>檢查：</strong>回程 IPv6 route 是否被 Thread 的廣泛 ULA route 接管。<strong>安全修復：</strong>由管理者增加遠端 Controller VLAN 的更精確 LAN route，再驗證 route；不要停用整個 Thread。</p></li>
-        <li><h3>反向代理頁面可開但資料不更新</h3><p><strong>檢查：</strong>WebSocket upgrade、base path、ingress／forwarded prefix header。<strong>安全修復：</strong>統一 rewrite 與前綴，讓 proxy 覆寫 header，重新載入頁面。</p></li>
-        <li><h3>啟用 allowlist 後管理者也被擋</h3><p><strong>檢查：</strong>後端看到的是 client 還是 proxy、CIDR 與 IPv6 表示。<strong>安全修復：</strong>從主控台回復上一份 config，以實際可信來源重新加入；不要暫時改成對外全開。</p></li>
-        <li><h3>Basic Auth 忘記或來源衝突</h3><p><strong>檢查：</strong>Settings 顯示來源是否 environment；環境來源優先。<strong>安全修復：</strong>在主機受控 console 更新／移除對應 secret 後重啟，立即輪替；不要把值貼入 issue。</p></li>
+        <li><h3>Commissioning cannot find the bridge</h3><p><strong>Check:</strong> the phone / hub segment, mDNS forwarding, the bound interface, IPv6 and AP isolation. <strong>Safe fix:</strong> go back to one controlled Layer 2 segment and verify there, then restore the VLAN policy one item at a time; do not start with repeated factory resets.</p></li>
+        <li><h3>No Response after a successful commissioning</h3><p><strong>Check:</strong> whether mDNS is publishing an unreachable interface or GUA, the firewall in both directions for the operational port, and session health. <strong>Safe fix:</strong> bind the LAN interface, strip global IPv6 if you have to, and restart the one bridge after fixing the firewall.</p></li>
+        <li><h3>Cross-VLAN connectivity drops after OTBR starts</h3><p><strong>Check:</strong> whether the return IPv6 route has been taken over by Thread's broad ULA route. <strong>Safe fix:</strong> have the admin add a more specific LAN route for the remote controller VLAN, then verify the route; do not disable the whole of Thread.</p></li>
+        <li><h3>The reverse-proxied page opens but the data never updates</h3><p><strong>Check:</strong> the WebSocket upgrade, the base path, and the ingress / forwarded prefix header. <strong>Safe fix:</strong> make the rewrite and the prefix agree, have the proxy overwrite the header, and reload the page.</p></li>
+        <li><h3>Turning on the allowlist locks the admin out too</h3><p><strong>Check:</strong> whether the backend sees the client or the proxy, and how the CIDR and IPv6 entries are written. <strong>Safe fix:</strong> restore the previous config from the console and re-add the sources you have actually confirmed as trusted; do not open it to everyone as a temporary measure.</p></li>
+        <li><h3>Basic Auth forgotten, or the sources conflict</h3><p><strong>Check:</strong> whether Settings shows the source as environment; the environment source wins. <strong>Safe fix:</strong> update or remove the matching secret from the host's controlled console, restart, and rotate it immediately; do not paste the value into an issue.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>Matter Hub 可以完全停用 IPv6 嗎？</summary><div class="body">不應。Matter operational connectivity 依賴 IPv6；<code>mdns-disable-ipv4</code> 是只停 mDNS 的 IPv4 宣告，不是停用 IPv6。跨 VLAN 更需要可路由 ULA。</div></details>
-      <details class="faq"><summary>Basic Auth 是多帳號或 RBAC 嗎？</summary><div class="body">不是。Stable 2.0.55 的語意是一組 HTTP Basic Auth credential，沒有角色、細粒度 API 權限或 SSO 保證。</div></details>
-      <details class="faq"><summary>IP allowlist 可以取代密碼與 proxy 嗎？</summary><div class="body">不可以。它只做來源位址篩選，且 proxy 拓撲可能改變可見來源；仍需要受控網路、驗證與 TLS。</div></details>
-      <details class="faq"><summary>Ingress 與 <code>http-base-path</code> 是同一件事嗎？</summary><div class="body">不是。Ingress 由 Home Assistant Supervisor 提供代理路徑；base path 是 plain web app 的掛載設定。兩者都要讓資產、API 與 WebSocket 前綴一致。</div></details>
-      <details class="faq"><summary>為何不能把 mDNS 綁到 Thread 介面？</summary><div class="body">Controller LAN 通常無法使用 Thread mesh-local address；即使都是 ULA，也不代表路由可達。應綁真實 LAN 介面。</div></details>
-      <details class="faq"><summary>Lock Credentials 會在列表明文顯示嗎？</summary><div class="body">前端使用 sanitized 回應並以遮蔽方式呈現；但 storage、命令使用與備份仍是敏感面，不能因 UI 遮蔽就降低保護。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Can Matter Hub disable IPv6 completely?</summary><div class="body">It should not. Matter operational connectivity depends on IPv6. <code>mdns-disable-ipv4</code> only stops the IPv4 advertisement in mDNS; it does not disable IPv6. Crossing VLANs needs a routable ULA all the more.</div></details>
+      <details class="faq"><summary>Is Basic Auth multi-account, or RBAC?</summary><div class="body">No. In Stable 2.0.55 the semantics are one HTTP Basic Auth credential, with no roles, no fine-grained API permissions and no SSO guarantee.</div></details>
+      <details class="faq"><summary>Can the IP allowlist replace the password and the proxy?</summary><div class="body">No. It only filters source addresses, and the proxy topology can change which source is visible; you still need a controlled network, authentication and TLS.</div></details>
+      <details class="faq"><summary>Are Ingress and <code>http-base-path</code> the same thing?</summary><div class="body">No. Ingress is a proxy path the Home Assistant Supervisor provides; the base path is the mount setting for a plain web app. Both need the assets, the API and the WebSocket to share one prefix.</div></details>
+      <details class="faq"><summary>Why can mDNS not be bound to the Thread interface?</summary><div class="body">A controller on the LAN usually cannot use a Thread mesh-local address; even when both are ULAs, that does not make them routable to each other. Bind the real LAN interface.</div></details>
+      <details class="faq"><summary>Does the Lock Credentials list show values in plaintext?</summary><div class="body">The frontend uses a sanitized response and shows it redacted; but storage, use in commands and backups are still sensitive, so do not relax the protection just because the UI redacts it.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Pinned-version sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts">v2.0.55 Stable start options 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts">v2.0.55 Web API、Express Basic Auth／allowlist、base path 與 raw-server WebSocket 掛載原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/websocket-api.ts">v2.0.55 WebSocket raw upgrade 與未套用 application auth 的依據</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/behaviors/lock-server.ts">v2.0.55 remote unlock PIN 驗證與不帶 PIN lock 行為</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/storage/lock-credential-storage.ts">v2.0.55 Lock PIN PBKDF2 hash／salt 儲存</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/network-diagnostic-api.ts">v2.0.55 網路介面與 mDNS diagnostics 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/lock-credentials/LockCredentialsPage.tsx">v2.0.55 Lock Credentials UI 與遮蔽顯示原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/reverse-proxy.md">v2.0.55 反向代理與 WebSocket 官方文件</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/connectivity-issues.md">v2.0.55 IPv6、VLAN、mDNS 與 OTBR 官方排錯文件</a></li>
-        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on host network、Ingress 與 schema</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/commands/start/start-options-builder.ts">v2.0.55 Stable start options source code</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/web-api.ts">v2.0.55 source code for the Web API, Express Basic Auth / allowlist, base path and the raw-server WebSocket mount</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/websocket-api.ts">v2.0.55 WebSocket raw upgrade, and the evidence that application auth is not applied</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/behaviors/lock-server.ts">v2.0.55 remote unlock PIN verification and lock-without-PIN behavior</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/storage/lock-credential-storage.ts">v2.0.55 Lock PIN PBKDF2 hash / salt storage</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/network-diagnostic-api.ts">v2.0.55 network interface and mDNS diagnostics source code</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/lock-credentials/LockCredentialsPage.tsx">v2.0.55 source code for the Lock Credentials UI and its redacted display</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/reverse-proxy.md">v2.0.55 official reverse proxy and WebSocket documentation</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/connectivity-issues.md">v2.0.55 official IPv6, VLAN, mDNS and OTBR troubleshooting documentation</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable add-on host network, Ingress and schema</a></li>
       </ul>
     </section>
 

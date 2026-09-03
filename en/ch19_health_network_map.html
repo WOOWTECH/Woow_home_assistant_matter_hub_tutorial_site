@@ -70,15 +70,15 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">核心觀念</a>
-      <a href="#boundaries">版本邊界</a>
-      <a href="#steps">操作步驟</a>
-      <a href="#reference">完整參考</a>
-      <a href="#scenario">使用情境</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Core concepts</a>
+      <a href="#boundaries">Version limits</a>
+      <a href="#steps">Steps</a>
+      <a href="#reference">Full reference</a>
+      <a href="#scenario">Scenarios</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -90,120 +90,120 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch19_health_network_map.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 19</div>
-      <h1>Health、Network Map 與診斷</h1>
-      <p class="lead">用 Health &amp; Diagnostics 把 Home Assistant、Bridge、Fabric、session、subscription 與網路分層判讀，再用 Network Map、live events、system log、metrics 與 System Information 建立不洩漏環境資料的診斷證據。</p>
+      <h1>Health, Network Map and diagnostics</h1>
+      <p class="lead">Use Health &amp; Diagnostics to read Home Assistant, the bridge, the fabric, sessions, subscriptions and the network as separate layers, then use Network Map, live events, the system log, metrics and System Information to build diagnostic evidence that leaks nothing about your environment.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">同一個「離線」可能有六種原因</h2>
-      <p>Controller 顯示 No Response，只代表它目前不能可靠使用某個 Matter endpoint；原因可能是 Home Assistant WebSocket 中斷、Bridge stopped／failed、Fabric 尚未 commissioned、Controller session 不活躍、subscription 消失、mDNS 宣告到錯誤介面，或 endpoint 自身映射失敗。Health 的價值是把這些層次同時呈現，讓你先定位再動作，而不是反覆重配對。</p>
-      <p>Stable 2.0.55 有可到達的 <strong>/health</strong> 與 <strong>/network-map</strong> 路由。HealthPage 組合 Health Dashboard、Live Event Log、Network Diagnostics、System Information 與 Translation Editor；Network Map 則把依 <code>rootVendorId</code> 合併的 Controller vendor group、Hub、Bridge、Device 與 Failed 節點視覺化；它不是一個節點對一個 Fabric。這些頁面屬 Stable 維運功能，但它們描述 HAMH 所知的狀態，不是對 Controller UI 行為的保證。</p>
-      <div class="callout warn"><strong>診斷資料也是敏感資料：</strong>匯出的診斷可能包含實體名稱、Bridge 名稱、網路介面、錯誤內容與 Matter 識別資訊。只在可信管道分享經人工檢查與遮蔽的最小片段；本指南不提供也不要求任何真實環境值。</div>
-      <table class="data-table"><thead><tr><th>層級</th><th>正常訊號</th><th>異常訊號</th><th>下一個檢查</th></tr></thead><tbody>
-        <tr><td>Home Assistant</td><td>connected</td><td>disconnected／ready 失敗</td><td>HA URL、權限、WebSocket 與延遲</td></tr>
-        <tr><td>Bridge</td><td>running、無 failed entities</td><td>stopped／failed、status reason</td><td>Bridge log、設定與資源</td></tr>
-        <tr><td>Fabric</td><td>預期 Controller Fabric 存在</td><td>零 Fabric 或不預期紀錄</td><td>配對歷史與 Controller 端狀態</td></tr>
-        <tr><td>Session</td><td>peer active、有最近活動</td><td>活動長期停滯</td><td>網路可達性與 Controller hub</td></tr>
-        <tr><td>Subscription</td><td>有 wildcard 或 endpoint-specific 訂閱</td><td>數量為零或頻繁重建</td><td>live events、session 健康</td></tr>
-        <tr><td>mDNS／介面</td><td>綁定可達 LAN 介面</td><td>Docker／Thread／多餘介面警告</td><td><a href="ch20_network_security.html#concept">第 20 章網路設定</a></td></tr>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">One “offline” can have six different causes</h2>
+      <p>When a controller shows No Response, all it means is that the controller cannot reliably use some Matter endpoint right now. The cause may be a dropped Home Assistant WebSocket, a bridge that is stopped or failed, a fabric that has not been commissioned yet, a controller session that is not active, a subscription that has disappeared, mDNS advertising on the wrong interface, or a mapping that failed on the endpoint itself. Health is worth using because it shows all of those layers at the same time, so you locate the problem before you act instead of commissioning again and again.</p>
+      <p>Stable 2.0.55 has reachable <strong>/health</strong> and <strong>/network-map</strong> routes. HealthPage combines the Health Dashboard, the Live Event Log, Network Diagnostics, System Information and the Translation Editor. Network Map visualizes the controller vendor groups merged by <code>rootVendorId</code>, together with the Hub, Bridge, Device and Failed nodes; it is not one node per fabric. These pages are Stable operations features, but they describe the state as HAMH knows it, not a guarantee about how a controller's UI behaves.</p>
+      <div class="callout warn"><strong>Diagnostic data is sensitive data:</strong> an exported diagnostic can contain entity names, bridge names, network interfaces, error text and Matter identity information. Share only the smallest fragment, through a trusted channel, after a person has read it and redacted it. This guide neither supplies nor asks for any real value from your environment.</div>
+      <table class="data-table"><thead><tr><th>Layer</th><th>Healthy signal</th><th>Unhealthy signal</th><th>Next check</th></tr></thead><tbody>
+        <tr><td>Home Assistant</td><td>connected</td><td>disconnected, or ready fails</td><td>The HA URL, permissions, the WebSocket and latency</td></tr>
+        <tr><td>Bridge</td><td>running, no failed entities</td><td>stopped or failed, plus the status reason</td><td>The bridge log, its settings and host resources</td></tr>
+        <tr><td>Fabric</td><td>The controller fabrics you expect are present</td><td>Zero fabrics, or records you did not expect</td><td>Commissioning history and the controller-side state</td></tr>
+        <tr><td>Session</td><td>peer active, with recent activity</td><td>Activity stalled for a long time</td><td>Network reachability and the controller hub</td></tr>
+        <tr><td>Subscription</td><td>A wildcard or endpoint-specific subscription exists</td><td>Zero subscriptions, or rebuilt over and over</td><td>Live events and session health</td></tr>
+        <tr><td>mDNS / interface</td><td>Bound to a reachable LAN interface</td><td>Warnings about Docker, Thread or extra interfaces</td><td><a href="ch20_network_security.html#concept">The network settings in Chapter 20</a></td></tr>
       </tbody></table>
     </section>
 
-    <section id="concept" data-nav="核心觀念">
-      <h2 data-icon="concept">Health 狀態與連線訊號怎麼讀</h2>
-      <p>後端基本 Health 將 HA connected 與 Bridge 統計彙整成 healthy、degraded、unhealthy。HA 已連線且沒有 stopped／failed Bridge 才是 healthy；HA 已連線但有 stopped 或 failed 是 degraded；HA 未連線則是 unhealthy。這是服務層摘要，不代表每個 entity 都正常，也不代表每個 Controller 都完整支援。</p>
-      <p>Detailed Health 為每座 Bridge 提供 status／reason、port、priority、device count、fabric count、failed entity count、Controller warnings、entity diagnostics，以及 session／subscription 摘要。Session 活動欄位可區分傳輸層仍有往來與 Interaction Model 指令是否停滯；subscription 又分 whole-node wildcard、endpoint-specific 或 unknown scope。單看「有 session」仍不足以證明控制正常。</p>
-      <p>Fabric 是信任關係；session 是某段時間內的安全連線；subscription 是 Controller 要 Bridge 主動回報哪些資料的訂閱。Fabric 存在但 session 為零，可能是 Controller hub 暫時離線或網路不可達；session 存在但 subscription 為零，可能只能讀寫卻沒有持續狀態回報；session 與 subscription 都在但單一 endpoint failed，則優先查映射與來源 entity。</p>
-      <div class="callout"><strong>Liveness 與 readiness：</strong>Stable 2.0.55 提供 health live 與 ready 端點。live 只表示程序能回答；ready 以 Home Assistant 是否連線判斷。它們適合程序監控，不應被解讀成所有 Bridge、Fabric 與裝置都健康。</div>
+    <section id="concept" data-nav="Core concepts">
+      <h2 data-icon="concept">How to read health status and connection signals</h2>
+      <p>The backend's basic Health rolls the HA connection and the bridge counts into healthy, degraded or unhealthy. It is healthy only when HA is connected and no bridge is stopped or failed. It is degraded when HA is connected but a bridge is stopped or failed. It is unhealthy when HA is not connected. This is a service-level summary: it does not mean every entity is fine, and it does not mean every controller supports everything.</p>
+      <p>Detailed Health gives you, for every bridge, its status and reason, port, priority, device count, fabric count, failed entity count, controller warnings and entity diagnostics, plus a session and subscription summary. The session activity fields let you separate traffic that is still moving at the transport layer from Interaction Model commands that have stalled. Subscriptions are split further into whole-node wildcard, endpoint-specific and unknown scope. Seeing that a session exists is still not proof that control works.</p>
+      <p>A fabric is a trust relationship. A session is a secure connection over a period of time. A subscription is the controller asking the bridge to report certain data on its own. A fabric that exists with zero sessions may mean the controller hub is temporarily offline or the network cannot reach it. A session with zero subscriptions may mean you can read and write but get no continuous state reporting. Sessions and subscriptions both present while one endpoint has failed points at the mapping and the source entity first.</p>
+      <div class="callout"><strong>Liveness and readiness:</strong> Stable 2.0.55 exposes health live and ready endpoints. live only says the process can answer; ready is decided by whether Home Assistant is connected. They are made for process monitoring, and must not be read as every bridge, fabric and device being healthy.</div>
     </section>
 
-    <section id="boundaries" data-nav="版本邊界">
-      <h2 data-icon="compare">DiagnosticsPage 存在，但 v2.0.55 沒有路由</h2>
-      <p><strong>重要版本事實：</strong><code>DiagnosticsPage.tsx</code> 在 v2.0.55 程式碼中存在，HealthPage 也重用其中的 <code>LiveEventLog</code>；然而 <code>routes.tsx</code> 沒有註冊獨立 DiagnosticsPage 路由。因此你不能在 Stable 2.0.55 教學中聲稱側欄有一個獨立 Diagnostics 頁或提供杜撰網址。可操作入口是 <strong>Health &amp; Diagnostics</strong> 頁內嵌的即時事件區與 <strong>Export Diagnostic</strong>。</p>
-      <table class="data-table"><thead><tr><th>功能</th><th>Release channel</th><th>成熟度</th><th>Controller 支援</th></tr></thead><tbody>
-        <tr><td>Health、Network Map 路由</td><td>Stable 2.0.55</td><td>Stable 維運 UI</td><td>不依特定 Controller；資料完整度取決於實際連線</td></tr>
-        <tr><td>Health 內 Live Event Log</td><td>Stable 2.0.55</td><td>Stable 診斷元件</td><td>事件類型由 HAMH 觀測，不保證 Controller 暴露細節</td></tr>
-        <tr><td>獨立 DiagnosticsPage</td><td>程式碼存在</td><td>未註冊路由</td><td>不可寫成可到達 Stable 頁面</td></tr>
-        <tr><td>Translation Editor</td><td>Stable 2.0.55 Health 內嵌</td><td>本機 UI 覆寫工具</td><td>不影響 Controller 語言</td></tr>
-        <tr><td>Server Mode 與實驗性 endpoint 健康</td><td>Stable 內可觀察</td><td><strong>實驗性（experimental-in-Stable）</strong></td><td>依 Controller 類型而異</td></tr>
+    <section id="boundaries" data-nav="Version limits">
+      <h2 data-icon="compare">DiagnosticsPage exists, but v2.0.55 has no route to it</h2>
+      <p><strong>An important version fact:</strong> <code>DiagnosticsPage.tsx</code> is present in the v2.0.55 code, and HealthPage reuses the <code>LiveEventLog</code> from it; but <code>routes.tsx</code> registers no separate DiagnosticsPage route. So in a Stable 2.0.55 tutorial you cannot claim there is a separate Diagnostics page in the sidebar, and you cannot hand out an invented URL. The entry point you can actually use is the live event area embedded in the <strong>Health &amp; Diagnostics</strong> page, together with <strong>Export Diagnostic</strong>.</p>
+      <table class="data-table"><thead><tr><th>Feature</th><th>Release channel</th><th>Maturity</th><th>Controller support</th></tr></thead><tbody>
+        <tr><td>The Health and Network Map routes</td><td>Stable 2.0.55</td><td>Stable operations UI</td><td>Not tied to a particular controller; how complete the data is depends on the live connections</td></tr>
+        <tr><td>The Live Event Log inside Health</td><td>Stable 2.0.55</td><td>Stable diagnostic component</td><td>The event types are what HAMH observes; no guarantee a controller exposes the same detail</td></tr>
+        <tr><td>A separate DiagnosticsPage</td><td>Present in the code</td><td>No route registered</td><td>Must not be written up as a reachable Stable page</td></tr>
+        <tr><td>Translation Editor</td><td>Embedded in Health in Stable 2.0.55</td><td>Local UI override tool</td><td>Does not affect the controller's language</td></tr>
+        <tr><td>Server Mode and experimental endpoint health</td><td>Observable within Stable</td><td><strong>Experimental (experimental-in-Stable)</strong></td><td>Varies by controller type</td></tr>
       </tbody></table>
-      <p>Network Map 是從 Bridge 與 device API 建圖，不是封包擷取，也不是路由器的實體拓撲。圖上的 Controller vendor group 由 commissioned Fabric records 的 <code>rootVendorId</code> 建立並去重；同 vendor 的多個 Fabric 會合併成一個節點，因此節點數與邊線不能當精確 Fabric 數或一對一拓撲。精確 Fabric records 請看 Detailed Health；線條也不代表即時封包方向或訊號強度。Failed 節點則是 HAMH 建置 endpoint 時的失敗項目，不等同 Controller 宣告的故障。</p>
+      <p>Network Map draws its graph from the bridge and device APIs. It is not a packet capture, and it is not the physical topology your router sees. The controller vendor groups on the graph are built and de-duplicated from the <code>rootVendorId</code> of the commissioned fabric records; several fabrics from the same vendor merge into one node, so the node and edge counts are not an exact fabric count and not a one-to-one topology. For exact fabric records, read Detailed Health. The lines do not show live packet direction or signal strength either. A Failed node is an endpoint HAMH failed to build, which is not the same as a fault a controller declares.</p>
     </section>
 
-    <section id="steps" data-nav="操作步驟">
-      <h2 data-icon="steps">從摘要走到可驗證根因</h2>
+    <section id="steps" data-nav="Steps">
+      <h2 data-icon="steps">From the summary to a root cause you can verify</h2>
       <ol class="steps">
-        <li><h3>開啟 Health &amp; Diagnostics，先讀全域摘要</h3><p>確認版本、uptime、Home Assistant connected，以及 running／total Bridge 比例。不要先按 Restart。若 HA disconnected，先處理共同上游；若只有一座 Bridge failed，縮小到該 Bridge。</p></li>
-        <li><h3>逐座展開 Bridge 與 Fabric health</h3><p>比對 device count、fabric count、failed entity count、Controller warning。再查看每個 Fabric 的 session 與 subscription 彙整。只記錄「有／無、近期／停滯、數量趨勢」，公開紀錄不要抄出 Fabric 或 Node 識別值。</p></li>
-        <li><h3>用 Live Event Log 建立時間線</h3><p>保留 state update、command received、entity error／warning、session opened／closed、subscription changed、bridge started／stopped 所需類型；用 filter chip 隔離症狀，先重現一個低風險操作。Clear Events 只清前端觀察清單，不是修復。</p></li>
-        <li><h3>執行 Network Diagnostics</h3><p>閱讀 pass／warn／fail 與建議，再展開 interface 表。確認 bound interface 是可達 LAN 介面、IPv4 開關符合部署、IPv6 存在且不是只靠不可跨網段的 link-local。不要把畫面中的真實位址貼到工單。</p></li>
-        <li><h3>切換 Network Map 交叉比對</h3><p>確認 Hub 到各 Bridge、依 <code>rootVendorId</code> 建立並去重的 Controller vendor group，以及 Device 節點是否符合預期；個別 Fabric records 請回 Detailed Health 核對。點 Refresh Data 重新載入資料。拖曳位置只改瀏覽器 local storage 的版面；Undo 可撤回移動，Reset Layout 清除保存位置，Fullscreen 只改檢視。</p></li>
-        <li><h3>最後才匯出診斷或調整設定</h3><p>若仍無法定位，按 Export Diagnostic，先離線檢查內容並遮蔽所有識別、網路、entity name 與錯誤中的秘密片段。需改 mDNS、Firewall 或 VLAN 時轉<a href="ch20_network_security.html#steps">第 20 章</a>；需重啟或重設時回<a href="ch18_bridge_operations.html#steps">第 18 章</a>／<a href="ch22_backup_troubleshooting.html#steps">第 22 章</a>的備份與回復流程。</p></li>
+        <li><h3>Open Health &amp; Diagnostics and read the global summary first</h3><p>Check the version, uptime, Home Assistant connected, and the running / total bridge ratio. Do not press Restart first. If HA is disconnected, deal with the shared upstream problem. If only one bridge has failed, narrow down to that bridge.</p></li>
+        <li><h3>Expand bridge and fabric health one bridge at a time</h3><p>Compare the device count, fabric count, failed entity count and controller warnings. Then read the session and subscription summary for each fabric. Record only "present or absent, recent or stalled, and the trend in the counts"; never copy fabric or node identity values into a record you will share.</p></li>
+        <li><h3>Build a timeline with the Live Event Log</h3><p>Keep the event types you need: state update, command received, entity error / warning, session opened / closed, subscription changed, bridge started / stopped. Use the filter chips to isolate the symptom, and reproduce one low-risk action first. Clear Events only clears the list you are watching in the frontend; it is not a fix.</p></li>
+        <li><h3>Run Network Diagnostics</h3><p>Read the pass / warn / fail results and the recommendations, then expand the interface table. Confirm that the bound interface is a reachable LAN interface, that the IPv4 switch matches your deployment, and that IPv6 is present and does not rely only on a link-local address that cannot cross subnets. Do not paste the real addresses on screen into a ticket.</p></li>
+        <li><h3>Switch to Network Map and cross-check</h3><p>Confirm that the Hub-to-bridge links, the controller vendor groups built and de-duplicated by <code>rootVendorId</code>, and the Device nodes all match what you expect; for individual fabric records, go back to Detailed Health. Press Refresh Data to reload the data. Dragging a node only changes the layout held in the browser's local storage; Undo takes back one move, Reset Layout clears the saved positions, and Fullscreen only changes the view.</p></li>
+        <li><h3>Export a diagnostic or change settings only at the end</h3><p>If you still cannot pin it down, press Export Diagnostic, then read the file offline and redact every identity, network address, entity name and secret fragment inside the error text. When you need to change mDNS, the firewall or a VLAN, go to <a href="ch20_network_security.html#steps">Chapter 20</a>. When you need to restart or reset, go back to the backup and restore procedures in <a href="ch18_bridge_operations.html#steps">Chapter 18</a> and <a href="ch22_backup_troubleshooting.html#steps">Chapter 22</a>.</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="完整參考">
-      <h2 data-icon="records">Network Map、log、metrics 與翻譯工具</h2>
-      <h3>Network Map 互動</h3>
-      <p>Network Map 支援縮放、平移、MiniMap、Controls、節點拖曳、單步 Undo、Reset Layout、Refresh Data 與 Fullscreen。拖曳後位置保存於目前瀏覽器 local storage；換瀏覽器、清除網站資料或按 Reset Layout 後不會保留。Refresh Data 重新抓 Bridge，接著載入每座 Bridge devices；它不進行 Matter Factory Reset，也不會修復失敗實體。</p>
-      <h3>System log 與 Live Event</h3>
-      <p>System log 適合看啟動、mDNS、HA 連線、Bridge failure、Plugin 與資源警告；Live Event 偏向執行期間的 state、command、session 與 subscription 時序。把兩者對齊：先標記症狀時間，再看相鄰事件與 log。Protocol debug 可能包含逐封包資訊，只能暫時啟用並嚴格保護，完成後回復正常等級。</p>
-      <h3>Metrics 與 System Information</h3>
-      <p>Metrics JSON 包含 uptime、heap／RSS、Bridge total／running／stopped／failed、device／Fabric totals、HA connected 與 registry 數；Prometheus 格式另有每座 Bridge status 與 device count label。System Information 顯示版本與執行環境資料，適合核對架構、Node 與資源。監控應看趨勢，不要把一次高峰直接判為洩漏。</p>
+    <section id="reference" data-nav="Full reference">
+      <h2 data-icon="records">Network Map, logs, metrics and the translation tool</h2>
+      <h3>Network Map interactions</h3>
+      <p>Network Map supports zoom, pan, the MiniMap, Controls, node dragging, single-step Undo, Reset Layout, Refresh Data and Fullscreen. The positions you drag are saved in the current browser's local storage; they do not survive a different browser, clearing site data, or Reset Layout. Refresh Data fetches the bridges again and then loads the devices for each bridge. It does not perform a Matter factory reset, and it does not repair failed entities.</p>
+      <h3>The system log and Live Event</h3>
+      <p>The system log is where you read startup, mDNS, the HA connection, bridge failures, plugin problems and resource warnings. Live Event leans toward the runtime ordering of state, commands, sessions and subscriptions. Line the two up: mark the time of the symptom first, then read the neighboring events and log lines. Protocol debug can include per-packet information, so turn it on only temporarily, protect it strictly, and put the level back when you are done.</p>
+      <h3>Metrics and System Information</h3>
+      <p>The metrics JSON contains uptime, heap and RSS, bridge total / running / stopped / failed, device and fabric totals, HA connected, and the registry counts; the Prometheus format also carries a status and device count label for each bridge. System Information shows the version and the runtime environment, which is what you cross-check the architecture, the Node version and the resources against. Watch the trend when you monitor; do not read a single spike as a leak.</p>
       <h3>Translation Editor</h3>
-      <p>Translation Editor 可選語言、搜尋 key、篩選 missing／edited、編輯本機覆寫、逐 key reset、reset all、複製／匯出 JSON、匯入 JSON，也能建立與移除 custom language。覆寫與 custom language 由瀏覽器 local storage 還原，影響的是此瀏覽器上的 HAMH UI，不會改 Home Assistant 翻譯，也不會推送到 Controller。</p>
-      <p>匯入翻譯前先確認 JSON 只含字串 key／value，不含環境描述或秘密。Reset key 回到內建字串；Reset All 清除此語言的本機編輯。Custom language 若刪除，該瀏覽器不再提供它；要跨瀏覽器搬移，先 Export JSON，再在目標端 Import，並保留可回復副本。</p>
-      <table class="data-table"><thead><tr><th>工具</th><th>回答的問題</th><th>不會做的事</th></tr></thead><tbody>
-        <tr><td>Health &amp; Diagnostics</td><td>HA／Bridge／Fabric／session／subscription 是否健康</td><td>證明所有 Controller UI 支援</td></tr>
-        <tr><td>Live Event</td><td>症狀前後發生哪些事件</td><td>長期取代 server log</td></tr>
-        <tr><td>Network Diagnostics</td><td>介面與 mDNS 組態是否可疑</td><td>自動改路由器或 firewall</td></tr>
-        <tr><td>Network Map</td><td>HAMH 目前邏輯關係</td><td>顯示封包路徑或 Wi-Fi 訊號</td></tr>
-        <tr><td>Metrics</td><td>資源與數量趨勢</td><td>暴露後自帶存取控制</td></tr>
-        <tr><td>Translation Editor</td><td>本瀏覽器 UI 文案覆寫</td><td>翻譯 Controller 或修改後端行為</td></tr>
+      <p>The Translation Editor lets you pick a language, search keys, filter by missing or edited, edit local overrides, reset one key at a time, reset all, copy or export JSON, import JSON, and create and remove a custom language. Overrides and custom languages are restored from the browser's local storage. They affect the HAMH UI in this browser: they do not change Home Assistant's translations, and they are never pushed to a controller.</p>
+      <p>Before you import a translation, confirm that the JSON holds only string keys and values, with no description of your environment and no secrets. Reset on a key returns it to the built-in string; Reset All clears the local edits for that language. If you delete a custom language, that browser no longer offers it. To move one between browsers, Export JSON first, Import it on the target, and keep a copy you can roll back to.</p>
+      <table class="data-table"><thead><tr><th>Tool</th><th>Question it answers</th><th>What it will not do</th></tr></thead><tbody>
+        <tr><td>Health &amp; Diagnostics</td><td>Whether HA, the bridges, the fabrics, the sessions and the subscriptions are healthy</td><td>Prove that every controller UI supports something</td></tr>
+        <tr><td>Live Event</td><td>Which events happened around the symptom</td><td>Replace the server log long term</td></tr>
+        <tr><td>Network Diagnostics</td><td>Whether the interface and mDNS configuration look suspect</td><td>Change your router or firewall for you</td></tr>
+        <tr><td>Network Map</td><td>The logical relationships HAMH sees right now</td><td>Show packet paths or Wi-Fi signal</td></tr>
+        <tr><td>Metrics</td><td>Trends in resources and counts</td><td>Bring its own access control once you expose it</td></tr>
+        <tr><td>Translation Editor</td><td>UI text overrides in this browser</td><td>Translate a controller or change backend behavior</td></tr>
       </tbody></table>
     </section>
 
-    <section id="scenario" data-nav="使用情境">
-      <h2 data-icon="plan">三種診斷路徑</h2>
-      <p><strong>全部 Controller 同時異常：</strong>先看 HA connected 與所有 Bridge 是否一起 degraded；若 HA disconnected，先修共同連線。若 Bridge 都 running，再看 Network Diagnostics 的 bound interface 與 mDNS warning。這比逐座重配對更能命中共同根因。</p>
-      <p><strong>只有一個 Controller 異常：</strong>Fabric 仍存在，但對應 session 或 subscription 停滯；其他 Controller session 正常。此時優先檢查該 Controller hub 與 VLAN／mDNS 路徑，不要 Factory Reset 整座 Bridge。Controller 支援差異也可能造成單一 device type 缺失。</p>
-      <p><strong>只有一個 entity 異常：</strong>Bridge 與 session 健康，Network Map 出現 failed device 或 Health entity diagnostic 提供 reason。回到 Bridge 詳細頁修正 HA 狀態、Filter 或 mapping；Network Map 的 Refresh Data 用於確認結果，不是修復按鈕。</p>
-      <div class="callout tip"><strong>最小重現：</strong>選一個不涉及門鎖、警報或高功率設備的低風險 endpoint，做一次 Controller 指令與一次 HA 狀態變更，觀察 command、state update 與 subscription。不要用安全關鍵設備做診斷測試。</div>
+    <section id="scenario" data-nav="Scenarios">
+      <h2 data-icon="plan">Three diagnostic paths</h2>
+      <p><strong>Every controller fails at once:</strong> start with HA connected and with whether every bridge went degraded together; if HA is disconnected, fix the shared connection first. If the bridges are all running, read the bound interface and the mDNS warnings in Network Diagnostics. That hits the shared root cause more often than commissioning each bridge again.</p>
+      <p><strong>Only one controller fails:</strong> the fabric is still there, but its session or subscription has stalled while the other controllers' sessions are fine. Check that controller's hub and the VLAN and mDNS path first; do not factory reset the whole bridge. A difference in controller support can also make a single device type go missing.</p>
+      <p><strong>Only one entity fails:</strong> the bridge and the sessions are healthy, and Network Map shows a failed device or the Health entity diagnostic gives a reason. Go back to the bridge detail page and fix the HA state, the filter or the mapping; Refresh Data in Network Map is there to confirm the result, not to repair anything.</p>
+      <div class="callout tip"><strong>Minimal reproduction:</strong> pick a low-risk endpoint that is not a lock, an alarm or a high-power appliance, send one controller command and make one HA state change, and watch the command, the state update and the subscription. Do not use a safety-critical device for a diagnostic test.</div>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Common pitfalls and safe fallback points</h2>
       <ol class="steps">
-        <li><h3>Health 顯示 unhealthy</h3><p><strong>檢查：</strong>HA connected 與 ready；unhealthy 首先反映 HA 未連線。<strong>安全修復：</strong>確認 HA 服務、URL、權限與 WebSocket，不先重設 Fabric；連線恢復後再看 Bridge recovery。</p></li>
-        <li><h3>Health 是 healthy，但 Controller 仍 No Response</h3><p><strong>檢查：</strong>對應 Fabric 的 session 活動、subscription、Network Diagnostics 與 Controller hub。<strong>安全修復：</strong>先修 mDNS／IPv6／multicast 或 Controller hub，必要時單座 restart；healthy 不是 endpoint 支援保證。</p></li>
-        <li><h3>Network Map 一直載入</h3><p><strong>檢查：</strong>Bridges API 與每座 devices 是否都能完成、瀏覽器 console／WebSocket、是否有大型 Bridge。<strong>安全修復：</strong>回 Bridges 找失敗者、按一次 Refresh Data；不要連續按 Reset Layout，因為它只清位置。</p></li>
-        <li><h3>Live Event 顯示 Offline</h3><p><strong>檢查：</strong>反向代理是否轉送 WebSocket upgrade、base path 是否一致。<strong>安全修復：</strong>修正 proxy 後重新載入 Health；不要因前端 socket 斷線推論 Matter Fabric 已遺失。</p></li>
-        <li><h3>Network Diagnostics 綁到多餘介面</h3><p><strong>檢查：</strong>介面用途，特別是 container 與 Thread 介面。<strong>安全修復：</strong>在啟動選項綁定真正 LAN 介面，重啟服務後重跑診斷；名稱必須取自你自己的唯讀畫面。</p></li>
-        <li><h3>翻譯覆寫換瀏覽器就消失</h3><p><strong>檢查：</strong>是否在原瀏覽器 local storage、是否曾 Export。<strong>安全修復：</strong>由可信 JSON Import；若資料已清除且沒有匯出，就回到內建翻譯，不要把翻譯檔誤當系統備份。</p></li>
+        <li><h3>Health shows unhealthy</h3><p><strong>Check:</strong> HA connected and ready; unhealthy reflects an HA that is not connected before anything else. <strong>Safe fix:</strong> confirm the HA service, URL, permissions and WebSocket, and do not reset the fabric first; look at bridge recovery once the connection is back.</p></li>
+        <li><h3>Health is healthy, but the controller still shows No Response</h3><p><strong>Check:</strong> session activity and subscriptions on the matching fabric, Network Diagnostics, and the controller hub. <strong>Safe fix:</strong> fix mDNS, IPv6 or multicast, or the controller hub, and restart a single bridge if you have to; healthy is not a guarantee that an endpoint is supported.</p></li>
+        <li><h3>Network Map keeps loading</h3><p><strong>Check:</strong> whether the Bridges API and the devices call for every bridge both finish, the browser console and WebSocket, and whether one bridge is very large. <strong>Safe fix:</strong> go back to Bridges to find the one that failed and press Refresh Data once; do not press Reset Layout over and over, because it only clears positions.</p></li>
+        <li><h3>Live Event shows Offline</h3><p><strong>Check:</strong> whether the reverse proxy forwards the WebSocket upgrade, and whether the base path matches. <strong>Safe fix:</strong> fix the proxy, then reload Health; do not conclude from a dropped frontend socket that a Matter fabric is gone.</p></li>
+        <li><h3>Network Diagnostics is bound to an extra interface</h3><p><strong>Check:</strong> what each interface is for, container and Thread interfaces in particular. <strong>Safe fix:</strong> bind the real LAN interface in the start options, restart the service and run the diagnostics again; take the interface name from your own read-only screen.</p></li>
+        <li><h3>Translation overrides disappear in another browser</h3><p><strong>Check:</strong> whether they are in the original browser's local storage, and whether you ever exported them. <strong>Safe fix:</strong> import from a JSON file you trust; if the data is already cleared and there is no export, go back to the built-in translations, and do not mistake a translation file for a system backup.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>DiagnosticsPage 在 Stable 2.0.55 可以直接打開嗎？</summary><div class="body">不能據此宣稱可以。元件檔存在，但 routes.tsx 沒有註冊獨立路由；請使用 Health 內嵌 Live Event、Network Diagnostics、System Information 與 Export Diagnostic。</div></details>
-      <details class="faq"><summary>Health 顯示 healthy 就代表每個裝置都能控制嗎？</summary><div class="body">不是。全域 healthy 主要看 HA 與 Bridge stopped／failed；仍要看 failed entities、session、subscription、映射與 Controller 支援。</div></details>
-      <details class="faq"><summary>Network Map 是即時網路封包圖嗎？</summary><div class="body">不是。它由 Bridge 與 devices 資料建立邏輯圖，支援版面互動；不表示實體路由、延遲或訊號強度。</div></details>
-      <details class="faq"><summary>metrics 端點可以直接公開給監控平台嗎？</summary><div class="body">不應直接公開。它包含版本、資源、Bridge label 與數量，仍是營運資訊；應放在受控網路並套用 proxy 驗證與最小權限。</div></details>
-      <details class="faq"><summary>清除 Live Event 會修好 subscription 嗎？</summary><div class="body">不會。Clear Events 只清前端收集的事件顯示；session／subscription 問題要從網路、Controller 與 Bridge health 修復。</div></details>
-      <details class="faq"><summary>Translation Editor 會改到其他使用者嗎？</summary><div class="body">本機覆寫保存在目前瀏覽器；其他瀏覽器或 Controller 不會自動套用。跨端需要人工匯出與匯入。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Can I open DiagnosticsPage directly in Stable 2.0.55?</summary><div class="body">Nothing here lets you claim that you can. The component file exists, but routes.tsx registers no separate route; use the Live Event, Network Diagnostics, System Information and Export Diagnostic embedded in Health.</div></details>
+      <details class="faq"><summary>Does a healthy Health mean every device can be controlled?</summary><div class="body">No. The global healthy state mainly looks at HA and at bridges that are stopped or failed; you still have to check failed entities, sessions, subscriptions, the mapping and controller support.</div></details>
+      <details class="faq"><summary>Is Network Map a live packet diagram of the network?</summary><div class="body">No. It builds a logical graph from the bridge and device data and lets you rearrange the layout; it does not show physical routing, latency or signal strength.</div></details>
+      <details class="faq"><summary>Can I expose the metrics endpoint straight to a monitoring platform?</summary><div class="body">You should not expose it directly. It carries the version, resource figures, bridge labels and counts, which is still operational information; keep it on a controlled network, behind proxy authentication and least privilege.</div></details>
+      <details class="faq"><summary>Does clearing Live Event fix a subscription?</summary><div class="body">No. Clear Events only clears the events the frontend has collected for display; session and subscription problems are fixed from the network, the controller and bridge health.</div></details>
+      <details class="faq"><summary>Does the Translation Editor change what other users see?</summary><div class="body">Local overrides are saved in the current browser; no other browser and no controller picks them up automatically. Moving them anywhere else takes a manual export and import.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Pinned-version sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">v2.0.55 路由清單：Health 與 Network Map，以及未註冊 DiagnosticsPage 的依據</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/health/HealthPage.tsx">v2.0.55 HealthPage 組成原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/network-map/NetworkMapPage.tsx">v2.0.55 Network Map 以 rootVendorId 合併 Controller vendor group</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/health-api.ts">v2.0.55 health、detailed、live、ready 定義</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/diagnostics/DiagnosticsPage.tsx">v2.0.55 DiagnosticsPage 與 LiveEventLog 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/network-map/NetworkMapPage.tsx">v2.0.55 Network Map 互動與 local storage 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/metrics-api.ts">v2.0.55 JSON 與 Prometheus metrics 原始碼</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/i18n/TranslationEditor.tsx">v2.0.55 Translation Editor 原始碼</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">The v2.0.55 route list: Health and Network Map, and the evidence that DiagnosticsPage has no route</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/health/HealthPage.tsx">v2.0.55 source: how HealthPage is composed</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/network-map/NetworkMapPage.tsx">v2.0.55 Network Map: controller vendor groups merged by rootVendorId</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/health-api.ts">v2.0.55 definitions of health, detailed, live and ready</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/diagnostics/DiagnosticsPage.tsx">v2.0.55 source for DiagnosticsPage and LiveEventLog</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/network-map/NetworkMapPage.tsx">v2.0.55 source for Network Map interactions and local storage</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/metrics-api.ts">v2.0.55 source for the JSON and Prometheus metrics</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/i18n/TranslationEditor.tsx">v2.0.55 Translation Editor source</a></li>
       </ul>
     </section>
 
