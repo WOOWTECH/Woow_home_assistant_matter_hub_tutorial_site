@@ -70,18 +70,18 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">介面外殼</a>
-      <a href="#steps">首次開啟</a>
-      <a href="#reference">Widget 自訂</a>
-      <a href="#concept">統計與健康刷新</a>
-      <a href="#bridge_cards">Bridge cards 與批次控制</a>
-      <a href="#scenario">快速導覽</a>
-      <a href="#personalize">語言與主題</a>
+      <a href="#why">The interface shell</a>
+      <a href="#steps">First open</a>
+      <a href="#reference">Widget customization</a>
+      <a href="#concept">Stats and refresh</a>
+      <a href="#bridge_cards">Cards and bulk actions</a>
+      <a href="#scenario">Quick Navigation</a>
+      <a href="#personalize">Language and theme</a>
       <a href="#logs">System Logs</a>
-      <a href="#boundaries">全域警告</a>
-      <a href="#troubleshoot">介面卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">固定版本來源</a>
+      <a href="#boundaries">Global warnings</a>
+      <a href="#troubleshoot">Interface problems</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Pinned sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -93,204 +93,204 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch3_dashboard.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 3</div>
-      <h1>Dashboard 與介面導覽</h1>
-      <p class="lead">完整走過 Stable 2.0.55 可到達的外殼與 Dashboard：onboarding、三種 Widget、自訂排序、統計與 Bridge cards、批次控制、快速導覽、健康刷新、語言與主題、System Logs，以及版本 mismatch 與 WebSocket 警告。</p>
+      <h1>The dashboard and the interface</h1>
+      <p class="lead">A full walk through the shell and the dashboard you can reach in Stable 2.0.55: onboarding, the three widgets, custom ordering, stats and bridge cards, bulk actions, Quick Navigation, health refresh, language and theme, System Logs, and the version mismatch and WebSocket warnings.</p>
     </div>
 
-    <section id="why" data-nav="介面外殼">
-      <h2 data-icon="app">先認識固定外殼與可到達頁面</h2>
-      <p>Stable 2.0.55 的 React 介面以頂端 App Bar、主要內容、footer 與右下角語言切換器組成。桌面寬度會直接顯示導覽 icon；較窄畫面改由右側 Drawer 呈現相同項目。點 logo 或 Dashboard 回到根路由 <code>/</code>。頂端還有 Status Indicator、深淺色切換與 System Logs 入口。</p>
+    <section id="why" data-nav="The interface shell">
+      <h2 data-icon="app">Learn the fixed shell and the pages you can reach</h2>
+      <p>The React interface in Stable 2.0.55 is made of a top app bar, the main content, a footer and a language switcher in the bottom right. At desktop width the navigation icons are shown directly; on a narrower screen the same items move into a drawer on the right. Click the logo or Dashboard to return to the root route <code>/</code>. The top bar also holds the Status Indicator, the light/dark toggle and the entry point for System Logs.</p>
       <table class="data-table">
-        <thead><tr><th>路由</th><th>頁面</th><th>主要用途</th></tr></thead>
+        <thead><tr><th>Route</th><th>Page</th><th>Main purpose</th></tr></thead>
         <tbody>
-          <tr><td><code>/</code></td><td>Dashboard</td><td>總覽、onboarding、Widget 與常用操作</td></tr>
-          <tr><td><code>/bridges</code></td><td>Bridges</td><td>完整 Bridge 清單、建立、匯入匯出與個別操作</td></tr>
-          <tr><td><code>/bridges/create</code></td><td>Create Bridge</td><td>範本加完整表單／JSON 建立</td></tr>
-          <tr><td><code>/bridges/area-setup</code></td><td>Area Setup</td><td>按 HA Area 批次建立 Bridge</td></tr>
-          <tr><td><code>/devices</code></td><td>Devices</td><td>搜尋實體、查看映射與失敗項目</td></tr>
-          <tr><td><code>/standalone-devices</code></td><td>Standalone Devices</td><td>檢視 Stable 中仍有實驗性邊界的 Server Mode 裝置</td></tr>
-          <tr><td><code>/network-map</code></td><td>Network Map</td><td>Bridge、Fabric 與拓撲視圖</td></tr>
-          <tr><td><code>/health</code></td><td>Health</td><td>詳細服務、Controller、網路與裝置健康診斷</td></tr>
-          <tr><td><code>/startup</code></td><td>Startup Order</td><td>Bridge 啟動優先序</td></tr>
-          <tr><td><code>/labels</code></td><td>Filter Reference</td><td>HA 標籤與區域參考</td></tr>
-          <tr><td><code>/lock-credentials</code></td><td>Lock Credentials</td><td>門鎖憑證管理；敏感內容不可截圖或分享</td></tr>
-          <tr><td><code>/plugins</code></td><td>Plugins</td><td>實驗性 Plugin 管理與狀態</td></tr>
-          <tr><td><code>/settings</code></td><td>Settings</td><td>系統設定、更新與其他維運入口</td></tr>
+          <tr><td><code>/</code></td><td>Dashboard</td><td>Overview, onboarding, widgets and everyday actions</td></tr>
+          <tr><td><code>/bridges</code></td><td>Bridges</td><td>The full bridge list, creation, import and export, and per-bridge actions</td></tr>
+          <tr><td><code>/bridges/create</code></td><td>Create Bridge</td><td>Create from a template plus the full form or JSON</td></tr>
+          <tr><td><code>/bridges/area-setup</code></td><td>Area Setup</td><td>Create bridges in bulk by HA area</td></tr>
+          <tr><td><code>/devices</code></td><td>Devices</td><td>Search entities, review mappings and failed items</td></tr>
+          <tr><td><code>/standalone-devices</code></td><td>Standalone Devices</td><td>Review Server Mode devices, which still have experimental limits in Stable</td></tr>
+          <tr><td><code>/network-map</code></td><td>Network Map</td><td>Bridge, fabric and topology views</td></tr>
+          <tr><td><code>/health</code></td><td>Health</td><td>Detailed service, controller, network and device health diagnostics</td></tr>
+          <tr><td><code>/startup</code></td><td>Startup Order</td><td>Bridge startup precedence</td></tr>
+          <tr><td><code>/labels</code></td><td>Filter Reference</td><td>HA label and area reference</td></tr>
+          <tr><td><code>/lock-credentials</code></td><td>Lock Credentials</td><td>Lock credential management; the contents are sensitive, so never screenshot or share them</td></tr>
+          <tr><td><code>/plugins</code></td><td>Plugins</td><td>Experimental plugin management and status</td></tr>
+          <tr><td><code>/settings</code></td><td>Settings</td><td>System settings, updates and other operations entry points</td></tr>
         </tbody>
       </table>
-      <p>未知路由會落到 Not Found。介面「可到達」只表示 Stable 2.0.55 註冊了頁面，不代表頁面內每個功能成熟度都相同。例如 Plugins 與 Standalone Devices 路由在 Stable，但相關功能仍須另外標示 experimental-in-Stable。</p>
+      <p>An unknown route lands on Not Found. "Reachable" only means that Stable 2.0.55 registers the page; it does not mean every feature on that page has the same maturity. The Plugins and Standalone Devices routes are in Stable, for example, but the features behind them still have to be labeled experimental-in-Stable.</p>
     </section>
 
-    <section id="steps" data-nav="首次開啟">
-      <h2 data-icon="now">沒有 Bridge 時的 onboarding</h2>
-      <p>Dashboard 先呼叫詳細 health API。若尚無 Bridge，頁面不顯示可自訂 Widget，而是顯示 welcome card，提供三條建立路徑：Bridge Wizard、Setup by Area 與 Manual Setup，另有外部 Documentation 連結。這三條路徑不是成熟度等級，而是不同設定工作流。</p>
+    <section id="steps" data-nav="First open">
+      <h2 data-icon="now">Onboarding when there is no bridge yet</h2>
+      <p>The dashboard starts by calling the detailed health API. If there is no bridge yet, the page does not show the customizable widgets. It shows a welcome card instead, with three ways to create one: Bridge Wizard, Setup by Area and Manual Setup, plus an external Documentation link. These three paths are not maturity levels; they are different setup workflows.</p>
       <table class="data-table">
-        <thead><tr><th>入口</th><th>適合情境</th><th>建立前要知道</th></tr></thead>
+        <thead><tr><th>Entry point</th><th>When it fits</th><th>Know this before you create</th></tr></thead>
         <tbody>
-          <tr><td>Bridge Wizard</td><td>希望由範本、Controller profile 與六階段引導開始</td><td>最後仍要核對 filter、port 與 network preflight</td></tr>
-          <tr><td>Setup by Area</td><td>HA Area 已整理好，想一個 Area 建一座 Bridge</td><td>會批次建立多座、port 逐一增加；先確認資源與 Controller 規模</td></tr>
-          <tr><td>Manual Setup</td><td>需要完整 schema、精細 filter 或 JSON</td><td>欄位較多，需自行理解 identity、session 與進階 flag</td></tr>
+          <tr><td>Bridge Wizard</td><td>You want to start from a template, a controller profile and a six-stage guide</td><td>You still have to cross-check the filter, the port and the network preflight at the end</td></tr>
+          <tr><td>Setup by Area</td><td>Your HA areas are already tidy and you want one bridge per area</td><td>It creates several bridges at once and increments the port for each; confirm your resources and controller scale first</td></tr>
+          <tr><td>Manual Setup</td><td>You need the full schema, a fine-grained filter or JSON</td><td>There are more fields, and you have to understand identity, session and the advanced flags yourself</td></tr>
         </tbody>
       </table>
-      <p>建立至少一座 Bridge 後，Dashboard 切換為 Widget 版面。當至少一個 Fabric 出現時，會顯示首次成功訊息；關閉後瀏覽器在 local storage 記住 <code>hamh-first-success-dismissed</code>。這只是一個介面提示，不是配對驗證或 Controller 相容性保證。</p>
+      <p>Once you have created at least one bridge, the dashboard switches to the widget layout. When at least one fabric appears, a first-success message is shown; after you dismiss it the browser remembers <code>hamh-first-success-dismissed</code> in local storage. That is only a message in the interface, not a commissioning check and not a guarantee of controller compatibility.</p>
       <ol class="steps">
-        <li><h3>先看頂端 Status</h3><p>把指標展開，確認版本、uptime、HA connection 與 WebSocket。沒有 Bridge 時顯示 No Bridges 是預期狀態。</p></li>
-        <li><h3>選擇工作流</h3><p>一般首次建立可按 Bridge Wizard；HA Area 規劃完整才選 Setup by Area；需要精細 schema 才選 Manual Setup。</p></li>
-        <li><h3>建立後回 Dashboard</h3><p>確認 welcome card 被 Stats、Bridges 與 Quick Navigation 取代，Bridge 數與你剛建立的數量一致。</p></li>
-        <li><h3>只用狀態驗證，不急著配對</h3><p>先確認 HA Online、Bridge running 與 device count 合理，再進入後續 commissioning。不要在介面導覽階段公開任何配對資料。</p></li>
+        <li><h3>Read the status at the top first</h3><p>Expand the indicator and check the version, uptime, HA connection and WebSocket. With no bridge yet, No Bridges is the expected state.</p></li>
+        <li><h3>Choose a workflow</h3><p>For a first bridge, Bridge Wizard is usually the one to press. Choose Setup by Area only when your HA areas are fully planned, and Manual Setup only when you need the fine-grained schema.</p></li>
+        <li><h3>Go back to the dashboard after creating</h3><p>Confirm that the welcome card has been replaced by Stats, Bridges and Quick Navigation, and that the bridge count matches what you just created.</p></li>
+        <li><h3>Verify with status only; do not rush into commissioning</h3><p>Confirm that HA is Online, that the bridge is running and that the device count is plausible before you move on to commissioning. Do not expose any pairing data while you are still touring the interface.</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="Widget 自訂">
-      <h2 data-icon="tabs">顯示、排序與 Reset 三種 Widget</h2>
-      <p>有 Bridge 時，Dashboard 標題右側出現 Customize Dashboard 的調整按鈕。對話框固定管理三個 Widget：Status Overview、Bridges、Quick Navigation。眼睛按鈕切換顯示，向上／向下按鈕交換順序，Reset 還原預設順序與全部顯示，Done 關閉對話框。</p>
+    <section id="reference" data-nav="Widget customization">
+      <h2 data-icon="tabs">Show, reorder and reset the three widgets</h2>
+      <p>Once a bridge exists, a Customize Dashboard button appears to the right of the dashboard title. The dialog always manages three widgets: Status Overview, Bridges and Quick Navigation. The eye button toggles visibility, the up and down buttons swap the order, Reset restores the default order and shows everything, and Done closes the dialog.</p>
       <table class="data-table">
-        <thead><tr><th>Widget ID</th><th>介面名稱</th><th>內容</th></tr></thead>
+        <thead><tr><th>Widget ID</th><th>UI name</th><th>Contents</th></tr></thead>
         <tbody>
-          <tr><td><code>stats</code></td><td>Status Overview</td><td>Bridge、Device、Fabric 與 HA connection 四張統計卡</td></tr>
-          <tr><td><code>bridges</code></td><td>Bridges</td><td>建立入口、批次啟停／重啟與按 priority 排序的 mini cards</td></tr>
-          <tr><td><code>quickNav</code></td><td>Quick Navigation</td><td>常用頁面的捷徑 cards</td></tr>
+          <tr><td><code>stats</code></td><td>Status Overview</td><td>Four stat cards: bridges, devices, fabrics and the HA connection</td></tr>
+          <tr><td><code>bridges</code></td><td>Bridges</td><td>Creation entry points, bulk start, stop and restart, and mini cards ordered by priority</td></tr>
+          <tr><td><code>quickNav</code></td><td>Quick Navigation</td><td>Shortcut cards for the pages you use most</td></tr>
         </tbody>
       </table>
-      <p>設定保存在目前瀏覽器的 local storage key <code>hamh-dashboard-widgets</code>。它不是後端 Bridge configuration，也不跟著 Matter Hub backup 在所有瀏覽器同步。程式載入時會忽略未知 Widget，並把新加入的已知 Widget補回 order；損壞的 local storage 則回到 default。</p>
+      <p>The setting is kept in the current browser under the local storage key <code>hamh-dashboard-widgets</code>. It is not backend bridge configuration, and it does not travel with a Matter Hub backup or sync to every browser. On load the code ignores unknown widgets and adds newly known widgets back into the order; corrupted local storage falls back to the default.</p>
       <ol class="steps">
-        <li><h3>開啟 Customize Dashboard</h3><p>回到 Dashboard 根頁，按標題右側調整圖示。若圖示不存在，先確認至少有一座 Bridge。</p></li>
-        <li><h3>隱藏非必要區塊</h3><p>按 Widget 左側眼睛，例如維運螢幕可只保留 Status Overview 與 Bridges。隱藏不會停止 health refresh 或 Bridge。</p></li>
-        <li><h3>調整閱讀順序</h3><p>用右側 Move up／Move down 把最常看的區塊移到前面；第一項不能再上移，最後一項不能再下移。</p></li>
-        <li><h3>測試 Reset</h3><p>若版面與預期不同，按 Reset 還原 <code>stats → bridges → quickNav</code> 並全部顯示，再按 Done。這不會修改後端資料。</p></li>
+        <li><h3>Open Customize Dashboard</h3><p>Go back to the dashboard root page and press the customize icon to the right of the title. If the icon is not there, first confirm that at least one bridge exists.</p></li>
+        <li><h3>Hide the blocks you do not need</h3><p>Press the eye to the left of a widget. An operations screen, for instance, can keep only Status Overview and Bridges. Hiding a widget does not stop the health refresh or a bridge.</p></li>
+        <li><h3>Set the reading order</h3><p>Use Move up and Move down on the right to bring the block you read most often to the front; the first item cannot move up and the last cannot move down.</p></li>
+        <li><h3>Test Reset</h3><p>If the layout is not what you expected, press Reset to restore <code>stats → bridges → quickNav</code> with everything visible, then press Done. This changes nothing in the backend.</p></li>
       </ol>
     </section>
 
-    <section id="concept" data-nav="統計與健康刷新">
-      <h2 data-icon="records">Stats、Status Indicator 與兩種 refresh 節奏</h2>
-      <p>Status Overview 的四張卡來自 <code>api/health/detailed</code>：Bridge 總數（附 running／failed 摘要）、所有 Bridge device count 加總、Fabric count 加總、HA connection 與 uptime。Dashboard 進入後每 15 秒刷新一次；頂端 Status Indicator 另呼叫 <code>api/health</code>，每 30 秒刷新。因此短時間內兩處顯示可能不同步，不應立刻推論資料損壞。</p>
+    <section id="concept" data-nav="Stats and refresh">
+      <h2 data-icon="records">Stats, the status indicator and two refresh cadences</h2>
+      <p>The four cards in Status Overview come from <code>api/health/detailed</code>: the total number of bridges (with a running/failed summary), the device count summed across all bridges, the summed fabric count, and the HA connection and uptime. Once you are on the dashboard it refreshes every 15 seconds; the Status Indicator at the top calls <code>api/health</code> separately and refreshes every 30 seconds. The two can therefore disagree for a short while, which is not on its own a reason to conclude that data is corrupted.</p>
       <table class="data-table">
-        <thead><tr><th>卡片／指標</th><th>點擊行為</th><th>如何解讀</th></tr></thead>
+        <thead><tr><th>Card / indicator</th><th>What clicking does</th><th>How to read it</th></tr></thead>
         <tbody>
-          <tr><td>Bridges</td><td>前往 Bridges 頁</td><td>總數與 running／failed；不是 Controller 數</td></tr>
-          <tr><td>Devices</td><td>前往 Devices；failed chip 直達 <code>?showFailed=true</code></td><td>映射後 device count 加總；failed 應進一步看原因</td></tr>
-          <tr><td>Fabrics</td><td>前往 Network Map</td><td>各 Bridge fabrics 加總；不代表相同 Controller 功能支援</td></tr>
-          <tr><td>HA Connection</td><td>無</td><td>Online/Offline 與應用 uptime；只代表 HA 服務連線層</td></tr>
-          <tr><td>頂端 Status</td><td>hover/tap tooltip</td><td>版本、uptime、Bridge running、HA 與 WebSocket 綜合狀態</td></tr>
+          <tr><td>Bridges</td><td>Goes to the Bridges page</td><td>The total, plus running/failed; not a controller count</td></tr>
+          <tr><td>Devices</td><td>Goes to Devices; the failed chip goes straight to <code>?showFailed=true</code></td><td>The device count after mapping, summed; look further into the reason behind a failure</td></tr>
+          <tr><td>Fabrics</td><td>Goes to Network Map</td><td>The fabrics of each bridge, summed; it does not mean the controllers support the same features</td></tr>
+          <tr><td>HA Connection</td><td>None</td><td>Online or Offline plus the application uptime; it covers only the HA service connection layer</td></tr>
+          <tr><td>The status at the top</td><td>Hover or tap for a tooltip</td><td>Version, uptime, bridges running, and the combined HA and WebSocket status</td></tr>
         </tbody>
       </table>
-      <p>Status icon 在 health error/unhealthy，或任一 Bridge stopped／failed 時為 error。Health 仍 healthy 但 WebSocket 斷線，或 healthy 且沒有 Bridge／不是全部 running 的 fallback，才可能是 warning；全部 running 且連線健康才是 success。沒有 Bridge 時也會顯示對應狀態，而不是假裝「全部執行」。</p>
-      <div class="callout tip"><strong>判讀順序：</strong>先等一個 refresh 週期，再比較 Dashboard 與 Status tooltip；仍不一致時前往 Health，而不是反覆重新整理或重啟全部 Bridge。</div>
+      <p>The status icon is error when health is error or unhealthy, or when any bridge is stopped or failed. It can only be warning when health is still healthy but the WebSocket has dropped, or in the healthy fallback where there is no bridge or not every bridge is running; success means every bridge is running and the connections are healthy. With no bridge it shows the matching state instead of pretending that "everything is running".</p>
+      <div class="callout tip"><strong>Read it in this order:</strong> wait one refresh cycle, then compare the dashboard against the Status tooltip. If they still disagree, go to Health rather than reloading over and over or restarting every bridge.</div>
     </section>
 
-    <section id="bridge_cards" data-nav="Bridge cards 與批次控制">
-      <h2 data-icon="assign">Bridge mini cards、排序與 bulk actions</h2>
-      <p>Bridges Widget 上方有 Bridge Wizard、Create Bridge、Area Setup，並提供 Start All、Stop All、Restart All。批次操作進行中會停用按鈕，程式還用 guard 避免重複點擊；完成後立刻重抓 health。這些按鈕是實際後端操作，不是只改 Dashboard 顯示。</p>
-      <p>mini cards 依 <code>priority</code> 由小到大排序，缺值以 100 處理，畫面上的 <code>#1</code>、<code>#2</code> 是當前顯示順序。每張卡顯示 icon、名稱、running/stopped/failed、device count、非零 Fabric count，若有 failed entities 會顯示警告數量。點卡片進入 Bridge details。</p>
+    <section id="bridge_cards" data-nav="Cards and bulk actions">
+      <h2 data-icon="assign">Bridge mini cards, ordering and bulk actions</h2>
+      <p>The top of the Bridges widget holds Bridge Wizard, Create Bridge and Area Setup, along with Start All, Stop All and Restart All. While a bulk action runs the buttons are disabled, and the code also uses a guard against double clicks; health is fetched again as soon as it finishes. These buttons are real backend actions, not just a change to what the dashboard shows.</p>
+      <p>The mini cards are ordered by <code>priority</code>, smallest first, with a missing value treated as 100; the <code>#1</code> and <code>#2</code> on screen are the current display order. Each card shows an icon, the name, running/stopped/failed, the device count and a non-zero fabric count, and it shows a warning count when there are failed entities. Click a card to open the bridge details.</p>
       <table class="data-table">
-        <thead><tr><th>操作</th><th>影響</th><th>安全用法</th></tr></thead>
+        <thead><tr><th>Action</th><th>Impact</th><th>Safe use</th></tr></thead>
         <tbody>
-          <tr><td>Start All</td><td>嘗試啟動所有 Bridge</td><td>維護完成後使用，觀察 failed 而非連點</td></tr>
-          <tr><td>Stop All</td><td>停止所有 Bridge，Controller 會失去服務</td><td>只在已通知的維護時段使用</td></tr>
-          <tr><td>Restart All</td><td>所有 Bridge 會短暫中斷並重建服務</td><td>不應作為單一裝置故障的第一步</td></tr>
-          <tr><td>點 mini card</td><td>只導覽到該 Bridge details</td><td>先看個別 statusReason、failed entities 與 Controller health</td></tr>
+          <tr><td>Start All</td><td>Tries to start every bridge</td><td>Use it after maintenance, and watch for failures instead of clicking repeatedly</td></tr>
+          <tr><td>Stop All</td><td>Stops every bridge, and the controllers lose service</td><td>Only during a maintenance window you have announced</td></tr>
+          <tr><td>Restart All</td><td>Every bridge is briefly interrupted and its service is rebuilt</td><td>It should not be your first step for a single device fault</td></tr>
+          <tr><td>Clicking a mini card</td><td>Only navigates to that bridge's details</td><td>Read the individual statusReason, the failed entities and controller health first</td></tr>
         </tbody>
       </table>
-      <div class="callout warn"><strong>批次控制不是排錯捷徑：</strong>一座 Bridge failed 時先進卡片看原因。Restart All 會擴大中斷範圍，也可能讓原本健康的 Controller session 一起重建。</div>
+      <div class="callout warn"><strong>Bulk actions are not a troubleshooting shortcut:</strong> when one bridge has failed, open its card and read the reason first. Restart All widens the outage, and it can rebuild controller sessions that were healthy.</div>
     </section>
 
-    <section id="scenario" data-nav="快速導覽">
-      <h2 data-icon="location">Quick Navigation 的九個捷徑</h2>
-      <p>Quick Navigation 不是完整頂端導覽的替代，而是把日常維運最常用的九個目標做成 cards：Bridges、Area Setup、Devices、Network Map、Health、Startup Order、Lock Credentials、Filter Reference、Settings。Standalone Devices 與 Plugins 仍可從頂端導覽到達，但沒有出現在這組 quick cards。</p>
+    <section id="scenario" data-nav="Quick Navigation">
+      <h2 data-icon="location">The nine Quick Navigation shortcuts</h2>
+      <p>Quick Navigation does not replace the full top navigation. It turns the nine destinations you use most in day-to-day operations into cards: Bridges, Area Setup, Devices, Network Map, Health, Startup Order, Lock Credentials, Filter Reference and Settings. Standalone Devices and Plugins are still reachable from the top navigation, but they are not in this set of quick cards.</p>
       <table class="data-table">
-        <thead><tr><th>捷徑</th><th>你通常在何時使用</th></tr></thead>
+        <thead><tr><th>Shortcut</th><th>When you normally use it</th></tr></thead>
         <tbody>
-          <tr><td>Bridges</td><td>檢查完整清單、匯入匯出或新增 Bridge</td></tr>
-          <tr><td>Area Setup</td><td>HA Area 整理完成後批次建立</td></tr>
-          <tr><td>Devices</td><td>搜尋映射、查看 failed devices</td></tr>
-          <tr><td>Network Map</td><td>理解 Bridge 與 Fabric 拓撲</td></tr>
-          <tr><td>Health</td><td>查看 HA、Bridge、Controller、session 與 network diagnostics</td></tr>
-          <tr><td>Startup Order</td><td>管理多 Bridge 的 priority</td></tr>
-          <tr><td>Lock Credentials</td><td>管理敏感門鎖功能；操作前先讀安全章節</td></tr>
-          <tr><td>Filter Reference</td><td>核對 Area／Label 識別與篩選規則</td></tr>
-          <tr><td>Settings</td><td>系統、更新、復原及其他全域設定</td></tr>
+          <tr><td>Bridges</td><td>Checking the full list, importing or exporting, or adding a bridge</td></tr>
+          <tr><td>Area Setup</td><td>Creating in bulk once your HA areas are tidy</td></tr>
+          <tr><td>Devices</td><td>Searching mappings and reviewing failed devices</td></tr>
+          <tr><td>Network Map</td><td>Understanding the bridge and fabric topology</td></tr>
+          <tr><td>Health</td><td>Reviewing HA, bridge, controller, session and network diagnostics</td></tr>
+          <tr><td>Startup Order</td><td>Managing priority across several bridges</td></tr>
+          <tr><td>Lock Credentials</td><td>Managing sensitive lock features; read the security chapter before you touch it</td></tr>
+          <tr><td>Filter Reference</td><td>Cross-checking area and label identifiers and filter rules</td></tr>
+          <tr><td>Settings</td><td>System, updates, restore and other global settings</td></tr>
         </tbody>
       </table>
-      <p>若你把 Quick Navigation Widget 隱藏，頂端導覽仍可使用；行動版要先開右側 Drawer。介面寬度不同不代表功能被移除。</p>
+      <p>If you hide the Quick Navigation widget, the top navigation still works; on a phone, open the drawer on the right first. A different interface width does not mean a feature has been removed.</p>
     </section>
 
-    <section id="personalize" data-nav="語言與主題">
-      <h2 data-icon="theme">繁體中文、其他語言與 light/dark</h2>
-      <p>右下角固定的 Language 按鈕開啟語言清單；Stable 2.0.55 內建 English、Deutsch、Français、Español、Italiano、Magyar、簡體中文、繁體中文、日本語、ไทย、Svenska、Türkçe、Русский、Português (Brasil)。選擇「繁體中文」對應 <code>zh-TW</code>。切換只影響介面翻譯，不改 HA 語言、Bridge identity 或 Controller 顯示名稱。</p>
-      <p>頂端 moon/sun icon 在 dark 與 light 間切換。桌面版直接顯示 icon；行動版在 Drawer 中顯示「Dark Mode」或「Light Mode」。主題是瀏覽器 UI 偏好，不改 Bridge、Device 或 log 內容。</p>
+    <section id="personalize" data-nav="Language and theme">
+      <h2 data-icon="theme">Language choices and light/dark</h2>
+      <p>The fixed Language button in the bottom right opens the language list; Stable 2.0.55 ships with English, Deutsch, Français, Español, Italiano, Magyar, Simplified Chinese, Traditional Chinese, Japanese, ไทย, Svenska, Türkçe, Русский and Português (Brasil). Selecting Traditional Chinese maps to <code>zh-TW</code>. Switching affects the interface translation only; it does not change the HA language, a bridge identity or a display name in a controller.</p>
+      <p>The moon/sun icon at the top switches between dark and light. On the desktop layout the icon is shown directly; on the mobile layout the drawer shows "Dark Mode" or "Light Mode". The theme is a browser UI preference; it does not change a bridge, a device or the contents of a log.</p>
       <ol class="steps">
-        <li><h3>切換繁體中文</h3><p>按右下角 Language 按鈕，在清單選「繁體中文」。若部分字串仍是英文，這可能是該固定版本翻譯尚未覆蓋，不代表後端版本錯誤。</p></li>
-        <li><h3>選擇主題</h3><p>桌面按頂端主題 icon；行動版開右側選單再選 Dark／Light Mode。確認對比與可讀性。</p></li>
-        <li><h3>區分瀏覽器偏好與後端資料</h3><p>換一個瀏覽器檢查時，語言、Widget 或主題可能不同。不要把這種差異當成 backup 遺失。</p></li>
-        <li><h3>回報翻譯時移除敏感內容</h3><p>只提供固定版本、字串位置與期望譯文；不要附完整 System Logs、現場 URL 或配對畫面。</p></li>
+        <li><h3>Switch language</h3><p>Press the Language button in the bottom right and pick your language from the list. If some strings are still untranslated, the translation for that pinned version may not cover them yet; that is not evidence that the backend version is wrong. Note: the Chinese edition of this guide walks through Traditional Chinese here; the steps are the same for any entry in the list.</p></li>
+        <li><h3>Choose a theme</h3><p>On the desktop layout press the theme icon at the top; on the mobile layout open the menu on the right and pick Dark or Light Mode. Check the contrast and the readability.</p></li>
+        <li><h3>Tell browser preferences apart from backend data</h3><p>When you check from a different browser, the language, the widgets or the theme may differ. Do not read that difference as a lost backup.</p></li>
+        <li><h3>Redact sensitive content when you report a translation issue</h3><p>Give only the pinned version, where the string appears and the wording you expect; do not attach full System Logs, live URLs or commissioning screens.</p></li>
       </ol>
     </section>
 
     <section id="logs" data-nav="System Logs">
-      <h2 data-icon="records">System Logs dialog：篩選、搜尋、刷新與清除</h2>
-      <p>頂端 Bug Report icon 開啟 System Logs dialog。預設選取 error、warn、info，向 <code>api/logs</code> 要求最多 500 筆；可多選 error/warn/info/debug、輸入搜尋字串、手動 Refresh。Auto 啟用時每 5 秒刷新；點 Auto/Manual chip 可切換。</p>
-      <p>每筆項目顯示 timestamp、level、message 與可選 context。Delete 會對 log API 發出 DELETE 並清空目前 log，這是具影響性的操作；在保留故障證據前不要按。Close 只關閉 dialog，不清除資料。</p>
+      <h2 data-icon="records">The System Logs dialog: filter, search, refresh and clear</h2>
+      <p>The Bug Report icon at the top opens the System Logs dialog. By default error, warn and info are selected and it asks <code>api/logs</code> for at most 500 entries; you can select several of error/warn/info/debug, type a search string, and refresh by hand. With Auto on it refreshes every 5 seconds; the Auto/Manual chip switches between the two.</p>
+      <p>Each entry shows a timestamp, a level, a message and optional context. Delete sends a DELETE to the log API and empties the current log. That has real consequences, so do not press it before you have preserved the evidence of the fault. Close only closes the dialog; it clears nothing.</p>
       <table class="data-table">
-        <thead><tr><th>控制項</th><th>用途</th><th>注意</th></tr></thead>
+        <thead><tr><th>Control</th><th>What it is for</th><th>Watch out</th></tr></thead>
         <tbody>
-          <tr><td>Level</td><td>多選 error/warn/info/debug</td><td>debug 可能量大，只在短期排錯使用</td></tr>
-          <tr><td>Search</td><td>把搜尋字串交給 log API</td><td>避免輸入或截圖敏感識別資料</td></tr>
-          <tr><td>Refresh</td><td>立即重新取回目前條件的 logs</td><td>不等於重新啟動服務</td></tr>
-          <tr><td>Auto/Manual</td><td>控制每 5 秒自動刷新</td><td>長時間分析可切 Manual 保持視圖</td></tr>
-          <tr><td>Delete</td><td>清除 server logs</td><td>先保存已遮蔽且必要的診斷，確認維運政策再做</td></tr>
+          <tr><td>Level</td><td>Select several of error/warn/info/debug</td><td>debug can produce a lot of output; use it only for short troubleshooting sessions</td></tr>
+          <tr><td>Search</td><td>Passes the search string to the log API</td><td>Avoid typing or screenshotting sensitive identifiers</td></tr>
+          <tr><td>Refresh</td><td>Immediately fetches the logs for the current criteria again</td><td>It is not the same as restarting the service</td></tr>
+          <tr><td>Auto/Manual</td><td>Controls the automatic refresh every 5 seconds</td><td>Switch to Manual to hold the view during a long analysis</td></tr>
+          <tr><td>Delete</td><td>Clears the server logs</td><td>Save the redacted diagnostics you need, and check your operations policy, before you do it</td></tr>
         </tbody>
       </table>
-      <div class="callout danger"><strong>分享前遮蔽：</strong>log context 可能包含 URL、entity identifier 或其他現場資訊。不要直接複製完整 JSON；只摘錄錯誤類型與固定版本，移除所有秘密、私有位址及 Matter 身分資料。</div>
+      <div class="callout danger"><strong>Redact before you share:</strong> log context can contain URLs, entity identifiers and other details from the live site. Do not copy the full JSON. Quote only the error type and the pinned version, and remove every secret, private address and piece of Matter identity data.</div>
     </section>
 
-    <section id="boundaries" data-nav="全域警告">
-      <h2 data-icon="warning">Version mismatch 與 WebSocket connection lost</h2>
-      <p>AppLayout 會在 frontend 與 backend 版本不同時顯示黃色 Version mismatch banner，並提供 Reload。這通常表示瀏覽器仍持有舊前端資源；先按 Reload 取得最新 UI。不要因此重建 Bridge 或改 storage。若 reload 後持續出現，再檢查代理 cache、Ingress 與實際後端版本。</p>
-      <p>全域 WebSocket 未連線時會顯示紅色「Connection lost, data may be outdated. Reconnecting…」。WebSocket 使用目前頁面 protocol 選擇 <code>ws</code>/<code>wss</code>，由 document base 組合 <code>api/ws</code>，斷線後約 3 秒重試。此時畫面資料可能過期，批次操作或設定變更應先暫停。</p>
+    <section id="boundaries" data-nav="Global warnings">
+      <h2 data-icon="warning">Version mismatch and WebSocket connection lost</h2>
+      <p>When the frontend and backend versions differ, AppLayout shows a yellow Version mismatch banner with a Reload button. That usually means the browser is still holding old frontend assets; press Reload first to get the latest UI. Do not rebuild a bridge or change storage because of it. If it is still there after a reload, then check the proxy cache, Ingress and the actual backend version.</p>
+      <p>When the global WebSocket is not connected, a red "Connection lost, data may be outdated. Reconnecting…" is shown. The WebSocket picks <code>ws</code>/<code>wss</code> from the protocol of the current page, builds <code>api/ws</code> from the document base, and retries about 3 seconds after a drop. The data on screen may be out of date while that lasts, so pause bulk actions and configuration changes.</p>
       <table class="data-table">
-        <thead><tr><th>訊息</th><th>第一步</th><th>不要做</th></tr></thead>
+        <thead><tr><th>Message</th><th>First step</th><th>Do not</th></tr></thead>
         <tbody>
-          <tr><td>Version mismatch</td><td>按 Reload；確認 frontend/backend 顯示同一固定版本</td><td>不要 reset、刪 Bridge 或重新配對</td></tr>
-          <tr><td>Connection lost</td><td>等待自動 reconnect，檢查 Status tooltip 與 HTTP health</td><td>不要在舊資料畫面連續執行 bulk actions</td></tr>
-          <tr><td>HA Offline 但 WebSocket connected</td><td>到 Health 檢查 Home Assistant service connection</td><td>不要把 UI WebSocket 當成 HA WebSocket</td></tr>
-          <tr><td>UI Online 但 Controller No Response</td><td>檢查 Bridge、Fabric、session 與 mDNS 網路層</td><td>不要只刷新瀏覽器</td></tr>
+          <tr><td>Version mismatch</td><td>Press Reload; confirm that frontend and backend show the same pinned version</td><td>Do not reset, delete a bridge or commission again</td></tr>
+          <tr><td>Connection lost</td><td>Wait for the automatic reconnect, and check the Status tooltip and HTTP health</td><td>Do not run bulk actions one after another on a screen showing stale data</td></tr>
+          <tr><td>HA Offline but the WebSocket connected</td><td>Go to Health and check the Home Assistant service connection</td><td>Do not mistake the UI WebSocket for the HA WebSocket</td></tr>
+          <tr><td>UI Online but the controller says No Response</td><td>Check the bridge, the fabric, the session and the mDNS network layer</td><td>Do not just refresh the browser</td></tr>
         </tbody>
       </table>
     </section>
 
-    <section id="troubleshoot" data-nav="介面卡關">
-      <h2 data-icon="troubleshoot">Dashboard 常見卡關</h2>
+    <section id="troubleshoot" data-nav="Interface problems">
+      <h2 data-icon="troubleshoot">Common dashboard pitfalls</h2>
       <ol class="steps">
-        <li><h3>Customize 按鈕不見了</h3><p>它只在 hasBridges 時顯示。若 welcome card 仍在，先確認 Bridge 是否真的建立成功；到 Bridges 頁或 health API 狀態核對，不靠 local storage 判斷。</p></li>
-        <li><h3>Widget 排序每台電腦不同</h3><p>設定存在各瀏覽器 local storage，不是後端。需要一致時在每個受控瀏覽器設定，或按 Reset 回預設；不要還原 Matter Hub storage。</p></li>
-        <li><h3>Stats 數字剛操作完沒更新</h3><p>Dashboard 15 秒 refresh，頂端 Status 30 秒 refresh。先等待並用 Refresh/Health 驗證；bulk action 完成會主動抓一次，但 WebSocket 斷線時資料仍可能過期。</p></li>
-        <li><h3>Connection lost 一直不消失</h3><p>檢查反向代理或 Ingress 是否正確轉送 <code>api/ws</code>、HTTPS 是否使用 WSS、base path 是否一致。不要只反覆重啟 Bridge，因為警告是前端到後端 WebSocket 層。</p></li>
-        <li><h3>Version mismatch reload 後仍出現</h3><p>核對 browser cache、代理 cache 與 backend 實際版本。用無快取重新載入或正確清除靜態資源 cache，不清除持久資料。</p></li>
-        <li><h3>System Logs 查不到舊事件</h3><p>確認 level、search 與最多 500 筆限制，並檢查是否曾按 Delete。清除後無法靠關閉 dialog 復原，因此排錯前要先按維運政策保存必要且已遮蔽的資料。</p></li>
+        <li><h3>The Customize button has disappeared</h3><p>It only shows when hasBridges is true. If the welcome card is still there, first confirm that the bridge was really created: cross-check it on the Bridges page or against the health API status, not against local storage.</p></li>
+        <li><h3>The widget order differs on every machine</h3><p>The setting lives in each browser's local storage, not in the backend. When you need them to match, set it on every managed browser, or press Reset to go back to the default; do not restore Matter Hub storage.</p></li>
+        <li><h3>The stats did not update right after an action</h3><p>The dashboard refreshes every 15 seconds and the status at the top every 30 seconds. Wait, then verify with Refresh or Health. A bulk action fetches once by itself when it finishes, but the data can still be out of date while the WebSocket is disconnected.</p></li>
+        <li><h3>Connection lost never goes away</h3><p>Check whether the reverse proxy or Ingress forwards <code>api/ws</code> correctly, whether HTTPS uses WSS, and whether the base path matches. Do not just restart bridges over and over, because the warning is about the WebSocket layer between frontend and backend.</p></li>
+        <li><h3>Version mismatch is still there after a reload</h3><p>Cross-check the browser cache, the proxy cache and the actual backend version. Do a no-cache reload or clear the static asset cache properly; do not clear persistent data.</p></li>
+        <li><h3>System Logs does not show an older event</h3><p>Check the level, the search and the 500-entry limit, and check whether anyone pressed Delete. Once it is cleared, closing the dialog will not bring it back, so before you troubleshoot, save the necessary redacted data as your operations policy requires.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>Dashboard 的 Device 數是 HA 所有實體嗎？</summary><div class="body">不是。它加總各 Bridge health detail 的 deviceCount，受 Filter、映射與組合裝置影響，不等於 HA entity registry 總數。</div></details>
-      <details class="faq"><summary>隱藏 Bridges Widget 會停止 Bridge 嗎？</summary><div class="body">不會。Widget visibility 只存在瀏覽器 local storage；後端 Bridge 生命週期不受影響。</div></details>
-      <details class="faq"><summary>Stop All 可以當成一般重新整理嗎？</summary><div class="body">不可以。它會停止所有 Bridge，Controller 會中斷。一般視圖更新等 health refresh；單一故障先處理個別 Bridge。</div></details>
-      <details class="faq"><summary>語言切換會改 Controller 的裝置名稱嗎？</summary><div class="body">不會。它只呼叫前端 i18n 切換 UI 語言。Bridge identity、HA entity name 與 Controller 自訂名稱是不同資料。</div></details>
-      <details class="faq"><summary>WebSocket Offline 是否代表 Home Assistant Offline？</summary><div class="body">不一定。全域警告是瀏覽器到 Matter Hub backend 的 WebSocket；HA connection 是 backend 到 Home Assistant 的另一層，應分別看 Status/Health。</div></details>
-      <details class="faq"><summary>System Logs 的 Delete 只刪目前搜尋結果嗎？</summary><div class="body">介面會對 <code>api/logs</code> 發 DELETE 並清空顯示，不應假設只刪目前篩選。保留診斷前不要執行。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Is the device count on the dashboard every entity in HA?</summary><div class="body">No. It sums the deviceCount from each bridge's health detail. Filters, mappings and composed devices all affect it, so it is not the total in the HA entity registry.</div></details>
+      <details class="faq"><summary>Does hiding the Bridges widget stop a bridge?</summary><div class="body">No. Widget visibility lives only in the browser's local storage; the backend bridge lifecycle is unaffected.</div></details>
+      <details class="faq"><summary>Can I use Stop All as an ordinary refresh?</summary><div class="body">No. It stops every bridge, and the controllers are cut off. For an ordinary view update, wait for the health refresh; for a single fault, deal with that one bridge first.</div></details>
+      <details class="faq"><summary>Does switching language change device names in a controller?</summary><div class="body">No. It only calls the frontend i18n to switch the UI language. A bridge identity, an HA entity name and a custom name in a controller are different data.</div></details>
+      <details class="faq"><summary>Does WebSocket Offline mean Home Assistant is offline?</summary><div class="body">Not necessarily. The global warning is the WebSocket from the browser to the Matter Hub backend; the HA connection is a separate layer from the backend to Home Assistant, so read Status and Health separately.</div></details>
+      <details class="faq"><summary>Does Delete in System Logs remove only the current search results?</summary><div class="body">The interface sends a DELETE to <code>api/logs</code> and empties the display, so do not assume it removes only the current filter. Do not run it before you have preserved your diagnostics.</div></details>
     </section>
 
-    <section id="sources" data-nav="固定版本來源">
-      <h2 data-icon="url">固定版本官方與原始碼來源</h2>
+    <section id="sources" data-nav="Pinned sources">
+      <h2 data-icon="url">Pinned-version official and source-code references</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">v2.0.55 可到達 routes</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/dashboard/DashboardPage.tsx">v2.0.55 Dashboard、onboarding、cards 與 bulk actions</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/dashboard/DashboardCustomizeDialog.tsx">v2.0.55 Widget 自訂 dialog</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/hooks/use-dashboard-widgets.ts">v2.0.55 Widget 定義與 local storage</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/theme/AppLayout.tsx">v2.0.55 version mismatch／WebSocket banners</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/theme/AppTopBar.tsx">v2.0.55 shell、主題與 System Logs 入口</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/routes.tsx">v2.0.55 reachable routes</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/dashboard/DashboardPage.tsx">v2.0.55 dashboard, onboarding, cards and bulk actions</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/dashboard/DashboardCustomizeDialog.tsx">v2.0.55 widget customization dialog</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/hooks/use-dashboard-widgets.ts">v2.0.55 widget definitions and local storage</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/theme/AppLayout.tsx">v2.0.55 version mismatch and WebSocket banners</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/theme/AppTopBar.tsx">v2.0.55 shell, theme and the System Logs entry point</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/logs/LogViewer.tsx">v2.0.55 System Logs dialog</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/misc/FloatingLanguageSwitcher.tsx">v2.0.55 語言切換器</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/misc/FloatingLanguageSwitcher.tsx">v2.0.55 language switcher</a></li>
       </ul>
     </section>
 

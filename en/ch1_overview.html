@@ -70,17 +70,17 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">先確認需求</a>
-      <a href="#concept">架構與資料流</a>
-      <a href="#nouns">核心名詞</a>
-      <a href="#boundaries">與 HA Matter 整合比較</a>
-      <a href="#reference">版本與成熟度</a>
-      <a href="#scenario">部署形態與限制</a>
-      <a href="#steps">畫出你的部署圖</a>
-      <a href="#applicability">適用與不適用情境</a>
-      <a href="#troubleshoot">概念卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">固定版本來源</a>
+      <a href="#why">Confirm the need</a>
+      <a href="#concept">Architecture and flow</a>
+      <a href="#nouns">Core vocabulary</a>
+      <a href="#boundaries">vs HA Matter</a>
+      <a href="#reference">Version and maturity</a>
+      <a href="#scenario">Deployment shapes</a>
+      <a href="#steps">Draw your diagram</a>
+      <a href="#applicability">Fit and misfit</a>
+      <a href="#troubleshoot">Concept problems</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Pinned sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -92,155 +92,155 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch1_overview.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 1</div>
-      <h1>Matter Hub 是什麼</h1>
-      <p class="lead">先看懂 Home Assistant Matter Hub 在智慧家庭中的位置，再用一致的 Bridge、Controller、Fabric、Node 與 Endpoint 名詞規劃部署。你也會分清它與 Home Assistant Matter 整合的方向、Stable 2.0.55 的成熟度邊界，以及哪些需求不該交給 Matter Hub。</p>
+      <h1>What Matter Hub is</h1>
+      <p class="lead">First understand where Home Assistant Matter Hub sits in a smart home, then plan your deployment with one consistent set of terms: bridge, controller, fabric, node and endpoint. You will also learn to tell its direction apart from the Home Assistant Matter integration, where the maturity limits of Stable 2.0.55 are, and which requirements you should not hand to Matter Hub.</p>
     </div>
 
-    <section id="why" data-nav="先確認需求">
-      <h2 data-icon="why">先確認你要解決哪個問題</h2>
-      <p>Home Assistant Matter Hub（以下簡稱 Matter Hub）把 Home Assistant 已有的實體轉成 Matter 裝置，提供給 Apple Home、Google Home、Amazon Alexa 或其他相容的外部控制器。它適合「裝置已經在 Home Assistant 裡，還想用另一套家庭介面或語音助理控制」的情境。例如客廳燈由 Home Assistant 的 Zigbee 整合管理，但你也想從外部 Controller 操作，Matter Hub 就在中間把狀態與命令雙向轉譯。</p>
-      <p>這個方向很重要：Matter Hub 不是把市售 Matter 配件加入 Home Assistant 的一般型控制器，也不會取代 Home Assistant 的自動化引擎、裝置整合或官方 Matter 整合。它模擬一個或多個 Matter Bridge，將篩選後的 Home Assistant 實體暴露出去。外部 Controller 對 Matter Endpoint 下命令後，Matter Hub 再呼叫對應的 Home Assistant 動作；Home Assistant 狀態改變時，Matter Hub 同步 Endpoint 狀態。</p>
-      <div class="callout"><strong>一句話判斷：</strong>資料流若是「Home Assistant 實體 → 外部 Matter Controller」，考慮 Matter Hub；若是「Matter 配件 → Home Assistant」，應先看 Home Assistant 官方 Matter 整合。</div>
-      <p>讀完本章後，你應能畫出自己的資料流、選擇合適的部署形態、知道 Controller 支援不能只由 Matter Hub 版本推論，也能避開把 Stable、成熟度與相容性混成同一件事的常見誤解。</p>
+    <section id="why" data-nav="Confirm the need">
+      <h2 data-icon="why">First decide which problem you are solving</h2>
+      <p>Home Assistant Matter Hub (Matter Hub from here on) turns entities you already have in Home Assistant into Matter devices and offers them to Apple Home, Google Home, Amazon Alexa or any other compatible external controller. It fits the case where "the devices are already in Home Assistant and you also want to control them from another home interface or voice assistant". Say a living-room light is managed by the Home Assistant Zigbee integration and you also want to operate it from an external controller: Matter Hub sits in the middle and translates state and commands in both directions.</p>
+      <p>The direction matters: Matter Hub is not a general-purpose controller for adding off-the-shelf Matter accessories to Home Assistant, and it does not replace the Home Assistant automation engine, its device integrations or the official Matter integration. It emulates one or more Matter bridges and exposes the Home Assistant entities that pass your filter. When an external controller sends a command to a Matter endpoint, Matter Hub calls the matching Home Assistant action; when a Home Assistant state changes, Matter Hub syncs the endpoint state.</p>
+      <div class="callout"><strong>In one line:</strong> if the data flow is "Home Assistant entity → external Matter controller", consider Matter Hub; if it is "Matter accessory → Home Assistant", look at the official Home Assistant Matter integration first.</div>
+      <p>By the end of this chapter you should be able to draw your own data flow, choose a deployment shape that fits, understand that controller support cannot be inferred from the Matter Hub version alone, and avoid the common mistake of collapsing Stable, maturity and compatibility into one thing.</p>
     </section>
 
-    <section id="concept" data-nav="架構與資料流">
-      <h2 data-icon="protocol">架構：從 HA 狀態到 Matter Endpoint</h2>
-      <p>Stable 2.0.55 的後端由幾個責任清楚的部分組成。HomeAssistantClient 透過 Home Assistant WebSocket API 連線並取得狀態、實體與裝置登錄；HomeAssistantActions 負責把外部控制命令轉成 Home Assistant 服務呼叫；BridgeService 管理 Bridge 的建立、更新、啟動、停止與刷新；BridgeStorage 保存設定與中繼資料；BridgeEndpointManager 依 Filter 與 Entity Mapping 建立、更新或移除 Matter Endpoint。</p>
+    <section id="concept" data-nav="Architecture and flow">
+      <h2 data-icon="protocol">Architecture: from HA state to a Matter endpoint</h2>
+      <p>The Stable 2.0.55 backend is built from a few parts with clear responsibilities. HomeAssistantClient connects over the Home Assistant WebSocket API and reads states, entities and the device registry. HomeAssistantActions turns external control commands into Home Assistant service calls. BridgeService handles creating, updating, starting, stopping and refreshing a bridge. BridgeStorage keeps the configuration and its metadata. BridgeEndpointManager creates, updates or removes Matter endpoints according to the filter and the entity mapping.</p>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>層次</th><th>Stable 2.0.55 的責任</th><th>你在介面看到的結果</th></tr></thead>
+        <thead><tr><th>Layer</th><th>What Stable 2.0.55 is responsible for</th><th>What you see in the UI</th></tr></thead>
         <tbody>
-          <tr><td>Home Assistant</td><td>持有原始實體、狀態、區域、標籤與可呼叫動作</td><td>實體名稱、狀態與裝置能力是映射輸入</td></tr>
-          <tr><td>Matter Hub 後端</td><td>篩選實體、映射裝置類型、維護狀態同步與 Bridge 生命週期</td><td>Bridge、Devices、Health 與 Settings 頁面</td></tr>
-          <tr><td>Matter Server Node</td><td>每座標準 Bridge 以 ServerNode 加上 Aggregator Endpoint 承載多個裝置 Endpoint</td><td>外部 Controller 配對到一座 Bridge，並看見其下裝置</td></tr>
-          <tr><td>外部 Controller</td><td>完成 commissioning、保存 Fabric 關係、呈現它支援的裝置類型</td><td>Apple Home、Google Home、Alexa 等廠商 App 中的控制項</td></tr>
+          <tr><td>Home Assistant</td><td>Holds the original entities, states, areas, labels and callable actions</td><td>Entity names, states and device capabilities are the mapping input</td></tr>
+          <tr><td>The Matter Hub backend</td><td>Filters entities, maps device types, keeps state in sync and manages the bridge lifecycle</td><td>The Bridge, Devices, Health and Settings pages</td></tr>
+          <tr><td>Matter Server Node</td><td>Each standard bridge is a ServerNode plus an aggregator endpoint that carries many device endpoints</td><td>An external controller commissions one bridge and sees the devices under it</td></tr>
+          <tr><td>External controller</td><td>Completes commissioning, stores the fabric relationship and presents the device types it supports</td><td>The controls in vendor apps such as Apple Home, Google Home and Alexa</td></tr>
         </tbody>
       </table></div>
-      <p>狀態同步有兩個方向。第一個方向是 Home Assistant 發生狀態變更，Matter Hub 更新對應 Behavior 與 Cluster 屬性，再由 Matter subscription 傳給 Controller。第二個方向是 Controller 寫入屬性或發出命令，Matter Hub 將它轉成 Home Assistant 動作；真正的裝置仍由原本的 Home Assistant 整合管理。若 Home Assistant 連線中斷，Bridge 即使仍有程序，也無法可靠完成原始裝置動作。</p>
-      <div class="callout warn"><strong>不要畫錯責任：</strong>外部 Controller 的房間、群組、場景與例行程序由該 Controller 管理；Home Assistant 的區域與自動化仍由 Home Assistant 管理。Matter Hub 傳遞裝置資訊，不保證各廠商會採用相同欄位或自動建立相同房間。</div>
+      <p>State sync runs in two directions. In the first, a state changes in Home Assistant, Matter Hub updates the matching Behavior and cluster attributes, and a Matter subscription carries the change to the controller. In the second, the controller writes an attribute or sends a command and Matter Hub turns it into a Home Assistant action; the real device is still managed by its original Home Assistant integration. If the Home Assistant connection drops, the bridge process may still be there, but it cannot reliably carry out actions on the original device.</p>
+      <div class="callout warn"><strong>Do not draw the responsibility line wrong:</strong> rooms, groups, scenes and routines in an external controller are managed by that controller; areas and automations in Home Assistant are still managed by Home Assistant. Matter Hub passes device information along; it does not guarantee that every vendor uses the same fields or creates the same rooms automatically.</div>
     </section>
 
-    <section id="nouns" data-nav="核心名詞">
-      <h2 data-icon="concept">先統一 Node、Bridge、Endpoint、Cluster 與 Fabric</h2>
+    <section id="nouns" data-nav="Core vocabulary">
+      <h2 data-icon="concept">Agree on node, bridge, endpoint, cluster and fabric first</h2>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>名詞</th><th>在本指南中的意思</th><th>家庭情境</th></tr></thead>
+        <thead><tr><th>Term</th><th>What it means in this guide</th><th>Home example</th></tr></thead>
         <tbody>
-          <tr><td>Controller</td><td>負責配對、管理與操作 Matter Node 的控制端；支援範圍由廠商決定</td><td>家庭中樞與其手機 App 組成的控制環境</td></tr>
-          <tr><td>Commissioner</td><td>執行首次加入 Fabric 流程的角色；常由 Controller App 承擔</td><td>你在手機 App 中選擇加入 Matter 配件</td></tr>
-          <tr><td>Node</td><td>Matter 網路中具有身分與網路服務的一個節點</td><td>一座標準 Bridge 對 Controller 是一個 Node</td></tr>
-          <tr><td>Bridge</td><td>用 Aggregator 聚合多個 bridged Endpoint 的 Matter Node；也是 Matter Hub 的主要設定單位</td><td>把辦公室照明與插座分成一座 Bridge</td></tr>
-          <tr><td>Endpoint</td><td>Node 裡代表一項裝置功能的編號單位；一個 HA 實體可能映射成一個或組合式 Endpoint</td><td>一盞可調光燈成為燈具 Endpoint</td></tr>
-          <tr><td>Device Type</td><td>定義 Endpoint 是燈、插座、門鎖、感測器等類型及必要 Cluster</td><td>同為 HA switch，可依映射呈現為插座或其他支援類型</td></tr>
-          <tr><td>Cluster</td><td>一組相關屬性、命令與事件，例如 On/Off、Level Control</td><td>Controller 透過 On/Off Cluster 切換燈</td></tr>
-          <tr><td>Fabric</td><td>由共同信任根與操作憑證形成的 Matter 管理網域</td><td>同一 Bridge 可加入多個 Controller Fabric</td></tr>
-          <tr><td>Aggregator</td><td>標準 Bridge 上聚合 bridged devices 的特殊 Endpoint</td><td>Controller 從 Bridge 根節點找到多個子裝置</td></tr>
-          <tr><td>Entity Mapping</td><td>把 HA 實體的狀態、能力與動作轉成 Matter Device Type/Cluster 的規則</td><td>HA 的 light 亮度對應 Matter Level Control</td></tr>
+          <tr><td>Controller</td><td>The controlling end that commissions, manages and operates Matter nodes; the vendor decides how much it supports</td><td>The home hub and its phone app, taken together</td></tr>
+          <tr><td>Commissioner</td><td>The role that runs the first join into a fabric; usually the controller app</td><td>You choose to add a Matter accessory in a phone app</td></tr>
+          <tr><td>Node</td><td>One node on the Matter network, with an identity and network services of its own</td><td>One standard bridge is a single node to the controller</td></tr>
+          <tr><td>Bridge</td><td>A Matter node that uses an aggregator to gather several bridged endpoints; it is also the main unit of configuration in Matter Hub</td><td>Put the office lights and plugs on one bridge</td></tr>
+          <tr><td>Endpoint</td><td>A numbered unit inside a node that stands for one device function; one HA entity may map to a single endpoint or to a composed one</td><td>A dimmable light becomes a light endpoint</td></tr>
+          <tr><td>Device Type</td><td>Defines whether an endpoint is a light, a plug, a lock, a sensor and so on, and which clusters it must have</td><td>The same HA switch can appear as a plug or as another supported type, depending on the mapping</td></tr>
+          <tr><td>Cluster</td><td>A group of related attributes, commands and events, such as On/Off and Level Control</td><td>The controller switches a light through the On/Off cluster</td></tr>
+          <tr><td>Fabric</td><td>A Matter administrative domain formed by a shared trust root and operational credentials</td><td>The same bridge can join several controller fabrics</td></tr>
+          <tr><td>Aggregator</td><td>The special endpoint on a standard bridge that gathers the bridged devices</td><td>The controller finds several child devices from the bridge root node</td></tr>
+          <tr><td>Entity Mapping</td><td>The rule that turns an HA entity's state, capabilities and actions into a Matter device type and cluster</td><td>HA light brightness maps to Matter Level Control</td></tr>
         </tbody>
       </table></div>
-      <p>「一個 HA 實體等於一個實體裝置」不是保證。有些感測器會把溫度、濕度與電量分成多個實體；Stable 可選擇自動組合成一個 Endpoint。反過來，一個複雜實體也可能需要多個 Endpoint 才能呈現不同功能。因此規模規劃要看映射後 Endpoint，而不只看 Home Assistant 裝置數。</p>
+      <p>"One HA entity equals one physical device" is not a guarantee. Some sensors split temperature, humidity and battery level into several entities, and Stable can compose them into a single endpoint. The other way round, one complex entity may need several endpoints before it can show its different functions. So plan scale from the endpoints after mapping, not from the Home Assistant device count alone.</p>
     </section>
 
-    <section id="boundaries" data-nav="與 HA Matter 整合比較">
-      <h2 data-icon="compare">Matter Hub 與 Home Assistant Matter 整合不是同一方向</h2>
+    <section id="boundaries" data-nav="vs HA Matter">
+      <h2 data-icon="compare">Matter Hub and the Home Assistant Matter integration point in opposite directions</h2>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>問題</th><th>Matter Hub</th><th>Home Assistant Matter 整合</th></tr></thead>
+        <thead><tr><th>Question</th><th>Matter Hub</th><th>Home Assistant Matter integration</th></tr></thead>
         <tbody>
-          <tr><td>主要方向</td><td>把 HA 實體暴露給外部 Matter Controller</td><td>把 Matter 配件納入 Home Assistant</td></tr>
-          <tr><td>主要角色</td><td>Matter Bridge／Server Node</td><td>Home Assistant 端的 Matter Controller 整合</td></tr>
-          <tr><td>是否通用 Controller</td><td>不是；不負責任意 Matter 配件的加入與完整管理</td><td>為 Home Assistant 管理 Matter 配件的官方路徑</td></tr>
-          <tr><td>原始狀態來源</td><td>Home Assistant 既有實體</td><td>已加入的 Matter 裝置</td></tr>
-          <tr><td>常見用途</td><td>讓 HA 裡的燈、插座或感測器出現在外部生態系</td><td>讓原生 Matter 燈具或感測器出現在 HA</td></tr>
-          <tr><td>可否並存</td><td colspan="2">可以，但要避免把同一實體經多條路徑重複暴露，造成重複裝置與難以追查的命令迴路</td></tr>
+          <tr><td>Main direction</td><td>Exposes HA entities to external Matter controllers</td><td>Onboards Matter accessories into Home Assistant</td></tr>
+          <tr><td>Main role</td><td>Matter bridge / Server Node</td><td>The Matter controller integration on the Home Assistant side</td></tr>
+          <tr><td>Is it a general-purpose controller</td><td>No; it does not onboard or fully manage arbitrary Matter accessories</td><td>The official path for managing Matter accessories in Home Assistant</td></tr>
+          <tr><td>Where the original state comes from</td><td>Entities you already have in Home Assistant</td><td>Matter devices that have been onboarded</td></tr>
+          <tr><td>Common use</td><td>Make lights, plugs or sensors that live in HA appear in an external ecosystem</td><td>Make native Matter lights or sensors appear in HA</td></tr>
+          <tr><td>Can they coexist</td><td colspan="2">Yes, but avoid exposing the same entity through several paths at once: that creates duplicate devices and command loops that are hard to trace</td></tr>
         </tbody>
       </table></div>
-      <p>若某個原生 Matter 配件先由 Home Assistant Matter 整合加入，再由 Matter Hub 暴露給另一 Controller，外部看到的是 Matter Hub 重新映射的 Endpoint，不是 Matter Hub 接管原裝置的 Fabric。這種橋接可以有用，但相容性取決於 HA 實體能力、Matter Hub 映射與目標 Controller 三層，不能只用「原裝置支援 Matter」推論所有控制項都會保留。</p>
-      <div class="callout tip"><strong>規劃技巧：</strong>先列出「裝置的權威狀態來源」與「需要顯示的外部 Controller」。每項裝置只保留一條清楚的暴露路徑，之後排錯會容易許多。</div>
+      <p>If a native Matter accessory is first onboarded by the Home Assistant Matter integration and then exposed by Matter Hub to another controller, what the outside sees is an endpoint remapped by Matter Hub, not Matter Hub taking over the original device's fabric. That kind of bridging can be useful, but compatibility rests on three layers: the HA entity's capabilities, the Matter Hub mapping and the target controller. "The original device supports Matter" is not enough to conclude that every control survives.</p>
+      <div class="callout tip"><strong>Planning tip:</strong> start by listing "the authoritative state source for each device" and "the external controllers that have to show it". Keep exactly one clear exposure path per device and later troubleshooting gets much easier.</div>
     </section>
 
-    <section id="reference" data-nav="版本與成熟度">
-      <h2 data-icon="warning">Release channel、成熟度、Controller 支援要分開看</h2>
-      <p>本指南固定在 Stable v2.0.55、commit <code>6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf</code>。Release channel 只回答程式從哪條發行線取得；產品成熟度回答某功能是否仍屬實驗；Controller 支援則回答特定廠商是否能辨識某 Device Type 或 Cluster。三者沒有互相保證。</p>
+    <section id="reference" data-nav="Version and maturity">
+      <h2 data-icon="warning">Release channel, maturity and controller support are three separate things</h2>
+      <p>This guide is pinned to Stable v2.0.55, commit <code>6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf</code>. A release channel only answers which release line the code came from. Product maturity answers whether a feature is still experimental. Controller support answers whether a particular vendor recognizes a given device type or cluster. Release channel, maturity and controller support guarantee nothing about each other.</p>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>事實面向</th><th>Stable 2.0.55 應如何解讀</th></tr></thead>
+        <thead><tr><th>Kind of fact</th><th>How to read it for Stable 2.0.55</th></tr></thead>
         <tbody>
-          <tr><td>Stable channel</td><td>多數使用者建議的發行線；本指南所有操作以此固定版本為準</td></tr>
-          <tr><td>Alpha channel</td><td>上游說明在此版本時間點與 Stable 齊平，但仍是另一發行線；不能據此把未來 Alpha 行為寫進 Stable</td></tr>
-          <tr><td>Testing channel</td><td>高度不穩定、供開發測試；其架構與行為不屬於本指南範圍</td></tr>
-          <tr><td>Stable 中的實驗性</td><td>Server Mode 多實體、Camera Plugin、Security Plugin，以及部分 Matter 1.4 Device Type 即使存在於 Stable，仍須明確視為實驗性或需目標 Controller 驗證</td></tr>
-          <tr><td>Controller 支援</td><td>Apple、Google、Alexa、Aqara、SmartThings 各自支援不同類型；未知不是「支援」，未列出也不應推論「一定失敗」</td></tr>
+          <tr><td>Stable channel</td><td>The release line recommended for most users; every procedure in this guide follows this pinned version</td></tr>
+          <tr><td>Alpha channel</td><td>Upstream says it is level with Stable at this point in time, but it is still a separate release line; that is no reason to write future Alpha behavior into Stable</td></tr>
+          <tr><td>Testing channel</td><td>Highly unstable and meant for development testing; its architecture and behavior are out of scope for this guide</td></tr>
+          <tr><td>Experimental inside Stable</td><td>Server Mode with several entities, the Camera Plugin, the Security Plugin and some Matter 1.4 device types exist in Stable, and you must still treat them as experimental or as needing verification on the target controller</td></tr>
+          <tr><td>Controller support</td><td>Apple, Google, Alexa, Aqara and SmartThings each support different types; unknown is not support, and "not listed" is not proof that it will fail</td></tr>
         </tbody>
       </table></div>
-      <p>標準 Bridge 能在 Stable 使用，不代表 Bridge 內每種映射都被每個 Controller 呈現。Camera 在 Stable 有內建 Plugin，但成熟度仍是實驗性，且 v2.0.55 文件將它限定為 SmartThings 方向並提醒媒體路徑驗證狀態。Server Mode 路由也在 Stable，但多裝置 Node 明確是實驗性；單一吸塵器專用 Node 才是較保守的用法。</p>
+      <p>A standard bridge works in Stable, but that does not mean every mapping inside the bridge is presented by every controller. Camera has a built-in plugin in Stable, yet its maturity is still experimental, and the v2.0.55 documentation limits it to the SmartThings direction and flags the media path as still to be verified. The Server Mode route is in Stable too, but a multi-device node is explicitly experimental; a node dedicated to a single robot vacuum is the more conservative use.</p>
     </section>
 
-    <section id="scenario" data-nav="部署形態與限制">
-      <h2 data-icon="hardware">支援的部署形態與共同限制</h2>
+    <section id="scenario" data-nav="Deployment shapes">
+      <h2 data-icon="hardware">Supported deployment shapes and their shared limits</h2>
       <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>形態</th><th>適合誰</th><th>主要限制與責任</th></tr></thead>
+        <thead><tr><th>Shape</th><th>Who it suits</th><th>Main limits and responsibilities</th></tr></thead>
         <tbody>
-          <tr><td>Home Assistant OS Add-on</td><td>使用 HA OS 且希望由 Supervisor 管理生命週期的多數讀者</td><td>只有 HA OS 可用；Add-on 仍需正確 LAN、IPv6 與 mDNS，詳細 pinned mirror 特性見<a href="ch2_install.html#steps">第 2 章</a></td></tr>
-          <tr><td>Docker host network</td><td>自行管理容器、備份與更新的使用者</td><td>需持久化 <code>/data</code>、妥善注入 HA URL/token，並由你維護 host networking 與 IPv6</td></tr>
-          <tr><td>Global npm</td><td>能維護 Node.js 執行環境、服務管理與資料目錄的進階使用者</td><td>需自行處理常駐、重啟、權限、版本鎖定與備份；不是一般讀者的預設建議</td></tr>
-          <tr><td>多座標準 Bridge</td><td>想按房間、領域或 Controller 限制拆分裝置</td><td>每座 Bridge 要有不同 port；更多 Bridge、Endpoint 與同步會增加記憶體及網路負載</td></tr>
-          <tr><td>Multi-Fabric</td><td>希望同一 Bridge 加入多個 Controller</td><td>不等於每個 Controller 都支援相同 Device Type；管理與移除 Fabric 要分別規劃</td></tr>
-          <tr><td>Server Mode</td><td>特定需 standalone 呈現的裝置，例如特定 Controller 下的吸塵器</td><td>Stable 內仍有實驗性邊界；每 Node 最多十個 Endpoint，多實體尤其是實驗性</td></tr>
+          <tr><td>Home Assistant OS Add-on</td><td>Most readers who run HA OS and want Supervisor to manage the lifecycle</td><td>HA OS only; the add-on still needs correct LAN, IPv6 and mDNS. For the pinned mirror details see <a href="ch2_install.html#steps">Chapter 2</a></td></tr>
+          <tr><td>Docker host network</td><td>Users who manage their own containers, backups and updates</td><td>You have to persist <code>/data</code>, inject the HA URL and token properly, and maintain host networking and IPv6 yourself</td></tr>
+          <tr><td>Global npm</td><td>Advanced users who can maintain a Node.js runtime, service management and a data directory</td><td>You handle the long-running service, restarts, permissions, version pinning and backups yourself; it is not the default recommendation for most readers</td></tr>
+          <tr><td>Several standard bridges</td><td>You want to split devices by room, by domain or by controller limits</td><td>Each bridge needs a different port; more bridges, endpoints and sync work add memory and network load</td></tr>
+          <tr><td>Multi-Fabric</td><td>You want the same bridge to join several controllers</td><td>It does not mean every controller supports the same device types; plan managing and removing fabrics separately</td></tr>
+          <tr><td>Server Mode</td><td>Specific devices that have to appear standalone, such as a vacuum under a particular controller</td><td>Experimental limits remain inside Stable; ten endpoints per node at most, and several entities is especially experimental</td></tr>
         </tbody>
       </table></div>
-      <p>Matter 仰賴 IPv6、mDNS 與 UDP。容器能開啟 Dashboard 只證明 HTTP 可達，不代表 Controller 能發現或操作 Matter Node。VLAN、AP isolation、錯誤的 mDNS 介面、Docker 內部介面或不可回程的 IPv6 位址，都可能造成配對或日後 No Response。部署前應把 Matter Hub 主機與 Controller/Home Hub 的二層網路路徑畫清楚。</p>
-      <p>規模也不是固定保證值。Endpoint 數、裝置類型複雜度、Controller 實作與主機資源都會影響穩定性。上游介面會對大型 Bridge 提示考慮拆分；低資源文件則建議依 RAM 與實體數保守規劃。這些是操作指引，不是「超過某數就必然失敗」的硬性協定上限。</p>
+      <p>Matter depends on IPv6, mDNS and UDP. A container that can open the Dashboard only proves HTTP is reachable; it does not mean a controller can discover or operate the Matter node. VLANs, AP isolation, the wrong mDNS interface, a Docker-internal interface or an IPv6 address with no return path can each break commissioning, or cause No Response later. Before you deploy, draw the layer-2 network path between the Matter Hub host and the controller or home hub.</p>
+      <p>Scale is not a guaranteed number either. The endpoint count, how complex the device types are, the controller implementation and the host resources all affect stability. The upstream interface prompts you to consider splitting a large bridge; the low-resource documentation recommends planning conservatively from RAM and entity count. These are operating guidance, not a hard protocol limit that says "above this number it must fail".</p>
     </section>
 
-    <section id="steps" data-nav="畫出你的部署圖">
-      <h2 data-icon="steps">動手做：先畫資料流，再決定是否安裝</h2>
+    <section id="steps" data-nav="Draw your diagram">
+      <h2 data-icon="steps">Hands-on: draw the data flow before you decide to install</h2>
       <ol class="steps">
-        <li><h3>列出權威來源</h3><p>在紙上或不含秘密的文件中列出要暴露的 HA 領域、區域與用途。只寫類別與預估數量，不抄錄存取權杖、配對資料或現場網路識別資訊。</p></li>
-        <li><h3>標出目標 Controller</h3><p>為每組裝置標出 Apple Home、Google Home、Alexa 或其他目標，並把「Controller 是否支援所需 Device Type」列為待驗證欄位，不把未知先填成支援。</p></li>
-        <li><h3>選擇暴露方向</h3><p>確認需求是從 HA 暴露出去。如果目標是把原生 Matter 配件加入 HA，將它移到 Home Assistant Matter 整合的計畫，不為此安裝 Matter Hub。</p></li>
-        <li><h3>切分 Bridge 邊界</h3><p>先用一座小型標準 Bridge 規劃非敏感、容易驗證的裝置；若不同 Controller 需要互斥 workaround，或單座過大，再按 Controller、房間或領域拆分。</p></li>
-        <li><h3>檢查網路前置條件</h3><p>確認主機支援 IPv6、Controller 與 Matter Hub 有可用的 mDNS/UDP 路徑，且沒有 client isolation。此處只記錄「通過／待處理」，不要在教學筆記保存私有位址。</p></li>
-        <li><h3>設定成功判準</h3><p>將「Dashboard 顯示 HA 已連線」「Bridge running」「預期 Endpoint 數合理」「Controller 可讀寫一項測試裝置」分成四個檢查點。如此失敗時能定位層次，而不是直接重設。</p></li>
+        <li><h3>List the authoritative sources</h3><p>On paper, or in a document that holds no secrets, list the HA domains, areas and purposes you want to expose. Write down categories and rough counts only; do not copy access tokens, pairing data or on-site network identifiers.</p></li>
+        <li><h3>Mark the target controllers</h3><p>For each group of devices, mark Apple Home, Google Home, Alexa or another target, and record "does this controller support the device type I need" as a field still to be verified. Do not fill unknown in as supported.</p></li>
+        <li><h3>Choose the direction of exposure</h3><p>Confirm that what you need is exposure out of HA. If the goal is to onboard native Matter accessories into HA, move it to a Home Assistant Matter integration plan and do not install Matter Hub for it.</p></li>
+        <li><h3>Set the bridge boundaries</h3><p>Start by planning one small standard bridge with non-sensitive devices that are easy to verify. If different controllers need mutually exclusive workarounds, or one bridge grows too large, split it by controller, by room or by domain.</p></li>
+        <li><h3>Check the network prerequisites</h3><p>Confirm that the host supports IPv6, that the controller and Matter Hub have a working mDNS/UDP path, and that there is no client isolation. Record only "passed" or "to do" here; do not keep private addresses in your notes.</p></li>
+        <li><h3>Define the success criteria</h3><p>Split "the dashboard shows HA connected", "the bridge is running", "the endpoint count looks right" and "the controller can read and write one test device" into four checkpoints. A failure then tells you which layer to look at, instead of sending you straight to a reset.</p></li>
       </ol>
     </section>
 
-    <section id="applicability" data-nav="適用與不適用情境">
-      <h2 data-icon="plan">家庭與小型辦公室的成熟度邊界</h2>
-      <p><strong>適合：</strong>家中已有一套穩定 HA 裝置，想讓少量常用燈具、插座、窗簾或感測器出現在外部 Controller；小型辦公室想按區域分 Bridge，並保留 HA 為唯一自動化與狀態中心；同一標準 Bridge 想加入多個 Fabric，但可接受各 Controller 呈現差異。</p>
-      <p><strong>需要先試驗：</strong>依賴較新的 Matter 1.4 類型、複雜影音、實驗性 Camera／Security Plugin、多實體 Server Mode，或需要不同 Controller 對同一複雜 Endpoint 完全一致。這些功能即使位於 Stable channel，也要另外標示成熟度並用非關鍵裝置驗證。</p>
-      <p><strong>不適合直接承擔：</strong>一般 Matter Controller 的全部職責、跨網際網路 port forwarding、企業級身分治理、多帳號 RBAC／SSO、或安全關鍵設備的唯一控制通道。Matter Hub 的 HTTP Basic Auth 也只是可選的單組基本驗證，不應被描述成完整的多使用者權限系統。</p>
-      <div class="callout danger"><strong>安全界線：</strong>配對資料、長期存取權杖與 Matter 身分資料都屬敏感資訊。教學、工單、截圖與版本庫只可使用明確 placeholder；不要張貼現場值，也不要用 Factory Reset 當第一個排錯步驟。</div>
+    <section id="applicability" data-nav="Fit and misfit">
+      <h2 data-icon="plan">Maturity limits for homes and small offices</h2>
+      <p><strong>Good fit:</strong> you already have a stable set of HA devices at home and want a handful of everyday lights, plugs, covers or sensors to appear in an external controller; a small office wants one bridge per area and keeps HA as the single center for automation and state; the same standard bridge joins several fabrics and you accept that each controller presents things differently.</p>
+      <p><strong>Pilot it first:</strong> anything that leans on newer Matter 1.4 types, complex audio and video, the experimental Camera or Security plugins, Server Mode with several entities, or that needs different controllers to treat one complex endpoint identically. Even though these sit in the Stable channel, label their maturity separately and verify them with non-critical devices.</p>
+      <p><strong>Do not put this on Matter Hub:</strong> the full duties of a general-purpose Matter controller, port forwarding across the internet, enterprise identity governance, multi-account RBAC / SSO, or the only control path to a safety-critical device. The HTTP Basic Auth in Matter Hub is also just one optional set of basic credentials, and should not be described as a complete multi-user permission system.</p>
+      <div class="callout danger"><strong>Safety boundary:</strong> pairing data, long-lived access tokens and Matter identity data are all sensitive. Tutorials, tickets, screenshots and repositories may use explicit placeholders only; never post live values, and do not make a factory reset your first troubleshooting step.</div>
     </section>
 
-    <section id="troubleshoot" data-nav="概念卡關">
-      <h2 data-icon="troubleshoot">常見卡關與安全返回點</h2>
+    <section id="troubleshoot" data-nav="Concept problems">
+      <h2 data-icon="troubleshoot">Common pitfalls and safe fallback points</h2>
       <ol class="steps">
-        <li><h3>把 Matter Hub 當成配件加入工具</h3><p>回到資料流：若你要把 Matter 配件加入 HA，停止 Matter Hub 建橋流程，改查 Home Assistant 官方 Matter 整合；不要重複暴露同一裝置來掩蓋方向錯誤。</p></li>
-        <li><h3>Dashboard 可開，但 Controller 找不到 Bridge</h3><p>把 HTTP 與 Matter 網路分開判斷。先檢查 IPv6、mDNS、UDP、LAN 介面與隔離設定，再看 Bridge 是否 running；不要因網頁可達就認定 Matter 網路正常。</p></li>
-        <li><h3>Stable 裡看到 Experimental 功能</h3><p>這不是矛盾。Stable 是 release channel；Server Mode 多實體或 Plugin 可同時存在於 Stable 且成熟度為實驗性。回到功能個別標示，不以 channel 覆蓋成熟度。</p></li>
-        <li><h3>某 Controller 少了控制項</h3><p>依序核對 HA 實體能力、Matter Hub 映射 Device Type/Cluster、Controller 公開支援。先用標準類型或拆分 Bridge 驗證，不直接刪除 Fabric 或重設 Bridge。</p></li>
-        <li><h3>同一裝置出現兩份</h3><p>檢查是否同時由不同橋接路徑暴露，或同一實體被兩座 Bridge 的 Filter 包含。保留一條權威路徑，先停止重複 Bridge 並確認影響後再改設定。</p></li>
+        <li><h3>Treating Matter Hub as a tool for adding accessories</h3><p>Go back to the data flow: if you want to add Matter accessories to HA, stop building bridges in Matter Hub and read the official Home Assistant Matter integration instead. Do not expose the same device twice to paper over a wrong direction.</p></li>
+        <li><h3>The Dashboard opens, but the controller cannot find the bridge</h3><p>Judge HTTP and Matter networking separately. Check IPv6, mDNS, UDP, the LAN interface and the isolation settings first, then check whether the bridge is running. A reachable web page is no reason to declare the Matter network healthy.</p></li>
+        <li><h3>You see an experimental feature inside Stable</h3><p>That is not a contradiction. Stable is a release channel; Server Mode with several entities, or a plugin, can sit in Stable and still be experimental. Go back to the label on each individual feature; the channel does not override maturity.</p></li>
+        <li><h3>One controller is missing a control</h3><p>Cross-check in order: the HA entity's capabilities, the device type and cluster Matter Hub maps to, and what the controller publicly supports. Verify with a standard type or by splitting the bridge first; do not delete the fabric or reset the bridge straight away.</p></li>
+        <li><h3>The same device shows up twice</h3><p>Check whether it is exposed through two bridging paths at once, or whether the same entity is included by the filters of two bridges. Keep one authoritative path: stop the duplicate bridge and confirm the impact before you change any settings.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>Matter Hub 是 Matter Controller 嗎？</summary><div class="body">不是一般用途的 Matter Controller。Stable 2.0.55 的主要角色是 Matter Bridge／Server Node，將 Home Assistant 實體暴露給外部 Controller。</div></details>
-      <details class="faq"><summary>用了 Matter Hub，就不需要 Home Assistant Matter 整合嗎？</summary><div class="body">兩者方向不同。原生 Matter 配件要加入 HA 時看官方 Matter 整合；HA 既有實體要暴露出去時才看 Matter Hub。是否同時使用取決於你的資料流。</div></details>
-      <details class="faq"><summary>Stable 2.0.55 的所有功能都已正式成熟嗎？</summary><div class="body">不是。Release channel 與成熟度必須分開。Server Mode 多實體、Camera／Security Plugin 與部分 Matter 1.4 類型仍有實驗性或 Controller 驗證邊界。</div></details>
-      <details class="faq"><summary>一座 Bridge 可以加入多個 Controller 嗎？</summary><div class="body">Matter 支援 Multi-Fabric，Matter Hub 也提供相關流程；但每個 Controller 的 Device Type 與 Cluster 支援不同，共用 Bridge 不會讓呈現能力自動一致。</div></details>
-      <details class="faq"><summary>應該按房間還是按裝置類型拆 Bridge？</summary><div class="body">沒有單一答案。區域拆分容易理解；領域拆分方便套用相同映射；Controller 專用拆分可隔離 workaround。先以小型 Bridge 驗證，再依資源與相容性調整。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Is Matter Hub a Matter controller?</summary><div class="body">Not a general-purpose Matter controller. The main role of Stable 2.0.55 is a Matter bridge / Server Node that exposes Home Assistant entities to external controllers.</div></details>
+      <details class="faq"><summary>If I use Matter Hub, do I still need the Home Assistant Matter integration?</summary><div class="body">The two point in different directions. Use the official Matter integration to onboard native Matter accessories into HA; use Matter Hub to expose entities you already have in HA. Whether you need both depends on your data flow.</div></details>
+      <details class="faq"><summary>Is every feature in Stable 2.0.55 production-ready?</summary><div class="body">No. Release channel and maturity have to be kept apart. Server Mode with several entities, the Camera and Security plugins and some Matter 1.4 types still carry experimental or controller-verification limits.</div></details>
+      <details class="faq"><summary>Can one bridge join several controllers?</summary><div class="body">Matter supports multi-fabric and Matter Hub provides the flow for it, but each controller supports different device types and clusters, so sharing a bridge does not make them present things the same way.</div></details>
+      <details class="faq"><summary>Should I split bridges by room or by device type?</summary><div class="body">There is no single answer. Splitting by area is easy to reason about; splitting by domain makes it easy to apply the same mapping; a controller-specific split isolates workarounds. Verify with a small bridge first, then adjust for resources and compatibility.</div></details>
     </section>
 
-    <section id="sources" data-nav="固定版本來源">
-      <h2 data-icon="url">固定版本官方與原始碼來源</h2>
+    <section id="sources" data-nav="Pinned sources">
+      <h2 data-icon="url">Pinned-version official and source-code references</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/README.md">v2.0.55 README：用途、channel、安裝形態與功能邊界</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/developer/index.md">v2.0.55 Developer Overview：Bridge 架構與元件責任</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Bridge schema：Bridge、Fabric、Server Mode 與設定型別</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge.ts">v2.0.55 Bridge 實作</a></li>
-        <li><a href="https://www.home-assistant.io/integrations/matter/">Home Assistant 官方 Matter 整合文件</a></li>
-        <li><a href="https://csa-iot.org/all-solutions/matter/">Connectivity Standards Alliance Matter 官方說明</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/README.md">v2.0.55 README: purpose, channels, install shapes and feature limits</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/developer/index.md">v2.0.55 Developer Overview: bridge architecture and component responsibilities</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Bridge schema: bridge, fabric, Server Mode and configuration types</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge.ts">v2.0.55 Bridge implementation</a></li>
+        <li><a href="https://www.home-assistant.io/integrations/matter/">The official Home Assistant Matter integration documentation</a></li>
+        <li><a href="https://csa-iot.org/all-solutions/matter/">Connectivity Standards Alliance: the official Matter description</a></li>
       </ul>
-      <p>上述 GitHub URL 全部固定到 commit <code>6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf</code>，避免分支後續變更改寫本章事實。</p>
+      <p>Every GitHub URL above is pinned to commit <code>6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf</code>, so later changes on the branch cannot rewrite the facts in this chapter.</p>
     </section>
 
     <div class="pager">
