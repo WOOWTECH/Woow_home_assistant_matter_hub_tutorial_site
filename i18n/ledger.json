@@ -2,2320 +2,2706 @@
  "_readme": "Translation ledger. Key = <locale>:<file>#<unit> or <locale>:chapters.json:<path>. status: pending | complete | stale | manual | localized | excluded | failed. sourceHash = hash of the zh unit; targetHash = hash of the translated unit. Maintained by scripts/check_i18n.js — do not hand-edit hashes.",
  "units": {
   "en:index.html#main": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9fb7fd7cd3119504",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6fcb85fc48a5c747",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:tutorial.html#main": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "09d6eed99a241ab8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3692af3ffb606a75",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5722557bc2b545fc",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "382c6a313bb80cad",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "90a05d7a9c0d1cb4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b08f125ef03299b4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c6ecebb597b5e2c6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "105776f0cea3aa8d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#nouns": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4b8e0b243572b5c9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "281b3d1771a6a4cb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "723fb288200b460c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a544d9c0b7fbcaff",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1bd408307d21d3d4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6f7f88cf541bf4c5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9c7a8234602cfc4a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5865f2b0b6577649",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "affb1f2efd6d0516",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9b211053199f1b0a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#applicability": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e99ac1194b8bc7d3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fa7f9722d373c0cb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0010770b78972812",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b7b8fc093154d476",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "61ca3da57de38b58",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e93a26120776691e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch1_overview.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9a71edcb6f1fcbff",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "aa5c87874a5b8df7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "15613a666334c1f0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1c55cb627ab125d4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f6fbf8ac1e6fe0a0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "598b51795ae465ca",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d72e7b2e451f1f75",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "eae0c7e1bff5a132",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1d07cdd000390216",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7eaec4d393f6b369",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#docker": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8c15c491a7e243a4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "dc46888117b08e3e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#npm": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "304a068712898edc",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "80379d2ddcc15939",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "efc6b953b9eff522",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "140b5d0d6fdfeb74",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0dfda4c649763f1c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1758fa15cc189213",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f121819bc0be8b14",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f54e4cac31739b36",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "52a8c9afb7e377e4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8c5eb8c2b4818db7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "444c28027bf8fb36",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "29bb73bccf443522",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch2_install.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0026f9478fffe98b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6e7b986977a7d575",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8de7f0c6951ecf2c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "365189083c622e89",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5306294dad23e0a0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b76246a7e80037e7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "afba76d3d6dcaf58",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "92ec01848caf88f2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "278dda7c00332efd",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "28c18912260cea08",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2544a734cd136da2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d24968fa3e932c54",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#bridge_cards": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "54b196559560fd4d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8692a2253fa91b01",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "728e2ca339f0cd98",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2f60f74dbd2d049b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#personalize": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "11004a7545b47637",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f0506d7e37ddcb3a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#logs": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f8cc2b51892632af",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "355287807bcdc495",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c053a6fb88801913",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "331a1be410e67974",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ef8fa11c84378672",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e0c46eb252b569c8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "73bd25b850382333",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fbcc0a94bcee0a4c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch3_dashboard.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a6d8e20b7fe4452a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "209a6167d947d968",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2945b3c7ac820e5b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b0e5bbd80668fa23",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "54facc15f9bd9096",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3c77961a0c7ce7d4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c35e40e97b48b796",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "508e9a0a1846476d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "72d30bdc69c675af",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "152d781ef1a37df0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c3bb8b5591b4df7a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d87bf33c78ad12d3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#filters": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "77e82c3291c782f5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "34a1853a48843aee",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#preflight": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9f0b8e01d773b821",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a933c23b8f1e8067",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c0ba3496946ec998",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "19bbc66f0bc1e9b2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d379b4b4102ae096",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9e66f412a1dcfe6b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#import": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "137199a988face34",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a49824a4d6792dbe",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9751a3812b2bc675",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2f6bfed240e1ecf2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "70e53baca63857fb",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "48d6050ecb57b061",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch4_create_bridge.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2ac4cecbb60275e9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ee3bcab4257ee050",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "51c45c840b6123dd",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3bc7e1424eae3fe5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "aad4b0d722ca378b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b861890cd1cbd9d1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8876bec88951449d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e1be66dc583a8bd3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f6dcbdbee0b306c9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6708101d86ef8a9a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5e69af7a76ecad93",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "12354ee523b277de",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e130360d21a39402",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e3feeee073899599",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "dd8a59da1ed01188",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "93d085c3fcfe537b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5cea03c54a52e7fc",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e8cb92f7c587afa9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e68fa6cde7f3cb57",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "66517dbd700802bf",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch5_filters.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f74496847b9d8192",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4a30b6d35210c709",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9ba6bb2e9eed5c00",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "daaeace9d2025c39",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2b97ce637ae09e59",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5449f135d3ef640e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "df141b652b4bbfe2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "78ba15c93ffcffcd",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "89350c3221c752e2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a3d8ab64b09db23f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "62c918b9d69c79d8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b4f04fec97207634",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#recovery": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "20a2e66204ea390d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fa90f4b922a9dafe",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3b71b5119be482b6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "008453ffe4bc3288",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "dec3fcdc8fb3efe7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "92469d8c6210ebe1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d433edc1edf12ac5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2a5bbde61101bec7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e1070e67619c5482",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1b9d1c10bc0a37d1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch6_bridge_settings.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "971ed75f795723d7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1bccc935fa6e745b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "bd8b1bdfafd15e90",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7c499ee5ff2f08e2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "54f8f9e578217ed6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "357cc01e0aae7c28",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "760522d8fbc18b99",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "38cfb03cc0c1c71d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6f5994a795761c81",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "baffed8a5612eef5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ee9bef5fca40d2cf",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0cf99ec839d4f7e0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f5d392d1104b950a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7a357f29c9907c8e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1b195c6b65c680a7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9f34e0860a18d48f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#images": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ac81368e577484f0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "026a527f8925747c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "70917be16b7e4bea",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ea408a9d5f89ba0b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "080bc58c3d0cf78b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f23c9be0f2ebcdb6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch7_entity_mapping.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "fe9c2f143941d2ed",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ce9fd70d32a345bb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d70e2ae00d626098",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "46812241ff1abc1e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1ab518085732e926",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8e906a82e7cd8446",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "84d068d0a26d6652",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f6634bcb9ef05273",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3ce0721a3722bd27",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "755cc0a28d87aef2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2fae77da67f05f2a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0192ebab3e9538da",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "28232f0af04650ef",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "c5bac2e46d08e9d3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#timing": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0c67b61e33e574c6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0e87243a9e3f7877",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1414a943f10c0956",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "70732f4cdcc56372",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2115e8126aab34f2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8f564e6a23daea9c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "25c1d39e7c4d5fbb",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8d0b7527c7eac0fc",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch8_composed_entities.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e523628c584278ea",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "493e3414d3d320f6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5c02c8e917edfc27",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f5458bce59257ece",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d49ec0b998b8d651",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0c98b066fb84fa45",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7534568dbb87b511",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "588c97fdf3fdddd9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "17a707fd2d8227b3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d3392069971efe89",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "aea51a2cadb880ec",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f1d325944979a2d5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c11c02d018541ff4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3bc1ad99419c5dc9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c67ba42bc385c31a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6cf0c98521dcd1a1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a854a5b09de09896",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "851017e12478c714",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2a148b60355ca49b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e853f62298370741",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch9_device_mapping_controls.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "084c3685f0dd411c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6174bda3b7fffde6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d48be009ca7e1548",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d37ab51a5611f426",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d05e00bb69ef2bba",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5c5abb13e512dffa",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "53dc4f0fab8a9b02",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "bbc69e781b8508ec",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e582a22f817b8623",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "19f3dab0afac66dc",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9a7c0b8ad5adcc94",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "585b4d5faffa7b0f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "27decd85ea4d6900",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "00cdefe4da2173ba",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#energy": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "49f223286fb96e5d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "97f831bee89781c1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "49f26ce84cc94fb3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "14b8f982a8c48cc7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7953274f6990ad50",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a7c605829f7793af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "716ad46a81edd537",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3167ed38efa50687",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch10_device_mapping_sensors.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4cbebddfad3cc14a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "93f9143d953e788e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "da2d44f699c6bcec",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "68db112e187f61bb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1de343d44eb450c0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "93a5c3ea242c128d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c38f320616899bfe",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f71bbbea79cd3c14",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "cabb2f6ed59894b3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4823276ae354cef4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "082b2e4407859dd4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ab7a2b79235e33f0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f935f0b51d34f99c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "69e6a61e2040e736",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#momentary": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8629ebb89d3b8f0f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7013e943763c9cf0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9260e7bcbf29a8fc",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e26c07df37a09e88",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "59dc5d301ba03412",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a5a0ae232df8ad09",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "728bc76976156ca0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8d86ffa60a00ba4f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch11_device_mapping_special.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "87a0ed7739f2a355",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2a5a5a0bef125862",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4c3a9028d06cd929",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f73521f6eb256bf3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "da39b0d9ba970cf5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "14ae464b5d2dab52",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6482af6bb23e13d7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "cd53e9999b908936",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d6d27e19dd3b0a12",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7d19353e5d6e61f6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "49a70e5d73222798",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e9abbf2ad45207cf",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c9d391ba9d8d672c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7c38f98465376346",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#commissioning": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4b5258e091eaa1c0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "38a21a865c9837c2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#plugins": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0e47bcc2beb2bbfe",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "57bd9a97488910c2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1f8e8e13f9f44308",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b83c8a21d15b7f97",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a4e2d24d34be9fe0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "cf9ae86e53736555",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ab43ab381d900290",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0313b700d2cef9fb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch12_standalone_devices.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b32cb910ec824302",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "dde8a44b2294c8eb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a29a9b65b7e89dfc",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2bae9b8adb02936a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "be9bdd9ed6ef833e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2ef49a630b764db4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ea00b2edf034f5cd",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "77f3bada053df17f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#codes": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "324bbb7aa43c71fe",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f38538c725e3a388",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "08b94089c6ade866",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d935982909a57d4f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "99a0661e58002acb",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "cc60e770196bd234",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1a07f67b7b26c915",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "052d26283bd89f50",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b3976090d6e9cb54",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "00fc15de40bc213e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0cc8e15dec6804aa",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b56ef58c8a0aaa4f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f944dc73c83e3e05",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1171cc9144bb3ee9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch13_commissioning_multifabric.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "92f5ef1691fe74a5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1a2f1e10af4121f7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f0d12e618a095ec7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4c453749c75a29de",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b46cd93a56ad2029",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d96714717bb0963d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2153e74752cfc961",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e85b980f7a7b30c3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b6242d2812041031",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d7c0ef5f4a015366",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6e3aa470713f424c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "416216a61a58740c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a1bbb7a1213bc3f8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "608de038d6b8defe",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "40ca68154723864e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3bb99a7f3f8a7d09",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#no_response": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "20c7697a5be7af33",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7893f2cbd8bbe310",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "fe68a15637200caf",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "53f0b9c5a86435ce",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "82d1e0de08db2d38",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b0dc3d38564894d7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch14_apple_home.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b9b9b5a09ed8787a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1ef8da04487557ec",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4b9fe1b7aad37e61",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "c6efb6aede0f5476",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f6249f4e6d07ab5c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d014a8269f206356",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#prerequisites": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e02d5b80ace9da60",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a4b346391d8a86e3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4374952f14665e8b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3f01a91693078995",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4caab4f663bee520",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "592b4954d44c7e92",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6d4dc63ea40db1d7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e7abdf92bd526ce8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "194198bf3d617212",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "27208a45daccd92d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a682137e26c87422",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6dde3d7eb1b37967",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "869bac6b7759ca0d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f75152f0473b98e7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b7373bfd59046e7a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fb1c21a9fbd68fce",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch15_google_home.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6778c66f203cc6cb",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "75a424ae943f03f4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "62f6800adc13a77b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "43e598e6903ec80f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "fc14cacfd57b8c98",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "35494318aa76ff34",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#prerequisites": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "59ea7cbca76153b9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "be7f6f0d3ab00382",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "84102f5949791658",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "37467a2db9cec47e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9dc56d12b88ea46a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5585257537af6483",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "89077457b810465f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "75ba7b862f1d098a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "43478bf91365bdeb",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9716bcc326a99a7d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "46c0885439a07ec0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3407ce66cca837c7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "68d1a10a7548faa5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f746e22c245d510e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2b90fe62861f5910",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "c3b263be470b8a61",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch16_amazon_alexa.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b12c45ae38f0d60a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4307fa0eb2fb2bc6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "687014ce7f9f9e22",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "67ee6277d8e136f9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1ac2580b8034743f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "be59b553a4151233",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "16cc6ed75f989268",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "71b725557cfd99da",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d50b4aa4efb332f0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2a54f51fba5a1358",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f4b5df2f848b1e72",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d8b57054fce627f8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#controller_notes": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5149e94a1093767e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "233c6190e05c20e9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "fb668de38caa2d1a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f8d244feee61db0b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "57d1ff01866752db",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6a840df931e5960f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#splitting": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a209c53c9daeaaee",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3206bf4f4f8ce646",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8202e0d7ab872d63",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "18f793eaf57428b5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "117e59837d098818",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ab186375d832f526",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch17_controller_compatibility.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f6460d838f9b3140",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "99cf9b38446b5eda",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "21b0cb46b8288dec",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "cce47b6eb1c49018",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "60da084236a45f68",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d39aabeeef3219db",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ae0bf2c26ad840af",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5726fa5d62fbf438",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "eb57213b8f91f76f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b530c46287ad7e11",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2d70734c284bcc7d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a0c7b2e4a9ad6fa2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3aa1bfcbe772ebe1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "229563904cf5d79d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "75a228f9d1497ebd",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "907261a961c00d9f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a821e496c819a152",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e9055510d484a322",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7cf11183458de4c3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8910ba47c5bfca89",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch18_bridge_operations.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1b814c8d4d63b654",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "28daed2a3af46635",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "03795c5a030171a9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6dd0a1fbb73e88d9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a03958d4a284d77d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "70467724c58a4191",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d8d738eb797f10b6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fde9f752509c90ee",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "27d32a004fe98b67",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "696a796691f48038",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b6ff8d410a512c16",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e365925828863aae",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "83554fa4f5c4607e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "018badb65e57f2b2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d817984c11215794",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fa4af0e46eb17cc4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2f9fd98a06ed13b7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f229be9aa4d53c39",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "25d30d6e46a43625",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "989066571b85ced4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch19_health_network_map.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "eb435b0c504e4140",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6ba23055dda8c707",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2385590bf2b77285",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "71d2d740c49d610f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2a56dc3bfc246215",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f00f5c5a5401595c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d78ae316be9bd312",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "c7e3c940b2f489f9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "deb20f8083434e31",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1453c549f4e11221",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "eba410f4db0aac97",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "deb87d49099a8983",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8d15e4830304efd9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ed695d293832edf6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "55a993240bd189da",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "674b3c2313f929d2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "00f667d7ea20bf0c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "c140fb39787f9a1e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "56b107077253d60d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "90d2475fc0e436b5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch20_network_security.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0311b7d75f887c87",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9c5dad4bbe731c18",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7ea73dbd1de2ae56",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a799663937ebf059",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a0f86a5d4d2fb1be",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4a4107eacd5c4c25",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e52fe7cf9c2e73b4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ba3a3dced856b771",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6fb0201245b59747",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2bcf8d45b68ada04",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "811309ffb0aa6419",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7ff4fd5e9503e3a1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c2944da304e52cff",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "81668a43e14ec554",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "254619840f665de1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d2ada8ab6da62e15",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a69efb21d40d8b70",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "21b9fc3f326fad97",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ddb43d9224fba3b3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "129c73b113927182",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch21_plugins_api.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a8f4fcc575640c54",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "48845c19d277c96b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#header": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9290a7c707a30105",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8aa145450a782f41",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#why": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6be64c05fc0069af",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "512790ffefa5b730",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#concept": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e8608489a3738927",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ee99b98cbe63f3ef",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#boundaries": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6ee27673e70cb87e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "eb135fdcce21d497",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#steps": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0bbf658d9ea9c331",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b26c1cd24ce35c27",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#reference": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "682b6b7dd0a3add8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fc4272a60f66b60b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#scenario": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6b0bb5c9d5819a83",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d5a36973ee8ebf28",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#troubleshoot": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4a69e2dca1dc6127",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4e0811d10d593f09",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#faq": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1cd1888716c9254f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6dd1c8ba1bd85bcc",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:ch22_backup_troubleshooting.html#sources": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5e10f4bd3173f7f9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e7f5f4d70fd0b70f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:sales.html#main": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "150dd8ccf76fd221",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6d5e193e6c98f924",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:prompts.html#main": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "32e9b9c81b58f3a6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "11707307c5aa5ac8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:skills.html#main": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "20ade96d562694e4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5bfb2e94ee0b82b0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:site.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3e4c00e2b3c9d85a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "cb23c0522c388022",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:site.brand": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4f1e4c426e7a2557",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "da3efea9bbd9d6b4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:site.subtitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "24c940f7f1849a9a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ed103bca357343df",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:site.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9e06f64e941fcff4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "10747dbc0de33ce7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:site.footerMeta": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e7c377467b859e63",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1f3fa881f8ce1672",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:hub.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "bcb271a8b7054a73",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3f85ca7bdcded287",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch1_overview.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f7d7899f29747215",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8f32b2f23f32a623",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch1_overview.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "04bbc16bca6820c6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5f4d71a4bb4a4460",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch1_overview.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1ca8409ca0b2ea08",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fb7fbc5ce0caaf61",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch1_overview.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "580a12501896411a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "76da7f59e8656596",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch1_overview.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3eec4a5dcb18097c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a8ae1552046275eb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch1_overview.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7b834f1fbd556942",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "bff88df65c166fa2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch2_install.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4b5f3d7b98e1a39f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "536fd114f55b490c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch2_install.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "471d75e893f623a5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "daa9f5384c49d2cb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch2_install.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8ae253437c6814ce",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f051272aead615b4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch2_install.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "05c010bd84480d40",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "36a372b19cb75457",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch2_install.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8ee162b2a85ac3d7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "daf0664af87262a5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch2_install.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7b834f1fbd556942",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "bff88df65c166fa2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch3_dashboard.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6c015a50877ec1b4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "8fdb9da152c66505",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch3_dashboard.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3f2566f5d684f8b3",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "36948bbbdb684f21",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch3_dashboard.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "53563eaf638ee4a2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e35a025859529fa4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch3_dashboard.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7eb83e830de001db",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d5d44a8909b5a638",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch3_dashboard.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2442ac55666a4d44",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3e510ebe4bd9ffd7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch3_dashboard.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7b834f1fbd556942",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "bff88df65c166fa2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch4_create_bridge.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3e3f2b444d0737bf",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4ce1d22d9caa077b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch4_create_bridge.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a8ed7dbf97ef2d77",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6a72c0093d7c3f07",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch4_create_bridge.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f4430aba4c04ec4e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0f8b6c93f3536697",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch4_create_bridge.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "c5ccb597df6352b1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6dd88f8af64a72b8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch4_create_bridge.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "efb248a3c75ba0b7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "c584e5c2f4538b65",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch4_create_bridge.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7b834f1fbd556942",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "bff88df65c166fa2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch5_filters.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d031a3c487ae51ca",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7f445b4f45b20346",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch5_filters.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "742a9d38f5d3cc50",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "742a9d38f5d3cc50",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch5_filters.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4ee6b756e443f847",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4ee6b756e443f847",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch5_filters.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "699ffeb9a0a20270",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6ff163d85f6ef8e9",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch5_filters.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "434b7f948cab698c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "327026d40d81058a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch5_filters.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch6_bridge_settings.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b8e24010c4c472c6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7eb77ef385aa7a57",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch6_bridge_settings.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0bb1450d44b93ded",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "33d54c2cb15f5e97",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch6_bridge_settings.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ff1daa109db0a6a6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "85da48ddc74b5702",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch6_bridge_settings.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "be1418b5f45b0989",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "80c88a38782fc066",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch6_bridge_settings.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "693c4095f9367d4d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ffc3c8da88c59c23",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch6_bridge_settings.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch7_entity_mapping.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b9917de4f2e4b183",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b65ce77bcf588e9c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch7_entity_mapping.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "db14b9e1d1766fa8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "db14b9e1d1766fa8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch7_entity_mapping.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2300f3771e028e87",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2300f3771e028e87",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch7_entity_mapping.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f929205dd574e7fe",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "eb2c42c93b02dc9d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch7_entity_mapping.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f6e3ba23f3a32edb",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "01ed45f6efff922a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch7_entity_mapping.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch8_composed_entities.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "36547b61b98c053c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "abcbb6f35dbc7f74",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch8_composed_entities.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0a57c5b77dfc0bd4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6907746ff00aacdc",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch8_composed_entities.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "faa187180912d78e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d73c749b3556b64b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch8_composed_entities.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f0114a28ff08384f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "926bd8f3148af4a7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch8_composed_entities.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "154cbacf3242b4ec",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "30219ebaedd782aa",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch8_composed_entities.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch9_device_mapping_controls.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "66a714e56c50de04",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7e4295078fb10481",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch9_device_mapping_controls.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e27f72ff40c1e02f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a9470557bed23b92",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch9_device_mapping_controls.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "dd82144d3211a419",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9efa0fac53123165",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch9_device_mapping_controls.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "48467a87197ac1d7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9ca9a0a361cdbd7c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch9_device_mapping_controls.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "db2db8784601a34b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "068007d3f3e03e5f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch9_device_mapping_controls.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch10_device_mapping_sensors.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b1d16d6ab7828cc7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d46560c838da6357",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch10_device_mapping_sensors.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "90c50552350e1d53",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e1ea9acca92c5d49",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch10_device_mapping_sensors.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "336762b4394d4357",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fc4b3aeb682f92bd",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch10_device_mapping_sensors.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "b8a9956b62e02120",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5e4b1ef727affbed",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch10_device_mapping_sensors.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "488adfd131704b7c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "40a5b5237bd02710",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch10_device_mapping_sensors.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch11_device_mapping_special.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4bd605279af22b5b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d040dbe60cabfb1f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch11_device_mapping_special.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "35b17db4985d47aa",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "50981409362869a6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch11_device_mapping_special.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7a56483c195f248e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a098c3f059311fb0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch11_device_mapping_special.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1fc1e7e1c49c0aad",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b7c45d35d4a74c02",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch11_device_mapping_special.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1c3499bd5a56cccc",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "cb644c3e32bfdc7a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch11_device_mapping_special.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch12_standalone_devices.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "560e4bfc9fbbe15a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1ab873ee6d35aa06",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch12_standalone_devices.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3299bfa3a14a9f53",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6e11e22eeb6ad82c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch12_standalone_devices.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "87ebc54c1f236f62",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "75d0f8e693d971a7",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch12_standalone_devices.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "bc5bf0d4b19588a0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6625735559b29319",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch12_standalone_devices.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e5a9f7f330efe533",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d150c97b1e9a26b3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch12_standalone_devices.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "646ac2b3865d22a1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "f32d11a9cbdec1af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch13_commissioning_multifabric.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8f6d885b68ba65d1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0684a683ceba94a0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch13_commissioning_multifabric.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4e7b5767164ada96",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0684a683ceba94a0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch13_commissioning_multifabric.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3221b12ebaccb1e2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ea62e6bff51dfa39",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch13_commissioning_multifabric.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "be4e445af093601c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2a8e713b428f17fb",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch13_commissioning_multifabric.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "05f2a4c7d8ae5f71",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "bbf30110a33b3fc6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch13_commissioning_multifabric.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "34c9b16f19445835",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6bbb188700a7a86c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch14_apple_home.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8fe04670c3a15669",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d6f6ed17188e8246",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch14_apple_home.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "462fe55450875c38",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1dec1999e6f16d6f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch14_apple_home.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a1bc72abfb4cbaca",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b0142ecaad2bb65e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch14_apple_home.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f705135e9ecc18c9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ff8d957461851a32",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch14_apple_home.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "0fba2af4a1f0f131",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fb0876b963f3469d",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch14_apple_home.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "34c9b16f19445835",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6bbb188700a7a86c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch15_google_home.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a0b92419a922a20c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1af94a82e5411d8b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch15_google_home.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1d1b57c57d1783b9",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6d542cc8a43d394b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch15_google_home.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9f6f8726502c01b2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "dc454aeb76a3a68f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch15_google_home.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "47e226a9e6359fa1",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e489f364e7de28d3",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch15_google_home.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "ca8e9ed2c83e87af",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e6ffb33aa5c9b85f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch15_google_home.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "34c9b16f19445835",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6bbb188700a7a86c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch16_amazon_alexa.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2a5027f2c73a6ed4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "57314329a986b514",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch16_amazon_alexa.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1f39ef73051528c8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5fa110ebaf8c9220",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch16_amazon_alexa.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "8afb5e10fc870894",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ee738b07390003dd",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch16_amazon_alexa.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "449087e5b7bcbcb0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "de7f97aca1699c72",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch16_amazon_alexa.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f58b05687c65f356",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "06f4d7d229bc52db",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch16_amazon_alexa.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "34c9b16f19445835",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6bbb188700a7a86c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch17_controller_compatibility.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "647ccfc78dc40b45",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "eee170a933e160a4",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch17_controller_compatibility.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d50f23b34466b3b0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "9c62a66d9144d027",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch17_controller_compatibility.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "3d8e511ddbc06e9c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "261cd8dd5bd0a5c0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch17_controller_compatibility.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f3fec96ef5841376",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "a7318156e6b761f5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch17_controller_compatibility.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e72cbdee26f56585",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b0c3b4f07d9c641f",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch17_controller_compatibility.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "34c9b16f19445835",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6bbb188700a7a86c",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch18_bridge_operations.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2301ddac4fe5f84c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "58784b25e291df43",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch18_bridge_operations.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4e0fe23286d067e0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "d8aa1fb23db179f1",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch18_bridge_operations.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "520adaf27b1f6fe5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "dc989c7ddf07025b",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch18_bridge_operations.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "544c7a020fa40ec4",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "de6e7ea4c6919d89",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch18_bridge_operations.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "089d140c788786c5",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "fa7bbf31170921e6",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch18_bridge_operations.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "26f4420288b75c76",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1fe430f1b63accc2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch19_health_network_map.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "7b3bf7d4985633d8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "7259f966e1aa8e55",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch19_health_network_map.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "52a1f29c56be772c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0f70b9e97ff5920e",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch19_health_network_map.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9d03c8e52bb2fdc2",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3d150aac0e40b854",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch19_health_network_map.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "d9029bdd6e9b5ea7",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "03c4f1925f468227",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch19_health_network_map.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "e0852c9a40cd069f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "aa1e7f83859c4b42",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch19_health_network_map.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "26f4420288b75c76",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1fe430f1b63accc2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch20_network_security.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "77a6b9d8470bf05b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "3326d11c241f569a",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch20_network_security.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "6e5db007073a77f6",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "79a8e8885f34f5a5",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch20_network_security.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "1a2bbfab2312ad6e",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "5d77f120bd9ed9dc",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch20_network_security.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5b52ce4fd18b019d",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "2a7cabd65fe04e83",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch20_network_security.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "5f16e4575a59cf64",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "31756523b90e09af",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch20_network_security.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "26f4420288b75c76",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1fe430f1b63accc2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch21_plugins_api.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a318b2cbdf5d24f0",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "e9613eb66f76e595",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch21_plugins_api.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "9e54920d252e043a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "ab737e1aaa0fa0b0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch21_plugins_api.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "500cd6fc56a7c68b",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "4e084666085233e0",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch21_plugins_api.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "a1e969b70adc1f6c",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "db925d48e7650073",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch21_plugins_api.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "77f4112ce5659fdd",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "59a2163bad514f77",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch21_plugins_api.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "26f4420288b75c76",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1fe430f1b63accc2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch22_backup_troubleshooting.html.title": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "4a0aaa114f67768f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "0ac527a3ab566320",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch22_backup_troubleshooting.html.navLabel": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "922a571a3f35029a",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "15edcba11af294d8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch22_backup_troubleshooting.html.pagerTitle": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "f93fda3e76f036a8",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "50fd80021f2955d8",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch22_backup_troubleshooting.html.card": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "dfdcc08de57d754f",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "b6d9f32b53c36920",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch22_backup_troubleshooting.html.description": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "2beba23bab7518be",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "6ef89f9b008c3774",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   },
   "en:chapters.json:ch22_backup_troubleshooting.html.part": {
-   "status": "pending",
+   "status": "complete",
    "sourceHash": "26f4420288b75c76",
-   "targetHash": null,
-   "registeredAt": "2026-09-02"
+   "targetHash": "1fe430f1b63accc2",
+   "registeredAt": "2026-09-02",
+   "translatedAt": "2026-09-03"
   }
  }
 }
