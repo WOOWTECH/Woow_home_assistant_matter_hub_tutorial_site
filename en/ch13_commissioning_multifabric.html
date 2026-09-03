@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">配對心智模型</a>
-      <a href="#codes">配對資料安全</a>
-      <a href="#boundaries">版本與支援邊界</a>
-      <a href="#steps">安全加入多 Fabric</a>
-      <a href="#reference">移除與重設</a>
-      <a href="#scenario">日常維運策略</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Mental model</a>
+      <a href="#codes">Pairing data safety</a>
+      <a href="#boundaries">Version and support</a>
+      <a href="#steps">Safe fabric joins</a>
+      <a href="#reference">Remove and reset</a>
+      <a href="#scenario">Day-to-day strategy</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,123 +91,123 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch13_commissioning_multifabric.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 13</div>
-      <h1>Commissioning 與 Multi-Fabric</h1>
-      <p class="lead">把「掃碼」理解成建立信任關係，而不是一次性的加入動作。你會學會安全處理配對資料、逐一加入多個 Controller，並在移除、重設或清理孤兒資料前判斷真正影響。</p>
+      <h1>Commissioning and multi-fabric</h1>
+      <p class="lead">Treat "scanning the code" as building a trust relationship, not a one-off join. You will learn to handle pairing data safely, add controllers one at a time, and judge the real impact before you remove, reset or clean up orphaned data.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">配對成功不等於長期可用</h2>
-      <p>Matter Hub 是 Matter Bridge：它把 Home Assistant 實體轉成一個 Bridge 及其下的 Endpoint，讓 Apple Home、Google Home 或 Alexa 這類 Matter Controller 納入各自的家庭。它不是取代 Controller 的另一個 Controller。Commissioning（納管配對）會讓 Controller 與 Bridge 建立可持續驗證的信任；配對畫面關閉後，Fabric、操作階段的安全工作階段與訂閱仍繼續存在。</p>
-      <p>家庭常見問題不是「完全掃不到」，而是第一個生態系統可用、第二個加入失敗，或重啟後某個生態系統顯示離線。若把所有問題都用重設處理，你可能同時切斷原本正常的 Fabric、遺失房間與自動化關聯，還留下 Controller 端的孤兒裝置。本章的目標是讓你先辨識層級，再做最小變更。</p>
-      <div class="callout"><strong>判讀順序：</strong>先看 Bridge 是否執行，再看可被發現的 commissioning window，接著看 Fabric、session 與 subscription。這四層不能互相取代。</div>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">A successful commissioning is not the same as long-term reliability</h2>
+      <p>Matter Hub is a Matter bridge: it turns Home Assistant entities into one bridge and the endpoints under it, so a Matter controller such as Apple Home, Google Home or Alexa can onboard it into its own home. It is not a second controller that replaces the one you already have. Commissioning, the step that onboards the bridge, makes the controller and the bridge establish trust they can keep verifying; once the pairing screen closes, the fabric, the secure operating session and the subscription all still exist.</p>
+      <p>At home the usual problem is not "nothing shows up at all". It is that the first ecosystem works, the second one fails to join, or one ecosystem shows offline after a restart. If you treat every problem with a reset, you can cut off a fabric that was working, lose room and automation links, and still leave orphaned devices on the controller side. The goal of this chapter is to make you identify the layer first, and then make the smallest possible change.</p>
+      <div class="callout"><strong>Read it in this order:</strong> check whether the bridge is running, then whether a commissioning window can be discovered, then the fabric, the session and the subscription. These four layers cannot stand in for each other.</div>
     </section>
 
-    <section id="concept" data-nav="配對心智模型">
-      <h2 data-icon="concept">從 Bridge 到狀態回報的心智模型</h2>
-      <div class="table-scroll"><table class="data-table"><thead><tr><th>層級</th><th>代表意義</th><th>故障時常見表現</th><th>安全檢查</th></tr></thead><tbody>
-        <tr><td>Bridge／Endpoint</td><td>Bridge 是被納管的 Matter 節點，Home Assistant 實體映射為其下 Endpoint。</td><td>全部裝置消失或型別不符。</td><td>先看 Bridge 執行狀態、Devices 映射與篩選預覽。</td></tr>
-        <tr><td>Commissioning window</td><td>允許新的 Controller 在有限期間建立信任；第一個由 Matter Hub 提供，後續由已在 Fabric 內的 Controller 開啟配對模式。</td><td>App 找不到配件、配對資料被拒。</td><td>先分清初次納管或新增 Fabric；不要先 reset。</td></tr>
-        <tr><td>Fabric</td><td>一個管理網域及其憑證關係。同一 Bridge 可屬於多個 Fabric。</td><td>只有某個生態系統離線，其他仍正常。</td><td>在 Bridge 詳細資料或 Health 對照每個 Controller 的狀態。</td></tr>
-        <tr><td>Session</td><td>Controller 與 Bridge 之間可恢復的安全通訊工作階段。</td><td>控制暫時逾時，稍後可能恢復。</td><td>先觀察 session 是否重建與網路是否可達。</td></tr>
-        <tr><td>Subscription</td><td>Controller 訂閱屬性或事件變動，讓狀態主動更新。</td><td>控制可成功，但 App 狀態延遲或停在舊值。</td><td>比較 HA 狀態與 Controller 顯示，檢查訂閱而非重新配對。</td></tr>
+    <section id="concept" data-nav="Mental model">
+      <h2 data-icon="concept">A mental model from bridge to state reporting</h2>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Layer</th><th>What it means</th><th>How it usually fails</th><th>Safe check</th></tr></thead><tbody>
+        <tr><td>Bridge / endpoint</td><td>The bridge is the Matter node that gets commissioned, and Home Assistant entities map to the endpoints under it.</td><td>Every device disappears, or the types are wrong.</td><td>Check the bridge run state, the Devices mappings and the filter preview first.</td></tr>
+        <tr><td>Commissioning window</td><td>Lets a new controller establish trust for a limited time. Matter Hub provides the first one; after that, a controller already in the fabric opens pairing mode.</td><td>The app cannot find the accessory, or the pairing data is rejected.</td><td>Work out first whether this is initial onboarding or an extra fabric; do not reset first.</td></tr>
+        <tr><td>Fabric</td><td>One administrative domain and its certificate relationships. The same bridge can belong to several fabrics.</td><td>One ecosystem goes offline while the others stay fine.</td><td>Compare the status of each controller in the bridge details or in Health.</td></tr>
+        <tr><td>Session</td><td>A recoverable secure communication session between a controller and the bridge.</td><td>Control times out for a while and may come back later.</td><td>Watch whether the session is rebuilt and whether the network is reachable.</td></tr>
+        <tr><td>Subscription</td><td>The controller subscribes to attribute or event changes so that state is pushed to it.</td><td>Control works, but the app state lags or sticks at an old value.</td><td>Compare the HA state with what the controller shows, and check the subscription instead of re-commissioning.</td></tr>
       </tbody></table></div>
-      <p>Fabric 不是「同一家庭裡的使用者帳號」，session 也不是 Fabric。多個家人共用 Apple 家庭通常仍是同一個 Apple Fabric；再加入 Google Home 才是另一個 Fabric。Controller App 中的房間、名稱、家庭成員及自動化屬於該 Controller，不會因 Multi-Fabric 自動複製到另一個生態系統。</p>
+      <p>A fabric is not "a user account inside one home", and a session is not a fabric. Several family members sharing an Apple home are usually still one Apple fabric; adding Google Home is what makes a second fabric. The rooms, names, household members and automations inside a controller app belong to that controller, and multi-fabric does not copy them to another ecosystem.</p>
     </section>
 
-    <section id="codes" data-nav="配對資料安全">
-      <h2 data-icon="security">QR 與手動配對資料的安全界線</h2>
-      <p>QR 與手動配對資料是讓新 Controller 進入 commissioning 流程的敏感入口。只在 Matter Hub 本機管理畫面與你正在操作的官方 Controller App 之間使用；不要貼到聊天室、工單、公開截圖、日誌附件或版本庫。教學截圖也應完整遮蔽，而不是只遮住其中幾位字元。</p>
+    <section id="codes" data-nav="Pairing data safety">
+      <h2 data-icon="security">Where the safety line runs for QR and manual pairing data</h2>
+      <p>A QR code and manual pairing data are the sensitive entry point that lets a new controller into the commissioning flow. Use them only between the local Matter Hub admin screen and the official controller app you are working in; do not paste them into chat, tickets, public screenshots, log attachments or a repository. Redact them completely in tutorial screenshots too, rather than covering only a few of the characters.</p>
       <ul>
-        <li><strong>初次 QR：</strong>優先直接以第一個 Controller 的官方 App 掃描 Matter Hub 畫面，不下載、不轉傳、不拍照保存；同一份 QR 不能拿來加入第二個 Fabric。</li>
-        <li><strong>後續手動輸入：</strong>在第一個 Controller 找到已納管的 Bridge，開啟「配對模式」取得當次資料，再於第二個 Controller 的數字碼入口輸入；本文件不提供任何範例值。</li>
-        <li><strong>操作環境：</strong>避免螢幕分享、錄影或旁觀者；配對模式只維持完成新增所需時間，用畢不保存資料。</li>
-        <li><strong>排錯紀錄：</strong>只記時間、Bridge 名稱、Controller 類型、階段與已遮蔽錯誤，不記配對資料或內部識別值。</li>
+        <li><strong>The first QR code:</strong> scan the Matter Hub screen directly with the first controller's official app wherever you can, and do not download it, forward it or photograph it for later; the same QR code cannot be used to join a second fabric.</li>
+        <li><strong>Manual entry afterwards:</strong> find the bridge you already onboarded in the first controller, open "pairing mode" to get the data for that one attempt, then type it into the second controller's numeric-code entry point; this guide gives no example values.</li>
+        <li><strong>Where to run it:</strong> avoid screen sharing, recording or onlookers; keep pairing mode open only as long as the addition needs, and do not keep the data afterwards.</li>
+        <li><strong>Troubleshooting notes:</strong> record only the time, the bridge name, the controller type, the stage and the redacted error, never the pairing data or internal identifiers.</li>
       </ul>
-      <div class="callout warn"><strong>注意：</strong>Controller 已加入後，不要把第一次的 QR 再交給第二個 Controller。後續 Fabric 必須由現有 Controller 對 Bridge 開啟配對模式；這個動作也不能替代網路、session 或 subscription 排錯。</div>
+      <div class="callout warn"><strong>Warning:</strong> once a controller has joined, do not hand the first QR code to a second controller. Every later fabric has to be opened through pairing mode on the bridge from an existing controller, and that action is no substitute for network, session or subscription troubleshooting.</div>
     </section>
 
-    <section id="boundaries" data-nav="版本與支援邊界">
-      <h2 data-icon="compare">Release channel、成熟度、Controller 支援分開看</h2>
-      <div class="table-scroll"><table class="data-table"><thead><tr><th>事實</th><th>Stable 2.0.55 結論</th><th>不要推論成</th></tr></thead><tbody>
-        <tr><td>Release channel</td><td>本章以 tag v2.0.55、固定 commit 的 Stable 程式與 pinned Add-on 為基準。</td><td>Alpha、Testing 或後續版本也有相同行為。</td></tr>
-        <tr><td>產品成熟度</td><td>Bridge commissioning、Fabric 健康資訊與 orphan cleanup 工作流程存在於 Stable；一般 Bridge 流程按穩定功能說明。</td><td>Stable 內每個裝置型別都同樣成熟。</td></tr>
-        <tr><td>實驗性功能</td><td>Server Mode 多實體雖在 Stable 出現，仍是「Stable 內的實驗性功能」。</td><td>可用來承諾正式生產支援或與 Bridge 完全相同。</td></tr>
-        <tr><td>Controller 支援</td><td>是否接受 Bridge、某個 device type／cluster，仍由 Controller 與其版本決定。</td><td>成功納管就保證每個 Endpoint、屬性與事件都呈現。</td></tr>
+    <section id="boundaries" data-nav="Version and support">
+      <h2 data-icon="compare">Keep release channel, maturity and controller support separate</h2>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Fact</th><th>Conclusion for Stable 2.0.55</th><th>Do not infer</th></tr></thead><tbody>
+        <tr><td>Release channel</td><td>This chapter is based on the Stable code at tag v2.0.55 with a pinned commit, plus the pinned add-on.</td><td>That the Alpha channel, the Testing channel or a later version behaves the same way.</td></tr>
+        <tr><td>Product maturity</td><td>Bridge commissioning, fabric health information and the orphan cleanup workflow all exist in Stable; the ordinary bridge flow is described as a mature feature.</td><td>That every device type inside Stable is equally mature.</td></tr>
+        <tr><td>Experimental features</td><td>Server Mode with several entities does appear in Stable, but it is still "an experimental feature inside Stable".</td><td>That you can promise production support for it, or that it is exactly the same as a bridge.</td></tr>
+        <tr><td>Controller support</td><td>Whether a bridge, a given device type or a cluster is accepted is still decided by the controller and its version.</td><td>That a successful onboarding guarantees every endpoint, attribute and event is shown.</td></tr>
       </tbody></table></div>
-      <p>因此，看到 Fabric 已建立只能證明信任關係已加入；看到 session 只能證明目前存在通訊工作階段；看到 subscription 才更接近持續回報。最終仍要對每個代表性型別實測「顯示、控制、狀態回報」三件事。</p>
+      <p>So an established fabric only proves that the trust relationship is in place; a session only proves that a communication session exists right now; a subscription comes closer to proving continuous reporting. In the end you still have to test "display, control and state reporting" yourself on every representative type.</p>
     </section>
 
-    <section id="steps" data-nav="安全加入多 Fabric">
-      <h2 data-icon="steps">安全的 Multi-Fabric 加入程序</h2>
+    <section id="steps" data-nav="Safe fabric joins">
+      <h2 data-icon="steps">A safe multi-fabric join procedure</h2>
       <ol class="steps">
-        <li><h3>先固定 Bridge 身分與內容</h3><p>在 Matter Hub 開啟 Bridges，確認目標 Bridge 正在執行、名稱可辨識，並用 Devices 或篩選預覽核對預計暴露的 Endpoint。配對期間不要同時改名稱、埠、篩選或映射。</p></li>
-        <li><h3>備份並記錄目前正常基線</h3><p>依部署方式備份持久化資料；只記錄 Bridge 名稱、既有 Controller 種類、裝置數量級與測試結果。不要把任何配對資料或內部識別值寫入紀錄。</p></li>
-        <li><h3>先加入主要 Controller</h3><p>在 Bridge 的配對區開啟 commissioning window，於主要 Controller App 選擇新增 Matter 配件並掃描本機 QR；無法掃描時才使用手動入口。完成後確認 Bridge 與數個代表性 Endpoint 可見。</p></li>
-        <li><h3>驗證雙向狀態</h3><p>在 Controller 切換一個低風險燈或開關，確認 Home Assistant 狀態更新；再由 Home Assistant 操作，確認 Controller 不只可控制，也能收到狀態變化。</p></li>
-        <li><h3>由主要 Controller 開啟配對模式</h3><p>在第一個 Controller 的家庭設定或 Bridge 詳細資料找到已納管的 Bridge，選擇開啟配對模式。它會產生供下一個 Controller 使用的當次手動資料；不要重掃 Matter Hub 第一次的 QR，也不要保存或轉傳資料。</p></li>
-        <li><h3>在下一個 Controller 輸入當次資料</h3><p>每次只加入一個新 Fabric，在第二個 App 的新增 Matter 裝置流程選擇數字碼／手動入口，直接輸入第一個 Controller 當下顯示的資料。完成後立即做顯示、控制與狀態回報測試。</p></li>
-        <li><h3>整理各自房間與名稱</h3><p>在每個生態系統內獨立整理房間及顯示名稱。不要期待第一個 Controller 的房間、自動化或家庭成員同步到第二個。</p></li>
-        <li><h3>關閉變更窗口並觀察</h3><p>完成所有新增後，不再變更 Bridge 結構，經過重啟與一段日常使用觀察每個 Fabric 的 session／subscription。保留成功基線供日後比較。</p></li>
+        <li><h3>Pin down the bridge identity and contents first</h3><p>Open Bridges in Matter Hub, confirm that the target bridge is running and that its name is recognizable, and cross-check the endpoints you expect to expose in Devices or in the filter preview. Do not change the name, the port, the filter or the mapping while you are commissioning.</p></li>
+        <li><h3>Back up and record the current working baseline</h3><p>Back up the persisted data the way your deployment requires; record only the bridge name, which controllers are already attached, the rough device count and the test results. Never write pairing data or internal identifiers into those notes.</p></li>
+        <li><h3>Add the primary controller first</h3><p>Open the commissioning window in the bridge's pairing area, then in the primary controller app choose to add a Matter accessory and scan the local QR code; use the manual entry point only when you cannot scan. When it finishes, confirm that the bridge and a few representative endpoints are visible.</p></li>
+        <li><h3>Verify state in both directions</h3><p>Toggle one low-risk light or switch from the controller and confirm that the Home Assistant state updates; then operate it from Home Assistant and confirm that the controller not only controls it but also receives the state change.</p></li>
+        <li><h3>Open pairing mode from the primary controller</h3><p>In the first controller's home settings or bridge details, find the bridge you already onboarded and choose to open pairing mode. It produces the one-time manual data the next controller needs; do not rescan Matter Hub's first QR code, and do not save or forward the data.</p></li>
+        <li><h3>Enter that one-time data in the next controller</h3><p>Add one new fabric at a time. In the second app's Add Matter device flow, choose the numeric-code / manual entry point and type in exactly what the first controller is showing at that moment. As soon as it finishes, test display, control and state reporting.</p></li>
+        <li><h3>Tidy up rooms and names in each ecosystem</h3><p>Sort out rooms and display names separately inside each ecosystem. Do not expect the first controller's rooms, automations or household members to sync to the second.</p></li>
+        <li><h3>Close the change window and watch</h3><p>Once every addition is done, stop changing the bridge structure, and watch each fabric's session and subscription through a restart and a stretch of ordinary use. Keep the successful baseline so you can compare against it later.</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="移除與重設">
-      <h2 data-icon="warning">移除、reset 與 orphan cleanup 不是同一件事</h2>
-      <div class="table-scroll"><table class="data-table"><thead><tr><th>動作</th><th>適用時機</th><th>主要影響</th><th>何時不要做</th></tr></thead><tbody>
-        <tr><td>從 Controller 移除配件</td><td>你確定只退出該生態系統，其他 Fabric 要保留。</td><td>該 Controller 的房間、名稱、自動化關聯可能失效。</td><td>只是短暫 No Response、session 可恢復時。</td></tr>
-        <tr><td>移除 Fabric</td><td>已確認某個管理關係不再使用，且能辨識正確對象。</td><td>該 Fabric 無法再控制 Bridge；其他 Fabric 理論上獨立，但仍須驗證。</td><td>無法辨識哪個 Fabric、沒有備份或仍有家庭成員依賴時。</td></tr>
-        <tr><td>Reset Bridge</td><td>持久化信任資料不可恢復、計畫完整重建且接受所有 Controller 重配。</td><td>可能切斷全部 Fabric，Controller 端留下需另行移除的舊配件。</td><td>單一 Endpoint 異常、單一 Controller 離線、名稱或房間錯誤時。</td></tr>
-        <tr><td>Orphan cleanup</td><td>Dry-run 顯示已從 HA 刪除、且 tombstone 至少經過七天保護期的 entity identity／mapping 殘留。</td><td>只清實體身分與映射殘留，不是清 Fabric；誤刪仍可能讓重新出現的實體失去原映射身分。</td><td>HA registry 尚未完整載入、部署磁碟未掛載、還原尚未完成或你看不懂候選項目時。</td></tr>
+    <section id="reference" data-nav="Remove and reset">
+      <h2 data-icon="warning">Remove, reset and orphan cleanup are three different things</h2>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Action</th><th>When it applies</th><th>Main impact</th><th>When not to do it</th></tr></thead><tbody>
+        <tr><td>Remove the accessory from the controller</td><td>You are sure you only want to leave that ecosystem and keep the other fabrics.</td><td>That controller's room, name and automation links may stop working.</td><td>When it is only a brief No Response and the session can recover.</td></tr>
+        <tr><td>Remove the fabric</td><td>You have confirmed an administrative relationship is no longer used, and you can identify the right one.</td><td>That fabric can no longer control the bridge; the other fabrics are independent in theory, but you still have to verify it.</td><td>When you cannot tell which fabric it is, when you have no backup, or when household members still depend on it.</td></tr>
+        <tr><td>Reset Bridge</td><td>The persisted trust data cannot be recovered, you plan a full rebuild, and you accept re-commissioning every controller.</td><td>It may cut off every fabric and leave stale accessories on the controller side that you have to remove separately.</td><td>When one endpoint misbehaves, one controller is offline, or a name or room is wrong.</td></tr>
+        <tr><td>Orphan cleanup</td><td>The dry run shows leftover entity identity / mapping data for entities already deleted from HA whose tombstone has passed at least the seven-day protection period.</td><td>It only clears leftover entity identity and mapping data, not fabrics; a wrong deletion can still cost a reappearing entity its original mapping identity.</td><td>When the HA registry has not fully loaded, the deployment disk is not mounted, a restore is unfinished, or you do not understand the candidate list.</td></tr>
       </tbody></table></div>
-      <div class="callout danger"><strong>危險：</strong>執行 reset 或 orphan cleanup 前，先停止結構變更、取得可回復的持久化備份、列出受影響 Controller，並準備在每個 Controller 端清理舊配件。不要以「先按看看」驗證。</div>
-      <p>Orphan cleanup 是清理由 HA registry 永久刪除之實體留下的 identity／mapping 資料，不是清除 Matter Fabric，也不是一般連線修復。v2.0.55 先以 dry-run 預覽，並用七天 tombstone 降低短暫消失造成的誤判。若 HA 尚未完整載入或持久化磁碟未正確掛載，先恢復正常部署與資料路徑，再評估候選項目。</p>
+      <div class="callout danger"><strong>Danger:</strong> before you run a reset or an orphan cleanup, stop structural changes, take a restorable backup of the persisted data, list the controllers affected, and be ready to clear stale accessories on every controller. Do not verify it by "pressing it and seeing what happens".</div>
+      <p>Orphan cleanup clears the identity / mapping data left behind by entities that were permanently deleted from the HA registry. It does not clear Matter fabrics, and it is not a general connectivity fix. v2.0.55 previews with a dry run first and uses a seven-day tombstone to reduce false calls caused by an entity vanishing briefly. If HA has not fully loaded or the persistence disk is not mounted correctly, restore the normal deployment and data paths first, and only then assess the candidates.</p>
     </section>
 
-    <section id="scenario" data-nav="日常維運策略">
-      <h2 data-icon="plan">把故障範圍限制在一個 Fabric</h2>
-      <p>小型家庭可用一座內容精簡的 Bridge 加入兩個 Controller；裝置數量較多、型別混雜或不同 Controller 能力差異明顯時，分拆 Bridge 通常比頻繁 reset 容易維護。分拆依據應是故障範圍、Controller 支援與區域，而不是隨意把同一實體重複暴露。</p>
+    <section id="scenario" data-nav="Day-to-day strategy">
+      <h2 data-icon="plan">Keep the blast radius inside one fabric</h2>
+      <p>A small home can join two controllers with a single lean bridge. Once you have more devices, a mix of types, or controllers whose capabilities clearly differ, splitting the bridge is usually easier to maintain than resetting often. Split on blast radius, controller support and area, not by exposing the same entity again and again at random.</p>
       <ul>
-        <li>先建立「核心 Bridge」：只放各 Controller 都能穩定呈現的燈、開關等代表型別。</li>
-        <li>特殊型別另成 Bridge：窗簾、吸塵器、進階感測或實驗性類型先小量驗證。</li>
-        <li>每座 Bridge 使用可辨識且穩定的名稱；不要在納管後頻繁變更結構。</li>
-        <li>每次變更只測一座 Bridge、一個 Fabric、一種型別，讓排錯證據可歸因。</li>
+        <li>Start with a "core bridge": put only the representative types every controller renders reliably on it, such as lights and switches.</li>
+        <li>Give special types their own bridge: verify covers, vacuums, advanced sensors and experimental types in small batches first.</li>
+        <li>Give every bridge a recognizable, stable name, and do not keep changing the structure after onboarding.</li>
+        <li>Test one bridge, one fabric and one type per change, so your troubleshooting evidence points somewhere.</li>
       </ul>
-      <p>不要因第二個 Controller 不支援某種型別，就重設第一個 Controller 已正常使用的 Bridge。先從篩選或分拆降低第二個 Controller 看見的複雜度，並保留原本正常 Fabric。</p>
+      <p>Do not reset a bridge the first controller is already using happily just because the second controller does not support some type. Reduce what the second controller sees with a filter or a split first, and keep the fabric that already works.</p>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">依症狀找安全返回點</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Find a safe fallback point from the symptom</h2>
       <ol class="steps">
-        <li><h3>App 完全找不到 Bridge</h3><p>確認 Bridge 正在執行且 commissioning window 尚有效；讓手機與 Matter Hub 所在網路可進行本機 IPv6 與 mDNS 發現。先修正介面、VLAN 或 multicast 路徑，不要 reset。</p></li>
-        <li><h3>顯示已配對，但 Endpoint 不完整</h3><p>先核對 Filter、Devices 映射與 Controller 支援的 device type。Fabric 成功不代表 Controller 接受所有型別；用一個基本燈或開關作對照。</p></li>
-        <li><h3>只有一個 Controller 顯示離線</h3><p>其他 Fabric 正常表示 Bridge 與 HA 不一定故障。查看該 Fabric 的 session／subscription、該 Controller 的家庭中樞及網路路徑，避免移除全部 Fabric。</p></li>
-        <li><h3>可控制但狀態不更新</h3><p>比較 Home Assistant 實際狀態與 Controller App，檢查 subscription 是否持續；先重新開啟 App 並觀察 session 恢復，不要用重新配對取代訂閱排錯。</p></li>
-        <li><h3>移除後仍看到灰色舊配件</h3><p>這通常是 Controller 端的房間或快取項目。先在原 Controller 端移除舊配件；不要因此直接清除 Matter Hub 全部儲存。</p></li>
-        <li><h3>Orphan cleanup 列出不確定項目</h3><p>取消操作，確認 HA registry 已完整載入、持久化資料掛載及還原已完成。只有能證明該 entity 已從 HA 刪除，且候選 identity／mapping 通過保護期時才重新評估。</p></li>
+        <li><h3>The app cannot find the bridge at all</h3><p>Confirm that the bridge is running and that the commissioning window is still valid, and make sure the phone and the network Matter Hub sits on can do local IPv6 and mDNS discovery. Fix the network interface, the VLAN or the multicast path first; do not reset.</p></li>
+        <li><h3>It says commissioned, but the endpoints are incomplete</h3><p>Cross-check the filter, the Devices mappings and the device types the controller supports. A successful fabric does not mean the controller accepts every type; use a plain light or switch as your reference.</p></li>
+        <li><h3>Only one controller shows offline</h3><p>If the other fabrics are fine, the bridge and HA are not necessarily at fault. Look at that fabric's session and subscription, that controller's home hub and the network path, and avoid removing every fabric.</p></li>
+        <li><h3>Control works but the state does not update</h3><p>Compare the real Home Assistant state with the controller app and check whether the subscription is still alive; reopen the app first and watch the session recover, and do not let re-commissioning stand in for subscription troubleshooting.</p></li>
+        <li><h3>A grayed-out old accessory is still there after removal</h3><p>That is usually a room entry or a cached item on the controller side. Remove the stale accessory in the original controller first; do not wipe all of Matter Hub's storage over it.</p></li>
+        <li><h3>Orphan cleanup lists items you are not sure about</h3><p>Cancel the operation, and confirm that the HA registry has fully loaded, that the persisted data is mounted and that any restore has finished. Reassess only when you can prove the entity was deleted from HA and the candidate identity / mapping has passed the protection period.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>Multi-Fabric 會同步房間、名稱與自動化嗎？</summary><div class="body">不會。Multi-Fabric 共享的是同一 Matter Bridge 的裝置能力與狀態，不是 Apple、Google、Alexa 的家庭資料模型。你要在每個 Controller 分別命名、分房與建立自動化。</div></details>
-      <details class="faq"><summary>第二個 Controller 可以直接掃第一次的 QR 嗎？</summary><div class="body">不可以重用。到第一個 Controller 的 Bridge 詳細資料開啟配對模式，取得當次手動資料，再從第二個 Controller 的數字碼入口加入；不要保存、轉傳或放入排錯紀錄。</div></details>
-      <details class="faq"><summary>某個 Fabric 離線，需要 reset 整座 Bridge 嗎？</summary><div class="body">通常不需要。先比對其他 Fabric、Bridge、HA、session 與 subscription。Reset 是所有正常層級都無法恢復且你接受完整重建時的最後手段。</div></details>
-      <details class="faq"><summary>何時可以用 orphan cleanup？</summary><div class="body">只有在 HA registry 與持久化資料正常、已備份，dry-run 候選確實是已刪除實體留下並經七天 tombstone 保護的 identity／mapping 時。它不清 Fabric，也不是 No Response 的修復按鈕。</div></details>
-      <details class="faq"><summary>Stable 2.0.55 的 Server Mode 可以照相同步驟處理嗎？</summary><div class="body">不能直接等同。Server Mode 多實體是 Stable channel 內的實驗性功能；先用一般 Bridge 建立基線，並另行小範圍驗證 Controller 支援。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Does multi-fabric sync rooms, names and automations?</summary><div class="body">No. What multi-fabric shares is the device capabilities and state of the same Matter bridge, not the household data model of Apple, Google or Alexa. You name devices, assign rooms and build automations separately in each controller.</div></details>
+      <details class="faq"><summary>Can the second controller just scan the first QR code?</summary><div class="body">It cannot be reused. Go to the bridge details in the first controller and open pairing mode to get the one-time manual data, then join from the second controller's numeric-code entry point; do not save it, forward it or put it in your troubleshooting notes.</div></details>
+      <details class="faq"><summary>One fabric is offline. Do I have to reset the whole bridge?</summary><div class="body">Usually not. Compare the other fabrics, the bridge, HA, the session and the subscription first. A reset is the last resort, for when none of the normal layers can recover and you accept a full rebuild.</div></details>
+      <details class="faq"><summary>When is it safe to use orphan cleanup?</summary><div class="body">Only when the HA registry and the persisted data are healthy and backed up, and the dry-run candidates really are identity / mapping data left by deleted entities that has passed the seven-day tombstone. It does not clear fabrics, and it is not a fix button for No Response.</div></details>
+      <details class="faq"><summary>Can I handle Server Mode in Stable 2.0.55 with the same steps?</summary><div class="body">Not directly. Server Mode with several entities is an experimental feature inside the Stable channel; build your baseline with an ordinary bridge first, and verify controller support separately, on a small scale.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本與規格來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Pinned-version and specification sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src">v2.0.55 前端工作流程（含 orphan cleanup 與 Bridge 介面）</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/storage/orphan-cleanup.ts">v2.0.55 orphan cleanup 實作</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Bridge 資料與 Feature Flags</a></li>
-        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on 設定</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/connect-multiple-fabrics.md">v2.0.55：Connect multiple assistants to one bridge</a></li>
-        <li><a href="https://handbook.buildwithmatter.com/how-it-works/fabric/">Matter Handbook：Fabric</a></li>
-        <li><a href="https://handbook.buildwithmatter.com/how-it-works/commissioning/">Matter Handbook：Commissioning</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src">v2.0.55 frontend workflows (including orphan cleanup and the bridge interface)</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/storage/orphan-cleanup.ts">The v2.0.55 orphan cleanup implementation</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 bridge data and feature flags</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable add-on configuration</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/docs-site/docs/guides/connect-multiple-fabrics.md">v2.0.55: Connect multiple assistants to one bridge</a></li>
+        <li><a href="https://handbook.buildwithmatter.com/how-it-works/fabric/">Matter Handbook: Fabric</a></li>
+        <li><a href="https://handbook.buildwithmatter.com/how-it-works/commissioning/">Matter Handbook: Commissioning</a></li>
       </ul>
-      <p>來源固定於 v2.0.55 commit；Controller 的實際呈現仍要以各生態系統當下官方支援與你所用版本驗證。</p>
+      <p>The sources are pinned to the v2.0.55 commit; what a controller actually shows still has to be verified against each ecosystem's current official support and the version you are running.</p>
     </section>
 
     <div class="pager">

@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">完整 Domain 清單</a>
-      <a href="#boundaries">媒體與用水設備</a>
-      <a href="#reference">模式警報與事件</a>
-      <a href="#scenario">家電與自走設備</a>
-      <a href="#momentary">瞬時與持續狀態</a>
-      <a href="#steps">安全設定步驟</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Full domain list</a>
+      <a href="#boundaries">Media and water</a>
+      <a href="#reference">Modes, alarms, events</a>
+      <a href="#scenario">Appliances and robots</a>
+      <a href="#momentary">Momentary vs persistent</a>
+      <a href="#steps">Safe setup steps</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,140 +91,140 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch11_device_mapping_special.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 11</div>
-      <h1>裝置映射三：特殊設備</h1>
-      <p class="lead">整理 Stable 2.0.55 的媒體、模式、警報、事件、用水設備、家電、吸塵器、割草機與動作型實體，特別分清「按一下就結束」和「會維持狀態」的 Matter 呈現。</p>
+      <h1>Device mapping 3: special devices</h1>
+      <p class="lead">A single reference for the media, mode, alarm, event, water, appliance, vacuum, lawn mower and action entities in Stable 2.0.55, with a clear line between the Matter representations that end the moment you press them and the ones that hold a state.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">特殊設備最容易出現「建立成功但不能用」</h2>
-      <p>這一組 domain 跨越完全不同的語意：<code>media_player</code> 有音量與播放，<code>select</code> 有選項，<code>valve</code> 有開關狀態，<code>event</code> 只有事件，<code>script</code> 則是觸發動作。Matter 沒有一對一 device type 時，Matter Hub 會選最接近的 Mode Select、Generic Switch、On/Off Plug-in Unit 或 Robotic Vacuum Cleaner。</p>
-      <p>因此你不能只看 Controller 出現一個磁磚就判定完整支援。磁磚是否持續維持 on、是否只能按一下、off 是否真的呼叫 HA action、Controller 是否能顯示 Mode Select，以及設備是否需要 Server Mode，都是不同問題。</p>
-      <div class="callout"><strong>版本與成熟度：</strong>本章所有 domain 與 override 在 Stable 2.0.55 release channel。<code>doorbell</code> 與 <code>water_heater_management</code> 是 Stable 內實驗性類型；其餘 manifest 項目 maturity 為 stable。Controller 支援多數依類型而異，且 SmartThings 多為 manifest unknown，不能省略這一層。</div>
-      <p>警報、警笛、閥門、熱水與自走設備會造成真實環境動作。先以唯讀狀態與低風險命令確認，再決定是否暴露給語音或多人家庭；Matter Hub 不是安全聯鎖或人身監護系統。</p>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">Special devices are the ones that build fine and still do not work</h2>
+      <p>This group of domains spans completely different meanings: <code>media_player</code> has volume and playback, <code>select</code> has options, <code>valve</code> has an open and closed state, <code>event</code> has only events, and <code>script</code> triggers an action. Where Matter has no one-to-one device type, Home Assistant Matter Hub picks the closest thing it has: Mode Select, Generic Switch, On/Off Plug-in Unit or Robotic Vacuum Cleaner.</p>
+      <p>So you cannot decide that support is complete just because a tile turns up in the controller. Whether that tile stays on, whether it can only be pressed once, whether off really calls an HA action, whether the controller can render a Mode Select, and whether the device needs Server Mode are all separate questions.</p>
+      <div class="callout"><strong>Version and maturity:</strong> every domain and override in this chapter is on the Stable 2.0.55 release channel. <code>doorbell</code> and <code>water_heater_management</code> are experimental types inside Stable; the other manifest entries are marked maturity stable. Controller support mostly varies by type, and SmartThings is manifest unknown for most of them, so you cannot skip that layer.</div>
+      <p>Alarms, sirens, valves, water heating and robots act on the real world. Confirm them first with read-only state and low-risk commands, then decide whether to expose them to voice control or to a household with several people. Matter Hub is not a safety interlock or a personal-monitoring system.</p>
     </section>
 
-    <section id="concept" data-nav="完整 Domain 清單">
-      <h2 data-icon="records">本章 17 個 HomeAssistantDomain</h2>
-      <p>Stable 2.0.55 的完整 HomeAssistantDomain 共 27 個；<a href="ch9_device_mapping_controls.html#reference">第 9 章</a>涵蓋 7 個，<a href="ch10_device_mapping_sensors.html#reference">第 10 章</a>涵蓋 3 個，本章涵蓋餘下 17 個，合計不遺漏 rare domain。</p>
-      <table class="data-table"><thead><tr><th>domain</th><th>預設路徑</th><th>主要語意</th></tr></thead><tbody>
-        <tr><td><code>media_player</code></td><td>speaker；TV 自動走 basic_video_player</td><td>電源／靜音、音量、來源、播放暫停依 supported features。</td></tr>
-        <tr><td><code>valve</code></td><td>water_valve；亦可 on_off_plugin_unit</td><td>持續開／關與 transitioning。</td></tr>
-        <tr><td><code>water_heater</code></td><td>預設 <code>thermostat</code>；可手動 override 為 <code>water_heater</code> 或 <code>water_heater_management</code></td><td>預設是加熱 Thermostat；後者是 Matter 1.4 Water Heater，加入 Boost／CancelBoost。</td></tr>
-        <tr><td><code>select</code></td><td>mode_select</td><td>持續選項；可 workaround 成 on/off 兩個選項。</td></tr>
-        <tr><td><code>input_select</code></td><td>mode_select</td><td>HA helper 的持續選項。</td></tr>
-        <tr><td><code>alarm_control_panel</code></td><td>mode_select；可 on_off_plugin_unit fallback</td><td>解除與支援的布防模式。</td></tr>
-        <tr><td><code>event</code></td><td>generic_switch；可 doorbell</td><td>無持續狀態的事件與單／多擊。</td></tr>
-        <tr><td><code>siren</code></td><td>on_off_plugin_unit</td><td>持續 on/off，會實際啟停警笛。</td></tr>
-        <tr><td><code>vacuum</code></td><td>robot_vacuum_cleaner</td><td>運行、操作狀態、清潔模式、服務區域與電池。</td></tr>
-        <tr><td><code>lawn_mower</code></td><td>robotic_lawn_mower</td><td>以 Robotic Vacuum Cleaner 類型相容呈現。</td></tr>
-        <tr><td><code>automation</code></td><td>on_off_switch</td><td>瞬時 trigger，不是啟用／停用 automation。</td></tr>
-        <tr><td><code>button</code></td><td>generic_switch</td><td>瞬時 <code>button.press</code>。</td></tr>
-        <tr><td><code>input_button</code></td><td>generic_switch</td><td>瞬時 helper press。</td></tr>
-        <tr><td><code>input_boolean</code></td><td>on_off_plugin_unit、on_off_switch、mounted_on_off_control</td><td>真正持續的布林狀態。</td></tr>
-        <tr><td><code>remote</code></td><td>一般 On/Off endpoint</td><td>持續呼叫 remote.turn_on／turn_off。</td></tr>
-        <tr><td><code>scene</code></td><td>on_off_switch</td><td>瞬時 activate，只支援 turn on。</td></tr>
-        <tr><td><code>script</code></td><td>on_off_switch</td><td>瞬時 script.turn_on，不把腳本執行中當持續 on。</td></tr>
+    <section id="concept" data-nav="Full domain list">
+      <h2 data-icon="records">The 17 HomeAssistantDomain values in this chapter</h2>
+      <p>Stable 2.0.55 has 27 HomeAssistantDomain values in all: <a href="ch9_device_mapping_controls.html#reference">Chapter 9</a> covers 7 of them, <a href="ch10_device_mapping_sensors.html#reference">Chapter 10</a> covers 3, and this chapter covers the remaining 17, so no rare domain is left out.</p>
+      <table class="data-table"><thead><tr><th>domain</th><th>Default path</th><th>Main meaning</th></tr></thead><tbody>
+        <tr><td><code>media_player</code></td><td>speaker; a TV automatically goes to basic_video_player</td><td>Power/mute, volume, source and play-pause, according to the supported features.</td></tr>
+        <tr><td><code>valve</code></td><td>water_valve; on_off_plugin_unit is also possible</td><td>A persistent open and closed state, plus transitioning.</td></tr>
+        <tr><td><code>water_heater</code></td><td>Default <code>thermostat</code>; can be overridden by hand to <code>water_heater</code> or <code>water_heater_management</code></td><td>The default is a heating Thermostat; the latter is the Matter 1.4 Water Heater, which adds Boost/CancelBoost.</td></tr>
+        <tr><td><code>select</code></td><td>mode_select</td><td>A persistent option; it can be worked around as two on/off options.</td></tr>
+        <tr><td><code>input_select</code></td><td>mode_select</td><td>The persistent option of an HA helper.</td></tr>
+        <tr><td><code>alarm_control_panel</code></td><td>mode_select; on_off_plugin_unit can be the fallback</td><td>Disarm, plus whichever arming modes are supported.</td></tr>
+        <tr><td><code>event</code></td><td>generic_switch; doorbell is possible</td><td>Events with no persistent state, single and multi-press.</td></tr>
+        <tr><td><code>siren</code></td><td>on_off_plugin_unit</td><td>Persistent on/off that really starts and stops the siren.</td></tr>
+        <tr><td><code>vacuum</code></td><td>robot_vacuum_cleaner</td><td>Run mode, operational state, clean mode, service areas and battery.</td></tr>
+        <tr><td><code>lawn_mower</code></td><td>robotic_lawn_mower</td><td>Presented for compatibility as a Robotic Vacuum Cleaner type.</td></tr>
+        <tr><td><code>automation</code></td><td>on_off_switch</td><td>A momentary trigger, not an enable and disable for the automation.</td></tr>
+        <tr><td><code>button</code></td><td>generic_switch</td><td>A momentary <code>button.press</code>.</td></tr>
+        <tr><td><code>input_button</code></td><td>generic_switch</td><td>A momentary helper press.</td></tr>
+        <tr><td><code>input_boolean</code></td><td>on_off_plugin_unit, on_off_switch, mounted_on_off_control</td><td>A genuinely persistent boolean state.</td></tr>
+        <tr><td><code>remote</code></td><td>A plain On/Off endpoint</td><td>Persistent calls to remote.turn_on / turn_off.</td></tr>
+        <tr><td><code>scene</code></td><td>on_off_switch</td><td>A momentary activate; only turn on is supported.</td></tr>
+        <tr><td><code>script</code></td><td>on_off_switch</td><td>A momentary script.turn_on; a script that is still running is not treated as persistent on.</td></tr>
       </tbody></table>
-      <p>domainToDefaultMatterTypes 是 picker 候選矩陣，不是所有 domain 最終 endpoint 的逐字名稱。例如 automation、scene、script 的候選寫 <code>on_off_switch</code>，legacy 實作採 On/Off Plug-in Unit device 基底並保持瞬時 off 語意。文件應描述可觀察行為，不把型別候選與底層 class 混為同一層。</p>
+      <p>domainToDefaultMatterTypes is the candidate matrix for the picker, not the literal name of the final endpoint for every domain. The candidates for automation, scene and script say <code>on_off_switch</code>, while the legacy implementation builds on an On/Off Plug-in Unit device base and keeps the momentary off semantics. Documentation should describe observable behavior, and should not put type candidates and the underlying class on the same level.</p>
     </section>
 
-    <section id="boundaries" data-nav="媒體與用水設備">
-      <h2 data-icon="what">媒體播放器、speaker、valve、pump 與熱水</h2>
-      <p><code>media_player</code> 若 device_class 為 TV，自動使用 <code>basic_video_player</code>；明確 override <code>speaker</code> 可繞過 TV 偵測。Speaker 只有同時支援 TURN_ON 與 TURN_OFF 時才以電源控制 OnOff，否則有 mute 能力時以靜音代替；VOLUME_SET 加入 0–254 相容音量控制，SELECT_SOURCE 加入輸入來源，PLAY 或 PAUSE 加入播放控制。</p>
-      <table class="data-table"><thead><tr><th>override</th><th>支援快照</th><th>選用界線</th></tr></thead><tbody>
-        <tr><td><code>speaker</code></td><td>Google、Aqara yes；Apple、Alexa no。</td><td>適合音訊播放器；不保證 Controller 顯示所有輸入或播放按鈕。</td></tr>
-        <tr><td><code>basic_video_player</code></td><td>Aqara yes；Apple、Google、Alexa no。</td><td>TV／視訊設備；固定 source note 指此環境只有 Aqara Home 呈現。</td></tr>
-        <tr><td><code>water_valve</code></td><td>Aqara yes；Apple、Google、Alexa no。</td><td>HA <code>valve</code> 的 open、opening、closing、closed 對應持續閥門狀態。</td></tr>
-        <tr><td><code>pump</code></td><td>Google、Aqara yes；Apple、Alexa no。</td><td>可由 switch override 成泵；須確認 off 真能安全停止。</td></tr>
-        <tr><td><code>water_heater</code></td><td>Aqara yes；Apple、Google no；Alexa unknown。</td><td>一般熱水器模式與溫控。</td></tr>
-        <tr><td><code>water_heater_management</code></td><td>Apple、Google no；Alexa、Aqara unknown。</td><td><strong>Stable 內實驗性</strong> Matter 1.4 類型，帶 Boost／CancelBoost，主流 Controller 尚不呈現。</td></tr>
+    <section id="boundaries" data-nav="Media and water">
+      <h2 data-icon="what">Media players, speakers, valves, pumps and water heating</h2>
+      <p>If a <code>media_player</code> has device_class TV, it automatically uses <code>basic_video_player</code>; an explicit <code>speaker</code> override bypasses the TV detection. A speaker drives OnOff as a power control only when it supports both TURN_ON and TURN_OFF; otherwise, where it has a mute capability, mute takes that place. VOLUME_SET adds a 0–254 compatibility volume control, SELECT_SOURCE adds input sources, and PLAY or PAUSE adds playback control.</p>
+      <table class="data-table"><thead><tr><th>override</th><th>Support snapshot</th><th>When to choose it</th></tr></thead><tbody>
+        <tr><td><code>speaker</code></td><td>Google and Aqara yes; Apple and Alexa no.</td><td>A good fit for audio players; no guarantee that the controller shows every input or playback button.</td></tr>
+        <tr><td><code>basic_video_player</code></td><td>Aqara yes; Apple, Google and Alexa no.</td><td>TVs and video devices; the pinned source note says only Aqara Home renders it in this environment.</td></tr>
+        <tr><td><code>water_valve</code></td><td>Aqara yes; Apple, Google and Alexa no.</td><td>The open, opening, closing and closed states of an HA <code>valve</code> map to a persistent valve state.</td></tr>
+        <tr><td><code>pump</code></td><td>Google and Aqara yes; Apple and Alexa no.</td><td>A switch can be overridden into a pump; confirm that off really stops it safely.</td></tr>
+        <tr><td><code>water_heater</code></td><td>Aqara yes; Apple and Google no; Alexa unknown.</td><td>Ordinary water-heater modes and temperature control.</td></tr>
+        <tr><td><code>water_heater_management</code></td><td>Apple and Google no; Alexa and Aqara unknown.</td><td><strong>Experimental inside Stable</strong> — a Matter 1.4 type carrying Boost/CancelBoost, which mainstream controllers do not render yet.</td></tr>
       </tbody></table>
-      <p>Valve 可依電池屬性或 <code>batteryEntity</code> 加入 Power Source；open／close 分別呼叫 HA valve action，opening／closing 呈現 Transitioning。Pump 從 switch override 而來時仍需以來源整合的 turn_on／turn_off 行為為準。熱水器的 boost 涉及能源與燙傷風險，不應只用 Controller 是否顯示按鈕判斷安全。</p>
-      <div class="callout warn"><strong>注意：</strong>水閥、泵與熱水設備的遠端控制要保留現場截斷、洩漏防護與溫度上限。任何 Controller workaround 都不能取代硬體保護。</div>
+      <p>A valve can add a Power Source from a battery attribute or from <code>batteryEntity</code>; open and close call the matching HA valve actions, and opening and closing show as Transitioning. When a pump comes from a switch override, the turn_on and turn_off behavior of the source integration is still what counts. Boost on a water heater involves energy use and a scalding risk, so whether the controller shows a button is not how you judge that it is safe.</p>
+      <div class="callout warn"><strong>Warning:</strong> remote control of water valves, pumps and water-heating equipment has to keep a local shut-off, leak protection and a temperature limit. No controller workaround replaces hardware protection.</div>
     </section>
 
-    <section id="reference" data-nav="模式警報與事件">
-      <h2 data-icon="modes">select、alarm、event、doorbell 與 siren</h2>
-      <p><code>select</code> 與 <code>input_select</code> 會把非空 options 建成 Mode Select，大小寫不敏感地找到目前選項；沒有選項則不建立 endpoint。固定矩陣對 <code>mode_select</code> 是 Apple、Google、Alexa no、Aqara unknown。若 Controller 無法呈現，可設 <code>selectExposeAsSwitch</code> 並明確指定 <code>selectSwitchOnOption</code> 與 <code>selectSwitchOffOption</code>，把兩個選項折成持續 On/Off；超過兩個模式就不適合此 workaround。</p>
-      <p><code>alarm_control_panel</code> 沒有專用 Matter security panel type，因此用 Mode Select 保留 Disarmed、Armed Home、Away、Night、Vacation、Custom 等 HA 支援位元。轉換中的 arming、pending、triggered 不對應固定模式。對不支援 Mode Select 的平台，可使用 On/Off fallback：on 依 Away、Home、Night 優先序布防，off 解除。這會丟失多模式，而且實際整合若需要額外驗證，Controller 命令可能失敗。</p>
-      <p><code>event</code> 預設 Generic Switch，會從 event_types 名稱偵測 double／triple／multi press；<code>generic_switch</code> 固定矩陣為 Apple partial、Google no、Alexa yes、Aqara unknown。override <code>doorbell</code> 是 Stable 內 experimental Matter 1.4 類型，Apple、Google、Alexa、Aqara 都是 no；source note 只有 SmartThings 目前呈現，其他平台至多 fallback plain Switch。它不是 Camera Plugin，也不會提供影像。</p>
-      <p><code>siren</code> 是持續狀態，on／off 會呼叫 <code>siren.turn_on</code>／<code>siren.turn_off</code>，不要與瞬時事件混淆。警笛測試可能擾民或造成恐慌；先在 HA 確認靜音測試能力，若沒有就只核對 endpoint，不遠端啟動。</p>
+    <section id="reference" data-nav="Modes, alarms, events">
+      <h2 data-icon="modes">select, alarm, event, doorbell and siren</h2>
+      <p><code>select</code> and <code>input_select</code> build a Mode Select out of a non-empty options list and find the current option case-insensitively; with no options, no endpoint is built. In the pinned matrix, <code>mode_select</code> is no for Apple, Google and Alexa, and unknown for Aqara. If the controller cannot render it, set <code>selectExposeAsSwitch</code> and name <code>selectSwitchOnOption</code> and <code>selectSwitchOffOption</code> explicitly, which folds two options into a persistent On/Off. Beyond two modes this workaround no longer fits.</p>
+      <p><code>alarm_control_panel</code> has no dedicated Matter security panel type, so a Mode Select is used to carry the HA support bits: Disarmed, Armed Home, Away, Night, Vacation, Custom. The in-between states arming, pending and triggered do not map to a fixed mode. On platforms that do not support Mode Select there is an On/Off fallback: on arms in the order Away, Home, Night, and off disarms. That loses the extra modes, and if the real integration needs extra authentication, the controller command can fail.</p>
+      <p><code>event</code> defaults to a Generic Switch and detects double, triple and multi press from the event_types names; in the pinned matrix, <code>generic_switch</code> is partial for Apple, no for Google, yes for Alexa and unknown for Aqara. The <code>doorbell</code> override is an experimental Matter 1.4 type inside Stable, and Apple, Google, Alexa and Aqara are all no; the source note says only SmartThings renders it today, and other platforms fall back to a plain Switch at best. It is not the Camera Plugin, and it carries no video.</p>
+      <p><code>siren</code> is a persistent state: on and off call <code>siren.turn_on</code> and <code>siren.turn_off</code>, so do not confuse it with a momentary event. Testing a siren can disturb the neighbors or cause panic; check in HA first whether a silent test is possible, and if it is not, only cross-check the endpoint and do not start it remotely.</p>
     </section>
 
-    <section id="scenario" data-nav="家電與自走設備">
-      <h2 data-icon="hardware">dishwasher、vacuum、lawn_mower 與 Service Area</h2>
-      <p><code>dishwasher</code> 是 <code>switch</code> 可選的 Matter override，maturity stable，但 Apple、Google 為 no，Alexa、Aqara unknown；固定 source note 指家電類平台支援很薄。把任意開關標成洗碗機不會新增行程、門鎖或完成時間，只會改 device type。</p>
-      <p><code>vacuum</code> 建立 Robotic Vacuum Cleaner，包含 operational state、run mode、Power Source、Service Area 與永遠存在的 clean mode。OnOff 不屬於標準 RVC device type，預設不加入，因為非 conformant endpoint 會讓 Alexa 拒絕；只有 <code>vacuumOnOff</code> feature flag 明確啟用時加入。<code>robot_vacuum_cleaner</code> 在 Apple、Google、Alexa、Aqara 都為 yes，但 Apple 語音與 Alexa discovery 適合使用<a href="ch12_standalone_devices.html#concept">第 12 章 Server Mode</a>。</p>
-      <p>Service Area 可來自 <code>cleanAreaRooms</code>、<code>customServiceAreas</code>、解析到的房間或 <code>roomEntities</code>；沒有任何房間時仍建立預設單一區域。<code>vacuumIncludeUnnamedRooms</code> 控制是否納入無名房；<code>vacuumRoomSwitches</code> 可為不會渲染陣列命令的平台建立每區瞬時 switch。<code>cleaningModeEntity</code>、<code>suctionLevelEntity</code>、<code>mopIntensityEntity</code> 等關聯選項決定清潔模式，不該用名稱相近就自動假設正確。</p>
-      <p><code>lawn_mower</code> 沒有原生 Matter mower type，v2.0.55 以 Robotic Vacuum Cleaner 表示，並使用割草機 run／operational state；<code>robotic_lawn_mower</code> 固定矩陣為 Apple、Alexa yes，Google、Aqara unknown，且 UI 會像掃地機器人。只有存在電池屬性或 mapping 時才加 Power Source。</p>
-      <table class="data-table"><thead><tr><th>類型</th><th>最佳用途</th><th>不可誤解</th></tr></thead><tbody>
-        <tr><td><code>dishwasher</code></td><td>明確的洗碗機 switch</td><td>不是完整 appliance program model。</td></tr>
-        <tr><td><code>robot_vacuum_cleaner</code></td><td>吸塵、拖地、房間清潔</td><td>Bridge 模式和 Server Mode 的 Controller fit 不同。</td></tr>
-        <tr><td><code>robotic_lawn_mower</code></td><td>割草機 domain 的相容映射</td><td>目前仍以 RVC 類型出現，不是專用 mower type。</td></tr>
+    <section id="scenario" data-nav="Appliances and robots">
+      <h2 data-icon="hardware">dishwasher, vacuum, lawn_mower and Service Area</h2>
+      <p><code>dishwasher</code> is an optional Matter override for <code>switch</code> with maturity stable, but Apple and Google are no and Alexa and Aqara are unknown; the pinned source note says platform support for appliances is thin. Labeling an arbitrary switch as a dishwasher adds no cycles, no door lock and no finish time — it only changes the device type.</p>
+      <p><code>vacuum</code> builds a Robotic Vacuum Cleaner with an operational state, a run mode, a Power Source, Service Area and a clean mode that is always present. OnOff is not part of the standard RVC device type and is not added by default, because a non-conformant endpoint makes Alexa reject the device; it is added only when the <code>vacuumOnOff</code> feature flag is explicitly on. <code>robot_vacuum_cleaner</code> is yes for Apple, Google, Alexa and Aqara, but Apple voice control and Alexa discovery are better served by <a href="ch12_standalone_devices.html#concept">Server Mode in Chapter 12</a>.</p>
+      <p>Service Area can come from <code>cleanAreaRooms</code>, <code>customServiceAreas</code>, resolved rooms or <code>roomEntities</code>; with no rooms at all, a single default area is still created. <code>vacuumIncludeUnnamedRooms</code> controls whether unnamed rooms are included; <code>vacuumRoomSwitches</code> can create one momentary switch per area for platforms that do not render array commands. Linked options such as <code>cleaningModeEntity</code>, <code>suctionLevelEntity</code> and <code>mopIntensityEntity</code> decide the clean mode, and a similar name is not a reason to assume the right one was picked.</p>
+      <p><code>lawn_mower</code> has no native Matter mower type; v2.0.55 represents it as a Robotic Vacuum Cleaner and uses the mower run and operational states. In the pinned matrix <code>robotic_lawn_mower</code> is yes for Apple and Alexa and unknown for Google and Aqara, and the UI will look like a robot vacuum. A Power Source is added only where a battery attribute or a mapping exists.</p>
+      <table class="data-table"><thead><tr><th>Type</th><th>Best use</th><th>Do not misread it as</th></tr></thead><tbody>
+        <tr><td><code>dishwasher</code></td><td>A switch that really is a dishwasher</td><td>Not a full appliance program model.</td></tr>
+        <tr><td><code>robot_vacuum_cleaner</code></td><td>Vacuuming, mopping and room cleaning</td><td>Controller fit is different in bridge mode and in Server Mode.</td></tr>
+        <tr><td><code>robotic_lawn_mower</code></td><td>A compatibility mapping for the lawn_mower domain</td><td>It still appears as an RVC type today, not a dedicated mower type.</td></tr>
       </tbody></table>
     </section>
 
-    <section id="momentary" data-nav="瞬時與持續狀態">
-      <h2 data-icon="advanced">momentary、auto-reset 與 disableMomentaryFlip</h2>
-      <p><strong>持續狀態（persistent）</strong>會一直反映設備目前值，例如 <code>input_boolean</code>、<code>remote</code>、<code>siren</code>、valve、select。on 與 off 通常各有 HA action，Controller 改變後應等來源狀態回報。</p>
-      <p><strong>瞬時動作（momentary）</strong>只有「觸發」：<code>automation</code> 呼叫 trigger，<code>scene</code> 與 <code>script</code> 只接受 turn on，<code>button</code> 與 <code>input_button</code> 只 press。它們正常保持 off；收到 on 時動作一次，Controller 不應把它視為持續運轉。</p>
-      <table class="data-table"><thead><tr><th>domain</th><th>on 動作</th><th>off／reset 行為</th></tr></thead><tbody>
-        <tr><td><code>automation</code></td><td><code>automation.trigger</code></td><td>沒有 turn off；顯示回到 off，不等於停用 automation。</td></tr>
-        <tr><td><code>scene</code></td><td><code>scene.turn_on</code></td><td>沒有 turn off；scene 永遠呈現 off。</td></tr>
-        <tr><td><code>script</code></td><td><code>script.turn_on</code></td><td>沒有 turn off；不追蹤腳本是否仍在執行。</td></tr>
-        <tr><td><code>button</code></td><td><code>button.press</code></td><td>永遠回報 off，從不設為 true；timer／reset 路徑是 no-op。</td></tr>
-        <tr><td><code>input_button</code></td><td><code>input_button.press</code></td><td>沒有真正 off action。</td></tr>
-        <tr><td><code>input_boolean</code></td><td>turn_on</td><td>turn_off；這是持續狀態，不 auto-reset。</td></tr>
-        <tr><td><code>remote</code></td><td>remote.turn_on</td><td>remote.turn_off；持續狀態。</td></tr>
+    <section id="momentary" data-nav="Momentary vs persistent">
+      <h2 data-icon="advanced">momentary, auto-reset and disableMomentaryFlip</h2>
+      <p><strong>A persistent state</strong> always reflects the device's current value — <code>input_boolean</code>, <code>remote</code>, <code>siren</code>, valve and select, for example. on and off usually each have an HA action, and after the controller changes something you should wait for the source state to be reported back.</p>
+      <p><strong>A momentary action</strong> only fires: <code>automation</code> calls trigger, <code>scene</code> and <code>script</code> accept turn on only, and <code>button</code> and <code>input_button</code> only press. They normally stay off; when an on arrives they act once, and the controller should not treat that as something that keeps running.</p>
+      <table class="data-table"><thead><tr><th>domain</th><th>on action</th><th>off / reset behavior</th></tr></thead><tbody>
+        <tr><td><code>automation</code></td><td><code>automation.trigger</code></td><td>No turn off; the display returns to off, which is not the same as disabling the automation.</td></tr>
+        <tr><td><code>scene</code></td><td><code>scene.turn_on</code></td><td>No turn off; a scene always shows as off.</td></tr>
+        <tr><td><code>script</code></td><td><code>script.turn_on</code></td><td>No turn off; whether the script is still running is not tracked.</td></tr>
+        <tr><td><code>button</code></td><td><code>button.press</code></td><td>Always reports off and is never set to true; the timer and reset path is a no-op.</td></tr>
+        <tr><td><code>input_button</code></td><td><code>input_button.press</code></td><td>No real off action.</td></tr>
+        <tr><td><code>input_boolean</code></td><td>turn_on</td><td>turn_off; this is a persistent state and does not auto-reset.</td></tr>
+        <tr><td><code>remote</code></td><td>remote.turn_on</td><td>remote.turn_off; a persistent state.</td></tr>
       </tbody></table>
-      <p><code>script</code>、<code>scene</code>、<code>automation</code> 與 <code>input_button</code> 的 momentary 行為會樂觀回報 on，再約一秒回 off，避免 Controller 看起來卡住；<code>button</code> 不同，永遠回報 off，從不設為 true。部分 Echo 裝置會因未請求的 on→off report pair 卡住；entity mapping 的 <code>disableMomentaryFlip</code> 對前四者可實質略過翻轉，但對 <code>button</code> 只略過原本就不改狀態的 timer。底層 HA action 仍會觸發。這是特定 Controller workaround，不是把瞬時動作改成 persistent，也不應全域盲開。</p>
-      <div class="callout tip"><strong>判斷方式：</strong>若「按一下後執行一次」就是成功，應使用 momentary；若使用者需要看目前開關或模式，就使用 persistent domain。不要靠 auto-reset 模擬真正的設備狀態。</div>
+      <p>The momentary behavior of <code>script</code>, <code>scene</code>, <code>automation</code> and <code>input_button</code> optimistically reports on and then returns to off after about a second, so the controller does not look stuck; <code>button</code> is different, and always reports off, never set to true. Some Echo devices get stuck on the unrequested on→off report pair. The entity mapping option <code>disableMomentaryFlip</code> genuinely skips the flip for the first four, but for <code>button</code> it only skips a timer that never changed the state anyway. The underlying HA action still fires. This is a workaround for one particular controller, not a way of turning a momentary action into a persistent one, and it should not be switched on globally without looking.</p>
+      <div class="callout tip"><strong>How to decide:</strong> if "press once, run once" is what success means, use momentary; if people need to see the current switch or mode, use a persistent domain. Do not lean on auto-reset to imitate a real device state.</div>
     </section>
 
-    <section id="steps" data-nav="安全設定步驟">
-      <h2 data-icon="steps">映射特殊設備的最小流程</h2>
+    <section id="steps" data-nav="Safe setup steps">
+      <h2 data-icon="steps">The smallest workflow for mapping a special device</h2>
       <ol class="steps">
-        <li><h3>分類為狀態、模式或動作</h3><p>先在 HA 確認實體是 persistent state、Mode Select 還是 momentary action。用 <code>script.example_action</code> 等 placeholder 記錄，避免把 live 環境資料帶入文件。</p></li>
-        <li><h3>查看 Devices 的預設映射</h3><p>在 Matter Hub 的 Devices 搜尋目標，核對 domain 與自動類型；media player 要額外看 device_class 與 supported features，vacuum 要看房間與模式屬性。</p></li>
-        <li><h3>對照目標 Controller</h3><p>Mode Select、speaker、TV、valve、water heater 與 appliance 支援差異很大。先查矩陣，再決定是否需要 fallback 或 Server Mode。</p></li>
-        <li><h3>一次只調一個 mapping</h3><p>必要時設定 speaker、pump、water valve 或 select-as-switch；momentary 只有確認 Echo 卡住時才啟用 <code>disableMomentaryFlip</code>。儲存前記下原值。</p></li>
-        <li><h3>先做唯讀或低風險驗證</h3><p>比較模式、音量、區域與狀態；按鈕用無危險的測試動作。警笛、熱水、泵、閥門、吸塵器與割草機要有人在場並保留停止方式。</p></li>
-        <li><h3>確認 Controller 命令與 HA 回報</h3><p>persistent 類型測 on 與 off；momentary 只測一次 on 並確認 action 僅觸發一次。失敗時回復 mapping，不先 reset Fabric。</p></li>
+        <li><h3>Classify it as a state, a mode or an action</h3><p>In HA, first work out whether the entity is a persistent state, a Mode Select or a momentary action. Record it with a placeholder such as <code>script.example_action</code>, so live environment data does not end up in your notes.</p></li>
+        <li><h3>Look at the default mapping in Devices</h3><p>Search for the entity on the Matter Hub Devices page and cross-check the domain against the automatic type. For a media player, also look at device_class and the supported features; for a vacuum, look at the room and mode attributes.</p></li>
+        <li><h3>Compare it against the target controller</h3><p>Support for Mode Select, speaker, TV, valve, water heater and appliance types varies a lot. Check the matrix first, then decide whether you need a fallback or Server Mode.</p></li>
+        <li><h3>Change one mapping at a time</h3><p>Set speaker, pump, water valve or select-as-switch where you need them; for momentary entities, turn on <code>disableMomentaryFlip</code> only once you have confirmed that an Echo is getting stuck. Write down the original value before you save.</p></li>
+        <li><h3>Start with a read-only or low-risk check</h3><p>Compare modes, volume, areas and states; for buttons, use a test action that does no harm. Sirens, water heating, pumps, valves, vacuums and lawn mowers need someone present and a way to stop them.</p></li>
+        <li><h3>Confirm the controller command and what HA reports back</h3><p>For persistent types, test on and off; for momentary ones, test a single on and confirm the action fired exactly once. If it fails, roll the mapping back rather than resetting the fabric first.</p></li>
       </ol>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">特殊設備卡關與返回點</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Special-device pitfalls and fallback points</h2>
       <ol class="steps">
-        <li><h3>Mode Select 完全不出現</h3><p>Apple、Google、Alexa 對固定矩陣皆為 no。只有兩個明確選項時可用 select-as-switch；多選項應保留在 HA，不要犧牲語意硬折成開關。</p></li>
-        <li><h3>script／scene／automation／input_button 在 Controller 卡在 on</h3><p>先確認 action 是否只觸發一次及稍後是否回 off。若是特定 Echo 對 on→off report 卡住，再針對該 entity 啟用 <code>disableMomentaryFlip</code>。一般 <code>button</code> 永遠回報 off，不應以翻轉排錯。</p></li>
-        <li><h3>automation 的 off 沒有停用自動化</h3><p>這是預期行為：此映射是 momentary trigger，不是 automation enable switch。若要持續啟停，應在 HA 建立明確、安全的 input_boolean 流程。</p></li>
-        <li><h3>TV 或 speaker 只顯示部分控制</h3><p>核對 TURN_ON/OFF、VOLUME_MUTE、VOLUME_SET、SELECT_SOURCE、PLAY、PAUSE feature bits，再查 Controller 是否顯示該 cluster。override 不會新增來源設備未提供的能力。</p></li>
-        <li><h3>Alexa 拒絕 vacuum</h3><p>確認沒有不必要的 <code>vacuumOnOff</code>，因 OnOff 不屬於 RVC spec；再考慮以<a href="ch12_standalone_devices.html#concept">第 12 章 Server Mode</a> 建立專用節點，避免和其他不支援類型混在同 Bridge。</p></li>
-        <li><h3>割草機顯示成掃地機器人</h3><p>這是 v2.0.55 的相容設計，因 Matter 尚無 mower type。若名稱與遠端啟動風險不可接受，就不要暴露給該 Controller，保留 HA 操作。</p></li>
+        <li><h3>Mode Select does not appear at all</h3><p>Apple, Google and Alexa are all no in the pinned matrix. Use select-as-switch when there are exactly two clear options; with more options, keep the control in HA rather than sacrificing the meaning to force it into a switch.</p></li>
+        <li><h3>script, scene, automation or input_button is stuck on in the controller</h3><p>First confirm that the action fired only once, and that the state returns to off shortly afterwards. If a particular Echo is getting stuck on the on→off report, then turn on <code>disableMomentaryFlip</code> for that entity. A plain <code>button</code> always reports off, so the flip is not what you troubleshoot there.</p></li>
+        <li><h3>off on an automation does not disable the automation</h3><p>That is the expected behavior: this mapping is a momentary trigger, not an enable switch for the automation. If you need a persistent enable and disable, build an explicit, safe input_boolean flow in HA.</p></li>
+        <li><h3>A TV or speaker shows only some of the controls</h3><p>Cross-check the TURN_ON/OFF, VOLUME_MUTE, VOLUME_SET, SELECT_SOURCE, PLAY and PAUSE feature bits, then check whether the controller shows that cluster. An override never adds a capability the source device does not provide.</p></li>
+        <li><h3>Alexa rejects the vacuum</h3><p>Confirm that <code>vacuumOnOff</code> is not on where it is not needed, since OnOff is not part of the RVC spec. Then consider building a dedicated node with <a href="ch12_standalone_devices.html#concept">Server Mode in Chapter 12</a>, so it is not mixed into the same bridge as other unsupported types.</p></li>
+        <li><h3>The lawn mower shows up as a robot vacuum</h3><p>That is the compatibility design in v2.0.55, because Matter has no mower type yet. If the name and the risk of a remote start are not acceptable, do not expose it to that controller and keep the control in HA.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>automation endpoint 可以控制啟用／停用嗎？</summary><div class="body">不行；on 呼叫 <code>automation.trigger</code>，off 沒有 action。這是瞬時觸發器。</div></details>
-      <details class="faq"><summary>disableMomentaryFlip 會讓瞬時 action 不執行嗎？</summary><div class="body">不會。script、scene、automation、input_button 仍執行，但可略過樂觀 on→off；一般 button 本來就永遠回報 off，這個 flag 對它只略過 no-op timer。</div></details>
-      <details class="faq"><summary>doorbell 是否包含影像與雙向語音？</summary><div class="body">不包含。本章的 doorbell 是 Stable 內實驗性的 Matter 1.4 switch/event 類型，和 Camera Plugin 是不同功能；Server Mode 又不提供 plugins。</div></details>
-      <details class="faq"><summary>vacuum 一定要 Server Mode 嗎？</summary><div class="body">不是所有 Controller 都強制，但固定 source 指 Apple Siri 與 Alexa discovery 適合 standalone node。一般 Bridge 仍可建立 RVC；Controller fit 應另行判斷。</div></details>
-      <details class="faq"><summary>為什麼 siren 不使用 momentary？</summary><div class="body">警笛有持續啟動與停止狀態，on/off 都有 HA action；把它當 momentary 會失去可靠停止介面。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Can the automation endpoint enable and disable the automation?</summary><div class="body">No. on calls <code>automation.trigger</code>, and off has no action. It is a momentary trigger.</div></details>
+      <details class="faq"><summary>Does disableMomentaryFlip stop a momentary action from running?</summary><div class="body">No. script, scene, automation and input_button still run; what the flag skips is the optimistic on→off. A plain button always reports off anyway, so for it the flag only skips a no-op timer.</div></details>
+      <details class="faq"><summary>Does doorbell include video and two-way audio?</summary><div class="body">No. The doorbell in this chapter is an experimental Matter 1.4 switch/event type inside Stable, which is a different feature from the Camera Plugin; and Server Mode offers no plugins at all.</div></details>
+      <details class="faq"><summary>Does a vacuum have to use Server Mode?</summary><div class="body">Not every controller requires it, but the pinned source says Apple Siri and Alexa discovery suit a standalone node. An ordinary bridge can still build an RVC; controller fit is a separate judgment.</div></details>
+      <details class="faq"><summary>Why is siren not momentary?</summary><div class="body">A siren has persistent started and stopped states, and both on and off have an HA action; treating it as momentary would cost you a reliable way to stop it.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">Stable 2.0.55 固定來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Stable 2.0.55 pinned sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">完整 HomeAssistantDomain enum</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">特殊 override、momentary 設定與 Controller 矩陣</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy">所有 legacy domain endpoint 實作</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/vacuum/index.ts">RVC、Service Area、Clean Mode 與 OnOff 限制</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/select/index.ts">Mode Select 與 switch fallback</a></li>
-        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/tree/a68dc435da8eb206e9efd51388d5d1ce798aefe0">Pinned Add-on mirror</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">The complete HomeAssistantDomain enum</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">Special overrides, momentary settings and the controller matrix</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy">Every legacy domain endpoint implementation</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/vacuum/index.ts">RVC, Service Area, Clean Mode and the OnOff limits</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/select/index.ts">Mode Select and the switch fallback</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/tree/a68dc435da8eb206e9efd51388d5d1ce798aefe0">Pinned add-on mirror</a></li>
       </ul>
-      <p>以上皆固定至指定 commit。實驗性 doorbell／water heater management 與 Controller support 已分開陳述，不把 Stable channel 誤寫成全面正式支援。</p>
+      <p>All of the above are pinned to the stated commit. The experimental doorbell and water heater management types are stated separately from controller support, so the Stable channel is not written up as full production support.</p>
     </section>
 
     <div class="pager">

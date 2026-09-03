@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">使用目標</a>
-      <a href="#concept">配對前提</a>
-      <a href="#boundaries">版本與 Apple 支援</a>
-      <a href="#steps">家庭 App 配對</a>
-      <a href="#scenario">房間與名稱整理</a>
-      <a href="#reference">Apple 類型預期</a>
-      <a href="#no_response">無回應診斷</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Your goal</a>
+      <a href="#concept">Prerequisites</a>
+      <a href="#boundaries">Version and Apple</a>
+      <a href="#steps">Home app pairing</a>
+      <a href="#scenario">Rooms and names</a>
+      <a href="#reference">Apple device types</a>
+      <a href="#no_response">No Response</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,118 +91,118 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch14_apple_home.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 14</div>
-      <h1>配對 Apple Home</h1>
-      <p class="lead">從配對前的 Apple 家庭中樞與本機網路檢查開始，完成家庭 App 納管、房間與名稱整理，再用分層方法診斷「無回應」而不破壞既有 Fabric。</p>
+      <h1>Commissioning to Apple Home</h1>
+      <p class="lead">Start with the checks you make before commissioning — the Apple home hub and the local network — then finish onboarding in the Home app, tidy up rooms and names, and diagnose No Response layer by layer without damaging the fabrics you already have.</p>
     </div>
 
-    <section id="why" data-nav="使用目標">
-      <h2 data-icon="why">先定義 Apple Home 在架構中的角色</h2>
-      <p>Matter Hub 把 Home Assistant 實體以 Matter Bridge 暴露；Apple Home 是接收這座 Bridge 的 Matter Controller 生態系統。配對完成後，你可以在家庭 App 中看見 Controller 能理解的 Endpoint，並用 Siri、場景或自動化操作。Home Assistant 仍是原始實體的狀態來源，Matter Hub 仍負責映射與協定轉接。</p>
-      <p>這個流程不會把 Home Assistant 區域、名稱、Dashboard 或自動化完整搬到 Apple 家庭。Apple 的家庭、房間、顯示名稱、成員與自動化是另一套管理資料。你要先讓小量裝置穩定納管，再於家庭 App 整理，而不是一開始橋接所有實體。</p>
-      <div class="callout"><strong>完成標準：</strong>至少一個燈或開關可在家庭 App 顯示、可雙向控制、狀態能更新，且 Matter Hub 重啟後仍恢復。只看到配件卡片不算完整驗證。</div>
+    <section id="why" data-nav="Your goal">
+      <h2 data-icon="why">Define Apple Home's role in the architecture first</h2>
+      <p>Home Assistant Matter Hub exposes Home Assistant entities through a Matter bridge; Apple Home is the Matter controller ecosystem that receives that bridge. Once commissioning is done, you see the endpoints the controller understands in the Home app, and you drive them with Siri, scenes or automations. Home Assistant is still the state source for the original entities, and Matter Hub still handles the mapping and the protocol translation.</p>
+      <p>This process does not move your Home Assistant areas, names, Dashboard or automations wholesale into an Apple home. Apple's homes, rooms, display names, members and automations are a separate set of management data. Onboard a small number of devices and let them settle first, then tidy up in the Home app, instead of bridging every entity on day one.</p>
+      <div class="callout"><strong>Done means:</strong> at least one light or switch shows up in the Home app, can be controlled in both directions, updates its state, and comes back after a Matter Hub restart. Seeing the accessory card is not a complete verification.</div>
     </section>
 
-    <section id="concept" data-nav="配對前提">
-      <h2 data-icon="todo">Apple Home 配對前檢查表</h2>
-      <table class="data-table"><thead><tr><th>項目</th><th>你要確認的事</th><th>未成立時的現象</th></tr></thead><tbody>
-        <tr><td>Apple 裝置與帳號</td><td>iPhone 或 iPad 已登入預計使用的 Apple 帳號，家庭 App 可正常開啟目標家庭。</td><td>加入錯誤家庭、沒有新增配件權限。</td></tr>
-        <tr><td>家庭中樞</td><td>目標家庭有 Apple 官方支援的家庭中樞，軟體已更新且在線。</td><td>遠端控制、自動化或長期連線不穩。</td></tr>
-        <tr><td>本機網路</td><td>手機、家庭中樞與 Matter Hub 之間可進行 IPv6 本機通訊與 mDNS 發現。</td><td>找不到配件、加入到最後逾時、間歇無回應。</td></tr>
-        <tr><td>Matter Hub</td><td>Stable 2.0.55 Bridge 正在執行，持久化資料已備份，基本 Endpoint 映射正確。</td><td>掃碼後沒有裝置或重啟後身分改變。</td></tr>
-        <tr><td>變更凍結</td><td>配對期間不改埠、網路介面、篩選、Bridge 名稱或大量映射。</td><td>無法判斷問題來自納管還是結構變更。</td></tr>
+    <section id="concept" data-nav="Prerequisites">
+      <h2 data-icon="todo">The Apple Home pre-commissioning checklist</h2>
+      <table class="data-table"><thead><tr><th>Item</th><th>What you must confirm</th><th>What you see if it is not true</th></tr></thead><tbody>
+        <tr><td>Apple device and account</td><td>The iPhone or iPad is signed in to the Apple account you plan to use, and the Home app opens the target home normally.</td><td>You join the wrong home, or you have no permission to add an accessory.</td></tr>
+        <tr><td>Home hub</td><td>The target home has a home hub that Apple officially supports, with its software up to date and online.</td><td>Remote control, automations or the long-term connection are unstable.</td></tr>
+        <tr><td>Local network</td><td>The phone, the home hub and Matter Hub can talk over IPv6 on the local network and discover each other over mDNS.</td><td>The accessory is not found, the join times out at the end, or you get intermittent No Response.</td></tr>
+        <tr><td>Matter Hub</td><td>The Stable 2.0.55 bridge is running, the persistent data is backed up, and the basic endpoint mappings are correct.</td><td>No devices after you scan the code, or the identity changes after a restart.</td></tr>
+        <tr><td>Change freeze</td><td>During commissioning, do not change the port, the network interface, filters, the bridge name or mappings in bulk.</td><td>You cannot tell whether the problem came from onboarding or from a structural change.</td></tr>
       </tbody></table>
-      <p>Apple 官方會隨系統版本擴充 Matter 類型；「Apple Home 支援 Matter」不等於 Matter Hub 映射的每一種 device type 都會出現完整控制項。先選一個基本燈或開關建立基線，再測窗簾、風扇、感測器、吸塵器等型別。</p>
+      <p>Apple extends the set of Matter types with each system release; "Apple Home supports Matter" is not the same as "every device type Matter Hub maps gets a full set of controls". Pick one basic light or switch to establish a baseline, then test types such as covers, fans, sensors and vacuums.</p>
     </section>
 
-    <section id="boundaries" data-nav="版本與 Apple 支援">
-      <h2 data-icon="compare">三種支援事實不可混在一起</h2>
-      <table class="data-table"><thead><tr><th>面向</th><th>本章結論</th><th>限制</th></tr></thead><tbody>
-        <tr><td>Release channel</td><td>Matter Hub Stable v2.0.55，來源固定至 exact commit。</td><td>不引用 Alpha、Testing 或後續 UI 行為。</td></tr>
-        <tr><td>產品成熟度</td><td>一般 Bridge 與 commissioning 流程按 Stable 功能使用。</td><td>Server Mode 多實體、Camera／Security Plugins 與部分 Matter 1.4 類型即使出現在 Stable，仍是實驗性。</td></tr>
-        <tr><td>Apple Controller 支援</td><td>Apple 官方列出家庭 App 可加入 Matter 配件，且支援類型依 Apple 平台版本。</td><td>上游 manifest 對多數逐型別 Apple 支援仍標 unknown；不能宣稱全部映射獲 Apple 認證。</td></tr>
+    <section id="boundaries" data-nav="Version and Apple">
+      <h2 data-icon="compare">Three kinds of support fact you must not mix</h2>
+      <table class="data-table"><thead><tr><th>Aspect</th><th>Conclusion for this chapter</th><th>Limits</th></tr></thead><tbody>
+        <tr><td>Release channel</td><td>Matter Hub Stable v2.0.55, with the sources pinned to an exact commit.</td><td>Do not cite Alpha, Testing or later UI behavior.</td></tr>
+        <tr><td>Product maturity</td><td>Use the standard bridge and the commissioning flow as Stable features.</td><td>Multiple entities in Server Mode, the Camera and Security plugins and some Matter 1.4 types are experimental even though they appear in Stable.</td></tr>
+        <tr><td>Apple controller support</td><td>Apple documents that the Home app can add Matter accessories, and which types are supported depends on the Apple platform version.</td><td>The upstream manifest still marks Apple support as unknown for most individual types; you cannot claim that every mapping is certified by Apple.</td></tr>
       </tbody></table>
-      <p>若某個 Endpoint 在 Apple Home 缺少按鈕或狀態，不代表 Matter Hub 整體故障。先查它的 Matter device type 與 cluster，再對照 Apple 當前支援；若是實驗性類型，要明確把結果當試驗，不當保證。</p>
+      <p>If an endpoint is missing a button or a state in Apple Home, that does not mean Matter Hub as a whole is broken. Check its Matter device type and clusters first, then compare them against what Apple currently supports; if the type is experimental, treat the result explicitly as an experiment, not as a guarantee.</p>
     </section>
 
-    <section id="steps" data-nav="家庭 App 配對">
-      <h2 data-icon="steps">在家庭 App 完成納管</h2>
+    <section id="steps" data-nav="Home app pairing">
+      <h2 data-icon="steps">Finish onboarding in the Home app</h2>
       <ol class="steps">
-        <li><h3>準備最小 Bridge</h3><p>在 Matter Hub 的 Bridges 頁開啟目標 Bridge，確認正在執行；用 Devices 核對只包含預期實體。先保留一個低風險燈或開關作驗證，不在此時新增特殊類型。</p></li>
-        <li><h3>開啟 commissioning window</h3><p>在 Bridge 配對區顯示當次 QR。不要下載、截圖、轉傳或把畫面放入支援工單；若相機無法掃描，才準備使用家庭 App 的手動輸入入口。</p></li>
-        <li><h3>從家庭 App 新增配件</h3><p>在 iPhone 開啟「家庭」，選擇新增配件，掃描 Matter Hub 本機畫面上的 QR。遇到「未認證配件」或安全提示時，先確認你連的是自己的 Bridge 與正確家庭，不要盲目略過。</p></li>
-        <li><h3>選擇家庭並等待納管完成</h3><p>依家庭 App 畫面選擇目標家庭與房間，保持 App 在前景、手機網路穩定；不要同時重啟 Matter Hub、家庭中樞或路由器。</p></li>
-        <li><h3>先完成基本命名</h3><p>為 Bridge 與代表性配件使用簡短、可口述且不重複的名稱。避免房間名稱與配件名稱完全相同，也避免一開始逐一改動所有 Endpoint。</p></li>
-        <li><h3>驗證兩個方向</h3><p>由家庭 App 切換測試燈，確認 Home Assistant 狀態改變；再由 Home Assistant 切換，確認家庭 App 卡片更新。等待狀態回報，不以連點掩蓋延遲。</p></li>
-        <li><h3>重啟後再驗證</h3><p>在維護時段正常重啟 Matter Hub，確認相同配件恢復而不是新增一份。若重複出現，先停止變更並檢查 Bridge 身分與持久化資料。</p></li>
+        <li><h3>Prepare a minimal bridge</h3><p>Open the target bridge on the Matter Hub Bridges page and confirm it is running; use Devices to cross-check that it holds only the entities you expect. Keep one low-risk light or switch for verification, and do not add special types at this point.</p></li>
+        <li><h3>Open the commissioning window</h3><p>The bridge's pairing area shows the QR code for this session. Do not download it, screenshot it, forward it or put the screen into a support ticket; only when the camera cannot scan it should you get ready to use the Home app's manual entry option.</p></li>
+        <li><h3>Add the accessory from the Home app</h3><p>On the iPhone, open Home, choose Add Accessory, and scan the QR code on the local Matter Hub screen. When you get an Uncertified Accessory notice or a security prompt, confirm first that you are connecting to your own bridge and the right home; do not skip past it blindly.</p></li>
+        <li><h3>Choose the home and wait for onboarding to finish</h3><p>Follow the Home app screens to pick the target home and room, and keep the app in the foreground with a steady network connection on the phone; do not restart Matter Hub, the home hub or the router at the same time.</p></li>
+        <li><h3>Do the basic naming first</h3><p>Give the bridge and the representative accessories names that are short, easy to say out loud and not duplicated. Avoid a room name that is identical to an accessory name, and avoid renaming every endpoint one by one at the start.</p></li>
+        <li><h3>Verify both directions</h3><p>Toggle the test light from the Home app and confirm the state changes in Home Assistant; then toggle it from Home Assistant and confirm the card updates in the Home app. Wait for the state report; do not paper over the delay by tapping repeatedly.</p></li>
+        <li><h3>Verify again after a restart</h3><p>Restart Matter Hub normally during a maintenance window and confirm the same accessory comes back instead of a second copy appearing. If duplicates keep appearing, stop making changes and check the bridge identity and the persistent data.</p></li>
       </ol>
     </section>
 
-    <section id="scenario" data-nav="房間與名稱整理">
-      <h2 data-icon="rename">名稱、房間與 Siri 語句的整理順序</h2>
-      <p>納管後先在家庭 App 逐房整理。Apple Home 的顯示名稱是 Controller 端資料；它不必與 Home Assistant entity_id 相同，也不應靠修改 entity_id 來整理語音體驗。先固定 Home Assistant 實體及 Matter Hub 映射，再改 Apple 端顯示名稱，能降低 Bridge 結構變動。</p>
-      <table class="data-table"><thead><tr><th>層級</th><th>建議</th><th>例子原則</th></tr></thead><tbody>
-        <tr><td>Bridge 名稱</td><td>用區域或用途辨識，不把版本、埠或秘密資料放進名稱。</td><td>「一樓核心橋接器」這類角色名稱。</td></tr>
-        <tr><td>房間</td><td>在家庭 App 指派實際空間；一次整理一個房間並測試。</td><td>客廳、廚房、會議室。</td></tr>
-        <tr><td>配件名稱</td><td>短、唯一、容易口述；房間資訊可交給房間欄位。</td><td>「立燈」優於重複冗長的全路徑名稱。</td></tr>
-        <tr><td>服務／子配件</td><td>組合裝置出現多卡片時先辨識功能，再命名。</td><td>不要因卡片多就刪除原始 HA 實體。</td></tr>
+    <section id="scenario" data-nav="Rooms and names">
+      <h2 data-icon="rename">The order for tidying names, rooms and Siri phrases</h2>
+      <p>After onboarding, tidy up room by room in the Home app. An Apple Home display name is controller-side data; it does not have to match the Home Assistant entity_id, and you should not edit entity_id to tidy up the voice experience. Settle the Home Assistant entities and the Matter Hub mappings first, then change the display names on the Apple side, which keeps structural changes to the bridge down.</p>
+      <table class="data-table"><thead><tr><th>Layer</th><th>Recommendation</th><th>Rule behind the example</th></tr></thead><tbody>
+        <tr><td>Bridge name</td><td>Identify it by area or purpose; keep versions, ports and secrets out of the name.</td><td>A role name such as "Ground floor core bridge".</td></tr>
+        <tr><td>Room</td><td>Assign the real space in the Home app; tidy one room at a time and test it.</td><td>Living room, kitchen, meeting room.</td></tr>
+        <tr><td>Accessory name</td><td>Short, unique and easy to say; leave the room information to the room field.</td><td>"Floor lamp" beats a long, repetitive full-path name.</td></tr>
+        <tr><td>Service / sub-accessory</td><td>When a composed device produces several cards, work out what each one does before you name it.</td><td>Do not delete the original HA entity just because there are several cards.</td></tr>
       </tbody></table>
-      <p>名稱變更後用家庭 App 與 Siri 各測一次。若 Siri 誤判，先處理同音、重複或房間衝突；不要 reset Bridge。多 Fabric 環境中，Apple 端名稱不會同步至 Google 或 Alexa。</p>
+      <p>After a rename, test once in the Home app and once with Siri. If Siri gets it wrong, deal with homophones, duplicates or room conflicts first; do not reset the bridge. In a multi-fabric setup, names on the Apple side do not sync to Google or Alexa.</p>
     </section>
 
-    <section id="reference" data-nav="Apple 類型預期">
-      <h2 data-icon="records">Apple-specific Matter 支援怎麼判讀</h2>
-      <p>Apple 官方支援頁列出的 Matter 類別可作生態系統上限，但實際呈現還取決於 Apple 平台版本、家庭中樞版本、Bridge 宣告的 device type／cluster，以及該 Endpoint 的映射品質。本章不把「Matter 規格有定義」寫成「家庭 App 一定有完整 UI」。</p>
+    <section id="reference" data-nav="Apple device types">
+      <h2 data-icon="records">How to read Apple-specific Matter support</h2>
+      <p>The Matter categories listed on Apple's official support page give you the ceiling for the ecosystem, but what actually appears also depends on the Apple platform version, the home hub version, the device type and clusters the bridge declares, and how well that endpoint is mapped. This chapter does not turn "the Matter specification defines it" into "the Home app is bound to have a complete UI".</p>
       <ul>
-        <li><strong>燈、插座、開關：</strong>適合作為第一批基線；仍需分別驗證開關、亮度、色溫與顏色。</li>
-        <li><strong>窗簾、鎖、恆溫器：</strong>涉及位置、方向、安全或模式語意；先小量驗證，不只看卡片是否出現。</li>
-        <li><strong>感測器：</strong>可能能在配件詳細資料中看到，卻不一定有主頁卡片、通知或自動化觸發入口。</li>
-        <li><strong>吸塵器及較新類型：</strong>支援與 UI 對 Apple 系統版本敏感；Matter Hub 端若為部分 Matter 1.4 映射，還要標示 Stable 內實驗性。</li>
-        <li><strong>Camera／Security Plugins：</strong>屬 Stable channel 中的實驗性 Plugin，不應因 Apple Home 有相似配件類別就宣稱完整支援。</li>
+        <li><strong>Lights, plugs and switches:</strong> a good first baseline; you still have to verify on/off, brightness, color temperature and color separately.</li>
+        <li><strong>Covers, locks and thermostats:</strong> these carry position, direction, safety or mode semantics; verify a small number first, and do not stop at whether the card appears.</li>
+        <li><strong>Sensors:</strong> you may be able to see them in the accessory details and still not get a card on the home screen, a notification, or a way to trigger an automation.</li>
+        <li><strong>Vacuums and newer types:</strong> support and UI are sensitive to the Apple system version; if the Matter Hub side is a partial Matter 1.4 mapping, label it as experimental inside Stable as well.</li>
+        <li><strong>Camera and Security plugins:</strong> these are experimental plugins inside the Stable channel, so do not claim full support just because Apple Home has a similar accessory category.</li>
       </ul>
-      <div class="callout tip"><strong>測試矩陣：</strong>每個型別至少記「發現、顯示、控制、狀態回報、重啟恢復」五欄。Apple Home 沒有 UI 的 cluster，不代表規格層一定沒資料；但對使用者而言仍應標示為部分支援。</div>
+      <div class="callout tip"><strong>Test matrix:</strong> record at least five columns for every type: "discovery, display, control, state reporting, recovery after restart". A cluster with no UI in Apple Home does not necessarily mean there is no data at the specification layer; for the user, though, you should still label it as partial support.</div>
     </section>
 
-    <section id="no_response" data-nav="無回應診斷">
-      <h2 data-icon="network">No Response 要從範圍與時間切入</h2>
-      <table class="data-table"><thead><tr><th>範圍</th><th>較可能層級</th><th>優先動作</th></tr></thead><tbody>
-        <tr><td>整座 Bridge 全部無回應</td><td>Matter Hub 程序、主機網路、IPv6／mDNS、家庭中樞路徑或 Bridge 身分。</td><td>看 Bridges、Health 與已遮蔽 log；確認程序及持久化掛載。</td></tr>
-        <tr><td>只有一個 Endpoint</td><td>HA 實體 unavailable、映射、型別或 Controller UI。</td><td>在 Home Assistant 核對原始狀態及 Matter Hub Devices。</td></tr>
-        <tr><td>只有離家時失效</td><td>Apple 家庭中樞或帳號家庭狀態。</td><td>在家庭 App 查看家庭中樞，不改 Matter Fabric。</td></tr>
-        <tr><td>控制有效、卡片停舊值</td><td>subscription 或狀態映射。</td><td>比較雙向狀態、等待訂閱恢復，避免反覆配對。</td></tr>
-        <tr><td>重啟後短暫出現</td><td>session 恢復、啟動順序或 HA 尚未就緒。</td><td>觀察穩定時間與啟動紀錄，不在恢復期連續重啟。</td></tr>
+    <section id="no_response" data-nav="No Response">
+      <h2 data-icon="network">Attack No Response by scope and timing</h2>
+      <table class="data-table"><thead><tr><th>Scope</th><th>Most likely layer</th><th>First action</th></tr></thead><tbody>
+        <tr><td>The whole bridge is No Response</td><td>The Matter Hub process, the host network, IPv6 / mDNS, the home hub path or the bridge identity.</td><td>Look at Bridges, Health and the redacted logs; confirm the process and the persistence mount.</td></tr>
+        <tr><td>Only one endpoint</td><td>An HA entity that is unavailable, the mapping, the type or the controller UI.</td><td>Cross-check the original state in Home Assistant and in Matter Hub Devices.</td></tr>
+        <tr><td>It only fails when you are away</td><td>The Apple home hub, or the state of the home on the account.</td><td>Check the home hub in the Home app; do not change the Matter fabric.</td></tr>
+        <tr><td>Control works, the card is stuck on an old value</td><td>The subscription, or the state mapping.</td><td>Compare the state in both directions, wait for the subscription to recover, and avoid repeated commissioning.</td></tr>
+        <tr><td>It appears briefly after a restart</td><td>Session recovery, the startup order, or HA not being ready yet.</td><td>Watch how long it takes to settle and read the startup log; do not restart repeatedly during recovery.</td></tr>
       </tbody></table>
-      <p>Apple 裝置與 Matter Hub 分 VLAN 時，單純能上網不代表本機 Matter 可達。Matter 需要 IPv6 路徑與服務發現；不要用公開網路位址、port forwarding 或把 QR 貼到遠端機器作替代。網路修正後先讓 session 自行恢復，再評估移除配件。</p>
+      <p>When the Apple devices and Matter Hub are on separate VLANs, being able to reach the internet does not mean Matter is reachable on the local network. Matter needs an IPv6 path and service discovery; do not substitute a public network address, port forwarding, or pasting the QR code onto a remote machine. Once the network is fixed, let the session recover on its own before you consider removing the accessory.</p>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">Apple Home 常見卡關</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Common Apple Home pitfalls</h2>
       <ol class="steps">
-        <li><h3>家庭 App 找不到配件</h3><p>確認 commissioning window 有效、Bridge 正在執行、手機與 Matter Hub 可進行 IPv6／mDNS 本機發現。關閉會改變路徑的 VPN 後重試，但不要 reset。</p></li>
-        <li><h3>加入流程最後逾時</h3><p>保持家庭 App 前景，確認家庭中樞在線及目標家庭正確；停止同時重啟或改 Bridge。回 Matter Hub 查看是否已新增 Apple Fabric，避免建立重複項目。</p></li>
-        <li><h3>只看到 Bridge，沒有預期配件</h3><p>查看 Devices 與 Filter，確認實體成功映射；再以 Apple 官方支援類型核對。先加入基本燈作對照，不用刪除 Fabric 測型別。</p></li>
-        <li><h3>卡片顯示「無回應」</h3><p>按整座、單一 Endpoint、僅遠端或僅狀態回報分類；先修 Home Assistant unavailable、網路、session 或 subscription，保留仍正常的 Fabric。</p></li>
-        <li><h3>名稱或房間又變回去</h3><p>釐清是 Apple 顯示名稱、Matter Hub Node Label 還是 HA 名稱；只在一層修改並驗證。不要同時重命名 HA entity_id 與 Bridge。</p></li>
-        <li><h3>移除後出現重複灰色卡片</h3><p>先在家庭 App 清理舊配件與自動化引用；Matter Hub reset 會影響其他 Fabric，不是清 App 快取的首選。</p></li>
+        <li><h3>The Home app cannot find the accessory</h3><p>Confirm the commissioning window is still open, the bridge is running, and the phone and Matter Hub can discover each other locally over IPv6 / mDNS. Turn off any VPN that changes the path and retry, but do not reset.</p></li>
+        <li><h3>The join times out at the last step</h3><p>Keep the Home app in the foreground, confirm the home hub is online and the target home is the right one, and stop restarting or changing the bridge at the same time. Go back to Matter Hub to see whether an Apple fabric has already been added, so you do not create a duplicate.</p></li>
+        <li><h3>You see the bridge but not the accessories you expect</h3><p>Look at Devices and the filter to confirm the entities mapped successfully, then cross-check against the types Apple officially supports. Add a basic light as a reference point; you do not need to delete the fabric to test a type.</p></li>
+        <li><h3>The card shows No Response</h3><p>Classify it as the whole bridge, a single endpoint, remote-only or state-reporting-only; fix the Home Assistant unavailable state, the network, the session or the subscription first, and keep the fabrics that still work.</p></li>
+        <li><h3>The name or the room reverts</h3><p>Work out whether it is the Apple display name, the Matter Hub Node Label or the HA name; change one layer only and verify it. Do not rename the HA entity_id and the bridge at the same time.</p></li>
+        <li><h3>Duplicate gray cards appear after a removal</h3><p>Clean up the old accessory and any automation references in the Home app first; a Matter Hub reset affects the other fabrics, so it is not the first choice for clearing an app's cache.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>沒有 Apple 家庭中樞也能掃描嗎？</summary><div class="body">某些本機加入畫面可能仍可開始，但穩定遠端控制、自動化與完整 Matter 家庭體驗依賴 Apple 官方支援的家庭中樞。配對前應先依 Apple 官方需求確認。</div></details>
-      <details class="faq"><summary>改 Home Assistant 名稱會自動更新家庭 App 嗎？</summary><div class="body">不要假設會同步。Apple 顯示名稱與房間是 Controller 端資料；納管後建議在家庭 App 整理，並避免頻繁改 Bridge 身分與 Endpoint 結構。</div></details>
-      <details class="faq"><summary>家庭 App 有卡片就代表完整支援嗎？</summary><div class="body">不是。還要測控制命令、狀態回報、可用屬性及重啟恢復。只有部分 cluster 被 UI 使用時，應記為部分支援。</div></details>
-      <details class="faq"><summary>無回應時可以刪除再加回嗎？</summary><div class="body">先不要。刪除會影響房間、自動化與 Fabric，且無法修正底層 IPv6、mDNS、HA unavailable 或 subscription 問題。完成分層診斷後才評估移除。</div></details>
-      <details class="faq"><summary>Apple Home 能完整支援 Matter Hub 的實驗性 Plugin 嗎？</summary><div class="body">不能這樣承諾。Camera／Security Plugins 與部分新類型即使位於 Stable channel，產品成熟度仍是實驗性；Controller 支援也需另行驗證。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Can I scan the code without an Apple home hub?</summary><div class="body">Some local join screens may still start, but reliable remote control, automations and the full Matter home experience depend on a home hub that Apple officially supports. Check Apple's own requirements before you commission.</div></details>
+      <details class="faq"><summary>Does renaming in Home Assistant update the Home app automatically?</summary><div class="body">Do not assume it syncs. Apple display names and rooms are controller-side data; after onboarding, tidy them up in the Home app, and avoid changing the bridge identity and the endpoint structure often.</div></details>
+      <details class="faq"><summary>Does a card in the Home app mean full support?</summary><div class="body">No. You also have to test control commands, state reporting, which attributes are available, and recovery after a restart. When the UI uses only some of the clusters, record it as partial support.</div></details>
+      <details class="faq"><summary>When something is No Response, can I delete it and add it back?</summary><div class="body">Not yet. Deleting affects rooms, automations and the fabric, and it does not fix an underlying IPv6, mDNS, HA unavailable or subscription problem. Consider removal only after you have worked through the layered diagnosis.</div></details>
+      <details class="faq"><summary>Can Apple Home fully support Matter Hub's experimental plugins?</summary><div class="body">That is not a promise you can make. The Camera and Security plugins and some newer types sit in the Stable channel, but their product maturity is still experimental; controller support has to be verified separately.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">固定版本與 Apple 官方來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Pinned-version and official Apple sources</h2>
       <ul>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages">Matter Hub v2.0.55 exact-commit packages</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 Bridge Feature Flags</a></li>
-        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable Add-on 設定</a></li>
-        <li><a href="https://support.apple.com/en-us/102135">Apple：Pair and manage your Matter accessories</a></li>
-        <li><a href="https://support.apple.com/en-us/HT207057">Apple：Set up your HomePod, HomePod mini, or Apple TV as a home hub</a></li>
+        <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/blob/a68dc435da8eb206e9efd51388d5d1ce798aefe0/hamh/config.yaml">Pinned Stable add-on configuration</a></li>
+        <li><a href="https://support.apple.com/en-us/102135">Apple: Pair and manage your Matter accessories</a></li>
+        <li><a href="https://support.apple.com/en-us/HT207057">Apple: Set up your HomePod, HomePod mini, or Apple TV as a home hub</a></li>
       </ul>
     </section>
 

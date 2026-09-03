@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">Domain 判斷</a>
-      <a href="#boundaries">環境量測</a>
-      <a href="#reference">空氣品質</a>
-      <a href="#scenario">二元偵測</a>
-      <a href="#energy">電力能源與 EVSE</a>
-      <a href="#steps">安全檢查步驟</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Domain routing</a>
+      <a href="#boundaries">Environment sensors</a>
+      <a href="#reference">Air quality</a>
+      <a href="#scenario">Binary detection</a>
+      <a href="#energy">Power, energy, EVSE</a>
+      <a href="#steps">Safe check steps</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,135 +91,135 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch10_device_mapping_sensors.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 10</div>
-      <h1>裝置映射二：感測與能源</h1>
-      <p class="lead">用 Stable 2.0.55 的完整矩陣判讀 sensor、binary_sensor 與 weather，涵蓋溫濕度、壓力、空氣品質、安全偵測、電力、能源、電池、utility meter 與 EVSE，並辨認 Controller 不顯示和資料本身錯誤的差別。</p>
+      <h1>Device mapping 2: sensors and energy</h1>
+      <p class="lead">Use the full Stable 2.0.55 matrix to read sensor, binary_sensor and weather, covering temperature and humidity, pressure, air quality, safety detection, power, energy, battery, utility meter and EVSE, and tell the difference between a controller that will not display a value and source data that is wrong.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">感測值能建立，不代表 Controller 會呈現</h2>
-      <p>感測實體不像燈具只有幾個明顯控制。Home Assistant 的 <code>sensor</code> 可能是溫度、壓力、照度、流量、污染物、即時功率、累積能源或電池百分比；<code>binary_sensor</code> 可能是門窗、移動、佔用、煙霧、漏水或一般布林狀態。Matter Hub 先依 <code>device_class</code> 選 endpoint，再由 Controller 決定是否顯示該 device type 與 cluster。</p>
-      <p>這會產生三種不同結果：一是 Matter Hub 根本略過不支援的 device class；二是 endpoint 健康，但 Controller 不支援該類型；三是 Controller 有磁磚，卻因來源單位、狀態或關聯實體錯誤而顯示不合理數值。排錯前先辨別是哪一層。</p>
-      <div class="callout"><strong>版本界線：</strong>本章所有 domain 與 override 都在 Stable 2.0.55 release channel。<code>electrical_utility_meter</code> 是 Stable 內 opt-in Matter 1.4 override，固定來源未標為 experimental；Controller 支援另列，不能由 release channel 或規格版本推導。</div>
-      <p>安全感測器只提供通知與自動化訊號，不能取代法規要求的煙霧、瓦斯、漏水或凍結保護設備。能源與 EVSE 類型也只是橋接 Home Assistant 狀態與命令，不是計費認證或充電安全控制器。</p>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">A sensor value that builds is not a value the controller will show</h2>
+      <p>A sensor entity is not like a light, which has only a few obvious controls. A Home Assistant <code>sensor</code> can be a temperature, a pressure, an illuminance, a flow rate, a pollutant, instantaneous power, accumulated energy or a battery percentage; a <code>binary_sensor</code> can be a door or window, motion, occupancy, smoke, a leak or a plain boolean state. Matter Hub picks the endpoint from <code>device_class</code> first, and the controller then decides whether it shows that device type and cluster.</p>
+      <p>That produces three different outcomes. Matter Hub skips an unsupported device class outright; or the endpoint is healthy but the controller does not support that type; or the controller has a tile and shows an implausible number because the source unit, state or linked entity is wrong. Work out which layer you are in before you start troubleshooting.</p>
+      <div class="callout"><strong>Version limit:</strong> every domain and override in this chapter is in the Stable 2.0.55 release channel. <code>electrical_utility_meter</code> is an opt-in Matter 1.4 override inside Stable, and the pinned sources do not mark it experimental; controller support is listed separately, and you cannot derive it from the release channel or the specification version.</div>
+      <p>Safety sensors only give you notifications and automation signals. They do not replace the smoke, gas, leak or freeze protection equipment that regulations require. The energy and EVSE types likewise only bridge Home Assistant states and commands; they are not billing-grade metering and not a charging safety controller.</p>
     </section>
 
-    <section id="concept" data-nav="Domain 判斷">
-      <h2 data-icon="concept">sensor、binary_sensor、weather 的入口</h2>
-      <table class="data-table"><thead><tr><th>domain</th><th>自動判斷</th><th>不符合時</th></tr></thead><tbody>
-        <tr><td><code>sensor</code></td><td>依 device_class 對應量測或能源 endpoint；部分能力再看 mapping。</td><td>有未知 device_class 時記錄 entity warning 並略過；沒有 class 也不猜測。</td></tr>
-        <tr><td><code>binary_sensor</code></td><td>依 device_class 選 Contact、Motion、Occupancy、Smoke/CO 或一般 OnOff Sensor。</td><td>未知 class 回退 OnOff Sensor，不會自動當安全警報。</td></tr>
-        <tr><td><code>weather</code></td><td>WeatherDevice 組合目前溫度、濕度、壓力等可用屬性。</td><td>Controller 可能只顯示其中一部分；weather 不是預報資料的通用 Matter 畫面。</td></tr>
+    <section id="concept" data-nav="Domain routing">
+      <h2 data-icon="concept">Where sensor, binary_sensor and weather come in</h2>
+      <table class="data-table"><thead><tr><th>domain</th><th>Automatic result</th><th>If it does not match</th></tr></thead><tbody>
+        <tr><td><code>sensor</code></td><td>Maps to a measurement or energy endpoint by device_class; some capabilities then depend on the mapping.</td><td>An unknown device_class is logged as an entity warning and skipped; with no class at all, it does not guess either.</td></tr>
+        <tr><td><code>binary_sensor</code></td><td>Picks Contact, Motion, Occupancy, Smoke/CO or a plain OnOff Sensor from device_class.</td><td>An unknown class falls back to OnOff Sensor; it never becomes a safety alarm on its own.</td></tr>
+        <tr><td><code>weather</code></td><td>WeatherDevice combines the current temperature, humidity, pressure and whichever other attributes are available.</td><td>A controller may show only some of them; weather is not a general Matter surface for forecast data.</td></tr>
       </tbody></table>
-      <p><code>sensor</code> 的 temperature 會建立 Temperature Sensor；humidity 與 moisture 都可映射 Relative Humidity，後者適合 0–100% 的土壤濕度語意；illuminance 對應 Light Sensor；pressure 與 atmospheric_pressure 對應 Pressure；volume_flow_rate 對應 Flow。PM2.5、PM10、CO2 雖然不是 Entity Mapping picker 的 override 名稱，v2.0.55 自動路徑仍有對應 endpoint 實作；本章矩陣列的是 manifest 規定的完整 override 集合，不應把自動支援與 override 選項混為一談。</p>
-      <p><code>binary_sensor</code> 的 door、garage_door、opening、window 等會成為 Contact；motion／moving 成為 Motion；occupancy／presence 成為 Occupancy；smoke 成為 Smoke Alarm；carbon_monoxide／gas 成為 CO Alarm。cold 與 moisture 使用 detector contact 變體。battery_charging、light、plug、power、running 使用 OnOff Sensor；其他 battery、connectivity、heat、lock、problem、safety、sound、tamper、update、vibration 等使用 Contact。</p>
-      <div class="callout tip"><strong>電池：</strong>binary sensor 若有 <code>battery</code>／<code>battery_level</code> 屬性或關聯 <code>batteryEntity</code>，在有對應變體時加入 Power Source。對市電設備錯誤自報電池時，可用 <code>disableBatteryMapping</code>，避免 Controller 長期顯示假低電量。</div>
+      <p>On a <code>sensor</code>, temperature builds a Temperature Sensor; humidity and moisture both map to Relative Humidity, and the second suits the 0–100% soil-moisture meaning; illuminance maps to Light Sensor; pressure and atmospheric_pressure map to Pressure; volume_flow_rate maps to Flow. PM2.5, PM10 and CO2 are not override names in the Entity Mapping picker, but the v2.0.55 automatic path still has endpoint implementations for them; the matrix in this chapter lists the complete override set the manifest defines, so do not confuse automatic support with the override options.</p>
+      <p>On a <code>binary_sensor</code>, door, garage_door, opening and window become Contact; motion / moving become Motion; occupancy / presence become Occupancy; smoke becomes Smoke Alarm; carbon_monoxide / gas become CO Alarm. cold and moisture use the detector contact variants. battery_charging, light, plug, power and running use OnOff Sensor; the rest, including battery, connectivity, heat, lock, problem, safety, sound, tamper, update and vibration, use Contact.</p>
+      <div class="callout tip"><strong>Battery:</strong> if a binary sensor has a <code>battery</code> / <code>battery_level</code> attribute or a linked <code>batteryEntity</code>, a Power Source is added wherever a matching variant exists. When a mains-powered device wrongly reports a battery, use <code>disableBatteryMapping</code> so the controller does not show a fake low battery indefinitely.</div>
     </section>
 
-    <section id="boundaries" data-nav="環境量測">
-      <h2 data-icon="hardware">溫度、濕度、壓力、照度與流量</h2>
-      <p>Temperature Sensor 可透過 <code>humidityEntity</code>、<code>pressureEntity</code> 與 <code>batteryEntity</code> 組成平面多量測 endpoint。v2.0.55 會把 Temperature、Humidity、Pressure 的 device type 都放入 descriptor，讓 SmartThings 等 Controller 更有機會辨認每一項。可用組合包括溫濕、溫壓、溫濕壓，以及各自加電池。</p>
-      <p>Bridge flags <code>autoHumidityMapping</code>、<code>autoPressureMapping</code>、<code>autoBatteryMapping</code> 可從同一 HA device 找關聯實體；<code>autoComposedDevices</code> 則可能建立組合裝置結構。這些 flag 在 Stable 且成熟度 stable，但自動關聯是否正確取決於 HA device registry。名稱相近不代表同一顆硬體，儲存前應核對實體所屬裝置與單位。</p>
-      <table class="data-table"><thead><tr><th>override</th><th>量測語意</th><th>固定矩陣的 Controller 重點</th></tr></thead><tbody>
-        <tr><td><code>temperature_sensor</code></td><td>溫度</td><td>Apple、Google、Alexa、Aqara yes。</td></tr>
-        <tr><td><code>humidity_sensor</code></td><td>相對濕度或百分比 moisture</td><td>四個主要 Controller yes。</td></tr>
-        <tr><td><code>pressure_sensor</code></td><td>壓力／大氣壓</td><td>Google、Aqara yes；Apple、Alexa no。</td></tr>
-        <tr><td><code>light_sensor</code></td><td>照度</td><td>Apple、Google、Alexa yes；Aqara unknown。</td></tr>
-        <tr><td><code>flow_sensor</code></td><td>體積流率</td><td>Google yes；Apple、Alexa no；Aqara unknown。</td></tr>
+    <section id="boundaries" data-nav="Environment sensors">
+      <h2 data-icon="hardware">Temperature, humidity, pressure, illuminance and flow</h2>
+      <p>A Temperature Sensor can use <code>humidityEntity</code>, <code>pressureEntity</code> and <code>batteryEntity</code> to build a flat multi-measurement endpoint. v2.0.55 puts the Temperature, Humidity and Pressure device types all into the descriptor, which gives controllers such as SmartThings a better chance of recognizing each one. The available combinations are temperature with humidity, temperature with pressure, temperature with humidity and pressure, and each of those with a battery.</p>
+      <p>The bridge flags <code>autoHumidityMapping</code>, <code>autoPressureMapping</code> and <code>autoBatteryMapping</code> can find linked entities on the same HA device; <code>autoComposedDevices</code> may build a composed device structure instead. These flags are in Stable at maturity stable, but whether the automatic link is correct depends on the HA device registry. Similar names do not mean the same piece of hardware, so cross-check which device an entity belongs to, and its unit, before you save.</p>
+      <table class="data-table"><thead><tr><th>override</th><th>What the measurement means</th><th>Controller notes from the pinned matrix</th></tr></thead><tbody>
+        <tr><td><code>temperature_sensor</code></td><td>Temperature</td><td>Apple, Google, Alexa and Aqara yes.</td></tr>
+        <tr><td><code>humidity_sensor</code></td><td>Relative humidity, or a percentage moisture value</td><td>Yes on all four main controllers.</td></tr>
+        <tr><td><code>pressure_sensor</code></td><td>Pressure / atmospheric pressure</td><td>Google and Aqara yes; Apple and Alexa no.</td></tr>
+        <tr><td><code>light_sensor</code></td><td>Illuminance</td><td>Apple, Google and Alexa yes; Aqara unknown.</td></tr>
+        <tr><td><code>flow_sensor</code></td><td>Volume flow rate</td><td>Google yes; Apple and Alexa no; Aqara unknown.</td></tr>
       </tbody></table>
-      <p>資料進入 Matter 前仍應符合 HA device class 的單位語意。若溫度看似差一個數量級、濕度超出 0–100 或壓力顯示不合理，先修正來源 integration 或 template sensor；不要只靠 override 變更標籤。</p>
+      <p>Before data reaches Matter it still has to match the unit meaning of the HA device class. If a temperature looks an order of magnitude off, a humidity falls outside 0–100, or a pressure is implausible, fix the source integration or the template sensor first; do not just relabel it with an override.</p>
     </section>
 
-    <section id="reference" data-nav="空氣品質">
-      <h2 data-icon="ai">空氣品質與稀有污染物完整表</h2>
-      <p>空氣品質不是單一 cluster。AQI、CO、CO2、TVOC、NO₂、O₃、甲醛、氡、PM1、PM2.5、PM10 各有不同量測語意。Matter override picker 的完整空氣相關集合如下；即使 Controller 不顯示，endpoint 仍可能健康。</p>
-      <table class="data-table"><thead><tr><th>override</th><th>來源建議</th><th>Controller 支援快照</th></tr></thead><tbody>
-        <tr><td><code>air_quality_sensor</code></td><td>AQI device class</td><td>Apple no；Google、Alexa、Aqara yes。</td></tr>
-        <tr><td><code>carbon_monoxide_sensor</code></td><td>CO 數值量測，不是二元警報</td><td>Apple partial（警報而非讀值）、Google no、Alexa partial、Aqara yes。</td></tr>
-        <tr><td><code>tvoc_sensor</code></td><td>volatile_organic_compounds 或 parts</td><td>Apple、Google no；Alexa partial；Aqara yes。</td></tr>
-        <tr><td><code>nitrogen_dioxide_sensor</code></td><td>NO₂</td><td>Apple、Google no；Alexa partial；Aqara yes。</td></tr>
-        <tr><td><code>ozone_sensor</code></td><td>O₃</td><td>Apple、Google no；Alexa partial；Aqara yes。</td></tr>
-        <tr><td><code>formaldehyde_sensor</code></td><td>甲醛 HCHO；通常需明確 override</td><td>Apple、Google no；Alexa partial；Aqara yes。</td></tr>
-        <tr><td><code>radon_sensor</code></td><td>氡</td><td>Apple、Google no；Alexa partial；Aqara yes。</td></tr>
-        <tr><td><code>pm1_sensor</code></td><td>PM1</td><td>Apple、Google no；Alexa partial；Aqara yes。</td></tr>
+    <section id="reference" data-nav="Air quality">
+      <h2 data-icon="ai">The full air-quality and rare-pollutant table</h2>
+      <p>Air quality is not a single cluster. AQI, CO, CO2, TVOC, NO₂, O₃, formaldehyde, radon, PM1, PM2.5 and PM10 each measure something different. The complete air-related set in the Matter override picker is below; even when a controller does not display one of them, the endpoint can still be healthy.</p>
+      <table class="data-table"><thead><tr><th>override</th><th>Recommended source</th><th>Controller support snapshot</th></tr></thead><tbody>
+        <tr><td><code>air_quality_sensor</code></td><td>The AQI device class</td><td>Apple no; Google, Alexa and Aqara yes.</td></tr>
+        <tr><td><code>carbon_monoxide_sensor</code></td><td>A numeric CO measurement, not a binary alarm</td><td>Apple partial (an alarm rather than a reading), Google no, Alexa partial, Aqara yes.</td></tr>
+        <tr><td><code>tvoc_sensor</code></td><td>volatile_organic_compounds or parts</td><td>Apple and Google no; Alexa partial; Aqara yes.</td></tr>
+        <tr><td><code>nitrogen_dioxide_sensor</code></td><td>NO₂</td><td>Apple and Google no; Alexa partial; Aqara yes.</td></tr>
+        <tr><td><code>ozone_sensor</code></td><td>O₃</td><td>Apple and Google no; Alexa partial; Aqara yes.</td></tr>
+        <tr><td><code>formaldehyde_sensor</code></td><td>Formaldehyde (HCHO); usually needs an explicit override</td><td>Apple and Google no; Alexa partial; Aqara yes.</td></tr>
+        <tr><td><code>radon_sensor</code></td><td>Radon</td><td>Apple and Google no; Alexa partial; Aqara yes.</td></tr>
+        <tr><td><code>pm1_sensor</code></td><td>PM1</td><td>Apple and Google no; Alexa partial; Aqara yes.</td></tr>
       </tbody></table>
-      <p>CO 數值的 <code>carbon_monoxide_sensor</code> 與偵測危險狀態的 <code>smoke_co_alarm</code> 不同。前者報濃度；後者報警報事件。把濃度 sensor 強制改成 alarm 可能造成錯誤警報語意，把二元煙霧偵測改成讀值也會失去告警呈現。</p>
-      <div class="callout warn"><strong>健康資訊界線：</strong>橋接數值只忠實反映 Home Assistant。校正、感測器壽命、安裝位置與警報器法規認證都在 Matter Hub 範圍之外。</div>
+      <p><code>carbon_monoxide_sensor</code>, which carries a CO value, is not the same as <code>smoke_co_alarm</code>, which detects a dangerous condition. The first reports a concentration; the second reports an alarm event. Forcing a concentration sensor into an alarm can give you the wrong alarm semantics, and turning a binary smoke detector into a reading loses the alerting display.</p>
+      <div class="callout warn"><strong>Health-data boundary:</strong> a bridged value faithfully reflects Home Assistant and nothing more. Calibration, sensor lifetime, mounting position and the regulatory certification of an alarm device are all outside Matter Hub's scope.</div>
     </section>
 
-    <section id="scenario" data-nav="二元偵測">
-      <h2 data-icon="security">接觸、移動、佔用、煙霧、漏水與天候偵測</h2>
-      <table class="data-table"><thead><tr><th>override</th><th>適合狀態</th><th>Controller 支援重點</th></tr></thead><tbody>
-        <tr><td><code>contact_sensor</code></td><td>開／關、接觸／分離</td><td>Apple、Google、Alexa、Aqara yes。</td></tr>
-        <tr><td><code>motion_sensor</code></td><td>瞬時移動／PIR</td><td>四個主要 Controller yes。</td></tr>
-        <tr><td><code>occupancy_sensor</code></td><td>空間佔用／presence</td><td>Apple partial；Google、Alexa、Aqara yes。</td></tr>
-        <tr><td><code>smoke_co_alarm</code></td><td>煙霧或 CO 二元警報</td><td>Apple、Alexa、Aqara yes；Google no。</td></tr>
-        <tr><td><code>water_leak_detector</code></td><td>漏水</td><td>Apple、Alexa、Aqara yes；Google no。</td></tr>
-        <tr><td><code>water_freeze_detector</code></td><td>結凍風險</td><td>Aqara yes；Apple、Google、Alexa no。</td></tr>
-        <tr><td><code>rain_sensor</code></td><td>降雨</td><td>Aqara yes；Apple、Google、Alexa no，Alexa 可能拒絕此較新類型。</td></tr>
+    <section id="scenario" data-nav="Binary detection">
+      <h2 data-icon="security">Contact, motion, occupancy, smoke, leak and weather detection</h2>
+      <table class="data-table"><thead><tr><th>override</th><th>Suitable state</th><th>Key controller support</th></tr></thead><tbody>
+        <tr><td><code>contact_sensor</code></td><td>Open / closed, in contact / separated</td><td>Apple, Google, Alexa and Aqara yes.</td></tr>
+        <tr><td><code>motion_sensor</code></td><td>Momentary motion / PIR</td><td>Yes on all four main controllers.</td></tr>
+        <tr><td><code>occupancy_sensor</code></td><td>Room occupancy / presence</td><td>Apple partial; Google, Alexa and Aqara yes.</td></tr>
+        <tr><td><code>smoke_co_alarm</code></td><td>A binary smoke or CO alarm</td><td>Apple, Alexa and Aqara yes; Google no.</td></tr>
+        <tr><td><code>water_leak_detector</code></td><td>A water leak</td><td>Apple, Alexa and Aqara yes; Google no.</td></tr>
+        <tr><td><code>water_freeze_detector</code></td><td>Freezing risk</td><td>Aqara yes; Apple, Google and Alexa no.</td></tr>
+        <tr><td><code>rain_sensor</code></td><td>Rainfall</td><td>Aqara yes; Apple, Google and Alexa no, and Alexa may reject this newer type.</td></tr>
       </tbody></table>
-      <p>Smoke/CO Alarm 可用 mapping 的 <code>faultEntity</code> 讓同裝置 problem／safety binary sensor 驅動 hardware fault alert；該 fault entity 本身不一定被吞併，仍可保留原本 endpoint。這是設備故障訊號，不是 alarm active。選擇錯誤會讓 Controller 把維護問題當成火警，或反之。</p>
-      <p>門窗與移動感測器不需要控制命令，驗證時只做唯讀狀態變化即可。不要為了測試漏水或煙霧 endpoint 而製造真實危險；可在 Home Assistant 的開發或測試環境使用文件化的測試實體，但本章不提供 live 環境資料。</p>
+      <p>A Smoke/CO Alarm can use the mapping's <code>faultEntity</code> so that a problem or safety binary sensor on the same device drives the hardware fault alert; that fault entity is not necessarily absorbed, and it can keep its own endpoint. This is a device fault signal, not an active alarm. Choose the wrong one and the controller treats a maintenance problem as a fire, or the other way round.</p>
+      <p>Door, window and motion sensors need no control commands, so verify them with read-only state changes. Do not create a real hazard in order to test a leak or smoke endpoint; you can use documented test entities in a Home Assistant development or test environment, but this chapter provides no data from a live environment.</p>
     </section>
 
-    <section id="energy" data-nav="電力能源與 EVSE">
-      <h2 data-icon="energy">電力、能源、電池、utility 與 EVSE</h2>
-      <p>power、energy、voltage、current device class 預設映射為 <code>electrical_meter</code>，因固定來源指出 Google 與 SmartThings 能呈現 Electrical Meter。<code>electrical_sensor</code> 是 legacy SolarPower alias；<code>solar_power</code> 用於發電。選擇 consumption 或 generation 必須符合正負方向與來源語意。</p>
-      <table class="data-table"><thead><tr><th>override</th><th>用途</th><th>成熟度／Controller 注意</th></tr></thead><tbody>
-        <tr><td><code>electrical_meter</code></td><td>功率、能源、電壓、電流的消耗量裝置</td><td>stable；Google yes、Apple/Alexa no、Aqara unknown；SmartThings 在 source note 為可呈現。</td></tr>
-        <tr><td><code>electrical_sensor</code></td><td>legacy SolarPower 類型</td><td>stable；Apple/Google no，Alexa/Aqara unknown。</td></tr>
-        <tr><td><code>solar_power</code></td><td>發電</td><td>stable；Apple/Google no，Alexa/Aqara unknown；source note 指 SmartThings 可獨立呈現。</td></tr>
-        <tr><td><code>electrical_utility_meter</code></td><td>Matter 1.4 Meter Identification 加量測 clusters</td><td>Stable opt-in、非來源指定 experimental；Apple/Google/Alexa no、Aqara unknown、SmartThings yes。</td></tr>
-        <tr><td><code>battery_storage</code></td><td>有充放電功率／能源的儲能；單純百分比則是較輕量電池來源</td><td>stable；Aqara yes，其餘三個主要平台 no。</td></tr>
-        <tr><td><code>evse</code></td><td>電動車供電設備</td><td>stable；Aqara yes，Apple/Google/Alexa no；bridged EVSE 可能破壞 Alexa 辨識，應排除 Alexa Bridge。</td></tr>
+    <section id="energy" data-nav="Power, energy, EVSE">
+      <h2 data-icon="energy">Power, energy, battery, utility and EVSE</h2>
+      <p>The power, energy, voltage and current device classes map to <code>electrical_meter</code> by default, because the pinned sources say Google and SmartThings can display an Electrical Meter. <code>electrical_sensor</code> is the legacy SolarPower alias; <code>solar_power</code> is for generation. Choosing consumption or generation has to match the sign convention and the meaning of the source.</p>
+      <table class="data-table"><thead><tr><th>override</th><th>What it is for</th><th>Maturity / controller caveat</th></tr></thead><tbody>
+        <tr><td><code>electrical_meter</code></td><td>A consumption device for power, energy, voltage and current</td><td>stable; Google yes, Apple and Alexa no, Aqara unknown; the source note says SmartThings can display it.</td></tr>
+        <tr><td><code>electrical_sensor</code></td><td>The legacy SolarPower type</td><td>stable; Apple and Google no, Alexa and Aqara unknown.</td></tr>
+        <tr><td><code>solar_power</code></td><td>Generation</td><td>stable; Apple and Google no, Alexa and Aqara unknown; the source note says SmartThings can display it on its own.</td></tr>
+        <tr><td><code>electrical_utility_meter</code></td><td>Matter 1.4 Meter Identification plus the measurement clusters</td><td>Opt-in inside Stable, and not marked experimental by the sources; Apple, Google and Alexa no, Aqara unknown, SmartThings yes.</td></tr>
+        <tr><td><code>battery_storage</code></td><td>Storage with charge and discharge power or energy; a plain percentage is a lighter battery source instead</td><td>stable; Aqara yes, no on the other three main platforms.</td></tr>
+        <tr><td><code>evse</code></td><td>Electric vehicle supply equipment</td><td>stable; Aqara yes, Apple, Google and Alexa no; a bridged EVSE can break Alexa recognition, so keep it off an Alexa bridge.</td></tr>
       </tbody></table>
-      <p>Electrical Meter 可把 <code>powerEntity</code>、<code>energyEntity</code>、<code>voltageEntity</code>、<code>currentEntity</code> 摺入同 endpoint。Utility Meter 另可有 meter serial 與 point of delivery 欄位；本站只使用文字 placeholder，不放任何實際識別資料。Battery Storage 使用 <code>batteryPowerEntity</code> 與 <code>batteryEnergyEntity</code> 後成為較完整 ESS；充電與放電方向要依來源定義核對。</p>
-      <p>EVSE 可以帶狀態與控制，但 Controller 支援是明顯限制。不要把 Matter tile 當作電氣保護、負載管理或計費依據；任何遠端啟停都必須服從充電設備與安裝現場的安全規範。</p>
+      <p>An Electrical Meter can fold <code>powerEntity</code>, <code>energyEntity</code>, <code>voltageEntity</code> and <code>currentEntity</code> into the same endpoint. A Utility Meter can also carry meter serial and point of delivery fields; this site uses text placeholders only and puts no real identifying data anywhere. Battery Storage becomes a fuller ESS once you add <code>batteryPowerEntity</code> and <code>batteryEnergyEntity</code>; cross-check the charge and discharge directions against the source definition.</p>
+      <p>EVSE can carry both state and control, but controller support is a clear limit. Do not treat a Matter tile as electrical protection, load management or a basis for billing; any remote start or stop must follow the safety rules of the charging equipment and of the installation site.</p>
     </section>
 
-    <section id="steps" data-nav="安全檢查步驟">
-      <h2 data-icon="steps">建立可驗證的感測映射</h2>
+    <section id="steps" data-nav="Safe check steps">
+      <h2 data-icon="steps">Build a sensor mapping you can verify</h2>
       <ol class="steps">
-        <li><h3>在 HA 實體頁確認 device class 與單位</h3><p>到「設定 → 裝置與服務 → 實體」，確認來源是 sensor、binary_sensor 或 weather，並記下 device class、單位與正常範圍。文件只用 <code>sensor.example_temperature</code> 之類 placeholder。</p></li>
-        <li><h3>在 Devices 查看自動結果</h3><p>搜尋該實體，先確認是否已被自動映射、組合或略過。若顯示 unsupported device class，先修正 HA 來源，不急著套用語意不符的 override。</p></li>
-        <li><h3>核對關聯實體</h3><p>若加入濕度、壓力、電池或電力量測，確認它們屬於同一實體設備且單位相容。一次只新增一個關聯，避免無法判斷是哪個值造成錯誤。</p></li>
-        <li><h3>選擇 override 並讀 Controller caveat</h3><p>只有在自動類型不符合且語意明確時才 override。對 utility meter、freeze、rain、EVSE 等稀有類型，先接受 Controller 可能完全不呈現。</p></li>
-        <li><h3>在 Bridge 詳情驗證 endpoint</h3><p>確認沒有 failed entity，並比較 Matter Hub 所見值與 Home Assistant。安全偵測採唯讀觀察，不製造煙霧、漏水或其他真實危險。</p></li>
-        <li><h3>最後驗證 Controller UI</h3><p>Controller 不顯示時回查本章支援矩陣。若是 no 或 unknown，保留 HA 為主要檢視面，不反覆重新 commissioning。</p></li>
+        <li><h3>Confirm the device class and the unit on the HA entity page</h3><p>Go to Settings → Devices &amp; services → Entities, confirm the source is a sensor, a binary_sensor or weather, and note the device class, the unit and the normal range. Documents use placeholders such as <code>sensor.example_temperature</code> only.</p></li>
+        <li><h3>Look at the automatic result in Devices</h3><p>Search for the entity and confirm first whether it has already been mapped automatically, composed or skipped. If it shows an unsupported device class, fix the HA source first rather than rushing to apply an override whose meaning does not fit.</p></li>
+        <li><h3>Cross-check the linked entities</h3><p>If you add a humidity, pressure, battery or power measurement, confirm they belong to the same physical device and that the units are compatible. Add one link at a time, so you can always tell which value caused the problem.</p></li>
+        <li><h3>Pick an override and read the controller caveat</h3><p>Override only when the automatic type does not fit and the meaning is unambiguous. For rare types such as utility meter, freeze, rain and EVSE, accept up front that a controller may not display them at all.</p></li>
+        <li><h3>Verify the endpoint on the bridge details page</h3><p>Confirm there is no failed entity, and compare the value Matter Hub shows against Home Assistant. Observe safety detection read-only; do not create smoke, a leak or any other real hazard.</p></li>
+        <li><h3>Verify in the controller UI last</h3><p>When a controller shows nothing, go back to the support matrix in this chapter. If it says no or unknown, keep HA as the primary view rather than commissioning the device again and again.</p></li>
       </ol>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">感測與能源排錯</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Troubleshooting sensors and energy</h2>
       <ol class="steps">
-        <li><h3>sensor 被略過</h3><p>查看 entity warning 與 device class。v2.0.55 對未知 sensor class 會略過，不會猜測；建立有正確 device class 與單位的 HA template sensor，比強制錯誤 Matter 類型安全。</p></li>
-        <li><h3>二元感測器變成一般 On/Off</h3><p>未知或未設定 binary_sensor class 會回退 OnOff Sensor。若它真的是門、移動、佔用或煙霧，先在 HA 修正 device class，再重新查看 endpoint。</p></li>
-        <li><h3>溫濕壓只顯示一項</h3><p>確認 mapping 的 humidityEntity／pressureEntity 有值且可用，descriptor 是否列出多個 device type；再查 Controller 是否支援該量測。Apple、Alexa 對 pressure 為 no。</p></li>
-        <li><h3>Controller 顯示假低電量</h3><p>來源若是市電設備卻自報錯誤 battery，可對該實體使用 <code>disableBatteryMapping</code>。先確認不是實際電池感測器故障。</p></li>
-        <li><h3>功率與能源數值混在一起</h3><p>檢查 W 與累積能源單位的 device class，並確認 powerEntity 與 energyEntity 沒有對調。不要用名稱猜測；以 HA attribute 與統計語意為準。</p></li>
-        <li><h3>Alexa 配對後因 EVSE 或新型 detector 異常</h3><p>把 EVSE、rain、freeze 等薄支援類型排除於 Alexa 專用 Bridge，再觀察是否恢復。不要因此刪除其他正常 Fabric；先用最小 filter 變更定位。</p></li>
+        <li><h3>The sensor is skipped</h3><p>Look at the entity warning and the device class. v2.0.55 skips an unknown sensor class rather than guessing; building an HA template sensor with the correct device class and unit is safer than forcing the wrong Matter type.</p></li>
+        <li><h3>A binary sensor turns into a plain On/Off</h3><p>An unknown or unset binary_sensor class falls back to OnOff Sensor. If it really is a door, motion, occupancy or smoke sensor, fix the device class in HA first, then look at the endpoint again.</p></li>
+        <li><h3>Only one of temperature, humidity and pressure shows</h3><p>Confirm the mapping's humidityEntity / pressureEntity have values and are available, and whether the descriptor lists more than one device type; then check whether the controller supports that measurement. Apple and Alexa are no for pressure.</p></li>
+        <li><h3>The controller shows a fake low battery</h3><p>If the source is a mains-powered device that wrongly reports a battery, use <code>disableBatteryMapping</code> on that entity. Confirm first that a real battery sensor has not actually failed.</p></li>
+        <li><h3>Power and energy values are mixed together</h3><p>Check the device class for W and for the accumulated energy unit, and confirm powerEntity and energyEntity have not been swapped. Do not guess from the name; go by the HA attributes and the statistics semantics.</p></li>
+        <li><h3>Alexa breaks after commissioning because of EVSE or a newer detector</h3><p>Exclude thinly supported types such as EVSE, rain and freeze from the Alexa-only bridge, then watch whether it recovers. Do not delete other healthy fabrics over it; locate the problem with the smallest possible filter change first.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>weather 會把完整預報送到 Matter Controller 嗎？</summary><div class="body">不要這樣假設。v2.0.55 的 WeatherDevice 使用可取得的目前量測組合；Controller 是否顯示每個 cluster 與預報 UI 是另一件事。</div></details>
-      <details class="faq"><summary>moisture sensor 為何映射成 humidity？</summary><div class="body">對 0–100% 的 HA moisture device class，程式採用 Relative Humidity 相同百分比語意，避免被略過。它不代表空氣相對濕度；命名應清楚標成土壤或材料濕度。</div></details>
-      <details class="faq"><summary>CO sensor 與 Smoke/CO Alarm 可以互換嗎？</summary><div class="body">不應互換。前者是濃度讀值，後者是二元安全警報。來源 device class 與實際設備能力必須匹配。</div></details>
-      <details class="faq"><summary>electrical_utility_meter 為何不能推成普遍支援？</summary><div class="body">它是 Stable 內 opt-in Matter 1.4 override，固定來源沒有標為 experimental；但 Apple、Google、Alexa no，Aqara unknown，只有 SmartThings yes。release channel、規格版本與 Controller 支援要分開看。</div></details>
-      <details class="faq"><summary>可以把 Controller 不支援的感測器改成 contact sensor 嗎？</summary><div class="body">只有來源本來就是二元接觸語意時才合理。把壓力、AQI 或能源硬改成 contact 會丟失數值與正確語意，應保留在 HA 或選支援的平台。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Does weather send a full forecast to a Matter controller?</summary><div class="body">Do not assume that. The v2.0.55 WeatherDevice uses whatever combination of current measurements is available; whether a controller shows every cluster, and whether it has a forecast UI, is a separate matter.</div></details>
+      <details class="faq"><summary>Why does a moisture sensor map to humidity?</summary><div class="body">For the 0–100% HA moisture device class, the code reuses the same percentage semantics as Relative Humidity so that the entity is not skipped. It does not represent the relative humidity of the air; name it clearly as soil or material moisture.</div></details>
+      <details class="faq"><summary>Can a CO sensor and a Smoke/CO Alarm be swapped?</summary><div class="body">They should not be. The first is a concentration reading, the second a binary safety alarm. The source device class and the real capability of the device have to match.</div></details>
+      <details class="faq"><summary>Why can electrical_utility_meter not be treated as broadly supported?</summary><div class="body">It is an opt-in Matter 1.4 override inside Stable, and the pinned sources do not mark it experimental; but Apple, Google and Alexa are no, Aqara is unknown, and only SmartThings is yes. Keep the release channel, the specification version and controller support separate.</div></details>
+      <details class="faq"><summary>Can I change a sensor the controller does not support into a contact sensor?</summary><div class="body">Only when the source already means a binary contact. Forcing a pressure, AQI or energy value into a contact loses both the number and the correct semantics; keep it in HA, or pick a platform that supports it.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">Stable 2.0.55 固定來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Stable 2.0.55 pinned sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">完整 HomeAssistantDomain enum</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">完整 override 與 Controller 支援矩陣</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/sensor/index.ts">sensor 自動 device class 映射</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/binary-sensor/index.ts">binary_sensor 自動映射</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/weather">weather endpoint 實作</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">The complete HomeAssistantDomain enum</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">The complete override and controller support matrix</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/sensor/index.ts">sensor: the automatic device class mapping</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/binary-sensor/index.ts">binary_sensor: the automatic mapping</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy/weather">The weather endpoint implementation</a></li>
         <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/tree/a68dc435da8eb206e9efd51388d5d1ce798aefe0">Pinned Add-on mirror</a></li>
       </ul>
-      <p>來源均固定到 exact commit。平台呈現可能隨 Controller 韌體與 App 更新變化；本章只陳述 pinned v2.0.55 內可核對的支援快照。</p>
+      <p>Every source is pinned to an exact commit. What a platform displays can change with controller firmware and app updates; this chapter states only the support snapshot you can verify inside pinned v2.0.55.</p>
     </section>
 
     <div class="pager">
