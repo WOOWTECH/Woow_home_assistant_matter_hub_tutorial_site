@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要組合</a>
-      <a href="#concept">三種組合模型</a>
-      <a href="#reference">感測與故障欄位</a>
-      <a href="#boundaries">電力與 EVSE</a>
-      <a href="#scenario">裝置 Helpers</a>
-      <a href="#timing">節流與防抖</a>
-      <a href="#steps">實作步驟</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why compose</a>
+      <a href="#concept">Three models</a>
+      <a href="#reference">Sensor and fault fields</a>
+      <a href="#boundaries">Power and EVSE</a>
+      <a href="#scenario">Device helpers</a>
+      <a href="#timing">Throttle and debounce</a>
+      <a href="#steps">Steps</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,166 +91,166 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch8_composed_entities.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 8</div>
-      <h1>組合裝置與關聯實體</h1>
-      <p class="lead">把分散的 Home Assistant sensors、selects、switches 與 buttons 連到一個主要 Matter endpoint，並分清自動 feature flags、明確 linked fields、composed sub-endpoints 與 Controller 支援。</p>
+      <h1>Composed devices and linked entities</h1>
+      <p class="lead">Link scattered Home Assistant sensors, selects, switches and buttons to one primary Matter endpoint, and keep automatic feature flags, explicit linked fields, composed sub-endpoints and controller support apart.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要組合">
-      <h2 data-icon="why">HA 的多個實體不一定要變成多張 Controller 卡片</h2>
-      <p>許多整合把一台實體裝置拆成主控制 entity、電池、溫濕度、功率、累積能源、模式 select 與動作 button。若每個 entity 都各自成為 Matter endpoint，Controller 可能顯示大量碎片，或無法把輔助數值放到正確 cluster。Entity Mapping 的 linked fields 讓你指定「哪個 entity 是哪一種資料來源」；<code>composedEntities</code> 則把額外 entities 建成同一 BridgedNodeEndpoint 下的 sub-endpoints。</p>
-      <p>組合前要先確認 unit、device_class、state 語意與更新頻率。把 current sensor 填進 voltage 欄位不會因為欄位名稱而自動轉換正確；把不同實體設備的電池 sensor 接到主 entity 也會造成錯誤警告。每次只建立一組 link，回到 Devices card 檢查 mapping 與 cluster。</p>
-      <div class="callout warn"><strong>版本邊界：</strong>本章欄位位於 Stable 2.0.55。<code>electrical_utility_meter</code> 是 Stable 內可選用的 Matter 1.4 override，固定來源沒有把它標為實驗性：Apple／Google／Alexa 不支援、Aqara 未驗證、SmartThings 支援。EVSE 是 Stable override：Apple／Google／Alexa 不支援、Aqara 支援、SmartThings 未驗證；bridged EVSE 可能破壞 Alexa 裝置辨識，不可放進 Alexa Bridge。</div>
+    <section id="why" data-nav="Why compose">
+      <h2 data-icon="why">Several HA entities do not have to become several controller cards</h2>
+      <p>Many integrations split one physical device into a primary control entity, a battery, temperature and humidity, power, cumulative energy, a mode select and an action button. If every one of those entities becomes its own Matter endpoint, a controller can end up showing a pile of fragments, or it cannot put the secondary values into the right cluster. The linked fields in Entity Mapping let you say which entity is which kind of data source; <code>composedEntities</code> instead builds the extra entities as sub-endpoints under the same BridgedNodeEndpoint.</p>
+      <p>Before you compose anything, confirm the unit, the device_class, what the state means and how often it updates. Putting a current sensor into the voltage field does not convert it correctly just because of the field name, and linking the battery sensor of a different physical device to the primary entity produces a false warning. Build one link at a time, then go back to the Devices card and check the mapping and the clusters.</p>
+      <div class="callout warn"><strong>Version limit:</strong> the fields in this chapter are the Stable 2.0.55 ones. <code>electrical_utility_meter</code> is an opt-in Matter 1.4 override inside Stable, and the pinned sources do not mark it experimental: Apple / Google / Alexa do not support it, Aqara is unverified, SmartThings supports it. EVSE is a Stable override: Apple / Google / Alexa do not support it, Aqara supports it, SmartThings is unverified; a bridged EVSE can break Alexa's device recognition, so it must not go on an Alexa bridge.</div>
     </section>
 
-    <section id="concept" data-nav="三種組合模型">
-      <h2 data-icon="concept">自動映射、明確連結與 Composed Sub-Endpoint</h2>
+    <section id="concept" data-nav="Three models">
+      <h2 data-icon="concept">Automatic mapping, explicit links and composed sub-endpoints</h2>
       <table class="data-table">
-        <thead><tr><th>模型</th><th>啟用位置</th><th>適用資料</th><th>限制</th></tr></thead>
+        <thead><tr><th>Model</th><th>Where to enable it</th><th>Applies to</th><th>Limits</th></tr></thead>
         <tbody>
-          <tr><td>自動 mapping</td><td>Bridge feature flags</td><td>同一 HA device 的 battery、humidity、pressure、power、energy</td><td>依 registry 關聯與 device class 推導；不涵蓋所有 vacuum、EVSE、lock 或 select helper。</td></tr>
-          <tr><td>明確 linked field</td><td>Entity Mapping dialog</td><td><code>batteryEntity</code>、<code>powerEntity</code> 等單一用途欄位</td><td>由你負責選對 entity、unit 與語意；特定欄位只在相符 domain/type 顯示。</td></tr>
-          <tr><td><code>composedEntities</code></td><td>Entity Mapping 的 composed 清單</td><td>額外 entityId 與可選 matterDeviceType，形成 sub-endpoint</td><td>來源註解明確要求 <code>autoComposedDevices</code>；每筆空 entityId 會在儲存前濾掉。</td></tr>
+          <tr><td>Automatic mapping</td><td>Bridge feature flags</td><td>Battery, humidity, pressure, power and energy from the same HA device</td><td>Derived from the registry relationship and the device class; it does not cover every vacuum, EVSE, lock or select helper.</td></tr>
+          <tr><td>An explicit linked field</td><td>The Entity Mapping dialog</td><td>Single-purpose fields such as <code>batteryEntity</code> and <code>powerEntity</code></td><td>You are responsible for picking the right entity, unit and meaning; some fields only appear for a matching domain or type.</td></tr>
+          <tr><td><code>composedEntities</code></td><td>The composed list in Entity Mapping</td><td>An extra entityId plus an optional matterDeviceType, forming a sub-endpoint</td><td>The source comment explicitly requires <code>autoComposedDevices</code>; any entry with an empty entityId is filtered out before saving.</td></tr>
         </tbody>
       </table>
-      <p><code>autoComposedDevices</code> 是自動組合 master toggle：開啟後同時允許 battery、humidity、pressure、power、energy 自動合併。<code>autoBatteryMapping</code> 預設 false；<code>autoHumidityMapping</code> 與 <code>autoPressureMapping</code> 預設 true。手動填 <code>batteryEntity</code> 等欄位是明確映射，不應在文件中說成由 flag 自動找到。</p>
-      <p>Devices card 會列出 mapping 中 battery、humidity、pressure、power、energy、voltage、current、battery power／energy、charging switch、current limit 等關聯，並據此標記對應 clusters。這個卡片資訊同時可能來自 runtime auto mapping 與保存 mapping；判讀時回到 Bridge flags 與 entity mapping 交叉確認。</p>
+      <p><code>autoComposedDevices</code> is the master toggle for automatic composition: turning it on lets battery, humidity, pressure, power and energy be merged automatically. <code>autoBatteryMapping</code> defaults to false; <code>autoHumidityMapping</code> and <code>autoPressureMapping</code> default to true. Filling in <code>batteryEntity</code> and the other fields by hand is explicit mapping, and you should not describe it in a document as something a flag found automatically.</p>
+      <p>The Devices card lists the battery, humidity, pressure, power, energy, voltage, current, battery power / energy, charging switch and current limit links in a mapping, and marks the matching clusters from them. That card can be showing runtime automatic mapping and a saved mapping at the same time, so cross-check it against the bridge flags and the entity mapping when you read it.</p>
     </section>
 
-    <section id="reference" data-nav="感測與故障欄位">
-      <h2 data-icon="energy">Battery、溫濕壓、濾網與 Fault</h2>
+    <section id="reference" data-nav="Sensor and fault fields">
+      <h2 data-icon="energy">Battery, temperature/humidity/pressure, filters and faults</h2>
       <table class="data-table">
-        <thead><tr><th>欄位</th><th>資料來源／效果</th><th>注意</th></tr></thead>
+        <thead><tr><th>Field</th><th>Data source / effect</th><th>Watch out</th></tr></thead>
         <tbody>
-          <tr><td><code>batteryEntity</code></td><td>電池百分比 sensor，附加 PowerSource cluster</td><td>可用於各類 sensor；與 auto battery mapping 重疊時以實際 mapping 檢查。</td></tr>
-          <tr><td><code>disableBatteryMapping</code></td><td>阻止同 device 自動 battery 或 entity 自身 battery attributes 附加</td><td>適合市電裝置卻被整合錯報 battery；預設 false。</td></tr>
-          <tr><td><code>temperatureEntity</code></td><td>將溫度 sensor 連到 fan／air purifier 等主 endpoint</td><td>UI 在 air_purifier 明確 type 顯示；選正確溫度 unit 與有效 state。</td></tr>
-          <tr><td><code>humidityEntity</code></td><td>把濕度加入 temperature sensor 或 fan／air purifier</td><td>可建立溫濕度組合；不同於 autoHumidityMapping 的自動同-device 推導。</td></tr>
-          <tr><td><code>pressureEntity</code></td><td>把氣壓加入 temperature sensor</td><td>形成溫度＋壓力組合；不同於 autoPressureMapping。</td></tr>
-          <tr><td><code>filterLifeEntity</code></td><td>0–100 的濾網壽命 sensor，供 air purifier HEPA filter 監測</td><td>UI 對 fan 自動偵測或 air_purifier type 顯示。</td></tr>
-          <tr><td><code>faultEntity</code></td><td>同裝置的 problem／safety binary sensor，驅動 smoke/CO alarm 的 hardwareFaultAlert</td><td>在 EntityMappingConfig 有宣告；v2.0.55 的 EntityMappingRequest 與 dialog 沒有此欄位，不能宣稱可由現有 UI 儲存。視為來源層能力缺口，不手改 storage。</td></tr>
-          <tr><td><code>chargingStateEntity</code></td><td>vacuum 專用充電狀態 sensor，直接驅動 Matter batChargeState</td><td>取代由 docked＋battery level 推導；profile v1 不包含此欄位。</td></tr>
+          <tr><td><code>batteryEntity</code></td><td>A battery percentage sensor; attaches the PowerSource cluster</td><td>Usable with any kind of sensor; where it overlaps with automatic battery mapping, check the actual mapping.</td></tr>
+          <tr><td><code>disableBatteryMapping</code></td><td>Stops the same device's automatic battery, and the entity's own battery attributes, from being attached</td><td>Good for a mains-powered device that an integration wrongly reports a battery for; defaults to false.</td></tr>
+          <tr><td><code>temperatureEntity</code></td><td>Links a temperature sensor to a primary endpoint such as a fan or an air purifier</td><td>The UI shows it for an explicit air_purifier type; pick the right temperature unit and a valid state.</td></tr>
+          <tr><td><code>humidityEntity</code></td><td>Adds humidity to a temperature sensor, or to a fan / air purifier</td><td>Lets you build a temperature-and-humidity combination; not the same as the automatic same-device inference in autoHumidityMapping.</td></tr>
+          <tr><td><code>pressureEntity</code></td><td>Adds atmospheric pressure to a temperature sensor</td><td>Forms a temperature plus pressure combination; not the same as autoPressureMapping.</td></tr>
+          <tr><td><code>filterLifeEntity</code></td><td>A 0–100 filter-cartridge life sensor, for monitoring the HEPA filter in an air purifier</td><td>The UI shows it for an auto-detected fan or an air_purifier type.</td></tr>
+          <tr><td><code>faultEntity</code></td><td>A problem / safety binary sensor on the same device; drives hardwareFaultAlert on a smoke/CO alarm</td><td>It is declared in EntityMappingConfig, but the v2.0.55 EntityMappingRequest and dialog have no such field, so do not claim the existing UI can save it. Treat it as a capability gap at the source level, and do not hand-edit storage.</td></tr>
+          <tr><td><code>chargingStateEntity</code></td><td>A vacuum-only charging-state sensor; drives the Matter batChargeState directly</td><td>It replaces the inference from docked plus battery level; profile v1 does not include this field.</td></tr>
         </tbody>
       </table>
-      <p>Battery Storage 另有 <code>batteryPowerEntity</code> 與 <code>batteryEnergyEntity</code>，不要與一般裝置的 battery percent 混淆。前者描述家庭儲能的充放電功率與 lifetime throughput；<code>batteryEntity</code> 描述裝置本身電量來源。</p>
+      <p>Battery Storage has its own <code>batteryPowerEntity</code> and <code>batteryEnergyEntity</code>. Do not confuse them with the battery percentage of an ordinary device: they describe the charge and discharge power and the lifetime throughput of home energy storage, while <code>batteryEntity</code> describes where the device itself draws its charge from.</p>
     </section>
 
-    <section id="boundaries" data-nav="電力與 EVSE">
-      <h2 data-icon="hardware">Power、Energy、Voltage、Current、Utility Meter 與 EVSE</h2>
+    <section id="boundaries" data-nav="Power and EVSE">
+      <h2 data-icon="hardware">Power, energy, voltage, current, utility meter and EVSE</h2>
       <table class="data-table">
-        <thead><tr><th>欄位</th><th>預期 entity／值</th><th>Matter 作用</th></tr></thead>
+        <thead><tr><th>Field</th><th>Expected entity / value</th><th>Effect in Matter</th></tr></thead>
         <tbody>
-          <tr><td><code>powerEntity</code></td><td>device_class power、功率單位 sensor</td><td>加入 ElectricalPowerMeasurement 即時功率。</td></tr>
-          <tr><td><code>energyEntity</code></td><td>device_class energy、累積能源 sensor</td><td>加入 ElectricalEnergyMeasurement 累積能源。</td></tr>
-          <tr><td><code>voltageEntity</code></td><td>device_class voltage sensor</td><td>併入同裝置 ElectricalPowerMeasurement。</td></tr>
-          <tr><td><code>currentEntity</code></td><td>device_class current sensor</td><td>併入同裝置 ElectricalPowerMeasurement。</td></tr>
-          <tr><td><code>batteryPowerEntity</code></td><td>家庭儲能功率；HA 正值放電、負值充電</td><td>BatteryStorage 側充電回報 imported 正值、放電回報 exported 負值。</td></tr>
-          <tr><td><code>batteryEnergyEntity</code></td><td>家庭儲能 lifetime energy</td><td>BatteryStorage 的 ElectricalEnergyMeasurement。</td></tr>
-          <tr><td><code>meterSerialNumber</code></td><td>文字 meter serial</td><td>只有 <code>electrical_utility_meter</code> 保存，透過 MeterIdentification 回報；未填回報 unavailable。文件只用 <code>&lt;METER_SERIAL&gt;</code>。</td></tr>
-          <tr><td><code>pointOfDelivery</code></td><td>文字 metering point ID</td><td>只有 utility meter type 保存；文件只用 <code>&lt;POINT_OF_DELIVERY&gt;</code>，不得公開實際供電識別。</td></tr>
-          <tr><td><code>chargingSwitchEntity</code></td><td>EVSE 充電啟停 switch</td><td>EnableCharging 開啟，Disable 關閉。</td></tr>
-          <tr><td><code>currentLimitEntity</code></td><td>以安培為值的 number entity</td><td>設定與回報最大充電電流；寫入會夾在合理範圍。</td></tr>
+          <tr><td><code>powerEntity</code></td><td>A sensor with device_class power and a power unit</td><td>Adds instantaneous power to ElectricalPowerMeasurement.</td></tr>
+          <tr><td><code>energyEntity</code></td><td>A sensor with device_class energy holding cumulative energy</td><td>Adds cumulative energy to ElectricalEnergyMeasurement.</td></tr>
+          <tr><td><code>voltageEntity</code></td><td>A sensor with device_class voltage</td><td>Merged into the same device's ElectricalPowerMeasurement.</td></tr>
+          <tr><td><code>currentEntity</code></td><td>A sensor with device_class current</td><td>Merged into the same device's ElectricalPowerMeasurement.</td></tr>
+          <tr><td><code>batteryPowerEntity</code></td><td>Home energy-storage power; in HA a positive value is discharge and a negative value is charge</td><td>On the BatteryStorage side, charging is reported as a positive imported value and discharging as a negative exported value.</td></tr>
+          <tr><td><code>batteryEnergyEntity</code></td><td>Lifetime energy for home energy storage</td><td>The ElectricalEnergyMeasurement of BatteryStorage.</td></tr>
+          <tr><td><code>meterSerialNumber</code></td><td>A meter serial as text</td><td>Only <code>electrical_utility_meter</code> persists it, reported through MeterIdentification; left empty it reports unavailable. In documentation use only <code>&lt;METER_SERIAL&gt;</code>.</td></tr>
+          <tr><td><code>pointOfDelivery</code></td><td>A metering point ID as text</td><td>Only the utility meter type persists it; in documentation use only <code>&lt;POINT_OF_DELIVERY&gt;</code>, and never publish the real supply identifier.</td></tr>
+          <tr><td><code>chargingSwitchEntity</code></td><td>The switch that starts and stops EVSE charging</td><td>EnableCharging turns it on, Disable turns it off.</td></tr>
+          <tr><td><code>currentLimitEntity</code></td><td>A number entity whose value is in amps</td><td>Sets and reports the maximum charging current; a write is clamped to a sensible range.</td></tr>
         </tbody>
       </table>
-      <p>一般 switch/light/plugin unit 可連 power 與 energy；<code>on_off_switch</code> 被呈現為 plain On/Off Light，UI 不提供電力欄位。electrical_meter、solar_power、electrical_sensor、electrical_utility_meter 會顯示完整 power/energy/voltage/current 群組。EVSE 顯示 charging switch、current limit 與可選 power/energy，避免與一般群組重複。</p>
-      <div class="callout warn"><strong>成熟度與支援：</strong>Utility Meter 是 Stable 內 opt-in Matter 1.4 override，並非來源指定的 experimental；Apple／Google／Alexa no、Aqara unknown、SmartThings yes。EVSE 為 Stable opt-in override；Apple／Google／Alexa no、Aqara yes、SmartThings unknown。能建立 endpoint 不等於 Controller 一定顯示，EVSE 也不得放入 Alexa Bridge。</div>
+      <p>An ordinary switch, light or plug-in unit can take power and energy; <code>on_off_switch</code> is presented as a plain On/Off Light, and the UI offers it no electrical fields. electrical_meter, solar_power, electrical_sensor and electrical_utility_meter show the full power/energy/voltage/current group. EVSE shows the charging switch, the current limit and optional power/energy, so it does not duplicate the ordinary group.</p>
+      <div class="callout warn"><strong>Maturity and support:</strong> Utility Meter is an opt-in Matter 1.4 override inside Stable, not one the sources designate experimental; Apple / Google / Alexa no, Aqara unknown, SmartThings yes. EVSE is an opt-in Stable override; Apple / Google / Alexa no, Aqara yes, SmartThings unknown. Being able to build an endpoint is not the same as a controller showing it, and EVSE still must not go on an Alexa bridge.</div>
     </section>
 
-    <section id="scenario" data-nav="裝置 Helpers">
-      <h2 data-icon="assign">Lock、Vacuum、Fan、Cover、Select 與 Climate 完整 Helpers</h2>
+    <section id="scenario" data-nav="Device helpers">
+      <h2 data-icon="assign">Every lock, vacuum, fan, cover, select and climate helper</h2>
       <h3>Lock</h3>
       <ul>
-        <li><code>disableLockPin</code>：單一 lock 不要求 credential 驗證；若系統有設定 credential，預設仍要求。不得在文件填實際 lock code。</li>
-        <li><code>lockUsercodeService</code>：選配 HA service，把 Controller 設定／清除的 credential 同步到實體 lock；未設定時只保存在 Matter Hub。這是 opt-in 寫入外部裝置的行為，先確認整合服務語意。</li>
-        <li><code>lockUsercodeSlot</code>：實體 lock 的 code slot，預設 1；UI 只接受 1 以上整數。</li>
-        <li><code>lockPinMinLength</code>／<code>lockPinMaxLength</code>：廣告給 Controller 的長度 1–20，預設 4／8；固定 attributes 可能被 Controller 快取到重新配對。只記錄長度，不記錄實際 credential。</li>
+        <li><code>disableLockPin</code>: one lock stops requiring credential verification; if the system has credentials configured, the default is still to require them. Never put a real lock code in a document.</li>
+        <li><code>lockUsercodeService</code>: an optional HA service that syncs the credential a controller sets or clears to the physical lock; without it the credential is only kept in Matter Hub. This is opt-in behavior that writes to an external device, so confirm what the integration's service does first.</li>
+        <li><code>lockUsercodeSlot</code>: the code slot on the physical lock, default 1; the UI only accepts integers of 1 or more.</li>
+        <li><code>lockPinMinLength</code> / <code>lockPinMaxLength</code>: the lengths advertised to a controller, 1–20, default 4 and 8; they are fixed attributes and a controller may cache them until the next commissioning. Record the lengths only, never the real credential.</li>
       </ul>
-      <h3>Vacuum 與區域</h3>
+      <h3>Vacuums and areas</h3>
       <ul>
-        <li><code>cleaningModeEntity</code>：清潔模式 select；未指定時 backend 可由 vacuum entity ID 推導慣例名稱。</li>
-        <li><code>suctionLevelEntity</code>、<code>mopIntensityEntity</code>：吸力與拖地水量 select，為 cleaning modes 增加 intensity variants。</li>
-        <li><code>roomEntities</code>：room／scene button 陣列；Matter 選房後按對應 button。UI 可讀相關 buttons，也允許輸入 entity ID。</li>
-        <li><code>currentRoomEntity</code>：目前房間 sensor；<code>cleanedAreaEntity</code>：累積清掃面積 sensor，搭配每區 <code>sizeSqm</code> 推進 progress。</li>
-        <li><code>vacuumAscendingRoomOrder</code>：依 area ID 升冪 dispatch，不依 Controller 選取順序；同時影響 current 與 progress 歸屬。</li>
-        <li><code>vacuumRoomSwitches</code>：每區建立 momentary sibling switch，供不能發 array command 的平台例行程序使用。</li>
-        <li><code>disableCustomAreaRoomModes</code>：不把 custom areas 建成 per-room RvcRunMode，讓 Apple Home 使用多房 area picker；Google／Alexa 依賴 modes 時應保持關閉。</li>
-        <li><code>valetudoIdentifier</code>：保留 Valetudo MQTT identifier 的精確大小寫；未設時由小寫 entity ID 推導。</li>
-        <li><code>customFanSpeedTags</code>：HA option 字串到 Matter ModeTag number 的 map，覆蓋預設 speed tags。</li>
-        <li><code>cleanAreaRooms</code>：runtime 在 vacuum 支援 HA 2026.3 CLEAN_AREA 時自動填入，用 HA area 到 Matter ServiceArea ID 的 mapping；不是 dialog 的人工欄位。</li>
+        <li><code>cleaningModeEntity</code>: the cleaning-mode select; when it is not set, the backend can derive the conventional name from the vacuum entity ID.</li>
+        <li><code>suctionLevelEntity</code> and <code>mopIntensityEntity</code>: the suction and mop-water selects, which add intensity variants to the cleaning modes.</li>
+        <li><code>roomEntities</code>: an array of room / scene buttons; after Matter picks a room, the matching button is pressed. The UI can read the related buttons and also lets you type an entity ID.</li>
+        <li><code>currentRoomEntity</code>: the current-room sensor. <code>cleanedAreaEntity</code>: the cumulative cleaned-area sensor, which together with each area's <code>sizeSqm</code> advances the progress.</li>
+        <li><code>vacuumAscendingRoomOrder</code>: dispatch in ascending area-ID order instead of the controller's selection order; it also changes which area the current room and the progress are attributed to.</li>
+        <li><code>vacuumRoomSwitches</code>: creates a momentary sibling switch per area, for routines on platforms that cannot send an array command.</li>
+        <li><code>disableCustomAreaRoomModes</code>: does not build custom areas as per-room RvcRunMode entries, so Apple Home uses its multi-room area picker; leave it off where Google or Alexa depends on the modes.</li>
+        <li><code>valetudoIdentifier</code>: keeps the exact case of the Valetudo MQTT identifier; unset, it is derived from the lowercase entity ID.</li>
+        <li><code>customFanSpeedTags</code>: a map from HA option strings to Matter ModeTag numbers, overriding the default speed tags.</li>
+        <li><code>cleanAreaRooms</code>: filled in automatically at runtime when the vacuum supports HA 2026.3 CLEAN_AREA, as a mapping from HA area to Matter ServiceArea ID; it is not a field you fill in the dialog.</li>
       </ul>
-      <p><code>customServiceAreas</code> 每區含必填 <code>name</code>、<code>service</code>，可選 <code>target</code>、plain-object <code>data</code>、<code>batchDispatch</code> 與 <code>sizeSqm</code>。batchDispatch 會以第一個匹配區的 service／target 當模板，能合併 arrays、以逗號串 primitive 並注入選取 metadata；預設逐區 dispatch。data 必須是 JSON object，array 或 primitive 會被 UI 判無效。服務會造成真實裝置動作，先在 HA 以最小範圍驗證。</p>
-      <h3>Fan、Cover、Select、Climate 與 Momentary</h3>
+      <p>Every area in <code>customServiceAreas</code> carries a required <code>name</code> and <code>service</code>, plus an optional <code>target</code>, a plain-object <code>data</code>, <code>batchDispatch</code> and <code>sizeSqm</code>. batchDispatch takes the service and target of the first matching area as a template, and can merge arrays, join primitives with commas and inject the selection metadata; the default is to dispatch area by area. data has to be a JSON object — the UI rejects an array or a primitive as invalid. These services make a real device act, so verify them in HA at the smallest scope first.</p>
+      <h3>Fan, cover, select, climate and momentary</h3>
       <ul>
-        <li><code>fanWindPresets.natural</code>／<code>.sleep</code>：本地化 HA preset 名稱陣列映射 Matter wind modes；UI 以逗號分隔輸入。</li>
-        <li><code>fanRestoreSpeedOnPowerOn</code>：fan 從 off 開啟時忽略 Controller 注入的 100%／High，恢復上次速度；較低速度仍可在 off 時指定。</li>
-        <li><code>coverSwapOpenClose</code>：單一 cover 交換開關並覆蓋 Bridge flag；<code>coverExposeAsDimmableLight</code>：Alexa workaround，以 level 當 position、on/off 當開關，沒有 stop，且不應放進 Alexa room 的 lights 群組。</li>
-        <li><code>selectExposeAsSwitch</code> 搭配 <code>selectSwitchOnOption</code>／<code>selectSwitchOffOption</code>：把 select/input_select 轉成開關，兩個 option 必須精確符合；變更後需要重新配對該裝置。</li>
-        <li><code>disableClimateOnOff</code>：略過 climate OnOff，避免房間關閉語音呼叫 climate.turn_off。</li>
-        <li><code>disableClimateFanControl</code>：略過 FanControl，改為 ThermostatDevice，以相容不認 RoomAirConditioner 的 Controller；HA 仍可控制 fan modes。</li>
-        <li><code>climateKeepModeOnIdle</code>：HA off＋hvac_action idle 時仍回報上次模式，讓內部清潔週期可取消；HA 與 Matter 暫時刻意不同。</li>
-        <li><code>climateExposeFan</code>：同 HA climate 建立 companion Fan tile；需 entity 回報 FAN_MODE，會把該 AC 重新註冊為 composed device並造成此 AC 一次性重新配對。</li>
-        <li><code>climateAutoMode</code>：只可 <code>heat</code> 或 <code>cool</code>，固定 single-setpoint auto climate 的 Matter 方向。</li>
-        <li><code>disableMomentaryFlip</code>：script、scene、automation、input_button、button 不送 optimistic on→off report，底層 HA action 仍執行；針對部分 Echo 被此 report pair 卡住的 workaround。</li>
+        <li><code>fanWindPresets.natural</code> / <code>.sleep</code>: arrays of localized HA preset names mapped to the Matter wind modes; the UI takes them comma-separated.</li>
+        <li><code>fanRestoreSpeedOnPowerOn</code>: when a fan is turned on from off, ignore the 100% / High a controller injects and restore the last speed; you can still specify a lower speed while it is off.</li>
+        <li><code>coverSwapOpenClose</code>: swaps open and close for one cover and overrides the bridge flag. <code>coverExposeAsDimmableLight</code>: an Alexa workaround that uses level as the position and on/off as open and close; there is no stop, and it should not go into the lights group of an Alexa room.</li>
+        <li><code>selectExposeAsSwitch</code> together with <code>selectSwitchOnOption</code> / <code>selectSwitchOffOption</code>: turns a select or input_select into a switch; the two options have to match exactly, and after the change that device has to be commissioned again.</li>
+        <li><code>disableClimateOnOff</code>: skips the climate OnOff, so a voice command that turns a room off does not call climate.turn_off.</li>
+        <li><code>disableClimateFanControl</code>: skips FanControl and uses ThermostatDevice instead, for controllers that do not recognize RoomAirConditioner; HA can still control the fan modes.</li>
+        <li><code>climateKeepModeOnIdle</code>: when HA is off and hvac_action is idle, keep reporting the last mode so an internal cleaning cycle can be cancelled; HA and Matter deliberately disagree for a while.</li>
+        <li><code>climateExposeFan</code>: builds a companion Fan tile alongside the same HA climate; the entity has to report FAN_MODE, and it re-registers that air conditioner as a composed device, which means commissioning that one air conditioner again.</li>
+        <li><code>climateAutoMode</code>: only <code>heat</code> or <code>cool</code>, pinning the Matter direction of a single-setpoint auto climate.</li>
+        <li><code>disableMomentaryFlip</code>: script, scene, automation, input_button and button stop sending the optimistic on→off report, while the underlying HA action still runs; it is a workaround for the Echo units that get stuck on that report pair.</li>
       </ul>
     </section>
 
-    <section id="timing" data-nav="節流與防抖">
-      <h2 data-icon="history">Throttle 與 Debounce 不可互換</h2>
+    <section id="timing" data-nav="Throttle and debounce">
+      <h2 data-icon="history">Throttle and debounce are not interchangeable</h2>
       <table class="data-table">
-        <thead><tr><th>欄位</th><th>方向</th><th>範圍／優先序</th><th>用途</th></tr></thead>
+        <thead><tr><th>Field</th><th>Direction</th><th>Scope / precedence</th><th>What it is for</th></tr></thead>
         <tbody>
-          <tr><td><code>coverSliderDebounceMs</code></td><td>Controller → HA command</td><td>per-entity UI 只接受正值並夾到 5000；空／0 回退 Bridge 或內建</td><td>等待 slider 最後寫入，避免 cover 先移往中間值。</td></tr>
-          <tr><td><code>fanSliderDebounceMs</code></td><td>Controller → HA command</td><td>per-entity 優先於 Bridge，UI 夾到 5000；空／0 回退或立即送</td><td>合併連續 fan speed writes，降低 IR／UART 重複命令。</td></tr>
-          <tr><td><code>updateThrottleMs</code></td><td>HA state → Matter report</td><td>UI 正值，最大 60000；0／空維持預設</td><td>限制 chatty power／energy sensors 至多每 N ms 一次更新。</td></tr>
+          <tr><td><code>coverSliderDebounceMs</code></td><td>Controller → HA command</td><td>The per-entity UI only accepts a positive value and clamps it to 5000; empty or 0 falls back to the bridge value or the built-in one</td><td>Waits for the last write from the slider, so the cover does not travel to an intermediate position first.</td></tr>
+          <tr><td><code>fanSliderDebounceMs</code></td><td>Controller → HA command</td><td>Per-entity wins over the bridge, and the UI clamps it to 5000; empty or 0 falls back or sends immediately</td><td>Merges consecutive fan speed writes, cutting down repeated IR / UART commands.</td></tr>
+          <tr><td><code>updateThrottleMs</code></td><td>HA state → Matter report</td><td>A positive value in the UI, maximum 60000; 0 or empty keeps the default</td><td>Limits chatty power / energy sensors to at most one update every N ms.</td></tr>
         </tbody>
       </table>
-      <p>Debounce 等「最後一次」輸入後才執行，會增加控制延遲；Throttle 限制輸出報告頻率，可能略過中間狀態。你不應用 updateThrottleMs 解決窗簾多次移動，也不應用 fan debounce 解決功率 sensor 報告過密。先從單一 entity、小數值測試，再依 log 與操作體感調整。</p>
-      <p>profile v1 會攜帶 cover/fan debounce，但不包含 <code>updateThrottleMs</code>。若以 profile 搬設定，匯入後必須手動核對 throttle；也不要假設 Bridge 的全域 debounce 被 mapping profile 搬走。</p>
+      <p>Debounce waits until after the last input before it acts, which adds control latency; throttle limits how often reports go out, which can skip intermediate states. Do not use updateThrottleMs to stop a cover moving several times, and do not use fan debounce to thin out a power sensor that reports too often. Start with one entity and a small value, then adjust from the logs and from how the control feels.</p>
+      <p>Profile v1 carries the cover and fan debounce but not <code>updateThrottleMs</code>. If you move settings with a profile, cross-check the throttle by hand after the import, and do not assume a mapping profile carried the bridge's global debounce across.</p>
     </section>
 
-    <section id="steps" data-nav="實作步驟">
-      <h2 data-icon="steps">建立一個可回復的 Linked Mapping</h2>
+    <section id="steps" data-nav="Steps">
+      <h2 data-icon="steps">Build a linked mapping you can roll back</h2>
       <ol class="steps">
-        <li><h3>確認主 entity 與同裝置來源</h3><p>在 Home Assistant 唯讀確認主 entity、device 關聯、各 sensor 的 device_class、unit 與有效 state。記錄為本地清單，不在文件貼 live entity ID 或供電識別。</p></li>
-        <li><h3>確認 Bridge 自動 flags</h3><p>檢查 <code>autoComposedDevices</code>、auto battery/humidity/pressure。若自動結果已正確，不再重複手動連結；若只一台例外，優先使用 Entity Mapping。</p></li>
-        <li><h3>開啟主 entity Mapping</h3><p>在 Devices card 按 Edit Mapping，保持正確主 Matter type。依欄位 autocomplete 選 battery、humidity、power 等來源；只有相符 type/domain 才會顯示專用群組。</p></li>
-        <li><h3>設定一組 helper</h3><p>一次只填同一目的的欄位，例如 power＋energy，或 humidity＋pressure。需要額外 sub-endpoint 才加入 composed entity，並確認 Bridge 已開 autoComposedDevices。</p></li>
-        <li><h3>儲存並檢查 endpoint</h3><p>回 Devices card 展開 clusters，確認關聯 entity labels 與數值。若 endpoint failed，先刪除剛加入的 mapping 回到基準，不要 reset Bridge。</p></li>
-        <li><h3>做 Controller 特定驗證</h3><p>依 support chips 與 maturity 檢查目標 Controller。電力／utility／EVSE 先確認是否顯示，再測讀值；lock、vacuum service area 等會下命令的功能只做經授權的最小測試。</p></li>
+        <li><h3>Confirm the primary entity and the same-device sources</h3><p>In Home Assistant, read-only, confirm the primary entity, the device relationship, and each sensor's device_class, unit and valid state. Record them in a local list; do not paste a live entity ID or a supply identifier into a document.</p></li>
+        <li><h3>Check the bridge's automatic flags</h3><p>Look at <code>autoComposedDevices</code> and the auto battery, humidity and pressure flags. If the automatic result is already right, do not link it again by hand; if only one device is the exception, use Entity Mapping for that one.</p></li>
+        <li><h3>Open the primary entity's mapping</h3><p>On the Devices card, press Edit Mapping and keep the correct primary Matter type. Use the field autocomplete to pick the battery, humidity, power and other sources; the dedicated groups only appear for a matching type or domain.</p></li>
+        <li><h3>Set up one group of helpers</h3><p>Fill in only the fields that serve one purpose at a time, for example power plus energy, or humidity plus pressure. Add a composed entity only when you need an extra sub-endpoint, and confirm the bridge already has autoComposedDevices on.</p></li>
+        <li><h3>Save and check the endpoint</h3><p>Go back to the Devices card, expand the clusters and confirm the linked entity labels and their values. If the endpoint failed, delete the mapping you just added to get back to the baseline; do not reset the bridge.</p></li>
+        <li><h3>Run the controller-specific check</h3><p>Check the target controller against the support chips and the maturity. For power, utility and EVSE, confirm they appear before you test the readings; for features that issue commands, such as a lock or a vacuum service area, run only the smallest authorized test.</p></li>
       </ol>
-      <div class="callout tip"><strong>回復點：</strong>刪除單一 mapping 可回到自動偵測；關閉 auto flag 可停止自動組合。會改 endpoint topology 的 composed entity、climate companion fan 或 select-as-switch 可能需要重新探索／配對該裝置，因此操作前先保留原 mapping。</div>
+      <div class="callout tip"><strong>Rollback point:</strong> deleting a single mapping returns you to automatic detection, and turning an auto flag off stops the automatic composition. A composed entity, a climate companion fan or select-as-switch changes the endpoint topology and may need that device rediscovered or commissioned again, so keep the original mapping before you start.</div>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">組合與關聯實體排錯</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Troubleshooting composed and linked entities</h2>
       <ol class="steps">
-        <li><h3>手動 link 儲存後沒有數值</h3><p>檢查 linked entity state 是否可用、device_class 與 unit 是否符合欄位。autocomplete 選得到不代表數值語意正確；先清除該 link，確認主 endpoint 恢復。</p></li>
-        <li><h3>Composed Entities 沒有成為 sub-endpoint</h3><p>確認 Bridge 已開 <code>autoComposedDevices</code>，每筆 composed entityId 非空且 type 可支援。再看 failed entities；不要把一般 linked field 誤當 composed sub-endpoint。</p></li>
-        <li><h3>市電裝置在 Controller 顯示低電量</h3><p>檢查是否由 auto battery、手動 batteryEntity 或 entity 自身 battery attribute 加入。對該主 entity 開 <code>disableBatteryMapping</code>，不要全域關閉所有裝置的 battery。</p></li>
-        <li><h3>Utility Meter／EVSE endpoint 不顯示</h3><p>先讀固定矩陣：Utility Meter 為 Stable opt-in override，只有 SmartThings yes；EVSE 只有 Aqara yes，且不得加入 Alexa Bridge。其他 no／unknown 平台應還原為 Controller 支援的 type，不要反覆改 identity 或 commissioning。</p></li>
-        <li><h3>Vacuum room progress 錯位</h3><p>確認 currentRoomEntity、cleanedAreaEntity、每區 sizeSqm 與實際 dispatch 順序。若機器按 area ID 排序，才開 vacuumAscendingRoomOrder；否則維持 Controller 選取順序。</p></li>
-        <li><h3>Slider 操作延遲或裝置連續動作</h3><p>分辨方向：連續 command 用 cover/fan debounce；過密 state report 用 update throttle。逐步調小／清空 per-entity 值回退 Bridge 預設，不要同時改全域與單體。</p></li>
-        <li><h3>找得到 faultEntity 說明但 UI 沒欄位</h3><p>這是 v2.0.55 型別與 request/dialog 的落差。不要手改 storage 或杜撰操作；保留預設 smoke/CO mapping，等待有正式 API/UI 支援的版本。</p></li>
+        <li><h3>A manual link saves but shows no value</h3><p>Check whether the linked entity's state is available and whether its device_class and unit match the field. Being able to pick it in the autocomplete does not mean the value means the right thing. Clear that link first and confirm the primary endpoint recovers.</p></li>
+        <li><h3>Composed entities did not become sub-endpoints</h3><p>Confirm the bridge has <code>autoComposedDevices</code> on, and that every composed entityId is non-empty and its type is supported. Then look at the failed entities; do not mistake an ordinary linked field for a composed sub-endpoint.</p></li>
+        <li><h3>A mains-powered device shows a low battery in the controller</h3><p>Work out whether it came in through automatic battery, a manual batteryEntity or the entity's own battery attribute. Turn <code>disableBatteryMapping</code> on for that primary entity; do not switch battery off globally for every device.</p></li>
+        <li><h3>The utility meter or EVSE endpoint does not appear</h3><p>Read the pinned matrix first: Utility Meter is an opt-in Stable override and only SmartThings is a yes; for EVSE only Aqara is a yes, and it must not be added to an Alexa bridge. On the other no / unknown platforms, go back to a type the controller supports rather than changing the identity or re-running commissioning over and over.</p></li>
+        <li><h3>Vacuum room progress lands on the wrong area</h3><p>Confirm currentRoomEntity, cleanedAreaEntity, each area's sizeSqm and the actual dispatch order. Turn vacuumAscendingRoomOrder on only if the machine works in area-ID order; otherwise keep the controller's selection order.</p></li>
+        <li><h3>The slider lags, or the device keeps moving</h3><p>Tell the two directions apart: consecutive commands call for cover or fan debounce, and state reports that are too dense call for update throttle. Lower or clear the per-entity value step by step to fall back to the bridge default; do not change the global value and the per-entity value at the same time.</p></li>
+        <li><h3>faultEntity is documented but the UI has no field</h3><p>This is a gap between the v2.0.55 types and the request and the dialog. Do not hand-edit storage and do not invent a procedure; keep the default smoke/CO mapping and wait for a version with real API and UI support.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">Composed／Linked Entity 常見問題</h2>
-      <details class="faq"><summary>開 Auto Composed Devices 後還需要手動 mapping 嗎？</summary><div class="body">視裝置而定。master toggle 自動處理同 HA device 的 battery、humidity、pressure、power、energy；EVSE current limit、vacuum selects、lock service、utility meter identification 等仍是明確 helper。</div></details>
-      <details class="faq"><summary><code>composedEntities</code> 與 <code>humidityEntity</code> 相同嗎？</summary><div class="body">不同。前者建立帶 entityId／可選 type 的 sub-endpoint 並要求 autoComposedDevices；後者把濕度資料連到主要裝置的相關 cluster。</div></details>
-      <details class="faq"><summary>可以把任何 sensor 填進 powerEntity 嗎？</summary><div class="body">不應。來源註解要求 power device_class 與相符功率單位。欄位不會替錯誤語意做可靠修正，應先核對 HA state metadata。</div></details>
-      <details class="faq"><summary>Lock helper 會把實際 credential 放進教學或 profile 嗎？</summary><div class="body">本章只說明 disable、service、slot 與長度 metadata，絕不記錄實際 credential。Mapping profile 也不是分享秘密資料的管道，匯出後仍要人工檢查。</div></details>
-      <details class="faq"><summary>updateThrottleMs 越大越穩定嗎？</summary><div class="body">不一定。值越大，Controller 看到更新的頻率越低。它適合 chatty sensors，不適合需要即時狀態的控制 entity；從單一 entity 的小範圍開始。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">Composed and linked entity FAQ</h2>
+      <details class="faq"><summary>Do I still need manual mapping once Auto Composed Devices is on?</summary><div class="body">It depends on the device. The master toggle handles battery, humidity, pressure, power and energy from the same HA device automatically; the EVSE current limit, the vacuum selects, the lock service and the utility meter identification are still explicit helpers.</div></details>
+      <details class="faq"><summary>Are <code>composedEntities</code> and <code>humidityEntity</code> the same thing?</summary><div class="body">No. The first builds a sub-endpoint carrying an entityId and an optional type, and it requires autoComposedDevices; the second links humidity data into the relevant cluster on the primary device.</div></details>
+      <details class="faq"><summary>Can I put any sensor into powerEntity?</summary><div class="body">You should not. The source comment requires the power device_class and a matching power unit. The field will not reliably correct a wrong meaning, so cross-check the HA state metadata first.</div></details>
+      <details class="faq"><summary>Do the lock helpers put a real credential into a tutorial or a profile?</summary><div class="body">This chapter only covers the disable flag, the service, the slot and the length metadata; it never records a real credential. A mapping profile is not a channel for sharing secrets either, so check an export by hand.</div></details>
+      <details class="faq"><summary>Does a larger updateThrottleMs mean more stability?</summary><div class="body">Not necessarily. The larger the value, the less often a controller sees an update. It suits chatty sensors, not a control entity that needs its state right away; start small, on a single entity.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">Stable 2.0.55 固定版本來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Stable 2.0.55 pinned-version sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">entity-mapping.ts：全部 composed／linked fields 與 Matter types</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">bridge-data.ts：自動 mapping feature flags</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/entity-mapping/EntityMappingDialog.tsx">EntityMappingDialog.tsx：欄位顯示、解析、範圍與儲存</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/endpoints/EndpointCard.tsx">EndpointCard.tsx：關聯 mapping 與 cluster 顯示</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge-registry.ts">bridge-registry.ts：自動組合判定</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.0.55">官方 v2.0.55 Release</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">entity-mapping.ts: every composed and linked field, and the Matter types</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">bridge-data.ts: the automatic mapping feature flags</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/entity-mapping/EntityMappingDialog.tsx">EntityMappingDialog.tsx: field display, resolution, ranges and saving</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/endpoints/EndpointCard.tsx">EndpointCard.tsx: linked mappings and cluster display</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge-registry.ts">bridge-registry.ts: how automatic composition is decided</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.0.55">The official v2.0.55 release</a></li>
       </ul>
     </section>
 

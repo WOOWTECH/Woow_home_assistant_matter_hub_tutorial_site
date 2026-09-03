@@ -70,18 +70,18 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">建立前規劃</a>
-      <a href="#concept">十個 Wizard 範本</a>
-      <a href="#steps">Wizard 六階段</a>
+      <a href="#why">Plan before creating</a>
+      <a href="#concept">Ten templates</a>
+      <a href="#steps">Wizard stages</a>
       <a href="#boundaries">Controller profiles</a>
-      <a href="#filters">Filter guards 與預覽</a>
-      <a href="#preflight">網路預檢與 port</a>
+      <a href="#filters">Guards and preview</a>
+      <a href="#preflight">Preflight and ports</a>
       <a href="#scenario">Area Setup</a>
-      <a href="#reference">Manual Setup 與進階欄位</a>
-      <a href="#import">匯入預覽與衝突</a>
-      <a href="#troubleshoot">建立卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">固定版本來源</a>
+      <a href="#reference">Manual Setup fields</a>
+      <a href="#import">Import and conflicts</a>
+      <a href="#troubleshoot">Creation problems</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Pinned sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -93,190 +93,190 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch4_create_bridge.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 4</div>
-      <h1>建立第一個 Matter Bridge</h1>
-      <p class="lead">用 Stable 2.0.55 的 Wizard、Area Setup 或完整 Manual Setup 建立 Bridge。你會看懂十個範本、自動 port、network preflight、Alexa 5540 警告、filter guards、Controller profiles、進階身分／session 欄位，以及匯入前預覽與衝突處理。</p>
+      <h1>Creating your first Matter bridge</h1>
+      <p class="lead">Build a bridge with the Wizard, Area Setup or the full Manual Setup in Stable 2.0.55. You will learn to read the ten templates, automatic ports, network preflight, the Alexa 5540 warning, filter guards, controller profiles, the advanced identity and session fields, and the preview and conflict handling that come before an import.</p>
     </div>
 
-    <section id="why" data-nav="建立前規劃">
-      <h2 data-icon="plan">先決定 Bridge 邊界，不急著按 Create</h2>
-      <p>一座標準 Matter Bridge 是一個 Matter Node，內含 Aggregator 與多個裝置 Endpoint。你要先決定它服務哪一組 HA 實體與哪些外部 Controller。Stable 2.0.55 支援多座 Bridge，也支援同一 Bridge 的 Multi-Fabric；但 Controller Device Type 支援、產品成熟度與 Stable release channel 是三個不同事實。</p>
-      <p>第一座建議選少量、非安全關鍵、容易觀察的裝置。大型 Bridge 在某些 Controller 可能不穩定，介面也會提示必要時拆分。拆分方式可按 Area、domain 或 Controller 專用 workaround；沒有一種方式適用所有家庭。</p>
+    <section id="why" data-nav="Plan before creating">
+      <h2 data-icon="plan">Decide the bridge boundaries before you press Create</h2>
+      <p>A standard Matter bridge is one Matter node that holds an aggregator and several device endpoints. Decide first which set of HA entities it serves and which external controllers. Stable 2.0.55 supports several bridges, and multi-fabric on a single bridge; but controller device type support, product maturity and the Stable release channel are three different facts.</p>
+      <p>For your first bridge, pick a small number of devices that are not safety-critical and are easy to watch. A large bridge can be unstable on some controllers, and the interface will suggest splitting it when that is needed. You can split by area, by domain, or around a controller-specific workaround; no single approach suits every home.</p>
       <table class="data-table">
-        <thead><tr><th>決策</th><th>保守起點</th><th>後續可調整</th></tr></thead>
+        <thead><tr><th>Decision</th><th>Conservative starting point</th><th>What you can tune later</th></tr></thead>
         <tbody>
-          <tr><td>裝置範圍</td><td>一個 Area 或單一常用 domain 的少量裝置</td><td>確認 Controller 呈現後再擴大 Filter</td></tr>
-          <tr><td>Controller</td><td>先選主要 Controller profile 或保持未選</td><td>有相容性衝突時拆 Controller 專用 Bridge</td></tr>
-          <tr><td>Port</td><td>接受 next free port；Alexa 目標保留 5540</td><td>每座 Bridge 唯一，衝突時選其他可用 port</td></tr>
-          <tr><td>Server Mode</td><td>一般裝置保持關閉</td><td>只有 standalone 需求才啟用；Stable 中多實體仍屬實驗性</td></tr>
-          <tr><td>Filter</td><td>明確 include、必要 exclude</td><td>先看 preview，避免空 include 意外包含全部</td></tr>
+          <tr><td>Device scope</td><td>A few devices from one area, or from a single domain you use often</td><td>Widen the filter only after you confirm how the controller shows them</td></tr>
+          <tr><td>Controller</td><td>Pick your main controller profile, or leave it unselected</td><td>Split off a controller-specific bridge when compatibility clashes</td></tr>
+          <tr><td>Port</td><td>Accept the next free port; keep 5540 for an Alexa target</td><td>Unique per bridge; pick another free port when it clashes</td></tr>
+          <tr><td>Server Mode</td><td>Leave it off for ordinary devices</td><td>Turn it on only for a standalone need; several entities is still experimental in Stable</td></tr>
+          <tr><td>Filter</td><td>An explicit include, and an exclude where you need one</td><td>Read the preview first, so an empty include does not pull in everything</td></tr>
         </tbody>
       </table>
-      <div class="callout warn"><strong>配對不是本章的完成條件：</strong>建立成功只表示設定已保存並可啟動。先驗證 device count、failed entities 與 network preflight，再到配對章處理 Controller；不要截錄或分享任何配對資料。</div>
+      <div class="callout warn"><strong>Commissioning is not this chapter's finish line:</strong> a successful create only means the configuration is saved and can start. Verify the device count, the failed entities and the network preflight first, then handle controllers in the commissioning chapter; do not screenshot or share any pairing data.</div>
     </section>
 
-    <section id="concept" data-nav="十個 Wizard 範本">
-      <h2 data-icon="blueprints">Stable 2.0.55 全部十個範本</h2>
-      <p>範本是預填 filter、icon 與部分 feature flags 的起點，不是 Controller 支援保證。Wizard 選中範本後仍可走後續 Controller profile 與 review；完整 Create Bridge 頁也可選範本，再用表單或 JSON 編輯。十個範本如下：</p>
+    <section id="concept" data-nav="Ten templates">
+      <h2 data-icon="blueprints">All ten Stable 2.0.55 templates</h2>
+      <p>A template is a starting point with the filter, icon and some feature flags prefilled; it is not a guarantee of controller support. After you pick a template in the Wizard you still go through the controller profile and the review; the full Create Bridge page can also start from a template, which you then edit in the form or in JSON. The ten templates are:</p>
       <table class="data-table">
-        <thead><tr><th>範本</th><th>Include</th><th>預設 flag／邊界</th></tr></thead>
+        <thead><tr><th>Template</th><th>Include</th><th>Default flags / limits</th></tr></thead>
         <tbody>
           <tr><td>All Lights</td><td>domain <code>light</code></td><td><code>autoBatteryMapping</code></td></tr>
-          <tr><td>All Switches &amp; Plugs</td><td>domain <code>switch</code></td><td>無額外 flag；實際 power/energy 仍依映射</td></tr>
-          <tr><td>All Sensors</td><td><code>sensor</code>、<code>binary_sensor</code></td><td>auto battery/humidity/pressure mapping</td></tr>
-          <tr><td>Climate &amp; Covers</td><td><code>climate</code>、<code>fan</code>、<code>cover</code>、<code>humidifier</code></td><td><code>autoBatteryMapping</code></td></tr>
-          <tr><td>Security &amp; Locks</td><td><code>lock</code>、<code>alarm_control_panel</code> 或 motion/door/window device class</td><td><code>includeMode: any</code>、auto battery；不等同實驗性 Security Plugin</td></tr>
-          <tr><td>Robot Vacuum (Server Mode)</td><td>domain <code>vacuum</code></td><td><code>serverMode</code>；應改成精確單一實體。多實體 Server Mode 是 experimental-in-Stable</td></tr>
-          <tr><td>Media Players &amp; Speakers</td><td>domain <code>media_player</code></td><td>無額外 flag；呈現依 Controller</td></tr>
-          <tr><td>Google Home Optimized</td><td>pattern <code>*</code></td><td>auto force sync、battery/humidity/pressure；範圍很廣，先縮小</td></tr>
-          <tr><td>Alexa-Optimized Covers</td><td>domain <code>cover</code></td><td>HA percentage 與 auto battery；Alexa 首次配對還要 port 5540</td></tr>
-          <tr><td>Automations &amp; Scripts</td><td><code>automation</code>、<code>script</code>、<code>scene</code></td><td>無額外 flag；外部呈現與 momentary 行為需另驗證</td></tr>
+          <tr><td>All Switches &amp; Plugs</td><td>domain <code>switch</code></td><td>No extra flags; actual power/energy still depends on the mapping</td></tr>
+          <tr><td>All Sensors</td><td><code>sensor</code>, <code>binary_sensor</code></td><td>auto battery/humidity/pressure mapping</td></tr>
+          <tr><td>Climate &amp; Covers</td><td><code>climate</code>, <code>fan</code>, <code>cover</code>, <code>humidifier</code></td><td><code>autoBatteryMapping</code></td></tr>
+          <tr><td>Security &amp; Locks</td><td><code>lock</code>, <code>alarm_control_panel</code>, or the motion/door/window device classes</td><td><code>includeMode: any</code>, auto battery; not the same as the experimental Security Plugin</td></tr>
+          <tr><td>Robot Vacuum (Server Mode)</td><td>domain <code>vacuum</code></td><td><code>serverMode</code>; narrow it to exactly one entity. Server Mode with several entities is experimental-in-Stable</td></tr>
+          <tr><td>Media Players &amp; Speakers</td><td>domain <code>media_player</code></td><td>No extra flags; how it appears depends on the controller</td></tr>
+          <tr><td>Google Home Optimized</td><td>pattern <code>*</code></td><td>auto force sync, battery/humidity/pressure; a very wide scope, so narrow it first</td></tr>
+          <tr><td>Alexa-Optimized Covers</td><td>domain <code>cover</code></td><td>HA percentage and auto battery; a first Alexa commissioning also needs port 5540</td></tr>
+          <tr><td>Automations &amp; Scripts</td><td><code>automation</code>, <code>script</code>, <code>scene</code></td><td>No extra flags; how it appears externally and its momentary behavior both need separate verification</td></tr>
         </tbody>
       </table>
-      <p>Security &amp; Locks 只是標準實體 Filter 範本，與 Stable 中仍標示實驗性的 Security Plugin 不同。名稱相似不代表同一功能。Google Home Optimized 預設 wildcard 是「全部裝置」範圍，可能比你預期大；選範本後應在完整 editor 縮小，或改用 Area/Label。</p>
+      <p>Security &amp; Locks is only a standard entity filter template, and not the Security Plugin, which Stable still marks as experimental. Similar names do not mean the same feature. The Google Home Optimized wildcard covers "all devices" by default, which may be wider than you expect; after choosing the template, narrow it in the full editor, or switch to an area or a label instead.</p>
     </section>
 
-    <section id="steps" data-nav="Wizard 六階段">
-      <h2 data-icon="steps">用 Bridge Wizard 建立小型標準 Bridge</h2>
-      <p>Wizard 有六個階段：Template、Controller、Bridge Info、Entity Filter、Feature Flags、Review。Template 與 Controller 可 Skip；Bridge name 必填；Filter 不能留成空 include；Review 會顯示設定摘要與 Network preflight，最後可 Create Bridge 或 Add Another。</p>
+    <section id="steps" data-nav="Wizard stages">
+      <h2 data-icon="steps">Build a small standard bridge with the Bridge Wizard</h2>
+      <p>The Wizard has six stages: Template, Controller, Bridge Info, Entity Filter, Feature Flags, Review. Template and Controller can be skipped; Bridge name is required; the filter must not be left as an empty include; Review shows a configuration summary and the network preflight, and ends with Create Bridge or Add Another.</p>
       <ol class="steps">
-        <li><h3>開啟 Wizard 並選範本</h3><p>在 Dashboard 按「Bridge Wizard」。選擇與目標最接近的十個範本之一，或按 Skip Template 從空白設定開始。不要只因名稱含 Controller 就推論所有裝置都受支援。</p></li>
-        <li><h3>選 Controller profile</h3><p>從 Apple Home、Google Home、Amazon Alexa、Multi-Controller 擇一，或 Skip。Profile 只合併推薦 feature flags，不會自動完成配對或驗證 Device Type。</p></li>
-        <li><h3>填 Bridge Info</h3><p>輸入可辨識且不含敏感位置資訊的名稱。保留自動取得的 next free port；若目標是 Alexa，第一座務必規劃 5540。一般 Bridge 不勾 Server Mode。</p></li>
-        <li><h3>設定明確 Filter</h3><p>只有選 Skip Template 時，Wizard 才能編輯 Pattern、Domain、Area、Label 與 exclude；選非 Server Mode 範本時，範本 filter 在 Wizard 內是唯讀，需建立後到完整 editor 修改。空白設定可用 Pattern、Domain、Area 或 Label。首次測試選單一 Area／Domain 或明確 pattern；加入 exclude 排除不需暴露的實體。Label 必須至少選一個，其他類型也至少填一個值。</p></li>
-        <li><h3>檢視四個 Wizard flags</h3><p>依需求調整 Auto Compose Devices、Auto Force Sync、Invert Cover Direction、Include Hidden Entities。Controller profile 已推薦的 flags 會合併顯示；不要為了「功能最多」全部開啟。</p></li>
-        <li><h3>Review 與 preflight</h3><p>核對名稱、port、include、exclude、Server Mode 與 flags。展開 network remediation，先處理 fail/warn；Alexa port 警告存在時返回 Bridge Info 修正。</p></li>
-        <li><h3>Create 或 Add Another</h3><p>只有摘要與 preflight 符合計畫才按 Create Bridge。v2.0.55 的 Add Another 即使建立失敗也會重設表單，因此每次都要回 Bridges 確認 Bridge 確實存在；下一個建議 port 依最初取得的 nextPort 加上佇列數推算，不一定是你手動輸入的目前 port 加一。</p></li>
+        <li><h3>Open the Wizard and pick a template</h3><p>On the Dashboard, press "Bridge Wizard". Choose whichever of the ten templates is closest to your goal, or press Skip Template and start from a blank configuration. Do not infer that every device is supported just because a controller's name appears in the template name.</p></li>
+        <li><h3>Pick a controller profile</h3><p>Choose one of Apple Home, Google Home, Amazon Alexa or Multi-Controller, or skip. A profile only merges in recommended feature flags; it does not commission anything for you and it does not verify device types.</p></li>
+        <li><h3>Fill in Bridge Info</h3><p>Enter a name you can recognize that carries no sensitive location information. Keep the next free port the Wizard fetched for you; if the target is Alexa, plan 5540 for your first bridge. Leave Server Mode unchecked on an ordinary bridge.</p></li>
+        <li><h3>Set an explicit filter</h3><p>The Wizard lets you edit Pattern, Domain, Area, Label and exclude only when you chose Skip Template; with any non-Server Mode template, the template filter is read-only inside the Wizard and you change it in the full editor after the bridge exists. A blank configuration can use Pattern, Domain, Area or Label. For a first test, pick a single area or domain, or an explicit pattern; add an exclude for entities you do not need to expose. Label needs at least one selection, and the other types need at least one value.</p></li>
+        <li><h3>Review the four Wizard flags</h3><p>Adjust Auto Compose Devices, Auto Force Sync, Invert Cover Direction and Include Hidden Entities to suit what you need. Flags the controller profile already recommends are merged into the display; do not switch them all on in pursuit of "the most features".</p></li>
+        <li><h3>Review and preflight</h3><p>Cross-check the name, port, include, exclude, Server Mode and flags. Expand the network remediation and deal with every fail and warn first; when the Alexa port warning is showing, go back to Bridge Info and fix it.</p></li>
+        <li><h3>Create or Add Another</h3><p>Press Create Bridge only when the summary and the preflight match your plan. In v2.0.55, Add Another resets the form even when the create failed, so go back to Bridges every time and confirm the bridge really exists; the next suggested port is derived from the nextPort fetched at the start plus the number queued, and is not necessarily the port you typed by hand plus one.</p></li>
       </ol>
     </section>
 
     <section id="boundaries" data-nav="Controller profiles">
-      <h2 data-icon="compare">四個 Controller profile 是推薦設定，不是支援矩陣</h2>
+      <h2 data-icon="compare">The four controller profiles are recommended settings, not a support matrix</h2>
       <table class="data-table">
-        <thead><tr><th>Profile</th><th>合併的 feature flags</th><th>解讀邊界</th></tr></thead>
+        <thead><tr><th>Profile</th><th>Feature flags merged in</th><th>How far it goes</th></tr></thead>
         <tbody>
-          <tr><td>Apple Home</td><td>auto composed、battery、humidity、pressure mapping</td><td>cover 使用標準 Matter percentage；特定裝置類型仍需 Apple 支援</td></tr>
-          <tr><td>Google Home</td><td>auto force sync、auto composed、battery、humidity、pressure</td><td>Force Sync 是失去 subscription 時的 workaround，會增加流量</td></tr>
-          <tr><td>Amazon Alexa</td><td>auto force sync、battery、humidity、pressure、HA cover percentage</td><td>首次 commissioning 仍需 5540；某些類型／flag 只適合 Alexa-only Bridge</td></tr>
-          <tr><td>Multi-Controller</td><td>auto force sync、auto composed、battery、humidity、pressure</td><td>取平衡設定，不會消除各 Controller 對 Device Type 的差異</td></tr>
+          <tr><td>Apple Home</td><td>auto composed, battery, humidity, pressure mapping</td><td>Covers use the standard Matter percentage; individual device types still depend on Apple support</td></tr>
+          <tr><td>Google Home</td><td>auto force sync, auto composed, battery, humidity, pressure</td><td>Force Sync is a workaround for a lost subscription, and it adds traffic</td></tr>
+          <tr><td>Amazon Alexa</td><td>auto force sync, battery, humidity, pressure, HA cover percentage</td><td>The first commissioning still needs 5540; some types and flags only suit an Alexa-only bridge</td></tr>
+          <tr><td>Multi-Controller</td><td>auto force sync, auto composed, battery, humidity, pressure</td><td>A balanced setting; it does not remove the differences between controllers in device type support</td></tr>
         </tbody>
       </table>
-      <p>Profile 的 flag 會覆蓋／合併進範本目前值。若你取消選取 profile，Wizard 不會自動回復先前所有 flag；Review 時要看最終結果。對互斥 workaround，例如 Alexa 專用亮度行為，應用 Controller 專用 Bridge 隔離，而不是假設 Multi-Controller 能同時滿足。</p>
-      <div class="callout"><strong>三個分離事實：</strong>這四個 profile 位於 Stable 2.0.55；profile 本身是穩定 UI 工作流；其下每個 Device Type 是否被特定 Controller 呈現，仍是另一張相容性表。</div>
+      <p>A profile's flags override and merge into the template's current values. If you deselect the profile, the Wizard does not restore every earlier flag; read the final result on Review. For workarounds that exclude each other, such as Alexa-only brightness behavior, isolate them on a controller-specific bridge instead of assuming Multi-Controller can satisfy both at once.</p>
+      <div class="callout"><strong>Three separate facts:</strong> these four profiles ship in Stable 2.0.55; the profile itself is a settled UI workflow; and whether each device type under it is shown by a particular controller is still a separate compatibility table.</div>
     </section>
 
-    <section id="filters" data-nav="Filter guards 與預覽">
-      <h2 data-icon="entity_id_trap">空 Filter、Label guard 與 remediation</h2>
-      <p>後端語意中，空 include 可能代表 include everything，因此 Wizard 明確阻止意外空清單。Pattern/Domain/Area 沒有值時顯示「至少輸入一個值」；Label 沒選任何標籤時顯示選擇至少一個 label 或換類型。切換 filter type 也會清除不相容的 pattern 字串，避免殘值漏到 Domain/Area matcher。</p>
-      <p>Server Mode 強制用 entity ID pattern，畫面警告要精確單一實體，第一個實體是 primary。上游 bridge schema 允許一個 Server Mode Node 最多十個裝置 Endpoint，但多於一個是 experimental-in-Stable；Wizard 的「exactly one」指引是較安全的產品路徑。</p>
+    <section id="filters" data-nav="Guards and preview">
+      <h2 data-icon="entity_id_trap">Empty filters, the label guard and remediation</h2>
+      <p>In the backend semantics, an empty include can mean include everything, so the Wizard blocks an accidentally empty list outright. When Pattern, Domain or Area has no value it shows "enter at least one value"; when no label is selected it tells you to select at least one label or change the type. Switching filter type also clears pattern strings that no longer apply, so a leftover value cannot leak into the Domain or Area matcher.</p>
+      <p>Server Mode forces an entity ID pattern, the screen warns you to narrow it to exactly one entity, and the first entity is the primary. The upstream bridge schema allows one Server Mode node up to ten device endpoints, but more than one is experimental-in-Stable; the Wizard's "exactly one" guidance is the safer product path.</p>
       <table class="data-table">
-        <thead><tr><th>Filter type</th><th>輸入</th><th>常見風險</th></tr></thead>
+        <thead><tr><th>Filter type</th><th>Input</th><th>Common risk</th></tr></thead>
         <tbody>
-          <tr><td>Pattern</td><td>wildcard 或明確 entity pattern</td><td><code>*</code> 太廣；include all switch 開啟時要特別確認</td></tr>
-          <tr><td>Domain</td><td>逗號分隔 domain</td><td>包含某 domain 所有實體，可能超出 Controller 或資源規模</td></tr>
-          <tr><td>Area</td><td>HA area IDs</td><td>使用 ID 而非顯示名稱；實體未分 Area 時不會命中</td></tr>
-          <tr><td>Label</td><td>從 API 載入並選擇 HA labels</td><td>至少一個；載入失敗時不要用空 selection 繼續</td></tr>
-          <tr><td>Exclude</td><td>Wizard 以 pattern 列表建立</td><td>先 include 再 exclude；過廣規則可能排除所有預期裝置</td></tr>
+          <tr><td>Pattern</td><td>a wildcard, or an explicit entity pattern</td><td><code>*</code> is too wide; check carefully when the include-all switch is on</td></tr>
+          <tr><td>Domain</td><td>comma-separated domains</td><td>Includes every entity in the domain, which can exceed what the controller or the host can carry</td></tr>
+          <tr><td>Area</td><td>HA area IDs</td><td>Uses the ID, not the display name; an entity with no area never matches</td></tr>
+          <tr><td>Label</td><td>HA labels loaded from the API and selected here</td><td>At least one; if the load fails, do not carry on with an empty selection</td></tr>
+          <tr><td>Exclude</td><td>the Wizard builds it as a list of patterns</td><td>Include first, then exclude; a rule that is too wide can exclude every device you wanted</td></tr>
         </tbody>
       </table>
-      <p>完整 Manual Editor 會顯示 Filter Preview，並提醒 labels 的正確用法。Preview 是建立前重要 guard：確認預期實體數、vacuum／大量命中／unsupported-domain 警告與敏感裝置是否誤入。若結果為零，不要把 include 改成空白試運氣；回到 Area/Label/Pattern 識別逐項修正。</p>
+      <p>The full Manual Editor shows the Filter Preview and reminds you how labels are meant to be used. The preview is an important guard before you create: confirm the expected entity count, the vacuum, large-match and unsupported-domain warnings, and whether a sensitive device slipped in. If the result is zero, do not blank the include and hope for the best; go back to the area, label or pattern identifiers and fix them one at a time.</p>
     </section>
 
-    <section id="preflight" data-nav="網路預檢與 port">
-      <h2 data-icon="network">自動 port、Network preflight 與 Alexa 5540</h2>
-      <p>Wizard 開啟時呼叫 <code>api/matter/next-port</code>；失敗時 fallback 5540。Manual Create Page 從 5540 起掃描 used ports，選第一個 free port。Area Setup 取得 next port 後，每建立一個 Area 就遞增。每座 Bridge 的 port 必須唯一；完整 editor 會在 port 已被另一 Bridge 使用時阻止 Save。</p>
-      <p>PreflightPanel 呼叫 <code>api/network</code>，將 diagnostic 結果整理為 passed、warnings、failed。每個異常可展開 How to fix：若有 Add-on option，會顯示 option 與對應 container flag，並提醒變更 start option 後重啟 Add-on；其餘問題要在 host/network 修復。Preflight 是 advisory，不會自動阻擋 Create，所以你必須自行把 fail 當成先修條件。</p>
-      <div class="callout warn"><strong>Alexa 特例：</strong>Stable 2.0.55 的 Wizard 明確警告 Alexa 只在 port 5540 完成首次配對；非 5540 會 rollback pairing。若計畫用 Alexa，將 5540 留給該 Bridge，不要讓先建立的其他 Bridge 占用。</div>
+    <section id="preflight" data-nav="Preflight and ports">
+      <h2 data-icon="network">Automatic ports, network preflight and Alexa 5540</h2>
+      <p>The Wizard calls <code>api/matter/next-port</code> when it opens, and falls back to 5540 if that fails. The Manual Create Page scans the used ports from 5540 upwards and takes the first free port. Area Setup fetches the next port once and then increments it for every area it creates. Every bridge port has to be unique; the full editor blocks Save when the port is already used by another bridge.</p>
+      <p>PreflightPanel calls <code>api/network</code> and sorts the diagnostic results into passed, warnings and failed. Every problem expands into a How to fix: where an add-on option exists, it shows that option and the matching container flag, and reminds you to restart the add-on after changing a start option; everything else has to be fixed on the host or the network. Preflight is advisory and does not block Create on its own, so treating a fail as something to fix first is your own decision.</p>
+      <div class="callout warn"><strong>The Alexa exception:</strong> the Stable 2.0.55 Wizard warns explicitly that Alexa only completes a first commissioning on port 5540; anything other than 5540 rolls the pairing back. If Alexa is in your plan, keep 5540 for that bridge and do not let a bridge you create earlier take it.</div>
       <ol class="steps">
-        <li><h3>先分配 5540</h3><p>若任何 Bridge 要給 Alexa，先建立它並使用 5540。其他 Bridge 接受自動 free port。</p></li>
-        <li><h3>查看 pass/warn/fail 摘要</h3><p>在 Wizard Review 等待 Network preflight 完成。無資料或 server 無法抵達時，不應視為全部通過。</p></li>
-        <li><h3>展開每個 How to fix</h3><p>依建議辨識 Add-on option、container flag 或 host/network 問題；不要盲目套用範例介面名稱。</p></li>
-        <li><h3>修正後重跑 Review</h3><p>需要 start option 時完整重啟服務，再回 Wizard 重新取得 diagnostics。確認錯誤消失才建立。</p></li>
+        <li><h3>Allocate 5540 first</h3><p>If any bridge is meant for Alexa, create it first and give it 5540. Let every other bridge take the automatic free port.</p></li>
+        <li><h3>Read the pass/warn/fail summary</h3><p>Wait for the network preflight to finish on the Wizard's Review stage. No data, or a server you cannot reach, must not be read as everything passing.</p></li>
+        <li><h3>Expand every How to fix</h3><p>Use the advice to tell an add-on option, a container flag and a host or network problem apart; do not copy an example interface name blindly.</p></li>
+        <li><h3>Rerun Review after you fix it</h3><p>When a start option is involved, restart the service completely, then go back to the Wizard and fetch the diagnostics again. Create only once you confirm the errors are gone.</p></li>
       </ol>
     </section>
 
     <section id="scenario" data-nav="Area Setup">
-      <h2 data-icon="location">Area Setup：按 HA Area 批次建立多座 Bridge</h2>
-      <p>Area Setup 從 <code>api/matter/areas/summary</code> 載入至少含一個「已啟用、目前不是 unavailable，且屬 API 支援 domain」實體的 Area；卡片 entity count 也採同一 eligibility 規則，並顯示最多四個主要 domains。你可 Select All／Clear、逐 Area 勾選，並可選四個 Controller profile 之一。不符合 eligibility 的 Area 會被排除。</p>
-      <p>建立時每個 Area 形成一個 Area matcher、無 exclude，預設啟用 auto battery/humidity/pressure mapping，再合併 Controller profile flags。程式依序建立，port 從 next free port 起逐一增加；即使某一個失敗，後續 Area 仍會繼續，最後分別顯示 success/error 與 partial summary。</p>
+      <h2 data-icon="location">Area Setup: create several bridges in bulk by HA area</h2>
+      <p>Area Setup loads from <code>api/matter/areas/summary</code> every area holding at least one entity that is "enabled, not currently unavailable, and in a domain the API supports"; the entity count on each card uses the same eligibility rule, and up to four main domains are shown. You can Select All or Clear, tick areas one by one, and pick one of the four controller profiles. Areas that fail the eligibility rule are left out.</p>
+      <p>On create, each area becomes one area matcher with no exclude, with auto battery/humidity/pressure mapping enabled by default, and then the controller profile flags merged in. The program creates them in order, with ports counting up from the next free port; even if one fails, the remaining areas still go ahead, and the end shows separate success and error entries plus a partial summary.</p>
       <ol class="steps">
-        <li><h3>先整理 Home Assistant Areas</h3><p>在 HA 確認需要暴露的實體已放入正確 Area，且 Area 不包含不應外露的敏感裝置。Area Setup 本身沒有逐實體 exclude。</p></li>
-        <li><h3>選 Controller profile</h3><p>選主要 Controller 或保持未選；記住這只合併 flags。若 Alexa 需要 5540，避免一次批次建立多個都期待 Alexa 首配。</p></li>
-        <li><h3>選少量 Areas</h3><p>先勾一至兩個，查看 entity/domain 摘要。Select All 可能一次建立很多 Bridge，低資源主機尤其要避免。</p></li>
-        <li><h3>按 Create Bridges 並看進度</h3><p>進度條按 Area 數更新。不要離頁或重複點擊；每個結果會列出成功或錯誤。</p></li>
-        <li><h3>處理 partial results</h3><p>記錄失敗 Area 與已遮蔽錯誤摘要；回 Bridges 核對已成功項目，避免重新建立造成重複。修正 port/filter 後只補失敗項目。</p></li>
+        <li><h3>Tidy your Home Assistant areas first</h3><p>In HA, confirm that the entities you want to expose are in the right area, and that the area holds no sensitive device that should stay private. Area Setup has no per-entity exclude of its own.</p></li>
+        <li><h3>Pick a controller profile</h3><p>Choose your main controller or leave it unselected; remember that this only merges flags. If Alexa needs 5540, do not create a batch of bridges that all expect to be commissioned to Alexa first.</p></li>
+        <li><h3>Select a small number of areas</h3><p>Tick one or two to begin with and read the entity and domain summary. Select All can create a lot of bridges at once, which a low-resource host especially has to avoid.</p></li>
+        <li><h3>Press Create Bridges and watch the progress</h3><p>The progress bar updates per area. Do not leave the page or click again; each result is listed as a success or an error.</p></li>
+        <li><h3>Handle partial results</h3><p>Record the failed areas and a redacted error summary; go back to Bridges and cross-check the ones that succeeded, so you do not create duplicates. After fixing the port or the filter, redo only the failed items.</p></li>
       </ol>
     </section>
 
-    <section id="reference" data-nav="Manual Setup 與進階欄位">
-      <h2 data-icon="advanced">完整表單／JSON：icon、country、priority、suffix 與 session</h2>
-      <p>Manual Create Page 同樣可先選十個範本，接著由 BridgeConfigEditor 編輯。預設是 Fields Editor，可切到 JSON Editor；兩者都依同一 schema 驗證。頁面還會顯示 Filter Preview 與 Bridge Icon Upload。icon 可選內建類型或由管理介面處理自訂圖示；不要把含住址或識別資訊的圖片當圖示。</p>
+    <section id="reference" data-nav="Manual Setup fields">
+      <h2 data-icon="advanced">The full form and JSON: icon, country, priority, suffix and session</h2>
+      <p>The Manual Create Page can also start from one of the ten templates, and then hands over to BridgeConfigEditor. It opens on the Fields Editor and you can switch to the JSON Editor; both validate against the same schema. The page also shows the Filter Preview and Bridge Icon Upload. The icon can be a built-in type, or a custom image handled through the admin interface; never use an image that carries a street address or identifying information.</p>
       <table class="data-table">
-        <thead><tr><th>欄位</th><th>用途</th><th>風險與建議</th></tr></thead>
+        <thead><tr><th>Field</th><th>What it is for</th><th>Risk and recommendation</th></tr></thead>
         <tbody>
-          <tr><td><code>name</code></td><td>Bridge 顯示名稱</td><td>使用穩定、非敏感名稱；必填</td></tr>
-          <tr><td><code>port</code></td><td>Matter 服務 port</td><td>每座唯一；Alexa 首配 5540；衝突會 validation error</td></tr>
-          <tr><td><code>filter</code></td><td>include/exclude 與模式</td><td>看 Preview，不使用意外空 include</td></tr>
-          <tr><td><code>featureFlags</code></td><td>映射、Controller workaround、Server Mode 等</td><td>逐項啟用；Server Mode 多實體為 experimental-in-Stable</td></tr>
-          <tr><td><code>countryCode</code></td><td>Bridge country code 設定</td><td>使用部署實際的標準國別值；不是 UI 語言</td></tr>
-          <tr><td><code>icon</code></td><td>Dashboard／Bridge 識別</td><td>不影響 Controller 支援；自訂檔需納入 assets/backup</td></tr>
-          <tr><td><code>priority</code></td><td>啟動優先序，較小先啟動；預設 100</td><td>多 Bridge 才需規劃，並非效能權重</td></tr>
-          <tr><td><code>serialNumberSuffix</code></td><td>附加到各 entity serial，協助避開某些 Controller stale cache</td><td>會改身分觀察，可能造成裝置視為新項目；不應常態亂改</td></tr>
-          <tr><td><code>uniqueIdSuffix</code></td><td>混入標準 Bridge 的 device uniqueId</td><td>可 mint fresh identities，影響 Controller cache；只在明確復原計畫下用</td></tr>
-          <tr><td><code>sessionMaxAgeHours</code></td><td>標準／Server Mode session age rotation；0 停用，範圍 0–168</td><td>Config 優先於 <code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code>；兩者都沒有時，標準 Bridge 預設停用，只有 Server Mode 預設 4 小時</td></tr>
+          <tr><td><code>name</code></td><td>The bridge display name</td><td>Use a stable, non-sensitive name; required</td></tr>
+          <tr><td><code>port</code></td><td>The Matter service port</td><td>Unique per bridge; 5540 for a first Alexa commissioning; a clash raises a validation error</td></tr>
+          <tr><td><code>filter</code></td><td>Include, exclude and the mode</td><td>Read the preview; never use an accidentally empty include</td></tr>
+          <tr><td><code>featureFlags</code></td><td>Mapping, controller workarounds, Server Mode and so on</td><td>Enable them one at a time; Server Mode with several entities is experimental-in-Stable</td></tr>
+          <tr><td><code>countryCode</code></td><td>The bridge country code setting</td><td>Use the standard country value where it is actually deployed; this is not the UI language</td></tr>
+          <tr><td><code>icon</code></td><td>Identification on the Dashboard and on the bridge</td><td>Does not affect controller support; a custom file has to go into your assets and backup</td></tr>
+          <tr><td><code>priority</code></td><td>Startup priority, lower starts first; default 100</td><td>Only worth planning with several bridges; it is not a performance weighting</td></tr>
+          <tr><td><code>serialNumberSuffix</code></td><td>Appended to each entity serial, to help work around a stale cache on some controllers</td><td>It changes how identity is seen and can make a device count as a new item; do not change it casually</td></tr>
+          <tr><td><code>uniqueIdSuffix</code></td><td>Mixed into the device uniqueId of a standard bridge</td><td>It can mint fresh identities and affects the controller cache; use it only under an explicit recovery plan</td></tr>
+          <tr><td><code>sessionMaxAgeHours</code></td><td>Session age rotation for standard and Server Mode bridges; 0 disables it, range 0–168</td><td>The config takes precedence over <code>HAMH_MATTER_SESSION_MAX_AGE_HOURS</code>; with neither set, a standard bridge has it disabled and only Server Mode defaults to 4 hours</td></tr>
         </tbody>
       </table>
-      <p>Editor 會對 Server Mode、多實體、Vacuum OnOff 與 Auto Force Sync 加 Auto Composed Devices 顯示警告。這些不是無條件禁止，但必須讀完再保存。切換 Fields/JSON 時 icon 由獨立元件保留；JSON 編輯仍應避免貼入任何秘密，BridgeConfig 本身也不應包含 HA token 或 pairing data。</p>
-      <div class="callout danger"><strong>身分 suffix 是復原工具：</strong>變更 serial/unique ID 可能讓 Controller 將 Endpoint 當成新裝置，連帶影響房間、群組與例行程序。先備份、記錄舊值與回復方式，不把它當作一般命名欄位。</div>
+      <p>The editor shows warnings for Server Mode, for several entities, for Vacuum OnOff, and for Auto Force Sync combined with Auto Composed Devices. None of these is forbidden outright, but read the warning through before you save. The icon is held by a separate component when you switch between Fields and JSON; while editing JSON, still avoid pasting any secret, and BridgeConfig itself should never contain an HA token or pairing data.</p>
+      <div class="callout danger"><strong>The identity suffix is a recovery tool:</strong> changing the serial or unique ID can make a controller treat the endpoint as a new device, which in turn affects rooms, groups and routines. Back up first, write down the old value and the way back, and do not treat it as an ordinary naming field.</div>
     </section>
 
-    <section id="import" data-nav="匯入預覽與衝突">
-      <h2 data-icon="restore">既有 Bridge 匯入：先 Preview，再決定 overwrite</h2>
-      <p>除了三種新建工作流，Bridges 頁的 Import dialog 可讀取 Bridge export JSON。選檔後前端解析 JSON，先呼叫 preview API；解析或預覽失敗只顯示錯誤，不會直接匯入。Preview 列出 export 時間、格式版本、每座 Bridge 名稱、port、filter rule count，以及 Already exists。</p>
-      <p>預設所有預覽項目被勾選，你可以 Select All、Select None 或逐一取消。<code>overwriteExisting</code> 預設 false；關閉時，已存在項目會 skipped，而不是悄悄覆寫。開啟 overwrite 前必須有目前完整備份，並先比較 port、filter、identity suffix 與 feature flags。舊格式會顯示 migrated 與來源版本，表示匯入時轉成目前格式，不代表所有語意差異已人工確認。</p>
+    <section id="import" data-nav="Import and conflicts">
+      <h2 data-icon="restore">Importing an existing bridge: preview first, then decide about overwrite</h2>
+      <p>Besides the three create workflows, the Import dialog on the Bridges page reads a bridge export JSON. Once you pick the file, the frontend parses the JSON and calls the preview API first; if parsing or the preview fails it only shows an error and imports nothing. The preview lists the export time, the format version, each bridge name, port and filter rule count, and Already exists.</p>
+      <p>Every previewed item is ticked by default, and you can Select All, Select None or clear them one at a time. <code>overwriteExisting</code> defaults to false; while it is off, an item that already exists is skipped rather than quietly overwritten. Before you turn overwrite on you need a current full backup, and you should first compare the port, the filter, the identity suffix and the feature flags. An older format is shown as migrated together with its source version, which means it was converted to the current format on import, not that every difference in meaning has been checked by a person.</p>
       <ol class="steps">
-        <li><h3>驗證檔案來源</h3><p>只使用你控制且已掃描的 export JSON。不要匯入聊天或論壇提供的設定，也不要把 export 當作公開附件。</p></li>
-        <li><h3>讀完整 Preview</h3><p>核對 exported time、source format、Bridge 名稱、port 與 filter rules。看到 older version migration 時先另存備份並逐項比較。</p></li>
-        <li><h3>取消不需要的項目</h3><p>對已存在或 port 規劃不符的 Bridge 取消勾選。Select None 可安全回到零選擇，此時 Import 按鈕會停用。</p></li>
-        <li><h3>審慎選擇 overwrite</h3><p>預設保持關閉，讓 existing 被 skipped。只有明確要取代且已備份、理解身分與 Filter 影響時才開啟。</p></li>
-        <li><h3>匯入後核對結果</h3><p>Dialog 會摘要 imported、skipped 與 failed 數量。逐座進 Bridge details 檢查 status 與 device count，不因部分成功就重按整批 Import。</p></li>
+        <li><h3>Verify where the file came from</h3><p>Use only an export JSON that you control and have scanned. Do not import a configuration handed to you in a chat or on a forum, and do not attach an export to anything public.</p></li>
+        <li><h3>Read the whole preview</h3><p>Cross-check the exported time, the source format, the bridge names, ports and filter rules. When you see an older version migration, save a separate backup first and compare item by item.</p></li>
+        <li><h3>Untick what you do not need</h3><p>Untick any bridge that already exists or does not fit your port plan. Select None takes you safely back to zero selected, and the Import button is disabled at that point.</p></li>
+        <li><h3>Choose overwrite carefully</h3><p>Keep the default off, so existing items are skipped. Turn it on only when you mean to replace them, have a backup, and understand the effect on identity and on the filter.</p></li>
+        <li><h3>Cross-check the result after the import</h3><p>The dialog summarizes how many were imported, skipped and failed. Open each bridge's details and check the status and the device count; a partial success is not a reason to press Import on the whole batch again.</p></li>
       </ol>
-      <div class="callout warn"><strong>Import 不等於 Restore：</strong>匯入 Bridge 設定與完整 Matter operational storage 復原不是同一件事。災難復原請依備份章處理，不用 overwrite 猜測修復 Fabric。</div>
+      <div class="callout warn"><strong>Import is not restore:</strong> importing a bridge configuration is not the same as restoring the full Matter operational storage. Handle disaster recovery through the backup chapter; do not guess your way to a repaired fabric with overwrite.</div>
     </section>
 
-    <section id="troubleshoot" data-nav="建立卡關">
-      <h2 data-icon="troubleshoot">建立 Bridge 的常見卡關</h2>
+    <section id="troubleshoot" data-nav="Creation problems">
+      <h2 data-icon="troubleshoot">Common bridge-creation pitfalls</h2>
       <ol class="steps">
-        <li><h3>Wizard 不讓你離開 Filter</h3><p>檢查是否空 include：Label 至少選一個，Pattern/Domain/Area 至少填一個值。不要利用 JSON 空陣列繞過 guard；先決定明確範圍。</p></li>
-        <li><h3>Alexa preflight 顯示 port 警告</h3><p>回 Bridge Info 改成 5540；若已被其他 Bridge 使用，先決定是否重新分配未配對 Bridge。不要在非 5540 繼續並期待稍後自動修正。</p></li>
-        <li><h3>Port already used</h3><p>查看 used ports 與占用 Bridge，使用 next free port。若占用的是已配對 Bridge，不要直接改它的 port；先評估 Controller 中斷與重新配對影響。</p></li>
-        <li><h3>Area Setup 部分成功</h3><p>依 results 區分 succeeded/failed，只補建失敗 Area。回 Bridges 檢查成功項目，避免 Select All 重跑造成重複。</p></li>
-        <li><h3>Preview 顯示零實體或數量過大</h3><p>核對 Area ID、Label、Domain 與 include/exclude 順序。零結果不要清空 include；過大先縮小到單 Area 或明確 pattern。</p></li>
-        <li><h3>Network preflight 無法載入</h3><p>把它視為 diagnostics 未完成，而非 all passed。確認 backend <code>api/network</code> 可達、WebSocket/HTTP 無全域警告，再從 Health 執行 Network Diagnostics。</p></li>
-        <li><h3>匯入後出現 skipped 或 failed</h3><p>先讀摘要與 Already exists，不立刻開 overwrite 重跑。比較 ID、port 與現有設定，備份後再針對單一衝突處理。</p></li>
+        <li><h3>The Wizard will not let you leave the filter stage</h3><p>Check for an empty include: Label needs at least one selection, and Pattern, Domain or Area needs at least one value. Do not use an empty JSON array to get around the guard; decide on an explicit scope first.</p></li>
+        <li><h3>The Alexa preflight shows a port warning</h3><p>Go back to Bridge Info and change it to 5540; if another bridge already holds it, first decide whether to reassign a bridge that has not been commissioned. Do not carry on with a port other than 5540 and expect it to correct itself later.</p></li>
+        <li><h3>Port already used</h3><p>Look at the used ports and the bridge holding the port, then take the next free port. If the holder is a bridge that is already commissioned, do not just change its port; assess the controller outage and the cost of commissioning it again first.</p></li>
+        <li><h3>Area Setup partly succeeded</h3><p>Use the results to separate succeeded from failed, and rebuild only the areas that failed. Check the successful ones on the Bridges page, so a Select All rerun does not create duplicates.</p></li>
+        <li><h3>The preview shows zero entities, or far too many</h3><p>Cross-check the area ID, the label, the domain and the include/exclude order. Do not empty the include when the result is zero; when it is too large, narrow it to a single area or an explicit pattern first.</p></li>
+        <li><h3>The network preflight will not load</h3><p>Treat it as diagnostics that did not finish, not as all passed. Confirm the backend <code>api/network</code> is reachable and that there is no global WebSocket or HTTP warning, then run Network Diagnostics from Health.</p></li>
+        <li><h3>The import reports skipped or failed</h3><p>Read the summary and Already exists first; do not turn overwrite on and rerun straight away. Compare the ID, the port and the existing configuration, back up, and then deal with one conflict at a time.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>十個範本哪一個最適合第一座 Bridge？</summary><div class="body">沒有通用最佳。先選範圍小且功能清楚的範本，例如單一 domain，再縮小 Filter。Google Home Optimized 的 wildcard 很廣，不是所有新手的預設。</div></details>
-      <details class="faq"><summary>每座 Bridge 都可以用 5540 嗎？</summary><div class="body">不可以。同一主機每座 Bridge port 必須唯一。Alexa 首配需要 5540，因此應把它保留給 Alexa 目標 Bridge，其他座使用 next free port。</div></details>
-      <details class="faq"><summary>選 Controller profile 就保證相容嗎？</summary><div class="body">不保證。Profile 只合併推薦 feature flags；Controller 對 Device Type/Cluster 的支援是另一件事，仍要看相容性與實際驗證。</div></details>
-      <details class="faq"><summary>Server Mode 已在 Stable，為何還說 experimental？</summary><div class="body">Release channel 與產品成熟度分開。Stable 2.0.55 可用 Server Mode，但一個 Node 放多個裝置明確標示實驗性；Wizard 仍建議精確單一實體。</div></details>
-      <details class="faq"><summary>Area Setup 會自動排除不支援裝置嗎？</summary><div class="body">它為每個 Area 建立 Area include 且 exclude 為空，並不代替你的支援審查。先整理 Area，建立後看 Devices/failed entities，再調整 Filter。</div></details>
-      <details class="faq"><summary>Import 的 overwrite 可以當合併嗎？</summary><div class="body">不要如此假設。Preview 會標 exists；overwrite 是取代既有項目的高影響選擇。預設關閉會 skip，最安全做法是先比較與備份。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Which of the ten templates suits a first bridge best?</summary><div class="body">There is no universal best. Start with a template whose scope is small and whose function is clear, such as a single domain, then narrow the filter. The Google Home Optimized wildcard is very wide, and is not the default for every beginner.</div></details>
+      <details class="faq"><summary>Can every bridge use 5540?</summary><div class="body">No. On one host, every bridge port has to be unique. A first Alexa commissioning needs 5540, so keep it for the bridge you intend for Alexa and give the others the next free port.</div></details>
+      <details class="faq"><summary>Does picking a controller profile guarantee compatibility?</summary><div class="body">It does not. A profile only merges in recommended feature flags; what a controller supports in device types and clusters is a separate matter, and still depends on the compatibility tables and on real testing.</div></details>
+      <details class="faq"><summary>Server Mode is already in Stable, so why call it experimental?</summary><div class="body">Release channel and product maturity are separate. Stable 2.0.55 can run Server Mode, but putting several devices on one node is explicitly marked experimental; the Wizard still recommends exactly one entity.</div></details>
+      <details class="faq"><summary>Does Area Setup exclude unsupported devices automatically?</summary><div class="body">It creates an area include for each area with an empty exclude, and that is no substitute for your own support review. Tidy the areas first, look at Devices and the failed entities after the create, then adjust the filter.</div></details>
+      <details class="faq"><summary>Can the import's overwrite be used as a merge?</summary><div class="body">Do not assume that. The preview marks the ones that exist; overwrite is a high-impact choice that replaces an existing item. The default off setting skips them, and the safest approach is to compare and back up first.</div></details>
     </section>
 
-    <section id="sources" data-nav="固定版本來源">
-      <h2 data-icon="url">固定版本官方與原始碼來源</h2>
+    <section id="sources" data-nav="Pinned sources">
+      <h2 data-icon="url">Pinned-version official and source-code references</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeWizard.tsx">v2.0.55 Bridge Wizard 六階段、guards 與多 Bridge</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-templates.ts">v2.0.55 全部十個 Bridge templates</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/controller-profiles.ts">v2.0.55 四個 Controller profiles</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/PreflightPanel.tsx">v2.0.55 Network preflight 與 Alexa 5540 警告</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/area-setup/AreaBridgeSetupPage.tsx">v2.0.55 Area Setup 批次流程</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeConfigEditor.tsx">v2.0.55 Manual editor、port validation、preview 與 warnings</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 BridgeConfig schema、priority、suffix 與 session</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeImportDialog.tsx">v2.0.55 Import preview、selection 與 overwrite</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeWizard.tsx">v2.0.55 Bridge Wizard: the six stages, the guards and multiple bridges</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-templates.ts">All ten v2.0.55 bridge templates</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/controller-profiles.ts">The four v2.0.55 controller profiles</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/PreflightPanel.tsx">v2.0.55 network preflight and the Alexa 5540 warning</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/area-setup/AreaBridgeSetupPage.tsx">The v2.0.55 Area Setup bulk workflow</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeConfigEditor.tsx">v2.0.55 Manual editor, port validation, preview and warnings</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">v2.0.55 BridgeConfig schema, priority, suffix and session</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeImportDialog.tsx">v2.0.55 Import preview, selection and overwrite</a></li>
       </ul>
     </section>
 

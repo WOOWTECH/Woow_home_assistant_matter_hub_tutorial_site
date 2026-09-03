@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">Devices 頁面</a>
-      <a href="#steps">編輯 Mapping</a>
-      <a href="#reference">身份與類型</a>
-      <a href="#boundaries">Controller 支援</a>
-      <a href="#scenario">Mapping Profile</a>
-      <a href="#images">裝置圖片</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Devices page</a>
+      <a href="#steps">Edit mappings</a>
+      <a href="#reference">Identity and type</a>
+      <a href="#boundaries">Controller support</a>
+      <a href="#scenario">Mapping profiles</a>
+      <a href="#images">Device images</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,142 +91,142 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch7_entity_mapping.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 7</div>
-      <h1>Devices 與 Entity Mapping</h1>
-      <p class="lead">從 Devices 總覽找到 endpoint，安全調整名稱、識別、disable 與 Matter type，讀懂 Controller support chips，並使用 mapping profile 與 device image 工作流。</p>
+      <h1>Devices and Entity Mapping</h1>
+      <p class="lead">Find an endpoint from the Devices overview, adjust the name, the identity, disable and the Matter type safely, learn to read the controller support chips, and use the mapping profile and device image workflows.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">Filter 決定候選，Mapping 決定如何呈現</h2>
-      <p>Devices 頁面聚合所有 Bridge 的 leaf endpoints，讓你從 Matter 實際產物反查 Home Assistant entity。Entity Mapping（實體映射）則是每座 Bridge、每個 entity 的明確覆寫：可改名稱、Matter device type、識別資訊、disabled 狀態與關聯 helper。它不會改 Home Assistant entity registry，也不會把 Matter Hub 變成 Controller。</p>
-      <p>操作順序應是：先用 Filter Preview 控制候選，再從 Devices 確認 endpoint，最後只對例外實體加 mapping。若一開始就為每個實體覆寫 type 與 identity，你會失去自動偵測的優點，也更容易遇到 Controller 不支援的類型或 commissioning 後身份變更。</p>
-      <div class="callout warn"><strong>三項事實分開看：</strong>Devices 與 mapping workflow 在 Stable 2.0.55 可用且為穩定功能；Matter device type 自身可能是實驗性（例如清單中明標 experimental 的類型）；Apple、Google、Alexa、Aqara 是否顯示該 type 又由 support chips 獨立表示。</div>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">The filter picks the candidates; the mapping decides how they appear</h2>
+      <p>The Devices page collects the leaf endpoints of every bridge, so you can work back from what Matter actually built to the Home Assistant entity behind it. Entity Mapping is the explicit override for one entity on one bridge: it can change the name, the Matter device type, the identity details, the disabled state and the linked helpers. It does not change the Home Assistant entity registry, and it does not turn Matter Hub into a controller.</p>
+      <p>Work in this order: control the candidate set with the Filter Preview first, confirm the endpoint on Devices next, and add a mapping only for the entities that are exceptions. If you override the type and the identity for every entity from the start, you lose the benefit of automatic detection, and you are more likely to hit a type the controller does not support or an identity change after commissioning.</p>
+      <div class="callout warn"><strong>Keep the three facts separate:</strong> Devices and the mapping workflow are available in Stable 2.0.55 and are a settled feature; the Matter device type itself may be experimental (the list marks some types experimental); and whether Apple, Google, Alexa or Aqara shows that type is stated separately by the support chips.</div>
     </section>
 
-    <section id="concept" data-nav="Devices 頁面">
-      <h2 data-icon="tabs">搜尋、篩選、排序、失敗與分頁</h2>
+    <section id="concept" data-nav="Devices page">
+      <h2 data-icon="tabs">Search, filter, sort, failures and paging</h2>
       <table class="data-table">
-        <thead><tr><th>控制</th><th>實際範圍</th><th>使用方式</th></tr></thead>
+        <thead><tr><th>Control</th><th>Actual scope</th><th>How to use it</th></tr></thead>
         <tbody>
-          <tr><td>Search</td><td>endpoint 顯示名稱、Bridge 名稱、device type 名稱</td><td>不直接搜尋 entity_id；若名稱找不到，可先依 Bridge／type 縮小後展開 card 查看。</td></tr>
-          <tr><td>Bridge filter</td><td>所有已載入 Bridge</td><td>只顯示選定 Bridge 的 leaf endpoints，適合避免在同名裝置間改錯 mapping。</td></tr>
-          <tr><td>Type filter</td><td>目前 endpoints 出現的 type name</td><td>清單由實際裝置類型去重並排序，不是所有可覆寫 Matter type 的完整目錄。</td></tr>
-          <tr><td>Sort</td><td>name、type、bridge；升冪／降冪</td><td>type 與 bridge 相同時再以名稱排序。</td></tr>
-          <tr><td>Page size</td><td>預設 12；可選 10、25、50、100、自訂或 All</td><td>選擇寫入瀏覽器 local storage；All 以 0 表示並取消分頁切片。</td></tr>
-          <tr><td>Refresh</td><td>重新載入 Bridge metadata</td><td>裝置 state 會按 bridges 載入；它不是 Force Sync，也不會變更 Controller。</td></tr>
-          <tr><td><code>?showFailed=true</code></td><td>所有 Bridge 的 failed entity 摘要</td><td>Dashboard 可導向此焦點檢視，列出 entity_id、Bridge、reason 與可選 failed time；v2.0.55 仍會在下方顯示一般 cards，並非把 cards 真正過濾成失敗項目。</td></tr>
+          <tr><td>Search</td><td>The endpoint display name, the bridge name and the device type name</td><td>It does not search entity_id directly. If the name does not find it, narrow by bridge or type first, then expand the card and look.</td></tr>
+          <tr><td>Bridge filter</td><td>Every bridge that is loaded</td><td>Shows only the leaf endpoints of the selected bridge, which keeps you from editing the wrong mapping among devices that share a name.</td></tr>
+          <tr><td>Type filter</td><td>The type names present in the current endpoints</td><td>The list is deduplicated and sorted from the device types that actually exist; it is not a full catalog of every Matter type you can override to.</td></tr>
+          <tr><td>Sort</td><td>name, type, bridge; ascending or descending</td><td>When the type and the bridge are equal, it sorts by name next.</td></tr>
+          <tr><td>Page size</td><td>12 by default; 10, 25, 50, 100, a custom value or All</td><td>Your choice is written to the browser's local storage. All is stored as 0 and turns off the page slicing.</td></tr>
+          <tr><td>Refresh</td><td>Reloads the bridge metadata</td><td>Device state is loaded per bridge. It is not Force Sync, and it changes nothing in the controller.</td></tr>
+          <tr><td><code>?showFailed=true</code></td><td>A summary of the failed entities across every bridge</td><td>The Dashboard can link to this focused view, which lists entity_id, the bridge, the reason and an optional failed time. In v2.0.55 the ordinary cards are still shown below it, so the cards are not really filtered down to the failures.</td></tr>
         </tbody>
       </table>
-      <p>Devices 只收集 endpoint tree 中 endpoint number 不為 0 的 leaf；root node 與 aggregator 不會當一般 device card。卡片可顯示 reachable、HA state、clusters、battery percent、自動／明確 mapping 關聯，以及對應狀態 chips。Controller 裡看不到時，Devices 是比 Controller UI 更靠近 Bridge 的第一個檢查點。</p>
-      <div class="callout tip"><strong>失敗焦點：</strong>若 URL 帶 showFailed 而沒有失敗，頁面會顯示「全部載入成功」訊息。關閉訊息會移除 query parameter，不會清除 backend 失敗紀錄。</div>
+      <p>Devices collects only the leaves of the endpoint tree whose endpoint number is not 0; the root node and the aggregator do not become ordinary device cards. A card can show reachable, the HA state, clusters, the battery percentage, the automatic or explicit mapping link, and the matching status chips. When you cannot see something in the controller, Devices is the first checkpoint, and it sits closer to the bridge than the controller UI does.</p>
+      <div class="callout tip"><strong>Failure focus:</strong> if the URL carries showFailed and there are no failures, the page shows an "everything loaded successfully" message. Closing the message removes the query parameter; it does not clear the failure record in the backend.</div>
     </section>
 
-    <section id="steps" data-nav="編輯 Mapping">
-      <h2 data-icon="steps">從裝置卡片完成最小映射</h2>
+    <section id="steps" data-nav="Edit mappings">
+      <h2 data-icon="steps">Complete a minimal mapping from the device card</h2>
       <ol class="steps">
-        <li><h3>鎖定正確 Bridge</h3><p>進入側欄 <strong>Devices</strong>，先用 <strong>Bridge</strong> filter 選目標 Bridge，再以名稱或 type 搜尋。展開 card，確認它對應的文件用 entity 佔位符 <code>&lt;ENTITY_ID&gt;</code>。</p></li>
-        <li><h3>開啟 Edit Mapping</h3><p>按卡片右上角的 mapping 編輯按鈕。頁面會先讀取該 Bridge 的 mappings，找到相同 entityId 的既有設定；讀取失敗時 dialog 會以無現有 mapping 開啟，這時不要急著覆寫。</p></li>
-        <li><h3>保留 Auto Detect 作基準</h3><p>Matter Device Type 沒有明確問題就維持 <strong>Auto Detect</strong>。若要覆寫，先讀 suggested types 與每列 Controller support chips，再查看選擇後的支援警告。</p></li>
-        <li><h3>只填必要欄位</h3><p>名稱問題只填 Custom Name；單一 Controller 顯示 productName 才填 Custom Product Name；錯誤 endpoint 才改 type；暫停暴露才開 Disabled。空欄位會送成 undefined。</p></li>
-        <li><h3>儲存並查看回饋</h3><p>按 <strong>Save</strong>。成功會顯示已儲存訊息；失敗則保留錯誤。回到 card 檢查 mapping 與 clusters，不要立刻同時 Force Sync、改 filter 與重配對。</p></li>
-        <li><h3>驗證 Controller</h3><p>先確認該 type 的支援狀態，再在目標 Controller 觀察。若 type／cluster 拓撲改變需要重新探索或重配，只處理這個例外裝置並先保留回復路徑。</p></li>
+        <li><h3>Lock on to the right bridge</h3><p>Go to <strong>Devices</strong> in the sidebar, pick the target bridge with the <strong>Bridge</strong> filter first, then search by name or type. Expand the card and confirm the entity it maps to; in documentation, write that entity as the placeholder <code>&lt;ENTITY_ID&gt;</code>.</p></li>
+        <li><h3>Open Edit Mapping</h3><p>Press the mapping edit button in the top right of the card. The page first loads that bridge's mappings and looks for existing settings with the same entityId. If the load fails, the dialog opens as though there were no existing mapping, and that is not the moment to start overriding.</p></li>
+        <li><h3>Keep Auto Detect as the baseline</h3><p>Leave Matter Device Type on <strong>Auto Detect</strong> unless there is a clear problem with it. If you do override it, read the suggested types and the controller support chips on each row first, then look at the support warning that follows your choice.</p></li>
+        <li><h3>Fill in only the fields you need</h3><p>For a naming problem, fill in Custom Name only. Fill in Custom Product Name only when one controller displays the productName. Change the type only when the endpoint is wrong. Turn on Disabled only to pause exposure. Empty fields are sent as undefined.</p></li>
+        <li><h3>Save and read the feedback</h3><p>Press <strong>Save</strong>. On success it shows a saved message; on failure it keeps the error. Go back to the card and check the mapping and the clusters. Do not run Force Sync, change the filter and commission again all at once.</p></li>
+        <li><h3>Verify in the controller</h3><p>Confirm the support status of that type first, then watch the target controller. If a change in the type or the cluster topology means it has to be discovered or commissioned again, deal only with this one exception device, and keep a way back first.</p></li>
       </ol>
-      <p>你也可以在單一 Bridge 詳細頁的 <strong>Entity Mapping</strong> section 新增、編輯或刪除 mapping。新增時可搜尋或輸入 entity ID；刪除 mapping 是回到自動偵測與預設值，不等於從 Filter 排除實體。</p>
+      <p>You can also add, edit or delete a mapping in the <strong>Entity Mapping</strong> section on a single bridge's detail page. When you add one you can search for or type an entity ID. Deleting a mapping returns to automatic detection and the defaults; it is not the same as excluding the entity in the filter.</p>
     </section>
 
-    <section id="reference" data-nav="身份與類型">
-      <h2 data-icon="profile">名稱、完整身份覆寫、Disable 與 Type Override</h2>
+    <section id="reference" data-nav="Identity and type">
+      <h2 data-icon="profile">Name, full identity override, Disable and Type Override</h2>
       <table class="data-table">
-        <thead><tr><th>欄位</th><th>優先序／限制</th><th>何時使用</th></tr></thead>
+        <thead><tr><th>Field</th><th>Precedence / limits</th><th>When to use it</th></tr></thead>
         <tbody>
-          <tr><td><code>entityId</code></td><td>mapping 的主鍵之一，另以 bridgeId 隔離</td><td>新增 mapping 時使用實際 HA entity ID；文件只寫 <code>&lt;ENTITY_ID&gt;</code>，不要公開 live environment 值。</td></tr>
-          <tr><td><code>matterDeviceType</code></td><td>省略為 Auto Detect</td><td>自動偵測錯誤或需要明確替代呈現時才覆寫。type 變更可能改 endpoint clusters。</td></tr>
-          <tr><td><code>customName</code></td><td>nodeLabel 名稱解析的最高優先</td><td>只改 Matter Controller 顯示名稱，不改 HA entity_id。適合局部 rename。</td></tr>
-          <tr><td><code>customProductName</code></td><td>高於 HA device model／model_id，也高於 bridge 的 productNameFromNodeLabel</td><td>Controller 以 productName 顯示名稱時使用。</td></tr>
-          <tr><td><code>customVendorName</code></td><td>高於 HA device manufacturer</td><td>修正或明確指定文字 vendorName；它不等於 numeric vendorId。</td></tr>
-          <tr><td><code>customSerialNumber</code></td><td>高於 HA registry serial 與預設 hash</td><td>只在你理解 Controller 快取風險時設定；不得把實際序號貼進教學或診斷分享。</td></tr>
-          <tr><td><code>customVendorId</code></td><td>整數 1–0xFFFE，可輸入十進位或 0x 格式</td><td>Bridge Mode 可覆寫數字 Vendor ID。Server Mode root vendorId 在 commissioning 固定，不能靠此欄位安全改動已配對 Controller。</td></tr>
-          <tr><td><code>disabled</code></td><td>boolean</td><td>保留 mapping 但停用該實體。這與 Filter Exclude 不同，也不會在 HA 停用實體。</td></tr>
+          <tr><td><code>entityId</code></td><td>One of the mapping's primary keys; bridgeId keeps bridges apart</td><td>Use the real HA entity ID when you add a mapping. In documentation write only <code>&lt;ENTITY_ID&gt;</code>; do not publish values from a live environment.</td></tr>
+          <tr><td><code>matterDeviceType</code></td><td>Omitted means Auto Detect</td><td>Override it only when automatic detection is wrong, or when you need a specific alternative presentation. Changing the type can change the endpoint's clusters.</td></tr>
+          <tr><td><code>customName</code></td><td>Highest precedence when the nodeLabel name is resolved</td><td>Changes only the name a Matter controller displays, not the HA entity_id. Good for a local rename.</td></tr>
+          <tr><td><code>customProductName</code></td><td>Beats the HA device model / model_id, and also the bridge's productNameFromNodeLabel</td><td>Use it when the controller displays the name from productName.</td></tr>
+          <tr><td><code>customVendorName</code></td><td>Beats the HA device manufacturer</td><td>Corrects or pins the text vendorName. It is not the same thing as the numeric vendorId.</td></tr>
+          <tr><td><code>customSerialNumber</code></td><td>Beats the HA registry serial and the default hash</td><td>Set it only when you understand the controller caching risk. Never paste a real serial number into a tutorial or a shared diagnostic.</td></tr>
+          <tr><td><code>customVendorId</code></td><td>An integer from 1 to 0xFFFE, entered in decimal or 0x format</td><td>Bridge Mode can override the numeric Vendor ID. The Server Mode root vendorId is fixed at commissioning, so this field is not a safe way to change a controller that is already commissioned.</td></tr>
+          <tr><td><code>disabled</code></td><td>boolean</td><td>Keeps the mapping but disables that entity. This is not the same as a filter Exclude, and it does not disable the entity in HA.</td></tr>
         </tbody>
       </table>
-      <p><strong>兩種 rename：</strong>Custom Name 是 Matter 側覆寫，HA entity_id 不變；在 HA 真正改 entity_id 則可能牽涉 endpoint identity。Bridge feature flag <code>stableIdentity</code> 會以 HA registry unique_id 錨定身份，使 rename 不重新 mint 裝置。若沒開 stable identity，不要在已配對環境把 HA rename、custom serial 與 suffix 變更綁在同一批。</p>
-      <div class="callout danger"><strong>不要分享身份資料：</strong>教學、issue 與 profile 範例不得含實際 serial、numeric vendor identity 以外的 live node/fabric 資料，亦不得包含任何 pairing 或 lock credential。使用 <code>&lt;CUSTOM_SERIAL&gt;</code> 等純文件占位符。</div>
+      <p><strong>Two kinds of rename:</strong> Custom Name is an override on the Matter side and leaves the HA entity_id alone; actually changing the entity_id in HA can pull in the endpoint identity. The bridge feature flag <code>stableIdentity</code> anchors identity to the HA registry unique_id, so a rename does not mint a new device. Without stable identity turned on, do not bundle an HA rename, a custom serial and a suffix change into one batch in an environment that is already commissioned.</p>
+      <div class="callout danger"><strong>Do not share identity data:</strong> tutorials, issues and profile examples must not contain a real serial number, a numeric vendor identity or any other live node or fabric data, and must not contain any pairing or lock credential. Use documentation-only placeholders such as <code>&lt;CUSTOM_SERIAL&gt;</code>.</div>
     </section>
 
-    <section id="boundaries" data-nav="Controller 支援">
-      <h2 data-icon="compare">讀懂 A／G／X／Q 支援 chips</h2>
-      <p>type picker 每列可顯示四個圓形 chips：<strong>A</strong> 是 Apple Home、<strong>G</strong> 是 Google Home、<strong>X</strong> 是 Alexa、<strong>Q</strong> 是 Aqara Home。綠色代表 works，橘色代表 partly works；no 與 unknown 都使用灰色與較低透明度，必須把游標停在 chip 上讀 tooltip 才能分辨「not supported」或「unverified」。</p>
-      <p>選定 type 後，如果任一 Controller 明確為 no，dialog 會顯示資訊警告；某些 type 還有自己的 note，例如 standalone fan 在 Apple Home 的呈現限制。這是 v2.0.55 來源內的時間點快照，不是 Controller 廠商永久保證。SmartThings 不在這組 UI chips 中，不能因為沒 chip 就推導支援或不支援。</p>
+    <section id="boundaries" data-nav="Controller support">
+      <h2 data-icon="compare">How to read the A / G / X / Q support chips</h2>
+      <p>Each row of the type picker can show four round chips: <strong>A</strong> is Apple Home, <strong>G</strong> is Google Home, <strong>X</strong> is Alexa and <strong>Q</strong> is Aqara Home. Green means works and orange means partly works. Both no and unknown use gray at a lower opacity, so you have to rest the cursor on the chip and read the tooltip to tell "not supported" from "unverified".</p>
+      <p>Once you pick a type, the dialog shows an information warning if any controller is explicitly no. Some types carry a note of their own as well, such as the limits on how a standalone fan is presented in Apple Home. This is a point-in-time snapshot taken from the v2.0.55 source, not a permanent guarantee from the controller vendor. SmartThings is not in this set of UI chips, and a missing chip is no basis for inferring either support or the lack of it.</p>
       <table class="data-table">
-        <thead><tr><th>狀態</th><th>UI</th><th>你的判斷</th></tr></thead>
+        <thead><tr><th>Status</th><th>UI</th><th>Your call</th></tr></thead>
         <tbody>
-          <tr><td>yes</td><td>綠色</td><td>此快照標為可用，仍要用你實際 Controller 版本驗證功能細節。</td></tr>
-          <tr><td>partial</td><td>橘色</td><td>可能只呈現部分 cluster／操作；閱讀 type note 並規劃降級。</td></tr>
-          <tr><td>no</td><td>灰色、tooltip not supported</td><td>可能不顯示。不要用反覆重配對取代 type 相容性檢查。</td></tr>
-          <tr><td>unknown</td><td>灰色、tooltip unverified</td><td>沒有驗證資料，不能寫成支援或不支援。</td></tr>
+          <tr><td>yes</td><td>Green</td><td>The snapshot marks it usable; still verify the functional details against the controller version you actually run.</td></tr>
+          <tr><td>partial</td><td>Orange</td><td>It may present only some clusters or operations. Read the type note and plan for the degraded case.</td></tr>
+          <tr><td>no</td><td>Gray, tooltip not supported</td><td>It may not appear at all. Do not let repeated recommissioning stand in for a type compatibility check.</td></tr>
+          <tr><td>unknown</td><td>Gray, tooltip unverified</td><td>There is no verification data, so do not write it down as supported or unsupported.</td></tr>
         </tbody>
       </table>
-      <div class="callout warn"><strong>實驗性類型：</strong>type label 中的 Doorbell、Mounted On/Off Control 等明標 experimental；部分 Matter 1.4 類型即使出現在 Stable 也可能缺乏 Controller 呈現。選單可選、產品成熟度與 Controller 支援必須各自判讀。</div>
+      <div class="callout warn"><strong>Experimental types:</strong> type labels such as Doorbell and Mounted On/Off Control are marked experimental. Some Matter 1.4 types appear in Stable and still have no presentation in a controller. What the menu offers, product maturity and controller support each have to be read on their own.</div>
     </section>
 
-    <section id="scenario" data-nav="Mapping Profile">
-      <h2 data-icon="records">匯出、預覽與選擇性匯入</h2>
-      <p>Mapping Profile 是 JSON 格式 <code>version: 1</code>，含 name、createdAt、domains、entryCount 與 entries。它搬運的是一組 mapping 規則，不是 Bridge identity、Fabric、配對資料或完整備份。匯出 dialog 預選現有 mappings，你可以全選／取消全選、逐筆勾選並指定 profile name。</p>
+    <section id="scenario" data-nav="Mapping profiles">
+      <h2 data-icon="records">Export, preview and selective import</h2>
+      <p>A Mapping Profile is JSON at <code>version: 1</code>, holding name, createdAt, domains, entryCount and entries. What it carries is a set of mapping rules, not bridge identity, the fabric, pairing data or a full backup. The export dialog preselects the existing mappings; you can select or clear all of them, tick them one by one, and give the profile a name.</p>
       <ol class="steps">
-        <li><h3>選擇匯出範圍</h3><p>在 Bridge 詳細頁的 <strong>Entity Mapping</strong> 按 <strong>Export</strong>，只勾選你要分享或移轉的 entity mappings，使用不含環境機密的 profile name。</p></li>
-        <li><h3>保存 JSON</h3><p>確認下載檔名與內容。分享前人工檢查 entityIdPattern、custom names、service names、area data 與識別欄位，移除能辨識 live environment 的內容；profile 不是自動去識別化工具。</p></li>
-        <li><h3>選取 Import 檔案</h3><p>按 <strong>Import</strong> 選 <code>.json</code>。前端先要求 version 與 entries，backend preview 再驗證 entries 與可用 entity IDs。</p></li>
-        <li><h3>審核預覽</h3><p>確認 profile name、總筆數、matched、unmatched、matchType（exact 或 domain）及 existing mapping。預設會勾選所有 matches，你應取消不想覆寫的項目。</p></li>
-        <li><h3>選擇性套用</h3><p>按套用後看 applied、skipped、errors。v2.0.55 apply 以 profile entry 的 <code>entityIdPattern</code> 對 selected IDs，因此跨環境使用時以 exact entity ID 相符最可靠；domain fallback 預覽不要視為一定成功。</p></li>
-        <li><h3>重新載入與逐筆驗證</h3><p>匯入後 mappings 會重新載入。先查看少量裝置，再擴大使用；若結果不符，刪除該 mapping 回到自動偵測，而不是重設整座 Bridge。</p></li>
+        <li><h3>Choose what to export</h3><p>In <strong>Entity Mapping</strong> on the bridge detail page, press <strong>Export</strong>. Tick only the entity mappings you intend to share or move, and use a profile name that carries nothing confidential about the environment.</p></li>
+        <li><h3>Save the JSON</h3><p>Check the downloaded file name and its contents. Before you share it, review entityIdPattern, custom names, service names, area data and the identity fields by hand, and remove anything that identifies a live environment; a profile is not an automatic de-identification tool.</p></li>
+        <li><h3>Pick the import file</h3><p>Press <strong>Import</strong> and choose the <code>.json</code>. The frontend requires version and entries first, then the backend preview validates the entries against the entity IDs that are available.</p></li>
+        <li><h3>Review the preview</h3><p>Check the profile name, the total count, matched, unmatched, matchType (exact or domain) and existing mapping. Every match is ticked by default, so clear the ones you do not want to overwrite.</p></li>
+        <li><h3>Apply selectively</h3><p>After you apply, read applied, skipped and errors. In v2.0.55, apply matches the profile entry's <code>entityIdPattern</code> against the selected IDs, so an exact entity ID match is the most reliable way to work across environments; do not read a domain fallback in the preview as certain to succeed.</p></li>
+        <li><h3>Reload and verify one by one</h3><p>The mappings reload after the import. Look at a few devices first, then widen it. If the result is wrong, delete that mapping to return to automatic detection instead of resetting the whole bridge.</p></li>
       </ol>
-      <p>v2.0.55 profile 並非 EntityMappingConfig 全量備份。它包含 type、customName、disabled，以及多數 battery／sensor／energy／vacuum／lock／cover／fan／climate helper；但 profile 型別與 export 轉換<strong>沒有</strong> customProductName、customVendorName、customSerialNumber、customVendorId、composedEntities、chargingStateEntity、currentRoomEntity、cleanedAreaEntity、coverExposeAsDimmableLight、select switch helpers、updateThrottleMs、disableCustomAreaRoomModes 等欄位。需要完整災難復原時使用正式 Backup，而不是把 profile 當完整映射快照。</p>
+      <p>The v2.0.55 profile is not a full backup of EntityMappingConfig. It holds type, customName, disabled, and most of the battery, sensor, energy, vacuum, lock, cover, fan and climate helpers; but the profile type and the export conversion have <strong>no</strong> customProductName, customVendorName, customSerialNumber, customVendorId, composedEntities, chargingStateEntity, currentRoomEntity, cleanedAreaEntity, coverExposeAsDimmableLight, select switch helpers, updateThrottleMs or disableCustomAreaRoomModes fields. When you need full disaster recovery, use the real Backup rather than treating a profile as a complete snapshot of the mappings.</p>
     </section>
 
-    <section id="images" data-nav="裝置圖片">
-      <h2 data-icon="app">上傳、移除與自動解析</h2>
-      <p>Devices card 的圖片來源優先序是：自訂檔案（custom）→ Zigbee2MQTT model URL（z2m）→ none。backend 先以 entity_id 安全化後在持久化 storage 的 <code>device-images</code> 目錄找同名檔案；沒有自訂檔時，若 HA device registry 有 model，組成 Zigbee2MQTT 官方圖片 URL。圖片只影響 Matter Hub UI 卡片，不會把圖片同步到 Controller。</p>
+    <section id="images" data-nav="Device images">
+      <h2 data-icon="app">Upload, remove and automatic resolution</h2>
+      <p>The image sources for a Devices card have this precedence: a custom file (custom) → the Zigbee2MQTT model URL (z2m) → none. The backend sanitizes the entity_id first, then looks for a file of the same name in the <code>device-images</code> directory in persistent storage. When there is no custom file and the HA device registry has a model, it builds the official Zigbee2MQTT image URL. The image affects the Matter Hub UI card only; no image is synced to the controller.</p>
       <table class="data-table">
-        <thead><tr><th>動作</th><th>限制</th><th>結果</th></tr></thead>
+        <thead><tr><th>Action</th><th>Limits</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>Upload</td><td>PNG、JPG／JPEG、GIF、WebP、SVG；最大 5 MB</td><td>以 entity_id 對應檔名保存；新副檔名會刪除同 entity 的舊副檔名檔案。</td></tr>
-          <tr><td>Remove</td><td>只在 source 是 custom 時顯示</td><td>刪除自訂檔；重新 resolve 後可能退回 z2m 圖，而不是一定變成圖示。</td></tr>
-          <tr><td>Auto resolve</td><td>需要 device registry model</td><td>組成 z2m image URL；遠端不存在時圖片載入失敗，卡片退回裝置圖示。</td></tr>
-          <tr><td>No image</td><td>沒有 custom 且無 model</td><td>顯示按 Matter device type 選擇的內建 icon。</td></tr>
+          <tr><td>Upload</td><td>PNG, JPG / JPEG, GIF, WebP, SVG; 5 MB maximum</td><td>Saved under a file name that matches the entity_id. A new extension deletes the file with the old extension for the same entity.</td></tr>
+          <tr><td>Remove</td><td>Shown only when the source is custom</td><td>Deletes the custom file. After it resolves again it may fall back to the z2m image rather than always turning into an icon.</td></tr>
+          <tr><td>Auto resolve</td><td>Needs a model in the device registry</td><td>Builds the z2m image URL. When nothing is there at the far end, the image fails to load and the card falls back to the device icon.</td></tr>
+          <tr><td>No image</td><td>No custom file and no model</td><td>Shows the built-in icon chosen by the Matter device type.</td></tr>
         </tbody>
       </table>
-      <p>上傳時按 card 的相機按鈕；成功後頁面增加 cache version 並重新 batch resolve。刪除亦重新 resolve。請只使用你有權使用的圖片，不要上傳含住家影像、標籤序號或其他個資的檔案；備份與遷移時要把持久化 device-images 納入資產規劃。</p>
+      <p>To upload, press the camera button on the card; on success the page bumps the cache version and runs the batch resolve again. A delete resolves again as well. Use only images you have the right to use, and do not upload files that contain pictures of a home, serial numbers on labels or other personal data. When you back up or migrate, count the persistent device-images among the assets you plan for.</p>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">Devices 與 Mapping 排錯</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Troubleshooting Devices and mappings</h2>
       <ol class="steps">
-        <li><h3>Search 找不到已知 entity_id</h3><p>Search 只看顯示名稱、Bridge name 與 type。先選 Bridge 與 type，再展開 cards 找 HA entity；或到該 Bridge 的 Entity Mapping section 以 Entity Autocomplete 搜尋。</p></li>
-        <li><h3>Failed focus 還顯示正常裝置</h3><p>這是 v2.0.55 的實際行為：<code>showFailed=true</code> 顯示 failure summary，但不過濾下方 cards。依摘要中的 Bridge 與 entity_id 返回 Filter、mapping 與 failed reason 排查。</p></li>
-        <li><h3>覆寫 type 後 Controller 不顯示</h3><p>回到 picker 讀 support chips、tooltip 與 warning，確認 type 成熟度。先還原 Auto Detect；不要先改 identity 或重配整座 Bridge。</p></li>
-        <li><h3>匯入預覽 matched、套用卻 skipped</h3><p>檢查 profile 的 entityIdPattern 是否與目標完全相同。v2.0.55 apply 依 entry pattern 配對 selected IDs，domain fallback preview 在 entity ID 不同時不可靠；採 exact match 或手動建立 mapping。</p></li>
-        <li><h3>刪除圖片後仍有圖片</h3><p>自訂圖片刪除後會重新解析。若 HA device 有 model，來源會退回 z2m；這不是刪除失敗。若遠端 URL 無圖，載入錯誤後才顯示內建 icon。</p></li>
-        <li><h3>HA rename 後 Controller 出現新裝置</h3><p>確認 Bridge 是否使用 stableIdentity，並檢查是否同時改過 serial／unique suffix 或 custom serial。還原非必要身份變更；對已配對環境先從備份與 Controller 影響評估，不直接反覆 rename。</p></li>
+        <li><h3>Search cannot find an entity_id you know exists</h3><p>Search looks only at the display name, the bridge name and the type. Pick the bridge and the type first, then expand the cards to find the HA entity; or go to that bridge's Entity Mapping section and search with the Entity Autocomplete.</p></li>
+        <li><h3>Failed focus still shows healthy devices</h3><p>That is what v2.0.55 actually does: <code>showFailed=true</code> shows the failure summary but does not filter the cards below it. Take the bridge and the entity_id from the summary and go back to the filter, the mapping and the failed reason to work it out.</p></li>
+        <li><h3>The controller shows nothing after a type override</h3><p>Go back to the picker and read the support chips, the tooltip and the warning to establish the maturity of the type. Restore Auto Detect first; do not start by changing the identity or by commissioning the whole bridge again.</p></li>
+        <li><h3>The import preview says matched but applying skips it</h3><p>Check whether the profile's entityIdPattern is exactly the same as the target. In v2.0.55, apply matches the selected IDs against the entry pattern, and a domain fallback preview is unreliable when the entity IDs differ; use an exact match, or create the mapping by hand.</p></li>
+        <li><h3>There is still an image after you delete one</h3><p>Deleting a custom image triggers a fresh resolve. If the HA device has a model, the source falls back to z2m; that is not a failed delete. When the remote URL has no image, the built-in icon appears only after the load error.</p></li>
+        <li><h3>A new device appears in the controller after an HA rename</h3><p>Confirm whether the bridge uses stableIdentity, and check whether the serial, the unique suffix or the custom serial changed at the same time. Undo the identity changes you did not need. In an environment that is already commissioned, start from the backup and an assessment of the controller impact rather than renaming over and over.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">Entity Mapping 常見問題</h2>
-      <details class="faq"><summary>Disabled 與 Exclude 有什麼差別？</summary><div class="body">Exclude 在 Bridge Filter 階段移除候選；mapping disabled 是對特定 bridge/entity 保存的明確停用。刪除 mapping 則回到自動設定，不等於 Exclude。</div></details>
-      <details class="faq"><summary>Custom Name 會改 Home Assistant 的名稱或 entity_id 嗎？</summary><div class="body">不會，它覆寫 Matter nodeLabel。要在 HA rename 是另一個操作；若要保持 Controller 身份，另評估 stableIdentity。</div></details>
-      <details class="faq"><summary>灰色 Controller chip 代表一定不支援嗎？</summary><div class="body">不一定。no 與 unknown 都是灰色，必須讀 tooltip；unknown 只能說未驗證。SmartThings 不在四個 chips 中。</div></details>
-      <details class="faq"><summary>Mapping Profile 是完整備份嗎？</summary><div class="body">不是。它不含 Bridge identity／配對資料，且 v2.0.55 profile schema 只涵蓋 EntityMappingConfig 的子集。完整復原請用 Backup 機制。</div></details>
-      <details class="faq"><summary>Device image 會出現在 Apple Home 或 Alexa 嗎？</summary><div class="body">不會。這套上傳與 z2m 解析供 Matter Hub Devices／Endpoint card 顯示，並非 Matter endpoint 圖片傳輸。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">Entity Mapping FAQ</h2>
+      <details class="faq"><summary>What is the difference between Disabled and Exclude?</summary><div class="body">Exclude removes a candidate at the bridge filter stage; a mapping's disabled is an explicit disable saved for one bridge and entity. Deleting the mapping returns to the automatic settings, which is not the same as Exclude.</div></details>
+      <details class="faq"><summary>Does Custom Name change the name or the entity_id in Home Assistant?</summary><div class="body">No, it overrides the Matter nodeLabel. Renaming in HA is a separate operation; if you want to hold the identity steady in the controller, assess stableIdentity separately.</div></details>
+      <details class="faq"><summary>Does a gray controller chip always mean it is unsupported?</summary><div class="body">Not necessarily. Both no and unknown are gray, so read the tooltip; unknown says only that it is unverified. SmartThings is not one of the four chips.</div></details>
+      <details class="faq"><summary>Is a Mapping Profile a full backup?</summary><div class="body">It is not. It holds no bridge identity or pairing data, and the v2.0.55 profile schema covers only a subset of EntityMappingConfig. Use the Backup mechanism for a full restore.</div></details>
+      <details class="faq"><summary>Does a device image show up in Apple Home or Alexa?</summary><div class="body">No. This upload and z2m resolution exist to display on the Matter Hub Devices and Endpoint cards; it is not image transport over a Matter endpoint.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">Stable 2.0.55 固定版本來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Stable 2.0.55 pinned-version sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/devices/DevicesPage.tsx">DevicesPage.tsx：搜尋、篩選、排序、分頁與 failed focus</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/entity-mapping/EntityMappingDialog.tsx">EntityMappingDialog.tsx：mapping 欄位與操作</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">entity-mapping.ts：識別、Matter type 與 Controller support 資料</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/mapping-profile.ts">mapping-profile.ts：profile v1 格式與欄位子集</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/mapping-profile-api.ts">mapping-profile-api.ts：匯出、預覽與選擇性匯入</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/device-image-api.ts">device-image-api.ts：格式、大小、儲存與 z2m 解析</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/pages/devices/DevicesPage.tsx">DevicesPage.tsx: search, filter, sort, paging and failed focus</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/entity-mapping/EntityMappingDialog.tsx">EntityMappingDialog.tsx: the mapping fields and what they do</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">entity-mapping.ts: identity, Matter types and controller support data</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/mapping-profile.ts">mapping-profile.ts: the profile v1 format and its subset of fields</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/mapping-profile-api.ts">mapping-profile-api.ts: export, preview and selective import</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/api/device-image-api.ts">device-image-api.ts: formats, size, storage and z2m resolution</a></li>
       </ul>
     </section>
 

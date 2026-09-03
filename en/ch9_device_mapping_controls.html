@@ -70,15 +70,15 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">完整映射矩陣</a>
-      <a href="#boundaries">燈與開關插座</a>
-      <a href="#reference">門鎖與窗簾</a>
-      <a href="#scenario">空調風扇與濕度</a>
-      <a href="#steps">安全調整步驟</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Full mapping matrix</a>
+      <a href="#boundaries">Lights and switches</a>
+      <a href="#reference">Locks and covers</a>
+      <a href="#scenario">Climate, fans, humidity</a>
+      <a href="#steps">Safe change steps</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -90,130 +90,130 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch9_device_mapping_controls.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 9</div>
-      <h1>裝置映射一：控制設備</h1>
-      <p class="lead">看懂 Stable 2.0.55 如何把 Home Assistant 的燈、插座、門鎖、窗簾、空調、風扇與濕度設備轉成 Matter 裝置，並在改用 override 或 workaround 前先判斷能力與 Controller 支援。</p>
+      <h1>Device mapping 1: control devices</h1>
+      <p class="lead">See how Stable 2.0.55 turns Home Assistant lights, plugs, locks, covers, climate devices, fans and humidity devices into Matter devices, and judge the capabilities and the controller support before you reach for an override or a workaround.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">映射不是改個圖示而已</h2>
-      <p>Home Assistant Matter Hub 不是 Matter Controller；它讀取 Home Assistant 實體的 domain、<code>device_class</code>、<code>supported_features</code> 與屬性，建立 Matter endpoint，再由 Apple Home、Google Home、Alexa、Aqara 或 SmartThings 等外部 Controller 決定是否顯示控制介面。相同的實體若映射成不同 Matter device type，Controller 可能給你完全不同的磁磚、滑桿與語音能力。</p>
-      <p>以牆面繼電器為例：<code>on_off_plugin_unit</code> 表示可切換的負載；名稱容易誤導的 <code>on_off_switch</code> 在 v2.0.55 實作成 Matter On/Off Light（0x0100），Controller 會以燈呈現，不是牆面控制器；<code>mounted_on_off_control</code> 才是實驗性的 Matter 1.4 牆面控制類型。<code>on_off_light</code> 同樣表示燈。三者都能帶 On/Off，卻不保證 Controller 用相同方式呈現。正確做法是先保留自動映射，確認 Home Assistant 能力，再針對明確的 Controller 缺口使用 Matter override。</p>
-      <div class="callout"><strong>三個事實要分開：</strong>本章項目都存在於 Stable 2.0.55 release channel；多數映射成熟度為 stable，但 <code>mounted_on_off_control</code> 是 Stable 內的實驗性類型；Controller 支援則逐類型不同，不能把「在 Stable」推論成「每個家庭平台都會顯示」。</div>
-      <p>完成本章後，你應能回答三件事：原始 domain 預設會走哪一條路、實體能力會加入哪些 Matter 功能，以及某個 Controller 不顯示時應改類型、啟用 workaround，還是維持現況等待平台支援。</p>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">A mapping is more than changing an icon</h2>
+      <p>Home Assistant Matter Hub is not a Matter controller. It reads the domain, <code>device_class</code>, <code>supported_features</code> and attributes of a Home Assistant entity, builds a Matter endpoint, and then leaves it to an external controller — Apple Home, Google Home, Alexa, Aqara or SmartThings — to decide whether to show a control interface. Map the same entity to a different Matter device type and the controller may give you completely different tiles, sliders and voice capabilities.</p>
+      <p>Take a wall relay. <code>on_off_plugin_unit</code> means a switchable load. The misleadingly named <code>on_off_switch</code> is implemented in v2.0.55 as a Matter On/Off Light (0x0100), so a controller renders it as a light, not as a wall controller. <code>mounted_on_off_control</code> is the experimental Matter 1.4 wall-control type. <code>on_off_light</code> also means a light. All three can carry On/Off, and none of them guarantees that a controller presents them the same way. The right approach is to keep the automatic mapping first, confirm what Home Assistant can do, and only then use a Matter override for a specific controller gap.</p>
+      <div class="callout"><strong>Keep the three facts separate:</strong> everything in this chapter exists in the Stable 2.0.55 release channel; most of these mappings are at maturity stable, but <code>mounted_on_off_control</code> is an experimental type inside Stable; and controller support differs type by type, so you cannot infer from "it is in Stable" that "every home platform will show it".</div>
+      <p>By the end of this chapter you should be able to answer three things: which default path a source domain takes, which Matter features the entity capabilities add, and whether a controller that shows nothing calls for a different type, a workaround, or leaving things as they are until the platform catches up.</p>
     </section>
 
-    <section id="concept" data-nav="完整映射矩陣">
-      <h2 data-icon="records">控制類 domain 與 override 矩陣</h2>
-      <p>Stable 2.0.55 的完整 <code>HomeAssistantDomain</code> 清單共有 27 項，本章負責其中七項控制 domain。下表同時列出這七項的預設類型候選與本章全部 Matter override；候選不是保證結果，實際 endpoint 還會依能力位元與屬性選擇。</p>
+    <section id="concept" data-nav="Full mapping matrix">
+      <h2 data-icon="records">Control domains and the override matrix</h2>
+      <p>The full <code>HomeAssistantDomain</code> list in Stable 2.0.55 has 27 entries; this chapter covers seven of them, the control domains. The table below lists the default type candidates for those seven alongside every Matter override in this chapter. A candidate is not a guaranteed result: the actual endpoint is still chosen from the capability bits and the attributes.</p>
       <table class="data-table">
-        <thead><tr><th>Home Assistant domain</th><th>預設或可選 Matter 類型</th><th>判斷重點</th></tr></thead>
+        <thead><tr><th>Home Assistant domain</th><th>Default or optional Matter type</th><th>What decides it</th></tr></thead>
         <tbody>
-          <tr><td><code>light</code></td><td><code>on_off_light</code>、<code>dimmable_light</code>、<code>color_temperature_light</code>、<code>extended_color_light</code></td><td>依 <code>supported_color_modes</code> 判斷亮度、色溫與彩色能力。</td></tr>
-          <tr><td><code>switch</code></td><td><code>on_off_plugin_unit</code>；可 override 為 <code>on_off_switch</code>、<code>dimmable_plugin_unit</code>、<code>mounted_on_off_control</code></td><td>一般開關預設像可切換插座；負載語意應由你核對。</td></tr>
-          <tr><td><code>lock</code></td><td><code>door_lock</code></td><td>OPEN feature 決定是否帶 unlatch；電池可附加 Power Source。</td></tr>
-          <tr><td><code>cover</code></td><td><code>window_covering</code></td><td>升降、位置感知、傾斜能力來自 supported features。</td></tr>
-          <tr><td><code>climate</code></td><td><code>thermostat</code></td><td>heat、cool、heat_cool、auto、fan_only、dry 至少要有一種可用模式。</td></tr>
-          <tr><td><code>fan</code></td><td><code>fan</code>；可 override 為 <code>air_purifier</code></td><td>速度、預設、方向、擺動與自然風模式由能力與名稱決定。</td></tr>
-          <tr><td><code>humidifier</code></td><td><code>humidifier_dehumidifier</code></td><td>Auto 名稱與 current_humidity 決定模式與量測能力。</td></tr>
+          <tr><td><code>light</code></td><td><code>on_off_light</code>, <code>dimmable_light</code>, <code>color_temperature_light</code>, <code>extended_color_light</code></td><td>Brightness, color temperature and color capability come from <code>supported_color_modes</code>.</td></tr>
+          <tr><td><code>switch</code></td><td><code>on_off_plugin_unit</code>; can be overridden to <code>on_off_switch</code>, <code>dimmable_plugin_unit</code> or <code>mounted_on_off_control</code></td><td>An ordinary switch defaults to something that behaves like a switchable plug; you have to cross-check what the load really is.</td></tr>
+          <tr><td><code>lock</code></td><td><code>door_lock</code></td><td>The OPEN feature decides whether unlatch is included; a battery can add a Power Source.</td></tr>
+          <tr><td><code>cover</code></td><td><code>window_covering</code></td><td>Lift, position awareness and tilt capability come from the supported features.</td></tr>
+          <tr><td><code>climate</code></td><td><code>thermostat</code></td><td>At least one of heat, cool, heat_cool, auto, fan_only or dry has to be available.</td></tr>
+          <tr><td><code>fan</code></td><td><code>fan</code>; can be overridden to <code>air_purifier</code></td><td>Speed, presets, direction, oscillation and the natural-wind mode are decided by capabilities and names.</td></tr>
+          <tr><td><code>humidifier</code></td><td><code>humidifier_dehumidifier</code></td><td>The Auto name and current_humidity decide the modes and the measurement capability.</td></tr>
         </tbody>
       </table>
       <table class="data-table">
-        <thead><tr><th>本章 Matter override</th><th>用途</th><th>成熟度／重要相容性</th></tr></thead>
+        <thead><tr><th>Matter override in this chapter</th><th>What it is for</th><th>Maturity / key compatibility</th></tr></thead>
         <tbody>
-          <tr><td><code>on_off_light</code></td><td>只有開關的燈</td><td>stable；Apple、Google、Alexa、Aqara 為 yes。</td></tr>
-          <tr><td><code>dimmable_light</code></td><td>可調光、不帶色彩的燈</td><td>stable；四個主要 Controller 為 yes。</td></tr>
-          <tr><td><code>color_temperature_light</code></td><td>色溫燈的 override 名稱</td><td>stable；實作以可安全初始化的 Extended Color Light 能力組合呈現。</td></tr>
-          <tr><td><code>extended_color_light</code></td><td>亮度、色溫與色彩燈</td><td>stable；四個主要 Controller 為 yes。</td></tr>
-          <tr><td><code>on_off_plugin_unit</code></td><td>可切換插座或一般負載</td><td>stable；四個主要 Controller 為 yes。</td></tr>
-          <tr><td><code>dimmable_plugin_unit</code></td><td>可調輸出的插接負載</td><td>stable；Google 為 no，其餘列出的主要平台為 yes。</td></tr>
-          <tr><td><code>on_off_switch</code></td><td>名稱雖是 switch，實作輸出 Matter On/Off Light 0x0100</td><td>stable；Controller 以燈呈現，不是可暴露的牆面控制裝置。</td></tr>
-          <tr><td><code>mounted_on_off_control</code></td><td>Matter 1.4 牆面控制類型</td><td><strong>Stable 內實驗性</strong>；Apple、Google、Alexa 為 no，Aqara 為 yes；不可當通用替代品。</td></tr>
-          <tr><td><code>door_lock</code></td><td>門鎖</td><td>stable；Google partial，Apple、Alexa、Aqara yes。</td></tr>
-          <tr><td><code>window_covering</code></td><td>窗簾、捲簾、百葉、門或車庫門</td><td>stable；四個主要 Controller 為 yes，但位置方向仍需驗證。</td></tr>
-          <tr><td><code>thermostat</code></td><td>空調、暖氣、恆溫與通風設備</td><td>stable；四個主要 Controller 為 yes，細部模式仍依平台。</td></tr>
-          <tr><td><code>fan</code></td><td>獨立風扇</td><td>stable；Apple no，Google、Alexa、Aqara yes。</td></tr>
-          <tr><td><code>air_purifier</code></td><td>空氣清淨機，可關聯濾網、溫濕度</td><td>stable；Apple no，Google、Alexa、Aqara yes。</td></tr>
-          <tr><td><code>humidifier_dehumidifier</code></td><td>加濕／除濕控制</td><td>stable；Google no、Alexa yes、Apple 與 Aqara unknown。</td></tr>
+          <tr><td><code>on_off_light</code></td><td>A light that only switches on and off</td><td>stable; yes for Apple, Google, Alexa and Aqara.</td></tr>
+          <tr><td><code>dimmable_light</code></td><td>A dimmable light with no color</td><td>stable; yes on all four main controllers.</td></tr>
+          <tr><td><code>color_temperature_light</code></td><td>The override name for a color-temperature light</td><td>stable; the implementation presents it as an Extended Color Light capability set that initializes safely.</td></tr>
+          <tr><td><code>extended_color_light</code></td><td>A light with brightness, color temperature and color</td><td>stable; yes on all four main controllers.</td></tr>
+          <tr><td><code>on_off_plugin_unit</code></td><td>A switchable plug or an ordinary load</td><td>stable; yes on all four main controllers.</td></tr>
+          <tr><td><code>dimmable_plugin_unit</code></td><td>A plug-in load with adjustable output</td><td>stable; no for Google, yes for the other main platforms listed.</td></tr>
+          <tr><td><code>on_off_switch</code></td><td>Named switch, but the implementation emits a Matter On/Off Light 0x0100</td><td>stable; a controller shows it as a light, not as a wall-control device you can expose.</td></tr>
+          <tr><td><code>mounted_on_off_control</code></td><td>The Matter 1.4 wall-control type</td><td><strong>Experimental inside Stable</strong>; no for Apple, Google and Alexa, yes for Aqara; not a general-purpose substitute.</td></tr>
+          <tr><td><code>door_lock</code></td><td>A door lock</td><td>stable; partial for Google, yes for Apple, Alexa and Aqara.</td></tr>
+          <tr><td><code>window_covering</code></td><td>Curtains, roller blinds, venetian blinds, doors or garage doors</td><td>stable; yes on all four main controllers, but the position direction still needs verifying.</td></tr>
+          <tr><td><code>thermostat</code></td><td>Air conditioning, heating, thermostats and ventilation</td><td>stable; yes on all four main controllers, though the detailed modes still depend on the platform.</td></tr>
+          <tr><td><code>fan</code></td><td>A standalone fan</td><td>stable; Apple no, Google, Alexa and Aqara yes.</td></tr>
+          <tr><td><code>air_purifier</code></td><td>An air purifier; it can link an air filter and temperature and humidity</td><td>stable; Apple no, Google, Alexa and Aqara yes.</td></tr>
+          <tr><td><code>humidifier_dehumidifier</code></td><td>Humidifier and dehumidifier control</td><td>stable; Google no, Alexa yes, Apple and Aqara unknown.</td></tr>
         </tbody>
       </table>
-      <p>SmartThings 未出現在 pinned 原始碼的四欄 picker 矩陣中；feature manifest 對上述項目多標為 unknown。unknown 代表這份固定版本沒有足夠證據，不代表 yes 或 no。不要用一次成功的個案改寫成全面支援聲明。</p>
+      <p>SmartThings does not appear in the four-column picker matrix in the pinned source, and the feature manifest marks most of the items above as unknown for it. unknown means this pinned version has no sufficient evidence; it means neither yes nor no. Do not rewrite one successful case into a blanket support claim.</p>
     </section>
 
-    <section id="boundaries" data-nav="燈與開關插座">
-      <h2 data-icon="what">燈、開關與插座如何決定能力</h2>
-      <p><code>light</code> 的自動路徑會檢查 <code>supported_color_modes</code>。只有 <code>onoff</code> 時建立 On/Off Light；任何非 unknown、非 onoff 模式可帶亮度；HS、RGB、XY、RGBW、RGBWW 代表彩色能力；<code>color_temp</code> 代表色溫能力。色彩或色溫燈在此版本以 Extended Color Light 組合必要 feature，避免 Color Temperature Light 初始化問題。這不表示沒有色溫，而是 endpoint 基底的實作選擇。</p>
-      <p><code>switch</code> 預設為 On/Off Plug-in Unit，附有 Groups 與 Scenes Management。若有 <code>battery</code>／<code>battery_level</code> 屬性或 Entity Mapping 指定 <code>batteryEntity</code>，可加入 Power Source。燈與開關也可關聯 <code>powerEntity</code>、<code>energyEntity</code>、<code>voltageEntity</code>、<code>currentEntity</code>；電壓或電流即使沒有獨立 power entity，仍會啟用 Electrical Power Measurement。</p>
-      <div class="callout tip"><strong>選型原則：</strong>會長期保持 on／off 的繼電器適合 plug unit；若要燈磁磚可用 <code>on_off_switch</code>，真正牆面控制才評估實驗性 <code>mounted_on_off_control</code>；由<a href="ch11_device_mapping_special.html#momentary">第 11 章</a>處理的按鈕、場景與腳本是瞬時動作，不應只因 Controller 喜歡插座磁磚，就假裝成持續供電設備。</div>
-      <p>若 Alexa 在「開燈」時把先前亮度改掉，Bridge feature flag <code>alexaPreserveBrightnessOnTurnOn</code> 是 Alexa 專用 workaround：Stable、成熟度 stable，manifest 標示 Alexa yes、Apple no。它不增加燈具原本沒有的亮度能力，也不該為其他 Controller 預先啟用。Google 房間關閉與燈狀態同步在此版有原始碼修正，但你仍應以 Home Assistant 狀態回報是否正確作為成功標準。</p>
+    <section id="boundaries" data-nav="Lights and switches">
+      <h2 data-icon="what">How lights, switches and plugs get their capabilities</h2>
+      <p>The automatic path for <code>light</code> checks <code>supported_color_modes</code>. With only <code>onoff</code> it builds an On/Off Light; any mode that is neither unknown nor onoff can carry brightness; HS, RGB, XY, RGBW and RGBWW mean color capability; <code>color_temp</code> means color-temperature capability. In this version a color or color-temperature light assembles the features it needs on an Extended Color Light, which avoids the Color Temperature Light initialization problem. That does not mean color temperature is missing; it is an implementation choice about the endpoint base.</p>
+      <p><code>switch</code> defaults to an On/Off Plug-in Unit with Groups and Scenes Management attached. A <code>battery</code> / <code>battery_level</code> attribute, or a <code>batteryEntity</code> named in Entity Mapping, can add a Power Source. Lights and switches can also link <code>powerEntity</code>, <code>energyEntity</code>, <code>voltageEntity</code> and <code>currentEntity</code>; voltage or current enables Electrical Power Measurement even when there is no separate power entity.</p>
+      <div class="callout tip"><strong>How to choose a type:</strong> a relay that stays on or off for long stretches fits a plug unit; use <code>on_off_switch</code> if you want a light tile, and only evaluate the experimental <code>mounted_on_off_control</code> for a genuine wall control; the buttons, scenes and scripts handled in <a href="ch11_device_mapping_special.html#momentary">Chapter 11</a> are momentary actions, and should not be dressed up as permanently powered devices just because a controller prefers a plug tile.</div>
+      <p>If Alexa overwrites the previous brightness when you "turn on the light", the bridge feature flag <code>alexaPreserveBrightnessOnTurnOn</code> is an Alexa-only workaround: Stable, maturity stable, and the manifest marks it yes for Alexa and no for Apple. It does not add brightness the light never had, and it should not be switched on preemptively for other controllers. Turning a Google room off and keeping light state in sync got a source-code fix in this version, but your success criterion is still whether Home Assistant state reporting is correct.</p>
     </section>
 
-    <section id="reference" data-nav="門鎖與窗簾">
-      <h2 data-icon="security">門鎖、窗簾與安全邊界</h2>
-      <p><code>lock</code> 映射為 Door Lock。HA 的 locked／locking 對應 Locked，unlocked／unlocking 對應 Unlocked，open／opening 對應 Unlatched，其他狀態保守地呈現 Not Fully Locked。若 supported features 含 OPEN，endpoint 加入 Unbolting，Apple Home 等支援平台可顯示 unlatch。這是「開閂」能力，不等於每把鎖都能物理開門。</p>
-      <p>Entity Mapping 另有 <code>disableLockPin</code>、鎖碼服務、slot 與長度上下限等設定，但本指南不提供任何實際門鎖碼。Controller 可能快取固定屬性，變更長度界線後不一定立即更新。會寫入實體門鎖使用者碼的服務屬高風險整合，除非你已備份門鎖與整合設定並確認回復方式，否則維持未設定。</p>
-      <p><code>cover</code> 只要可建立就會帶 Lift 與 PositionAwareLift；即使 HA 沒宣告 open feature，程式也會以警告方式補上有效 descriptor。open_tilt 或 set_tilt_position 可帶 Tilt，只有 set_tilt_position 才帶 PositionAwareTilt。二元門與車庫門則依狀態回報完全開／關，不會憑空製造中間位置。</p>
-      <table class="data-table"><thead><tr><th>設定</th><th>何時考慮</th><th>風險與驗證</th></tr></thead><tbody>
-        <tr><td><code>coverDoNotInvertPercentage</code></td><td>Controller 百分比語意與預期相反時</td><td>Stable/stable；每次只改一項，對照 HA 與 Controller 的全開、半開、全關。</td></tr>
-        <tr><td><code>coverUseHomeAssistantPercentage</code></td><td>希望直接採 HA 百分比時</td><td>Stable/stable；不可與其他方向修正一起盲試。</td></tr>
-        <tr><td><code>coverSwapOpenClose</code></td><td>開／關指令對調時</td><td>Stable/stable；先在可目視、無夾傷風險處測試。</td></tr>
-        <tr><td><code>coverSliderDebounceMs</code></td><td>Controller 連續送大量滑桿更新時</td><td>Stable/stable；0 表示未設全域值，entity override 優先。</td></tr>
-        <tr><td><code>coverExposeAsDimmableLight</code></td><td>Alexa 不再送 Window Covering 位置指令的特定 workaround</td><td>會把窗簾呈現成可調光燈，語意失真；只用於該 Controller 專用 Bridge。</td></tr>
+    <section id="reference" data-nav="Locks and covers">
+      <h2 data-icon="security">Locks, covers and safety limits</h2>
+      <p><code>lock</code> maps to a Door Lock. In HA, locked / locking becomes Locked, unlocked / unlocking becomes Unlocked, open / opening becomes Unlatched, and every other state is conservatively reported as Not Fully Locked. If the supported features include OPEN, the endpoint adds Unbolting, and a platform that supports it, such as Apple Home, can show unlatch. That is an "unlatch" capability; it is not the same as every lock being able to physically open the door.</p>
+      <p>Entity Mapping also has <code>disableLockPin</code>, the lock-code service, slots and minimum and maximum lengths, but this guide gives no real lock codes. A controller may cache fixed attributes, so it does not necessarily pick up a changed length limit right away. A service that writes user codes into a physical lock is a high-risk integration: leave it unset unless you have backed up the lock and the integration settings and confirmed how to restore them.</p>
+      <p>Any <code>cover</code> that can be built carries Lift and PositionAwareLift; even when HA does not declare the open feature, the code fills in a valid descriptor and logs a warning. open_tilt or set_tilt_position can add Tilt, and only set_tilt_position adds PositionAwareTilt. Binary doors and garage doors report fully open or fully closed from their state and never invent an intermediate position.</p>
+      <table class="data-table"><thead><tr><th>Setting</th><th>When to consider it</th><th>Risk and verification</th></tr></thead><tbody>
+        <tr><td><code>coverDoNotInvertPercentage</code></td><td>When the controller's percentage semantics are the reverse of what you expect</td><td>Stable/stable; change one thing at a time and compare fully open, half open and fully closed in HA and on the controller.</td></tr>
+        <tr><td><code>coverUseHomeAssistantPercentage</code></td><td>When you want to take the HA percentage directly</td><td>Stable/stable; do not blind-test it together with the other direction fixes.</td></tr>
+        <tr><td><code>coverSwapOpenClose</code></td><td>When the open and close commands are swapped</td><td>Stable/stable; test it first somewhere you can watch, with no risk of trapping anything.</td></tr>
+        <tr><td><code>coverSliderDebounceMs</code></td><td>When the controller sends a stream of slider updates</td><td>Stable/stable; 0 means no global value is set, and an entity override wins.</td></tr>
+        <tr><td><code>coverExposeAsDimmableLight</code></td><td>The specific workaround for Alexa no longer sending Window Covering position commands</td><td>It presents the cover as a dimmable light, which distorts the semantics; use it only on a bridge dedicated to that controller.</td></tr>
       </tbody></table>
-      <div class="callout warn"><strong>注意：</strong>移動門、車庫門、窗簾與門鎖都可能有實體安全影響。遠端測試前先清空行程範圍並保留本地停止方式；Matter 回報成功不等於機構安全。</div>
+      <div class="callout warn"><strong>Warning:</strong> moving doors, garage doors, covers and locks can all have physical safety consequences. Clear the travel path and keep a local way to stop the device before you test remotely; Matter reporting success is not the same as the mechanism being safe.</div>
     </section>
 
-    <section id="scenario" data-nav="空調風扇與濕度">
-      <h2 data-icon="modes">空調、風扇、清淨機與加濕器</h2>
-      <p><code>climate</code> 至少要宣告 heat、cool、heat_cool、auto、fan_only 或 dry 之一，否則 endpoint 會以不支援設備失敗。程式依 hvac_modes 分別加入 Heating、Cooling；只有真正支援雙 setpoint 的 heat_cool 組合才安全啟用 Matter AutoMode。單一 setpoint 的 HA auto 會動態映射，不宣告 AutoMode，以避免某些 Controller 把 auto 寫成 heat 或 cool。</p>
-      <p>current_humidity 存在或 TARGET_HUMIDITY feature 可加入濕度量測；同時支援 TURN_ON 與 TURN_OFF 才加入 OnOff。<code>disableClimateOnOff</code> 可避免房間「全部關閉」連帶關掉恆溫器。FAN_MODE 會讓 endpoint 使用 Room Air Conditioner 與 Fan Control；若 Aqara 等平台不認得該 device type，可用 <code>disableClimateFanControl</code> 回退 Thermostat。<code>climateExposeFan</code> 是 Bridge 模式的 companion fan 組合；Server Mode 不支援 composed shape，會回退平面 endpoint。</p>
-      <p>風扇沒有速度與可用速度 preset 時，映射成 On/Off Plug-in Unit，避免 Controller 顯示假的速度滑桿。有 SET_SPEED 或非 Auto preset 時才加入 MultiSpeed 與 Step；preset 中真的有「auto」才加入 Auto；DIRECTION、OSCILLATE 分別加入方向與擺動。natural、nature、sleep 或 <code>fanWindPresets</code> 指定的在地化名稱可加入 Wind。<code>fanSliderDebounceMs</code> 可處理連續滑桿更新，不會擴增硬體速度級數。</p>
-      <p><code>fan</code> override 成 <code>air_purifier</code> 後，可使用 <code>filterLifeEntity</code>、<code>temperatureEntity</code>、<code>humidityEntity</code> 關聯濾網與環境量測。這個映射在 Stable、成熟度 stable；Google、Alexa、Aqara yes，Apple no。加濕器會依 available_modes 中是否有 Auto、是否有 current_humidity，建立四種能力組合；<code>humidifier_dehumidifier</code> 的 Controller 支援明顯較薄，尤其 Google 為 no。</p>
-      <div class="callout"><strong>Controller caveat：</strong>Apple 不顯示獨立 Matter fan 與 air purifier，不表示 endpoint 建立失敗；Google 不顯示 <code>humidifier_dehumidifier</code> 也不是 Home Assistant 服務錯誤。先區分 endpoint health 與平台 UI 支援。</div>
+    <section id="scenario" data-nav="Climate, fans, humidity">
+      <h2 data-icon="modes">Climate, fans, air purifiers and humidifiers</h2>
+      <p><code>climate</code> has to declare at least one of heat, cool, heat_cool, auto, fan_only or dry, or the endpoint fails as an unsupported device. The code adds Heating and Cooling separately from hvac_modes; only a heat_cool combination that genuinely supports two setpoints enables Matter AutoMode safely. A single-setpoint HA auto is mapped dynamically and does not declare AutoMode, which keeps some controllers from writing auto as heat or cool.</p>
+      <p>A present current_humidity or the TARGET_HUMIDITY feature can add humidity measurement; OnOff is added only when both TURN_ON and TURN_OFF are supported. <code>disableClimateOnOff</code> stops a room-wide "turn everything off" from switching the thermostat off with it. FAN_MODE makes the endpoint use Room Air Conditioner and Fan Control; if a platform such as Aqara does not recognize that device type, <code>disableClimateFanControl</code> falls back to Thermostat. <code>climateExposeFan</code> is the companion fan composition for bridge mode; Server Mode does not support the composed shape and falls back to a flat endpoint.</p>
+      <p>A fan with no speed and no usable speed preset maps to an On/Off Plug-in Unit, which keeps a controller from showing a fake speed slider. MultiSpeed and Step are added only when there is SET_SPEED or a non-Auto preset; Auto is added only when a preset really is named "auto"; DIRECTION and OSCILLATE add direction and oscillation. natural, nature, sleep, or the localized names listed in <code>fanWindPresets</code>, can add Wind. <code>fanSliderDebounceMs</code> handles a stream of slider updates; it does not add speed steps the hardware does not have.</p>
+      <p>Once <code>fan</code> is overridden to <code>air_purifier</code>, you can use <code>filterLifeEntity</code>, <code>temperatureEntity</code> and <code>humidityEntity</code> to link the air filter and the environment measurements. This mapping is in Stable at maturity stable; Google, Alexa and Aqara yes, Apple no. A humidifier builds one of four capability sets depending on whether available_modes contains Auto and whether current_humidity exists; controller support for <code>humidifier_dehumidifier</code> is noticeably thinner, and Google in particular is no.</p>
+      <div class="callout"><strong>Controller caveat:</strong> Apple not showing a standalone Matter fan or air purifier does not mean the endpoint failed to build, and Google not showing <code>humidifier_dehumidifier</code> is not a Home Assistant service error. Separate endpoint health from platform UI support first.</div>
     </section>
 
-    <section id="steps" data-nav="安全調整步驟">
-      <h2 data-icon="steps">以最小變更驗證控制映射</h2>
+    <section id="steps" data-nav="Safe change steps">
+      <h2 data-icon="steps">Verify a control mapping with the smallest possible change</h2>
       <ol class="steps">
-        <li><h3>在 Home Assistant 先核對能力</h3><p>到「設定 → 裝置與服務 → 實體」查看目標實體的 domain、device class、目前狀態與可用控制。以文件 placeholder 如 <code>light.example_lamp</code> 記錄，不複製任何 live 環境資料。</p></li>
-        <li><h3>在 Matter Hub 開啟 Devices</h3><p>搜尋該實體，查看目前映射與失敗原因。先保留自動類型；確認顯示的能力與本章矩陣一致，再決定是否開啟 Entity Mapping 編輯。</p></li>
-        <li><h3>只改一個 override 或 workaround</h3><p>需要時選擇精確 Matter device type；cover 方向、climate fan、Alexa 亮度等 workaround 一次只改一項。不要同時重命名、改類型及重排 Bridge，否則無法定位差異。</p></li>
-        <li><h3>儲存後查看 Bridge 狀態</h3><p>回到該 Bridge 的 Details 或 Devices，確認 endpoint 沒有 failed entity。若類型不支援，還原上一個已知可用設定，而不是直接重設或刪除 Fabric。</p></li>
-        <li><h3>在 Controller 做低風險驗證</h3><p>先比對狀態，再測一次 on/off；滑桿只移到容易辨識的位置。鎖與移動設備需有人在現場，並保留本地停止手段。</p></li>
-        <li><h3>分開記錄三項結論</h3><p>記下 Stable 2.0.55 是否成功建立、該功能成熟度、以及目標 Controller 是否顯示。unknown 就保留 unknown，不用單一觀察推廣成正式支援。</p></li>
+        <li><h3>Cross-check the capabilities in Home Assistant first</h3><p>Go to Settings → Devices &amp; services → Entities and look at the target entity's domain, device class, current state and available controls. Record it with a documentation placeholder such as <code>light.example_lamp</code>, and copy nothing out of a live environment.</p></li>
+        <li><h3>Open Devices in Matter Hub</h3><p>Search for the entity and look at its current mapping and any failure reason. Keep the automatic type for now; confirm that the capabilities shown match the matrix in this chapter before you decide whether to open the Entity Mapping editor.</p></li>
+        <li><h3>Change one override or workaround only</h3><p>Pick the exact Matter device type when you need one; change workarounds such as cover direction, climate fan or Alexa brightness one at a time. Do not rename, change the type and reorder the bridge at the same time, or you will not be able to locate the difference.</p></li>
+        <li><h3>Check the bridge status after you save</h3><p>Go back to that bridge's Details or Devices and confirm the endpoint has no failed entity. If the type is not supported, restore the last known-good setting rather than resetting or deleting the fabric outright.</p></li>
+        <li><h3>Do a low-risk check on the controller</h3><p>Compare the state first, then test on/off once; move a slider only to a position that is easy to recognize. Locks and moving devices need someone present and a local way to stop them.</p></li>
+        <li><h3>Record the three conclusions separately</h3><p>Note whether Stable 2.0.55 built it, the maturity of that feature, and whether the target controller shows it. Leave unknown as unknown; do not promote a single observation into a claim of production support.</p></li>
       </ol>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">控制設備卡關與返回點</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Control-device pitfalls and fallback points</h2>
       <ol class="steps">
-        <li><h3>燈只有開關，沒有亮度或顏色</h3><p>先查 HA 的 <code>supported_color_modes</code>。若來源只宣告 onoff，Matter Hub 不會製造亮度；若能力完整但 override 錯選 <code>on_off_light</code>，移除 override 回到自動判斷。</p></li>
-        <li><h3>窗簾百分比或方向相反</h3><p>依序測全開、半開、全關，分清數值反轉與指令對調。一次只試一個 cover flag；完成後把不需要的 workaround 關掉。</p></li>
-        <li><h3>空調 endpoint 建立失敗</h3><p>檢查 hvac_modes 是否至少含 heat、cool、heat_cool、auto、fan_only、dry 之一，以及 min_temp／max_temp 單位是否合理。不要用 thermostat override 掩蓋來源實體沒有可用模式。</p></li>
-        <li><h3>Apple Home 看不到風扇或清淨機</h3><p>固定矩陣對獨立 fan 與 air_purifier 都是 Apple no。保留 HA 控制，或依需求建立其他 Controller 專用 Bridge；不要反覆刪除重配。</p></li>
-        <li><h3>Aqara 遺漏帶 fan mode 的空調</h3><p>先確認純 Thermostat 可否顯示；若是 Room Air Conditioner 類型相容問題，再考慮 <code>disableClimateFanControl</code>。代價是 Controller 端不再有 Fan Control。</p></li>
-        <li><h3>Alexa 不接受窗簾位置或燈亮度異常</h3><p>使用 Controller 專用 workaround 前先分拆 Bridge，避免影響其他 Fabric。窗簾偽裝成 dimmable light 會失去正確設備語意，應清楚命名並留下回復紀錄。</p></li>
+        <li><h3>The light only switches, with no brightness or color</h3><p>Check <code>supported_color_modes</code> in HA first. If the source declares only onoff, Matter Hub will not manufacture brightness; if the capability is complete but the override wrongly picked <code>on_off_light</code>, remove the override and go back to the automatic result.</p></li>
+        <li><h3>The cover percentage or direction is reversed</h3><p>Test fully open, half open and fully closed in that order to tell an inverted value from swapped commands. Try one cover flag at a time, and turn off any workaround you do not need once you are done.</p></li>
+        <li><h3>The climate endpoint fails to build</h3><p>Check whether hvac_modes contains at least one of heat, cool, heat_cool, auto, fan_only or dry, and whether the min_temp / max_temp units make sense. Do not use a thermostat override to paper over a source entity that has no usable mode.</p></li>
+        <li><h3>Apple Home does not show the fan or the air purifier</h3><p>In the pinned matrix, Apple is no for both standalone fan and air_purifier. Keep the HA control, or build a bridge dedicated to another controller if you need one; do not delete and re-commission over and over.</p></li>
+        <li><h3>Aqara misses a climate device that has a fan mode</h3><p>Confirm first whether a plain Thermostat shows up. If it is a Room Air Conditioner type-compatibility problem, then consider <code>disableClimateFanControl</code>. The cost is that the controller side no longer has Fan Control.</p></li>
+        <li><h3>Alexa rejects a cover position, or the light brightness misbehaves</h3><p>Split the bridge before you use a controller-specific workaround, so other fabrics are not affected. A cover disguised as a dimmable light loses the correct device semantics, so name it clearly and leave a record of how to roll it back.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">常見問題</h2>
-      <details class="faq"><summary>override 會改變 Home Assistant 實體嗎？</summary><div class="body">不會改變 domain 或硬體能力；它改變 Matter Hub 對外建立的 device type。控制仍會呼叫相應 HA action，因此錯誤類型可能得到不合適的 Controller UI，而不是新增功能。</div></details>
-      <details class="faq"><summary>switch 應選 plug unit 還是 on/off switch？</summary><div class="body">先看負載語意與 Controller 呈現。一般可切換電器預設 plug unit 最保守；真正牆面控制器才考慮 switch。Stable 內實驗性的 mounted control 不適合跨平台 Bridge。</div></details>
-      <details class="faq"><summary>為什麼色溫燈看起來使用 Extended Color Light？</summary><div class="body">v2.0.55 原始碼為避免 Color Temperature Light 初始化問題，以 Extended Color Light 基底只啟用實際支援的 feature。它不會憑空宣告彩色能力。</div></details>
-      <details class="faq"><summary>門鎖可以不要求 Controller 驗證嗎？</summary><div class="body"><code>disableLockPin</code> 可在特定映射停用 Matter Hub 的 PIN requirement，但是否允許、平台如何呈現及實體鎖安全政策是不同問題。本章不提供任何實際碼值，也不建議為了方便降低門鎖保護。</div></details>
-      <details class="faq"><summary>Controller 矩陣中的 partial 與 unknown 是什麼？</summary><div class="body">partial 表示只呈現部分能力或特定 UI；unknown 表示固定來源沒有足夠證據。兩者都不能寫成完整支援。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">FAQ</h2>
+      <details class="faq"><summary>Does an override change the Home Assistant entity?</summary><div class="body">It changes neither the domain nor the hardware capability; it changes the device type Matter Hub builds outward. Control still calls the matching HA action, so the wrong type gets you an unsuitable controller UI rather than a new feature.</div></details>
+      <details class="faq"><summary>For a switch, should I pick plug unit or on/off switch?</summary><div class="body">Start from what the load is and how the controller presents it. For an ordinary switchable appliance the plug unit default is the most conservative; consider switch only for a genuine wall controller. The mounted control, experimental inside Stable, does not suit a cross-platform bridge.</div></details>
+      <details class="faq"><summary>Why does a color-temperature light appear to use Extended Color Light?</summary><div class="body">To avoid the Color Temperature Light initialization problem, the v2.0.55 source builds on an Extended Color Light base and enables only the features actually supported. It does not declare color capability out of nowhere.</div></details>
+      <details class="faq"><summary>Can a lock stop requiring controller verification?</summary><div class="body"><code>disableLockPin</code> can turn off Matter Hub's PIN requirement for a specific mapping, but whether that is allowed, how the platform presents it and the security policy of the physical lock are separate questions. This chapter gives no real code values, and we do not recommend weakening lock protection for convenience.</div></details>
+      <details class="faq"><summary>What are partial and unknown in the controller matrix?</summary><div class="body">partial means only some capabilities or a particular UI are presented; unknown means the pinned source has no sufficient evidence. Neither can be written up as full support.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">Stable 2.0.55 固定來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Stable 2.0.55 pinned sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">完整 HomeAssistantDomain enum</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">Matter override、domain 預設矩陣與 Controller 支援</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/home-assistant-domain.ts">The full HomeAssistantDomain enum</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/entity-mapping.ts">Matter overrides, the domain default matrix and controller support</a></li>
         <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">Bridge feature flags</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy">控制 domain endpoint 實作</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/tree/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/matter/endpoints/legacy">The control-domain endpoint implementations</a></li>
         <li><a href="https://github.com/WOOWTECH/Woow_ha_matter_hub_add_on/tree/a68dc435da8eb206e9efd51388d5d1ce798aefe0">Pinned Home Assistant Add-on mirror</a></li>
       </ul>
-      <p>以上連結都固定到指定 commit，不引用 branch HEAD。Controller 支援是固定版本內的 point-in-time 矩陣；平台後續變動應另行驗證。</p>
+      <p>Every link above is pinned to a specific commit and never to branch HEAD. Controller support is a point-in-time matrix inside the pinned version; later platform changes have to be verified separately.</p>
     </section>
 
     <div class="pager">

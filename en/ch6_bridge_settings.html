@@ -70,16 +70,16 @@
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
-      <a href="#why">為什麼要學</a>
-      <a href="#concept">Bridge 欄位</a>
-      <a href="#reference">核心 Flags</a>
-      <a href="#boundaries">控制行為 Flags</a>
-      <a href="#recovery">身份與復原</a>
-      <a href="#steps">JSON 與驗證</a>
-      <a href="#scenario">情境規劃</a>
-      <a href="#troubleshoot">常見卡關</a>
-      <a href="#faq">常見問題</a>
-      <a href="#sources">官方來源</a>
+      <a href="#why">Why this matters</a>
+      <a href="#concept">Bridge fields</a>
+      <a href="#reference">Core flags</a>
+      <a href="#boundaries">Behavior flags</a>
+      <a href="#recovery">Identity and recovery</a>
+      <a href="#steps">JSON and validation</a>
+      <a href="#scenario">Scenario planning</a>
+      <a href="#troubleshoot">Common pitfalls</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Official sources</a>
     </div>
     <div class="toc-in-chapter">
       <h2>Appendices</h2>
@@ -91,149 +91,149 @@
     <div class="callout i18n-pending"><strong>This chapter has not been translated yet.</strong> You are reading the original Chinese text. <a href="../ch6_bridge_settings.html" hreflang="zh-Hant">Open the Chinese version</a></div>
     <div class="chapter-header">
       <div class="kicker">Chapter 6</div>
-      <h1>Bridge 進階設定與 Feature Flags</h1>
-      <p class="lead">逐欄理解 Stable 2.0.55 BridgeConfig、表單與 JSON 驗證，並把身份、session、同步、cover、fan、vacuum 與 Alexa workaround 放到正確的 Controller 情境。</p>
+      <h1>Advanced bridge settings and feature flags</h1>
+      <p class="lead">Work through the Stable 2.0.55 BridgeConfig field by field, together with the form and the JSON validation, and put identity, session, sync, cover, fan, vacuum and the Alexa workaround into the right controller context.</p>
     </div>
 
-    <section id="why" data-nav="為什麼要學">
-      <h2 data-icon="why">Feature Flag 是精準 workaround，不是全部開啟的加速器</h2>
-      <p>Bridge 設定同時承擔三類責任：決定候選實體的 filter、固定 Matter node 的執行參數，以及針對特定 Controller 行為啟用 workaround。這些欄位可能改變 endpoint 身份、cluster 組合、同步頻率或控制命令語意。你應先有可用的基準 Bridge，再一次只改一個相關選項。</p>
-      <p>本章以 Stable 2.0.55 的 schema 與 <code>bridge-data.ts</code> 為準。功能「存在 Stable release」不等於成熟度都是正式；<code>serverMode</code> 雖在 Stable channel，超過一個裝置的節點仍明確是<strong>實驗性</strong>。Controller 支援又是第三項事實：例如 Alexa 專用亮度 workaround 會破壞 Apple Home 的特定 Siri 操作，因此不能在 Multi-Fabric Bridge 上因為「看起來有幫助」而開啟。</p>
-      <div class="callout danger"><strong>身份風險：</strong><code>serialNumberSuffix</code>、<code>uniqueIdSuffix</code> 與部分每實體識別覆寫會讓 Controller 視為新裝置或混淆已配對快取。先備份持久化資料、記錄原值與 Controller 影響，再規劃重啟及重新探索；不要把改 suffix 當一般排錯第一步。</div>
+    <section id="why" data-nav="Why this matters">
+      <h2 data-icon="why">A feature flag is a precise workaround, not a switch to turn everything on</h2>
+      <p>Bridge settings carry three kinds of responsibility at once: the filter that decides the candidate entities, the runtime parameters that pin the Matter node, and the workarounds you turn on for one controller's behavior. These fields can change endpoint identity, the cluster composition, the sync frequency or the meaning of a control command. Get a working baseline bridge first, then change one related option at a time.</p>
+      <p>This chapter follows the Stable 2.0.55 schema and <code>bridge-data.ts</code>. A feature "being in the Stable release" does not mean its maturity is production; <code>serverMode</code> is in the Stable channel, yet a node with more than one device is still explicitly <strong>experimental</strong>. Controller support is a third fact again: the Alexa-only brightness workaround, for example, breaks certain Siri operations in Apple Home, so you cannot turn it on for a multi-fabric bridge just because it "looks helpful".</p>
+      <div class="callout danger"><strong>Identity risk:</strong> <code>serialNumberSuffix</code>, <code>uniqueIdSuffix</code> and some per-entity identity overrides make a controller treat a device as new, or confuse the cache from an earlier commissioning. Back up the persisted data, record the original values and the controller impact, then plan the restart and the rediscovery. Do not make a suffix change your first troubleshooting step.</div>
     </section>
 
-    <section id="concept" data-nav="Bridge 欄位">
-      <h2 data-icon="records">BridgeConfig 每個頂層欄位</h2>
+    <section id="concept" data-nav="Bridge fields">
+      <h2 data-icon="records">Every top-level BridgeConfig field</h2>
       <table class="data-table">
-        <thead><tr><th>欄位</th><th>schema／範圍</th><th>用途與修改界線</th></tr></thead>
+        <thead><tr><th>Field</th><th>Schema / scope</th><th>Purpose and how far you may change it</th></tr></thead>
         <tbody>
-          <tr><td><code>name</code></td><td>必填字串，1–32 字元</td><td>Bridge 在介面中的名稱；Server Mode 第一個實體另會驅動 node 身份與類型，不要混淆。</td></tr>
-          <tr><td><code>port</code></td><td>必填 number，最小 1</td><td>Bridge 監聽埠。編輯器另做「不能與其他 Bridge 重複」驗證；建立流程可由 backend 找下一個可用埠，但既有 BridgeConfig 要有值。</td></tr>
-          <tr><td><code>filter</code></td><td>必填 object</td><td>包含必填 <code>include</code>、<code>exclude</code> 陣列與可選 <code>includeMode</code>。完整 matcher 見<a href="ch5_filters.html#reference">第 5 章</a>。</td></tr>
-          <tr><td><code>featureFlags</code></td><td>可選 object</td><td>本章後續逐項列出。多數布林預設 false；有例外與「未寫入」語意。</td></tr>
-          <tr><td><code>countryCode</code></td><td>可選字串，2–3 字元</td><td>schema 說明為 ISO 3166-1 alpha-2 國別碼，只在 commissioning 因缺國別碼失敗時需要。使用文件占位符 <code>&lt;COUNTRY_CODE&gt;</code>，不要抄實機資料。</td></tr>
-          <tr><td><code>icon</code></td><td>可選 enum</td><td>介面顯示用，可選 light、switch、climate、cover、fan、lock、sensor、media_player、vacuum、remote、humidifier、speaker、garage、door、window、motion、battery、power、camera、default；不改 Matter device type。</td></tr>
-          <tr><td><code>priority</code></td><td>1–999，預設 100</td><td>啟動優先序，數字越小越早。它是排序，不是 Controller 優先權。</td></tr>
-          <tr><td><code>serialNumberSuffix</code></td><td>可選，最長 16 字元</td><td>附加到這座 Bridge 每個實體的 serial number，可用來讓 Controller 繞過舊快取；可能被辨識成新裝置。</td></tr>
-          <tr><td><code>uniqueIdSuffix</code></td><td>可選，最長 16 字元</td><td>混入標準 Bridge Mode 的每個 bridged device uniqueId，重啟後生效；Server Mode 不屬於其註解指定範圍。</td></tr>
-          <tr><td><code>sessionMaxAgeHours</code></td><td>0–168 小時</td><td>讓過齡 Matter session 重新建立並重新訂閱；0 關閉。Server Mode 預設每 4 小時輪替，標準 Bridge 只有設定此欄位才啟用。</td></tr>
+          <tr><td><code>name</code></td><td>Required string, 1–32 characters</td><td>The bridge name in the interface. In Server Mode the first entity also drives the node identity and type, so do not confuse the two.</td></tr>
+          <tr><td><code>port</code></td><td>Required number, minimum 1</td><td>The port the bridge listens on. The editor also validates that it does not duplicate another bridge; the create flow can let the backend find the next free port, but an existing BridgeConfig has to carry a value.</td></tr>
+          <tr><td><code>filter</code></td><td>Required object</td><td>Holds the required <code>include</code> and <code>exclude</code> arrays plus the optional <code>includeMode</code>. For every matcher, see <a href="ch5_filters.html#reference">Chapter 5</a>.</td></tr>
+          <tr><td><code>featureFlags</code></td><td>Optional object</td><td>Listed one by one through the rest of this chapter. Most booleans default to false; there are exceptions, and leaving a flag out carries a meaning of its own.</td></tr>
+          <tr><td><code>countryCode</code></td><td>Optional string, 2–3 characters</td><td>The schema describes it as an ISO 3166-1 alpha-2 country code, needed only when commissioning fails for a missing country code. Use the documentation placeholder <code>&lt;COUNTRY_CODE&gt;</code>; do not copy values from a live system.</td></tr>
+          <tr><td><code>icon</code></td><td>Optional enum</td><td>For display in the interface; the choices are light, switch, climate, cover, fan, lock, sensor, media_player, vacuum, remote, humidifier, speaker, garage, door, window, motion, battery, power, camera, default. It does not change the Matter device type.</td></tr>
+          <tr><td><code>priority</code></td><td>1–999, default 100</td><td>Startup precedence; the lower the number, the earlier it starts. It is an order, not a controller priority.</td></tr>
+          <tr><td><code>serialNumberSuffix</code></td><td>Optional, up to 16 characters</td><td>Appended to the serial number of every entity on this bridge, which can make a controller bypass an old cache; the devices may be recognized as new ones.</td></tr>
+          <tr><td><code>uniqueIdSuffix</code></td><td>Optional, up to 16 characters</td><td>Mixed into the uniqueId of every bridged device in standard bridge mode, and takes effect after a restart. Server Mode falls outside the scope its comment names.</td></tr>
+          <tr><td><code>sessionMaxAgeHours</code></td><td>0–168 hours</td><td>Rebuilds an over-age Matter session and makes it re-subscribe; 0 turns it off. Server Mode rotates every 4 hours by default, and a standard bridge only does it when you set this field.</td></tr>
         </tbody>
       </table>
-      <p>schema 對頂層與 filter 設為 <code>additionalProperties: false</code>，所以拼錯欄位不是可忽略註解，而是驗證錯誤。feature flag schema 沒明寫 additionalProperties false，但仍不應加入來源未定義的鍵。表單把 icon 交由獨立的 Bridge Icon 元件管理，切換表單／JSON 時會保留 icon。</p>
+      <p>The schema sets <code>additionalProperties: false</code> on the top level and on the filter, so a misspelled field is not a comment you can ignore — it is a validation error. The feature flag schema does not spell out additionalProperties false, but you still should not add keys the source never defines. The form hands the icon to a separate Bridge Icon component, so the icon is kept when you switch between the form and JSON.</p>
     </section>
 
-    <section id="reference" data-nav="核心 Flags">
-      <h2 data-icon="advanced">可見性、組合、自動同步與名稱 Flags</h2>
+    <section id="reference" data-nav="Core flags">
+      <h2 data-icon="advanced">Visibility, composition, auto-sync and naming flags</h2>
       <table class="data-table">
-        <thead><tr><th>flag</th><th>預設／成熟度</th><th>精確行為</th></tr></thead>
+        <thead><tr><th>flag</th><th>Default / maturity</th><th>Exact behavior</th></tr></thead>
         <tbody>
-          <tr><td><code>includeHiddenEntities</code></td><td>false；穩定</td><td>允許 Filter 命中的 Home Assistant hidden entity 進入 Bridge。它不會解除 Entity Mapping 的 disabled。</td></tr>
-          <tr><td><code>serverMode</code></td><td>false；<strong>Stable 中實驗性</strong></td><td>把實體作為 standalone Matter device，而非 bridged device。每個 node 最多帶 10 個裝置，第一個是 primary 並決定 node 名稱與類型；超過一個裝置仍為實驗性。</td></tr>
-          <tr><td><code>autoBatteryMapping</code></td><td>false；穩定</td><td>把同一 HA device 的 battery sensor 附到主實體，避免在 Controller 成為獨立裝置。</td></tr>
-          <tr><td><code>autoHumidityMapping</code></td><td>true；穩定</td><td>同一 HA device 的 humidity 與 temperature 自動組合。程式以「不是明確 false」判定，因此省略也啟用。</td></tr>
-          <tr><td><code>autoPressureMapping</code></td><td>true；穩定</td><td>同一 HA device 的 pressure 與 temperature 自動組合；省略也視為啟用。</td></tr>
-          <tr><td><code>autoComposedDevices</code></td><td>false；穩定</td><td>組合裝置 master toggle，同時啟用 battery、humidity、pressure、power、energy 自動映射。更多 cluster 也會增加同步資料量。</td></tr>
-          <tr><td><code>autoForceSync</code></td><td>false；穩定 workaround</td><td>每 90 秒比較並推送全部裝置狀態，針對 Google Home／Alexa 可能遺失 subscription 的情境。健康檢查不依賴此 flag。</td></tr>
-          <tr><td><code>productNameFromNodeLabel</code></td><td>false；穩定</td><td>以解析後 nodeLabel 回報 productName，供會把 productName 當裝置名稱的 Controller 使用；每實體 <code>customProductName</code> 優先。</td></tr>
-          <tr><td><code>preferEntityRegistryName</code></td><td>false；穩定 workaround</td><td>nodeLabel 順序改為 customName → registry name → registry original_name → friendly_name → entity_id，處理 HA 2026.4 friendly_name 前綴變化。Matter 沒有 alias，只能回報一個名稱。</td></tr>
-          <tr><td><code>useHaRegistrySerial</code></td><td>false；穩定</td><td>沒有每實體 custom serial 時，使用 HA device registry serial_number；再沒有才用 entity-ID-based hash。commissioning 後改 serial 可能讓 Controller 混淆。</td></tr>
+          <tr><td><code>includeHiddenEntities</code></td><td>false; mature</td><td>Lets a Home Assistant hidden entity that the filter matches into the bridge. It does not undo a disabled setting in Entity Mapping.</td></tr>
+          <tr><td><code>serverMode</code></td><td>false; <strong>experimental in Stable</strong></td><td>Exposes entities as standalone Matter devices instead of bridged devices. Each node carries at most 10 devices; the first is the primary and decides the node name and type. More than one device is still experimental.</td></tr>
+          <tr><td><code>autoBatteryMapping</code></td><td>false; mature</td><td>Attaches the battery sensor of the same HA device to the primary entity, so it does not turn into a separate device in the controller.</td></tr>
+          <tr><td><code>autoHumidityMapping</code></td><td>true; mature</td><td>Composes humidity and temperature from the same HA device automatically. The code tests for "not explicitly false", so leaving it out also enables it.</td></tr>
+          <tr><td><code>autoPressureMapping</code></td><td>true; mature</td><td>Composes pressure and temperature from the same HA device automatically; leaving it out also counts as enabled.</td></tr>
+          <tr><td><code>autoComposedDevices</code></td><td>false; mature</td><td>The master toggle for composed devices; it enables the battery, humidity, pressure, power and energy automatic mappings together. More clusters also means more data to sync.</td></tr>
+          <tr><td><code>autoForceSync</code></td><td>false; a mature workaround</td><td>Every 90 seconds it compares and pushes the state of every device, for the case where Google Home or Alexa loses a subscription. The health check does not depend on this flag.</td></tr>
+          <tr><td><code>productNameFromNodeLabel</code></td><td>false; mature</td><td>Reports the resolved nodeLabel as the productName, for controllers that use productName as the device name; a per-entity <code>customProductName</code> wins.</td></tr>
+          <tr><td><code>preferEntityRegistryName</code></td><td>false; a mature workaround</td><td>Changes the nodeLabel order to customName → registry name → registry original_name → friendly_name → entity_id, to handle the HA 2026.4 change to the friendly_name prefix. Matter has no alias; only one name can be reported.</td></tr>
+          <tr><td><code>useHaRegistrySerial</code></td><td>false; mature</td><td>Where there is no per-entity custom serial, uses the HA device registry serial_number; only when that is missing too does it fall back to the entity-ID-based hash. Changing a serial after commissioning can confuse a controller.</td></tr>
         </tbody>
       </table>
-      <div class="callout"><strong>自動與明確映射：</strong>這些 auto flags 依同一 HA device 推導關聯；Entity Mapping 的 <code>batteryEntity</code>、<code>humidityEntity</code> 等是你明確指定的連結。兩者不能只看 Controller 畫面猜測，應在 Devices card 的 mapping 資訊核對。</div>
+      <div class="callout"><strong>Automatic and explicit mapping:</strong> these auto flags derive the link from the same HA device; Entity Mapping's <code>batteryEntity</code>, <code>humidityEntity</code> and the rest are links you state yourself. You cannot tell the two apart by guessing from the controller screen — cross-check the mapping information on the Devices card.</div>
     </section>
 
-    <section id="boundaries" data-nav="控制行為 Flags">
-      <h2 data-icon="compare">Cover、Fan、Vacuum 與 Alexa 行為</h2>
+    <section id="boundaries" data-nav="Behavior flags">
+      <h2 data-icon="compare">Cover, fan, vacuum and Alexa behavior</h2>
       <table class="data-table">
-        <thead><tr><th>flag</th><th>作用</th><th>Controller 界線</th></tr></thead>
+        <thead><tr><th>flag</th><th>Effect</th><th>Controller limits</th></tr></thead>
         <tbody>
-          <tr><td><code>coverDoNotInvertPercentage</code></td><td>不做 Matter 標準方向的百分比反轉，讓數字貼近 HA；schema 明確說這不符合 Matter。</td><td>只有確認數值語意需求時使用；不要與命令反向混為一談。</td></tr>
-          <tr><td><code>coverUseHomeAssistantPercentage</code></td><td>顯示 HA 百分比，Open／Close 命令仍正確；HA 高百分比表示更開，而 Alexa 往往解讀為更關。</td><td>schema 標為 Alexa-friendly，但語意差異仍存在。</td></tr>
-          <tr><td><code>coverSwapOpenClose</code></td><td>交換開／關命令並反轉位置回報。</td><td>只在語音「關」反而打開時使用；每實體同名覆寫可優先處理單一 cover。</td></tr>
-          <tr><td><code>coverSliderDebounceMs</code></td><td>0 保留內建兩階段 400／150 ms；大於 0 改成單一等待窗，範圍 0–5000 ms。</td><td>處理 Apple Home 持續送 slider 更新；單一 cover 的 per-entity 值優先。</td></tr>
-          <tr><td><code>fanSliderDebounceMs</code></td><td>等待最後一次風速寫入後才送 HA，範圍 0–10000 ms；0 每筆立即送。</td><td>適合會因 IR／UART 每幀發聲的設備；每實體值優先，Entity Mapping UI 會限制到 5000 ms。</td></tr>
-          <tr><td><code>vacuumOnOff</code></td><td>為 RVC 加 OnOff cluster，且沒有 schema default。</td><td>v2.0.55 實際 registry 在 Bridge／Server Mode 都只有明確 <code>true</code> 才加入；省略與 false 都不加入。<code>bridge-data.ts</code> 註解與 schema 仍描述 Server Mode 未設定時自動加入，和執行碼矛盾，操作應以執行碼為準。Alexa 需要時設 true；非標準 cluster 可能影響 Apple／Google。</td></tr>
-          <tr><td><code>alexaPreserveBrightnessOnTurnOn</code></td><td>忽略同一燈開啟後 200 ms 內送到最大亮度的命令，避免 Alexa subscription renewal 後回到 100%。</td><td><strong>只用 Alexa-only Bridge</strong>；會破壞 Apple Home 房間層級「設為 100%」Siri 命令。</td></tr>
-          <tr><td><code>vacuumIncludeUnnamedRooms</code></td><td>在 <code>bridge-data.ts</code> 的型別宣告中存在。</td><td>v2.0.55 schema 沒有此欄位，且 exact commit 的 packages 內沒有執行期讀取；因此不能宣稱 UI 可設定或具有可驗證效果，請勿依賴。</td></tr>
+          <tr><td><code>coverDoNotInvertPercentage</code></td><td>Skips the percentage inversion of Matter's standard direction so the number matches HA; the schema says plainly that this does not conform to Matter.</td><td>Use it only once you have confirmed you need those value semantics; do not confuse it with reversing the commands.</td></tr>
+          <tr><td><code>coverUseHomeAssistantPercentage</code></td><td>Shows the HA percentage while the Open and Close commands stay correct; a high percentage in HA means more open, and Alexa often reads it as more closed.</td><td>The schema marks it Alexa-friendly, but the difference in meaning is still there.</td></tr>
+          <tr><td><code>coverSwapOpenClose</code></td><td>Swaps the open and close commands and inverts the position report.</td><td>Use it only when a spoken "close" opens the cover instead; the per-entity override of the same name can handle a single cover first.</td></tr>
+          <tr><td><code>coverSliderDebounceMs</code></td><td>0 keeps the built-in two stages of 400/150 ms; above 0 it becomes a single wait window, in the range 0–5000 ms.</td><td>For Apple Home sending a continuous stream of slider updates; a per-entity value for one cover wins.</td></tr>
+          <tr><td><code>fanSliderDebounceMs</code></td><td>Waits for the last fan-speed write before sending it to HA, in the range 0–10000 ms; 0 sends every one immediately.</td><td>Suits devices that beep on every frame over IR or UART; a per-entity value wins, and the Entity Mapping UI caps it at 5000 ms.</td></tr>
+          <tr><td><code>vacuumOnOff</code></td><td>Adds an OnOff cluster for an RVC, and has no schema default.</td><td>In v2.0.55 the actual registry adds it only on an explicit <code>true</code>, in both bridge and Server Mode; leaving it out and setting false both leave it off. The <code>bridge-data.ts</code> comment and the schema still describe Server Mode adding it automatically when it is unset, which contradicts the running code, so go by the running code. Set true where Alexa needs it; a non-standard cluster can affect Apple and Google.</td></tr>
+          <tr><td><code>alexaPreserveBrightnessOnTurnOn</code></td><td>Ignores a full-brightness command that arrives within 200 ms of the same light turning on, so the light does not go back to 100% after an Alexa subscription renewal.</td><td><strong>Only on an Alexa-only bridge</strong>; it breaks the room-level "set to 100%" Siri command in Apple Home.</td></tr>
+          <tr><td><code>vacuumIncludeUnnamedRooms</code></td><td>Present in the type declaration in <code>bridge-data.ts</code>.</td><td>The v2.0.55 schema has no such field, and nothing in the packages at the exact commit reads it at runtime; you therefore cannot claim it is settable in the UI or has a verifiable effect. Do not rely on it.</td></tr>
         </tbody>
       </table>
-      <p>Controller profiles 是建立時的建議組合，不是即時相容性保證：Apple profile 開 composed/battery/humidity/pressure；Google 再開 autoForceSync；Alexa profile 開 autoForceSync、battery/humidity/pressure 與 HA cover percentage；Multi-Controller 使用標準 cover 行為。profile 套用後仍是一般 BridgeConfig，你要按實際 Controller 與裝置類型驗證。</p>
+      <p>Controller profiles are a suggested combination at create time, not a live compatibility guarantee: the Apple profile turns on composed, battery, humidity and pressure; Google adds autoForceSync; the Alexa profile turns on autoForceSync, battery, humidity and pressure plus the HA cover percentage; Multi-Controller keeps the standard cover behavior. Once a profile is applied it is still an ordinary BridgeConfig, and you have to verify it against your actual controller and device types.</p>
     </section>
 
-    <section id="recovery" data-nav="身份與復原">
-      <h2 data-icon="restore">Stable Identity、Session Recovery 與 Watchdog</h2>
+    <section id="recovery" data-nav="Identity and recovery">
+      <h2 data-icon="restore">Stable identity, session recovery and the watchdog</h2>
       <table class="data-table">
-        <thead><tr><th>設定</th><th>觸發條件</th><th>能處理／不能處理</th></tr></thead>
+        <thead><tr><th>Setting</th><th>Trigger</th><th>Handles / does not handle</th></tr></thead>
         <tbody>
-          <tr><td><code>stableIdentity</code></td><td>啟用後以 HA entity registry <code>unique_id</code> 錨定 endpoint id、uniqueId、serialNumber。</td><td>HA entity_id 改名時 Controller 可保留群組、名稱與自動化。identity records 從一開始就 seed，所以之後開啟不應重加既有裝置；不是資料備份替代品。</td></tr>
-          <tr><td><code>fastSessionRecovery</code></td><td>Controller 丟失全部 subscriptions。</td><td>5 秒後清理 dead session 並重新 announce，而不是 60 秒；縮短 Google offline 視窗，不能阻止 Controller 拒絕 subscription。</td></tr>
-          <tr><td><code>wedgeWatchdog</code></td><td>subscription 仍活著，但約 45 分鐘沒有 Controller inbound Interaction Model request。</td><td>提早輪替疑似 wedged 的單一 session，針對 Apple Home Updating；誤判成本是透明重新建立 CASE，不代表網路故障都能修復。</td></tr>
-          <tr><td><code>sessionMaxAgeHours</code></td><td>session 超過設定年齡。</td><td>盲式年齡輪替並促使重新訂閱；0 關閉。它是頂層欄位，不是 feature flag。</td></tr>
-          <tr><td><code>autoForceSync</code></td><td>每 90 秒週期。</td><td>推狀態，不等於 session 清理。與 composed devices 同開會增加流量。</td></tr>
+          <tr><td><code>stableIdentity</code></td><td>Once enabled it anchors the endpoint id, uniqueId and serialNumber to the HA entity registry <code>unique_id</code>.</td><td>When an HA entity_id is renamed, the controller can keep its groups, names and automations. Identity records are seeded from the start, so turning it on later should not re-add existing devices. It does not replace a data backup.</td></tr>
+          <tr><td><code>fastSessionRecovery</code></td><td>A controller loses all of its subscriptions.</td><td>Clears the dead session and re-announces after 5 seconds instead of 60; it shortens the Google offline window, and cannot stop a controller from refusing a subscription.</td></tr>
+          <tr><td><code>wedgeWatchdog</code></td><td>The subscription is still alive, but no inbound Interaction Model request has arrived from the controller for about 45 minutes.</td><td>Rotates a single session that looks wedged early, aimed at Apple Home showing Updating. The cost of a false positive is a transparent CASE re-establishment; it does not mean every network fault can be repaired.</td></tr>
+          <tr><td><code>sessionMaxAgeHours</code></td><td>A session is older than the age you set.</td><td>A blind rotation by age that prompts a re-subscription; 0 turns it off. It is a top-level field, not a feature flag.</td></tr>
+          <tr><td><code>autoForceSync</code></td><td>A 90-second cycle.</td><td>It pushes state, which is not the same as clearing a session. Turned on alongside composed devices, it adds traffic.</td></tr>
         </tbody>
       </table>
-      <p>這些機制處理不同層級：identity 解決 HA rename 的裝置連續性；session rotation／fast recovery／watchdog 處理 Matter 連線與 subscription；autoForceSync 處理狀態推送。不要同時全開後再試圖判斷是哪個機制有效。家庭多 Controller Bridge 尤其應先採通用設定，Controller 專用 workaround 則分拆 Bridge。</p>
+      <p>These mechanisms work at different layers: identity gives device continuity across an HA rename; session rotation, fast recovery and the watchdog deal with the Matter connection and its subscriptions; autoForceSync deals with pushing state. Do not turn them all on at once and then try to work out which one helped. A home bridge that serves several controllers especially should start from neutral settings, with controller-specific workarounds split onto their own bridge.</p>
     </section>
 
-    <section id="steps" data-nav="JSON 與驗證">
-      <h2 data-icon="enter">安全切換 Raw JSON 與欄位編輯器</h2>
+    <section id="steps" data-nav="JSON and validation">
+      <h2 data-icon="enter">Switch safely between raw JSON and the field editor</h2>
       <ol class="steps">
-        <li><h3>備份目前設定</h3><p>先從既有 Bridge 匯出或以安全方式記錄非秘密設定，並確認持久化資料有可回復備份。不要在文件或工單貼出實際環境識別資料。</p></li>
-        <li><h3>開啟 Edit 並切換 JSON</h3><p>在 Bridge 編輯頁按右上角編輯器切換按鈕，從 Fields Editor 進入 JSON Editor。保留必填 <code>name</code>、<code>port</code>、<code>filter.include</code> 與 <code>filter.exclude</code>。</p></li>
-        <li><h3>只加入 schema 定義鍵</h3><p>使用文件占位符檢查結構，例如 <code>"countryCode": "&lt;COUNTRY_CODE&gt;"</code>；布林寫 true／false，debounce 與 session 年齡寫 number，不把數字放在引號內。</p></li>
-        <li><h3>看即時驗證結果</h3><p>修正 JSON 語法、required、enum、最小／最大值與 additional properties 錯誤。若 port 已被另一座 Bridge 使用，custom validation 也會阻止儲存。</p></li>
-        <li><h3>切回表單交叉檢查</h3><p>確認欄位仍顯示預期值；特別檢查 <code>vacuumOnOff</code> 是否只在 Alexa 專用需求下明確為 true，以及 icon 是否被獨立控制保留。</p></li>
-        <li><h3>一次只儲存一組變更</h3><p>按 <strong>Save</strong> 後依該 flag 的層級驗證：身份相關看 rename 連續性，session 看 Health，cover/fan/vacuum 看單一測試裝置。需要重啟才套用的身份 suffix 要先安排中斷窗口。</p></li>
+        <li><h3>Back up the current configuration</h3><p>Export from the existing bridge first, or record the non-secret settings some safe way, and confirm the persisted data has a backup you can restore from. Do not paste identifying data from a live environment into a document or a ticket.</p></li>
+        <li><h3>Open Edit and switch to JSON</h3><p>On the bridge edit page, press the editor toggle in the top right to move from the Fields Editor to the JSON Editor. Keep the required <code>name</code>, <code>port</code>, <code>filter.include</code> and <code>filter.exclude</code>.</p></li>
+        <li><h3>Add only keys the schema defines</h3><p>Check the structure with documentation placeholders, for example <code>"countryCode": "&lt;COUNTRY_CODE&gt;"</code>. Write booleans as true/false, and the debounce and session age as numbers; do not put a number inside quotes.</p></li>
+        <li><h3>Read the live validation output</h3><p>Fix errors in the JSON syntax, the required fields, the enums, the minimum and maximum values and additional properties. If another bridge already uses the port, the custom validation blocks the save as well.</p></li>
+        <li><h3>Switch back to the form and cross-check</h3><p>Confirm the fields still show the values you expect. Check in particular that <code>vacuumOnOff</code> is explicitly true only where Alexa needs it, and that the icon has been kept by its own separate control.</p></li>
+        <li><h3>Save one set of changes at a time</h3><p>After you press <strong>Save</strong>, verify at the layer that flag belongs to: for identity, check continuity across a rename; for session, check Health; for cover, fan and vacuum, check a single test device. An identity suffix that only applies after a restart needs a downtime window arranged first.</p></li>
       </ol>
-      <div class="callout warn"><strong>驗證不等於相容：</strong>schema 通過只證明資料型別與範圍正確，不代表 Controller 支援該 endpoint 或 workaround 適合 Multi-Fabric。</div>
+      <div class="callout warn"><strong>Verified is not the same as compatible:</strong> passing the schema only proves the data types and ranges are right; it does not mean the controller supports that endpoint, or that the workaround suits multi-fabric.</div>
     </section>
 
-    <section id="scenario" data-nav="情境規劃">
-      <h2 data-icon="plan">從症狀選最小設定</h2>
+    <section id="scenario" data-nav="Scenario planning">
+      <h2 data-icon="plan">Pick the smallest setting that matches the symptom</h2>
       <table class="data-table">
-        <thead><tr><th>已確認症狀</th><th>優先評估</th><th>避免同時做</th></tr></thead>
+        <thead><tr><th>Confirmed symptom</th><th>Assess first</th><th>Do not do at the same time</th></tr></thead>
         <tbody>
-          <tr><td>HA 改 entity_id 後 Controller 重建裝置</td><td><code>stableIdentity</code></td><td>同時改 serial／unique suffix，否則無法判斷身份變動來源。</td></tr>
-          <tr><td>Google 取消 subscription 後離線</td><td><code>fastSessionRecovery</code>，必要時再評估 autoForceSync</td><td>把網路不可達誤當 subscription 問題。</td></tr>
-          <tr><td>Apple tile 長時間 Updating、仍有 subscription</td><td><code>wedgeWatchdog</code> 或規劃 session age rotation</td><td>直接 reset／重新配對；先看 Health 與已遮蔽 log。</td></tr>
-          <tr><td>Alexa 開燈後亮度跳滿</td><td>Alexa-only Bridge 的 <code>alexaPreserveBrightnessOnTurnOn</code></td><td>在同座 Apple Home Bridge 開啟。</td></tr>
-          <tr><td>Cover 語音開關反向</td><td><code>coverSwapOpenClose</code>，單一裝置優先 per-entity</td><td>先改百分比 flags；命令方向與百分比顯示不同。</td></tr>
-          <tr><td>拖曳風扇／窗簾造成多次實體命令</td><td>相應 debounce，先從單一 entity 覆寫測試</td><td>把 update throttle 當 inbound command debounce。</td></tr>
+          <tr><td>The controller rebuilds the devices after an entity_id change in HA</td><td><code>stableIdentity</code></td><td>Changing the serial or unique suffix at the same time; you then cannot tell where the identity change came from.</td></tr>
+          <tr><td>Google goes offline after cancelling a subscription</td><td><code>fastSessionRecovery</code>, then assess autoForceSync if you need to</td><td>Mistaking an unreachable network for a subscription problem.</td></tr>
+          <tr><td>An Apple tile shows Updating for a long time and the subscription is still there</td><td><code>wedgeWatchdog</code>, or plan a session age rotation</td><td>Going straight to a reset or a fresh commissioning; look at Health and the redacted logs first.</td></tr>
+          <tr><td>Brightness jumps to full after Alexa turns a light on</td><td><code>alexaPreserveBrightnessOnTurnOn</code> on an Alexa-only bridge</td><td>Turning it on for a bridge that also serves Apple Home.</td></tr>
+          <tr><td>Voice open and close are reversed on a cover</td><td><code>coverSwapOpenClose</code>, per-entity first for a single device</td><td>Changing the percentage flags first; command direction and percentage display are different things.</td></tr>
+          <tr><td>Dragging a fan or cover slider produces repeated commands to the entity</td><td>The matching debounce, tested first as a single-entity override</td><td>Treating the update throttle as an inbound command debounce.</td></tr>
         </tbody>
       </table>
-      <p>若一座 Bridge 同時服務 Apple、Google、Alexa，先採 Multi-Controller 的通用語意；需要互斥 workaround 時分拆 Bridge，因為同一 endpoint 不可能同時用標準 cover 語意與 Controller 專用反轉，也不能同時忽略 Alexa 的最大亮度序列又保留 Apple 相同序列。</p>
+      <p>Where one bridge serves Apple, Google and Alexa at once, start from the neutral Multi-Controller semantics; split the bridge when you need workarounds that exclude each other, because one endpoint cannot use the standard cover semantics and a controller-specific inversion at the same time, and cannot both ignore Alexa's full-brightness sequence and keep the same sequence for Apple.</p>
     </section>
 
-    <section id="troubleshoot" data-nav="常見卡關">
-      <h2 data-icon="troubleshoot">進階設定排錯與安全返回點</h2>
+    <section id="troubleshoot" data-nav="Common pitfalls">
+      <h2 data-icon="troubleshoot">Troubleshooting advanced settings, and safe fallback points</h2>
       <ol class="steps">
-        <li><h3>Save 按鈕不能按</h3><p>先切回表單看驗證：name 長度、port 重複、required filter arrays、enum、debounce／session 範圍與未知頂層鍵都可能使設定無效。不要繞過 schema 直接改 storage。</p></li>
-        <li><h3>Vacuum 在 Alexa 配對後不顯示</h3><p>檢查 <code>vacuumOnOff</code> 是否明確為 true；v2.0.55 執行碼在 Bridge／Server Mode 都不會因欄位省略而自動加入。若同 Bridge 還有 Apple／Google，先評估分拆，不要犧牲其他 Controller。</p></li>
-        <li><h3>Apple 房間亮度語音失效</h3><p>檢查是否在含 Apple 的 Bridge 開了 <code>alexaPreserveBrightnessOnTurnOn</code>。關閉並回到 Controller 中性設定；不要同時改燈的 type 或 identity。</p></li>
-        <li><h3>修改 suffix 後出現重複裝置</h3><p>這正是 mint fresh identity 可能造成的結果。還原原 suffix、由備份確認原設定，再按 Controller 的安全維運流程處理；不要反覆變更 suffix 產生更多身份。</p></li>
-        <li><h3>Auto Force Sync 仍顯示離線</h3><p>它只定期推狀態。查看 Health 的 session／subscription 與網路狀態；若是取消 subscription，評估 fast recovery；若是疑似 wedge，再按 Controller 類型評估 watchdog。</p></li>
-        <li><h3>單一 cover 或 fan 不適合全域值</h3><p>清除 Bridge 層級 workaround 或維持通用值，改到 Entity Mapping 設 per-entity <code>coverSwapOpenClose</code>、cover/fan debounce；每實體設定優先且影響較小。</p></li>
+        <li><h3>The Save button is disabled</h3><p>Switch back to the form and read the validation: the name length, a duplicate port, the required filter arrays, an enum, the debounce or session range and an unknown top-level key can each make the configuration invalid. Do not bypass the schema and edit storage directly.</p></li>
+        <li><h3>A vacuum does not appear after Alexa commissioning</h3><p>Check that <code>vacuumOnOff</code> is explicitly true; in v2.0.55 the running code never adds it automatically for an omitted field, in either bridge or Server Mode. If the same bridge also serves Apple or Google, assess a split first rather than sacrificing the other controllers.</p></li>
+        <li><h3>Apple room brightness voice commands stop working</h3><p>Check whether <code>alexaPreserveBrightnessOnTurnOn</code> is on for a bridge that includes Apple. Turn it off and return to controller-neutral settings; do not change the light's type or identity at the same time.</p></li>
+        <li><h3>Duplicate devices appear after a suffix change</h3><p>That is exactly what minting a fresh identity can produce. Restore the original suffix, confirm the original configuration from the backup, then work through your controller's safe operations process. Do not keep changing the suffix and mint yet more identities.</p></li>
+        <li><h3>Auto Force Sync is on and it still shows offline</h3><p>It only pushes state on a schedule. Look at the session and subscription in Health and at the network status; where a subscription was cancelled, assess fast recovery; where it looks wedged, assess the watchdog for that controller type.</p></li>
+        <li><h3>A global value does not suit one cover or fan</h3><p>Clear the bridge-level workaround or keep the neutral value, and set a per-entity <code>coverSwapOpenClose</code> or cover and fan debounce in Entity Mapping instead; a per-entity setting wins and affects less.</p></li>
       </ol>
     </section>
 
-    <section id="faq" data-nav="常見問題">
-      <h2 data-icon="faq">Bridge 設定常見問題</h2>
-      <details class="faq"><summary>Stable channel 裡的 Server Mode 是正式成熟功能嗎？</summary><div class="body">Server Mode 可在 Stable 2.0.55 設定，但同一 node 超過一個裝置明確標為實驗性。release channel 與成熟度必須分開描述。</div></details>
-      <details class="faq"><summary><code>vacuumOnOff: false</code> 與省略相同嗎？</summary><div class="body">就 v2.0.55 實際 registry 判定而言相同：只有明確 true 才加入 OnOff。型別註解與 schema 所寫的 Server Mode 自動預設和執行碼矛盾，因此本章不把那段註解當成可操作行為。</div></details>
-      <details class="faq"><summary>Auto Composed Devices 是否涵蓋所有手動 linked fields？</summary><div class="body">不涵蓋。它是同一 HA device 上 battery、humidity、pressure、power、energy 的自動組合 master toggle；EVSE、vacuum helper、utility meter 識別等仍需依裝置明確映射。</div></details>
-      <details class="faq"><summary>開啟 Stable Identity 後還要改 suffix 嗎？</summary><div class="body">通常不應綁在一起。stableIdentity 目標是 rename 後保持身份；suffix 目標是刻意 mint 新身份或繞過快取，方向相反。</div></details>
-      <details class="faq"><summary>為何文件列出 <code>vacuumIncludeUnnamedRooms</code> 卻找不到表單？</summary><div class="body">因為 v2.0.55 的 bridge-data 型別有名稱，但 schema 與 packages 執行期沒有對應使用。它不是本版本可依賴的可操作功能。</div></details>
+    <section id="faq" data-nav="FAQ">
+      <h2 data-icon="faq">Bridge settings FAQ</h2>
+      <details class="faq"><summary>Is Server Mode in the Stable channel a production-grade feature?</summary><div class="body">You can configure Server Mode in Stable 2.0.55, but more than one device on the same node is explicitly marked experimental. Release channel and maturity have to be described separately.</div></details>
+      <details class="faq"><summary>Is <code>vacuumOnOff: false</code> the same as leaving it out?</summary><div class="body">For the decision the actual v2.0.55 registry makes, yes: only an explicit true adds OnOff. The automatic Server Mode default written in the type comment and in the schema contradicts the running code, so this chapter does not treat that comment as behavior you can act on.</div></details>
+      <details class="faq"><summary>Does Auto Composed Devices cover every manual linked field?</summary><div class="body">It does not. It is the master toggle for automatically composing battery, humidity, pressure, power and energy on the same HA device; EVSE, the vacuum helpers, utility meter identification and the rest still need an explicit mapping per device.</div></details>
+      <details class="faq"><summary>Do you still have to change a suffix once stable identity is on?</summary><div class="body">The two should usually not be tied together. stableIdentity aims to keep the identity across a rename; a suffix aims to mint a new identity deliberately, or to bypass a cache. They point in opposite directions.</div></details>
+      <details class="faq"><summary>Why do the docs list <code>vacuumIncludeUnnamedRooms</code> when the form has no such field?</summary><div class="body">Because the v2.0.55 bridge-data type carries the name, but neither the schema nor the packages use it at runtime. It is not a feature you can rely on or act on in this version.</div></details>
     </section>
 
-    <section id="sources" data-nav="官方來源">
-      <h2 data-icon="url">Stable 2.0.55 固定版本來源</h2>
+    <section id="sources" data-nav="Official sources">
+      <h2 data-icon="url">Stable 2.0.55 pinned-version sources</h2>
       <ul>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">bridge-data.ts：BridgeConfig 與全部 feature flag 宣告</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/schemas/bridge-config-schema.ts">bridge-config-schema.ts：編輯器欄位、預設與驗證範圍</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/controller-profiles.ts">controller-profiles.ts：Apple、Google、Alexa、Multi-Controller 建議值</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeConfigEditor.tsx">BridgeConfigEditor.tsx：表單／JSON、警告與 port 驗證</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge-registry.ts">bridge-registry.ts：自動映射、hidden 與 vacuum 行為</a></li>
-        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.0.55">官方 v2.0.55 Release</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/bridge-data.ts">bridge-data.ts: BridgeConfig and every feature flag declaration</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/schemas/bridge-config-schema.ts">bridge-config-schema.ts: editor fields, defaults and validation ranges</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/common/src/controller-profiles.ts">controller-profiles.ts: the Apple, Google, Alexa and Multi-Controller recommended values</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/frontend/src/components/bridge/BridgeConfigEditor.tsx">BridgeConfigEditor.tsx: form and JSON, warnings and port validation</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/blob/6c8e8403d488fb06d2ac02d9199b92a0b8e8dccf/packages/backend/src/services/bridges/bridge-registry.ts">bridge-registry.ts: automatic mapping, hidden entities and vacuum behavior</a></li>
+        <li><a href="https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.0.55">The official v2.0.55 release</a></li>
       </ul>
     </section>
 
