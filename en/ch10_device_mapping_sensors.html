@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 10 · 裝置映射二：感測與能源 · Home Assistant Matter Hub 完整指南</title>
-  <meta name="description" content="Matter Hub 感測與能源映射參考：sensor、binary_sensor、weather、空氣品質、contact、motion、energy、battery 與 EVSE。" />
+  <title>Chapter 10 · Device mapping 2: sensors and energy · Home Assistant Matter Hub Complete Guide</title>
+  <meta name="description" content="Matter Hub sensor and energy mapping reference: sensors, binary sensors, weather, air quality, contact, motion, energy, batteries and EVSE." />
   <meta name="author" content="WoowTech" />
   <link rel="canonical" href="https://matter-hub-guide.woowtech.io/en/ch10_device_mapping_sensors.html" />
   <meta name="robots" content="noindex, follow" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Home Assistant Matter Hub 完整指南" />
+  <meta property="og:site_name" content="Home Assistant Matter Hub Complete Guide" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_TW" />
-  <meta property="og:title" content="Chapter 10 · 裝置映射二：感測與能源 · Home Assistant Matter Hub 完整指南" />
-  <meta property="og:description" content="Matter Hub 感測與能源映射參考：sensor、binary_sensor、weather、空氣品質、contact、motion、energy、battery 與 EVSE。" />
+  <meta property="og:title" content="Chapter 10 · Device mapping 2: sensors and energy · Home Assistant Matter Hub Complete Guide" />
+  <meta property="og:description" content="Matter Hub sensor and energy mapping reference: sensors, binary sensors, weather, air quality, contact, motion, energy, batteries and EVSE." />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/en/ch10_device_mapping_sensors.html" />
   <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.en.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Chapter 10 · 裝置映射二：感測與能源 · Home Assistant Matter Hub 完整指南" />
-  <meta name="twitter:description" content="Matter Hub 感測與能源映射參考：sensor、binary_sensor、weather、空氣品質、contact、motion、energy、battery 與 EVSE。" />
+  <meta name="twitter:title" content="Chapter 10 · Device mapping 2: sensors and energy · Home Assistant Matter Hub Complete Guide" />
+  <meta name="twitter:description" content="Matter Hub sensor and energy mapping reference: sensors, binary sensors, weather, air quality, contact, motion, energy, batteries and EVSE." />
   <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.en.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.en" />
@@ -35,38 +35,38 @@
 <body>
 <div class="layout">
   <aside class="sidebar">
-    <a class="brand" href="tutorial.html">Matter Hub 指南</a>
-    <div class="brand-sub">Stable 2.0.55 完整功能</div>
+    <a class="brand" href="tutorial.html">Matter Hub Guide</a>
+    <div class="brand-sub">Complete Stable 2.0.55 Coverage</div>
     <nav class="lang-switch" aria-label="Language"><a href="../ch10_device_mapping_sensors.html" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="active" href="ch10_device_mapping_sensors.html" lang="en" aria-current="page">EN</a></nav>
-    <a class="hub-link" href="index.html">◂ 資源總覽</a>
+    <a class="hub-link" href="index.html">◂ Resource Hub</a>
     <h2>Chapters</h2>
     <ol>
-      <li class="part-label">基礎：安裝與介面</li>
-      <li data-i18n="pending"><a href="ch1_overview.html">Matter Hub 概觀</a></li>
-      <li data-i18n="pending"><a href="ch2_install.html">安裝 Stable</a></li>
-      <li data-i18n="pending"><a href="ch3_dashboard.html">Dashboard 導覽</a></li>
-      <li data-i18n="pending"><a href="ch4_create_bridge.html">建立 Bridge</a></li>
-      <li class="part-label">核心：篩選與映射</li>
+      <li class="part-label">Foundations: installation and interface</li>
+      <li data-i18n="pending"><a href="ch1_overview.html">Matter Hub overview</a></li>
+      <li data-i18n="pending"><a href="ch2_install.html">Install Stable</a></li>
+      <li data-i18n="pending"><a href="ch3_dashboard.html">Dashboard tour</a></li>
+      <li data-i18n="pending"><a href="ch4_create_bridge.html">Create a bridge</a></li>
+      <li class="part-label">Core: filtering and mapping</li>
       <li data-i18n="pending"><a href="ch5_filters.html">Filter Engine</a></li>
-      <li data-i18n="pending"><a href="ch6_bridge_settings.html">Bridge 進階設定</a></li>
+      <li data-i18n="pending"><a href="ch6_bridge_settings.html">Advanced bridge settings</a></li>
       <li data-i18n="pending"><a href="ch7_entity_mapping.html">Entity Mapping</a></li>
-      <li data-i18n="pending"><a href="ch8_composed_entities.html">組合與關聯實體</a></li>
-      <li data-i18n="pending"><a href="ch9_device_mapping_controls.html">控制設備映射</a></li>
-      <li data-i18n="pending"><a href="ch10_device_mapping_sensors.html" class="active">感測能源映射</a></li>
-      <li data-i18n="pending"><a href="ch11_device_mapping_special.html">特殊設備映射</a></li>
-      <li data-i18n="pending"><a href="ch12_standalone_devices.html">Standalone 裝置</a></li>
-      <li class="part-label">配對：控制器與 Fabric</li>
-      <li data-i18n="pending"><a href="ch13_commissioning_multifabric.html">配對與 Multi-Fabric</a></li>
-      <li data-i18n="pending"><a href="ch14_apple_home.html">Apple Home 配對</a></li>
-      <li data-i18n="pending"><a href="ch15_google_home.html">Google Home 配對</a></li>
-      <li data-i18n="pending"><a href="ch16_amazon_alexa.html">Alexa 配對</a></li>
-      <li data-i18n="pending"><a href="ch17_controller_compatibility.html">控制器相容性</a></li>
-      <li class="part-label">維運：監控、安全與復原</li>
-      <li data-i18n="pending"><a href="ch18_bridge_operations.html">Bridge 維運</a></li>
-      <li data-i18n="pending"><a href="ch19_health_network_map.html">Health 與拓撲</a></li>
-      <li data-i18n="pending"><a href="ch20_network_security.html">網路與安全</a></li>
-      <li data-i18n="pending"><a href="ch21_plugins_api.html">Plugins 與 API</a></li>
-      <li data-i18n="pending"><a href="ch22_backup_troubleshooting.html">備份與完整排錯</a></li>
+      <li data-i18n="pending"><a href="ch8_composed_entities.html">Composed and linked entities</a></li>
+      <li data-i18n="pending"><a href="ch9_device_mapping_controls.html">Control-device mapping</a></li>
+      <li data-i18n="pending"><a href="ch10_device_mapping_sensors.html" class="active">Sensor and energy mapping</a></li>
+      <li data-i18n="pending"><a href="ch11_device_mapping_special.html">Special-device mapping</a></li>
+      <li data-i18n="pending"><a href="ch12_standalone_devices.html">Standalone Devices</a></li>
+      <li class="part-label">Commissioning: controllers and fabrics</li>
+      <li data-i18n="pending"><a href="ch13_commissioning_multifabric.html">Commissioning and multi-fabric</a></li>
+      <li data-i18n="pending"><a href="ch14_apple_home.html">Commission with Apple Home</a></li>
+      <li data-i18n="pending"><a href="ch15_google_home.html">Commission with Google Home</a></li>
+      <li data-i18n="pending"><a href="ch16_amazon_alexa.html">Commission with Alexa</a></li>
+      <li data-i18n="pending"><a href="ch17_controller_compatibility.html">Controller compatibility</a></li>
+      <li class="part-label">Operations: monitoring, security and recovery</li>
+      <li data-i18n="pending"><a href="ch18_bridge_operations.html">Bridge operations</a></li>
+      <li data-i18n="pending"><a href="ch19_health_network_map.html">Health and topology</a></li>
+      <li data-i18n="pending"><a href="ch20_network_security.html">Network and security</a></li>
+      <li data-i18n="pending"><a href="ch21_plugins_api.html">Plugins and API</a></li>
+      <li data-i18n="pending"><a href="ch22_backup_troubleshooting.html">Backup and full troubleshooting</a></li>
     </ol>
     <div class="toc-in-chapter">
       <h2>This chapter</h2>
@@ -225,17 +225,17 @@
     <div class="pager">
       <a class="prev" href="ch9_device_mapping_controls.html">
         <span class="label">← Previous</span>
-        <span class="title">09 · 控制設備映射</span>
+        <span class="title">09 · Control-device mapping</span>
       </a>
       <a class="next" href="ch11_device_mapping_special.html">
         <span class="label">Next →</span>
-        <span class="title">11 · 特殊設備映射</span>
+        <span class="title">11 · Special-device mapping</span>
       </a>
     </div>
 
     <footer class="site-footer">
-      <p>Home Assistant Matter Hub 完整指南 is produced by <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> and released under <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> — share and adapt freely, with attribution.</p>
-      <p class="footer-meta">截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。 · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">Source &amp; errata</a></p>
+      <p>Home Assistant Matter Hub Complete Guide is produced by <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> and released under <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> — share and adapt freely, with attribution.</p>
+      <p class="footer-meta">Screenshots are from the official Home Assistant interface. Home Assistant is a trademark of the Open Home Foundation. This site is not affiliated with it. · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">Source &amp; errata</a></p>
     </footer>
   </main>
 </div>

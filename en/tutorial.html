@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Home Assistant Matter Hub 完整指南 · Stable 2.0.55 完整功能</title>
-  <meta name="description" content="Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。" />
+  <title>Home Assistant Matter Hub Complete Guide · Complete Stable 2.0.55 Coverage</title>
+  <meta name="description" content="A complete guide to Home Assistant Matter Hub Stable 2.0.55, covering installation, bridges, filtering, device mapping, Apple Home, Google Home, Alexa, multi-fabric, networking, security, plugins and troubleshooting." />
   <meta name="author" content="WoowTech" />
   <link rel="canonical" href="https://matter-hub-guide.woowtech.io/en/tutorial.html" />
   <meta name="robots" content="noindex, follow" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Home Assistant Matter Hub 完整指南" />
+  <meta property="og:site_name" content="Home Assistant Matter Hub Complete Guide" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_TW" />
-  <meta property="og:title" content="Home Assistant Matter Hub 完整指南 · Stable 2.0.55 完整功能" />
-  <meta property="og:description" content="Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。" />
+  <meta property="og:title" content="Home Assistant Matter Hub Complete Guide · Complete Stable 2.0.55 Coverage" />
+  <meta property="og:description" content="A complete guide to Home Assistant Matter Hub Stable 2.0.55, covering installation, bridges, filtering, device mapping, Apple Home, Google Home, Alexa, multi-fabric, networking, security, plugins and troubleshooting." />
   <meta property="og:url" content="https://matter-hub-guide.woowtech.io/en/tutorial.html" />
   <meta property="og:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.en.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Home Assistant Matter Hub 完整指南 · Stable 2.0.55 完整功能" />
-  <meta name="twitter:description" content="Home Assistant Matter Hub Stable 2.0.55 繁體中文完整指南，涵蓋安裝、橋接器、篩選、裝置映射、Apple Home、Google Home、Alexa、多 Fabric、網路、安全、外掛與疑難排解。" />
+  <meta name="twitter:title" content="Home Assistant Matter Hub Complete Guide · Complete Stable 2.0.55 Coverage" />
+  <meta name="twitter:description" content="A complete guide to Home Assistant Matter Hub Stable 2.0.55, covering installation, bridges, filtering, device mapping, Apple Home, Google Home, Alexa, multi-fabric, networking, security, plugins and troubleshooting." />
   <meta name="twitter:image" content="https://matter-hub-guide.woowtech.io/assets/og/matter-hub-guide.en.png" />
   <meta name="theme-color" content="#6183FC" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.en" />
@@ -45,142 +45,142 @@
     </div>
 
     <section class="chapter-index">
-      <h2 class="index-title">基礎：安裝與介面</h2>
+      <h2 class="index-title">Foundations: installation and interface</h2>
       <div class="chapter-grid">
         <a class="chapter-card" href="ch1_overview.html" data-i18n="pending">
           <span class="num">01</span>
-          <h3>Matter Hub 是什麼</h3>
-          <p>先看懂 Bridge、Fabric、Controller 與 Endpoint，分清 Matter Hub 和 HA Matter 整合的角色。</p>
+          <h3>What Matter Hub is</h3>
+          <p>Understand bridges, fabrics, controllers and endpoints, and distinguish Matter Hub from the Home Assistant Matter integration.</p>
         </a>
         <a class="chapter-card" href="ch2_install.html" data-i18n="pending">
           <span class="num">02</span>
-          <h3>安裝 Stable 2.0.55</h3>
-          <p>比較 Add-on、Docker 與 npm，完成持久化、網路及首次啟動準備。</p>
+          <h3>Installing Stable 2.0.55</h3>
+          <p>Compare add-on, Docker and npm installations, then prepare persistence, networking and the first startup.</p>
         </a>
         <a class="chapter-card" href="ch3_dashboard.html" data-i18n="pending">
           <span class="num">03</span>
-          <h3>Dashboard 與介面導覽</h3>
-          <p>認識主要頁面、狀態摘要、Widget、語言、主題與系統紀錄入口。</p>
+          <h3>The dashboard and the interface</h3>
+          <p>Learn the main pages, status summary, widgets, language, themes and System Logs entry points.</p>
         </a>
         <a class="chapter-card" href="ch4_create_bridge.html" data-i18n="pending">
           <span class="num">04</span>
-          <h3>建立第一個 Matter Bridge</h3>
-          <p>使用 Wizard、範本、Area Setup 與網路預檢，安全規劃第一座橋接器。</p>
+          <h3>Creating your first Matter bridge</h3>
+          <p>Use the Wizard, templates, Area Setup and network preflight to plan your first bridge safely.</p>
         </a>
       </div>
     </section>
 
     <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">核心：篩選與映射</h2>
+      <h2 class="index-title">Core: filtering and mapping</h2>
       <div class="chapter-grid">
         <a class="chapter-card" href="ch5_filters.html" data-i18n="pending">
           <span class="num">05</span>
-          <h3>完整 Filter Engine</h3>
-          <p>掌握 Include、Exclude、ANY、ALL、Regex、區域、標籤與完整 matcher。</p>
+          <h3>The complete Filter Engine</h3>
+          <p>Master Include, Exclude, ANY, ALL, regex, areas, labels and every matcher.</p>
         </a>
         <a class="chapter-card" href="ch6_bridge_settings.html" data-i18n="pending">
           <span class="num">06</span>
-          <h3>Bridge 進階設定與 Feature Flags</h3>
-          <p>逐項理解 Stable 2.0.55 的 Feature Flags、身份、同步與控制器 workaround。</p>
+          <h3>Advanced bridge settings and feature flags</h3>
+          <p>Understand every Stable 2.0.55 feature flag, identity, synchronization and controller workaround.</p>
         </a>
         <a class="chapter-card" href="ch7_entity_mapping.html" data-i18n="pending">
           <span class="num">07</span>
-          <h3>Devices 與 Entity Mapping</h3>
-          <p>搜尋、篩選與調整實體映射，管理名稱、識別資料、profile 與裝置圖片。</p>
+          <h3>Devices and Entity Mapping</h3>
+          <p>Search, filter and adjust entity mappings; manage names, identification data, profiles and device images.</p>
         </a>
         <a class="chapter-card" href="ch8_composed_entities.html" data-i18n="pending">
           <span class="num">08</span>
-          <h3>組合裝置與關聯實體</h3>
-          <p>把電量、能源、溫濕度與其他關聯實體組成控制器看得懂的裝置。</p>
+          <h3>Composed devices and linked entities</h3>
+          <p>Combine battery, energy, temperature, humidity and other linked entities into devices controllers understand.</p>
         </a>
         <a class="chapter-card" href="ch9_device_mapping_controls.html" data-i18n="pending">
           <span class="num">09</span>
-          <h3>裝置映射一：控制設備</h3>
-          <p>完整對照燈、開關、鎖、窗簾、空調、風扇與加濕器的 Matter 映射。</p>
+          <h3>Device mapping 1: control devices</h3>
+          <p>Reference the complete Matter mapping for lights, switches, locks, covers, climate, fans and humidifiers.</p>
         </a>
         <a class="chapter-card" href="ch10_device_mapping_sensors.html" data-i18n="pending">
           <span class="num">10</span>
-          <h3>裝置映射二：感測與能源</h3>
-          <p>整理感測器、二元感測器、天氣、空氣品質、電力、電池與 EVSE。</p>
+          <h3>Device mapping 2: sensors and energy</h3>
+          <p>Review sensors, binary sensors, weather, air quality, power, batteries and EVSE.</p>
         </a>
         <a class="chapter-card" href="ch11_device_mapping_special.html" data-i18n="pending">
           <span class="num">11</span>
-          <h3>裝置映射三：特殊設備</h3>
-          <p>涵蓋媒體、閥門、熱水器、警報、事件、按鈕、吸塵器與割草機。</p>
+          <h3>Device mapping 3: special devices</h3>
+          <p>Cover media players, valves, water heaters, alarms, events, buttons, robot vacuums and lawn mowers.</p>
         </a>
         <a class="chapter-card" href="ch12_standalone_devices.html" data-i18n="pending">
           <span class="num">12</span>
-          <h3>Standalone Devices 與 Server Mode</h3>
-          <p>理解實驗性 Server Mode、主實體、關聯實體、配對方式與限制。</p>
+          <h3>Standalone Devices and Server Mode</h3>
+          <p>Understand experimental Server Mode, primary entities, linked entities, commissioning and limitations.</p>
         </a>
       </div>
     </section>
 
     <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">配對：控制器與 Fabric</h2>
+      <h2 class="index-title">Commissioning: controllers and fabrics</h2>
       <div class="chapter-grid">
         <a class="chapter-card" href="ch13_commissioning_multifabric.html" data-i18n="pending">
           <span class="num">13</span>
-          <h3>Commissioning 與 Multi-Fabric</h3>
-          <p>安全使用 QR 與手動碼，理解 Fabric、session、重設與多控制器加入。</p>
+          <h3>Commissioning and multi-fabric</h3>
+          <p>Use QR and manual codes safely; understand fabrics, sessions, resets and adding multiple controllers.</p>
         </a>
         <a class="chapter-card" href="ch14_apple_home.html" data-i18n="pending">
           <span class="num">14</span>
-          <h3>配對 Apple Home</h3>
-          <p>完成 Apple Home 配對、房間整理及 No Response 的安全檢查。</p>
+          <h3>Commissioning to Apple Home</h3>
+          <p>Commission with Apple Home, organize rooms and perform safe checks for No Response.</p>
         </a>
         <a class="chapter-card" href="ch15_google_home.html" data-i18n="pending">
           <span class="num">15</span>
-          <h3>配對 Google Home</h3>
-          <p>使用 Google Home App 完成配對、同步與房間整理。</p>
+          <h3>Commissioning to Google Home</h3>
+          <p>Use the Google Home app to complete commissioning, synchronization and room organization.</p>
         </a>
         <a class="chapter-card" href="ch16_amazon_alexa.html" data-i18n="pending">
           <span class="num">16</span>
-          <h3>配對 Amazon Alexa</h3>
-          <p>處理 5540 首次配對、規模限制與 Alexa 專用 Feature Flags。</p>
+          <h3>Commissioning to Amazon Alexa</h3>
+          <p>Handle port 5540 for first commissioning, scale constraints and Alexa-specific feature flags.</p>
         </a>
         <a class="chapter-card" href="ch17_controller_compatibility.html" data-i18n="pending">
           <span class="num">17</span>
-          <h3>Aqara、SmartThings 與控制器相容性</h3>
-          <p>比較 Apple、Google、Alexa、Aqara 與 SmartThings，規劃多 Fabric 與分拆 Bridge。</p>
+          <h3>Aqara, SmartThings and controller compatibility</h3>
+          <p>Compare Apple, Google, Alexa, Aqara and SmartThings, then plan multi-fabric and split bridges.</p>
         </a>
       </div>
     </section>
 
     <section class="chapter-index" style="margin-top:56px;">
-      <h2 class="index-title">維運：監控、安全與復原</h2>
+      <h2 class="index-title">Operations: monitoring, security and recovery</h2>
       <div class="chapter-grid">
         <a class="chapter-card" href="ch18_bridge_operations.html" data-i18n="pending">
           <span class="num">18</span>
-          <h3>Bridge、Device 與啟動管理</h3>
-          <p>操作啟停、批次動作、優先序、Force Sync、匯入匯出與裝置樹。</p>
+          <h3>Bridges, devices and startup management</h3>
+          <p>Start, stop, run batch actions, manage priorities, Force Sync, import and export, and inspect the device tree.</p>
         </a>
         <a class="chapter-card" href="ch19_health_network_map.html" data-i18n="pending">
           <span class="num">19</span>
-          <h3>Health、Network Map 與診斷</h3>
-          <p>查看 HA、Bridge、Fabric、session、mDNS、系統紀錄、metrics 與網路拓撲。</p>
+          <h3>Health, Network Map and diagnostics</h3>
+          <p>Inspect HA, bridges, fabrics, sessions, mDNS, System Logs, metrics and network topology.</p>
         </a>
         <a class="chapter-card" href="ch20_network_security.html" data-i18n="pending">
           <span class="num">20</span>
-          <h3>網路與安全部署</h3>
-          <p>規劃 IPv6、mDNS、VLAN、防火牆、反向代理、驗證與 Lock Credentials。</p>
+          <h3>Network and secure deployment</h3>
+          <p>Plan IPv6, mDNS, VLANs, firewalls, reverse proxies, authentication and Lock Credentials.</p>
         </a>
         <a class="chapter-card" href="ch21_plugins_api.html" data-i18n="pending">
           <span class="num">21</span>
-          <h3>Plugin System、API 與 WebSocket</h3>
-          <p>理解實驗性內建 Plugin、第三方套件、REST、WebSocket、health 與 metrics。</p>
+          <h3>The plugin system, API and WebSocket</h3>
+          <p>Understand experimental built-in plugins, third-party packages, REST, WebSocket, health and metrics.</p>
         </a>
         <a class="chapter-card" href="ch22_backup_troubleshooting.html" data-i18n="pending">
           <span class="num">22</span>
-          <h3>備份、復原、遷移與完整疑難排解</h3>
-          <p>建立備份與復原策略，依症狀處理 No Response、配對失敗及遷移。</p>
+          <h3>Backup, restore, migration and full troubleshooting</h3>
+          <p>Build backup and restore strategies, then troubleshoot No Response, commissioning failures and migration by symptom.</p>
         </a>
       </div>
     </section>
 
     <footer class="site-footer">
-      <p>Home Assistant Matter Hub 完整指南 is produced by <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> and released under <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> — share and adapt freely, with attribution.</p>
-      <p class="footer-meta">截圖取自 Home Assistant 官方介面。Home Assistant 為 Open Home Foundation 的商標，本站與其無隸屬關係。 · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">Source &amp; errata</a></p>
+      <p>Home Assistant Matter Hub Complete Guide is produced by <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">WoowTech</a> and released under <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> — share and adapt freely, with attribution.</p>
+      <p class="footer-meta">Screenshots are from the official Home Assistant interface. Home Assistant is a trademark of the Open Home Foundation. This site is not affiliated with it. · <a href="https://github.com/WOOWTECH/Woow_home_assistant_matter_hub_tutorial_site" rel="noopener">Source &amp; errata</a></p>
     </footer>
   </main>
 </body>
