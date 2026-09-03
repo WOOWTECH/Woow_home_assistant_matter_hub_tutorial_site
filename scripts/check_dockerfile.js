@@ -52,7 +52,7 @@ for (const line of instructions.filter((candidate) => /^ADD(?:\s|$)/i.test(candi
   errors.push(`Dockerfile 禁止 ADD instruction：${line}`);
 }
 const copies = instructions.filter((line) => /^COPY\s/i.test(line)).map(parseCopy).filter(Boolean);
-const allowedSources = new Set(['*.html', 'assets', 'robots.txt', 'sitemap.xml', 'LICENSE']);
+const allowedSources = new Set(['*.html', 'en/*.html', 'en/sitemap.xml', 'assets', 'robots.txt', 'sitemap.xml', 'LICENSE']);
 const seenSources = new Set();
 for (const copy of copies) {
   if (copy.flags.length) errors.push(`Dockerfile COPY 不允許 flags：${copy.flags.join(' ')}`);
@@ -72,12 +72,21 @@ if (!copies.some((copy) => copy.sources.length === 1 && copy.sources[0] === '*.h
 if (!copies.some((copy) => copy.sources.length === 1 && copy.sources[0].replace(/\/$/, '') === 'assets' && copy.destination === './assets')) {
   errors.push('Dockerfile 必須把 assets 複製到 ./assets');
 }
+if (!copies.some((copy) => copy.sources.length === 1 && copy.sources[0] === 'en/*.html' && copy.destination === './en/')) {
+  errors.push('Dockerfile 必須用 COPY en/*.html ./en/ 包含英文公開頁面');
+}
+if (!copies.some((copy) => copy.sources.length === 1 && copy.sources[0] === 'en/sitemap.xml' && copy.destination === './en/sitemap.xml')) {
+  errors.push('Dockerfile 必須把 en/sitemap.xml 複製到 ./en/sitemap.xml');
+}
 
 const expectedIgnoreRules = [
   '*',
   '!Dockerfile',
   '!.dockerignore',
   '!*.html',
+  '!en/',
+  '!en/*.html',
+  '!en/sitemap.xml',
   '!assets/',
   '!assets/**',
   'assets/**/*.raw.png',
@@ -100,9 +109,14 @@ if (!hasExactIgnoreRules) {
   errors.push('.dockerignore default-deny allowlist 必須與核准規則逐行、等長且同順序完全相符');
 }
 
-for (const file of ['index.html', 'tutorial.html', 'sales.html', 'prompts.html', 'skills.html', '404.html', ...(cfg.chapters || []).map((chapter) => chapter.file)]) {
+const localizedPages = ['index.html', 'tutorial.html', 'sales.html', 'prompts.html', 'skills.html', ...(cfg.chapters || []).map((chapter) => chapter.file)];
+for (const file of [...localizedPages, '404.html']) {
   if (!fs.existsSync(path.join(ROOT, file))) errors.push(`缺少 Docker build 所需頁面 ${file}`);
 }
+for (const file of localizedPages) {
+  if (!fs.existsSync(path.join(ROOT, 'en', file))) errors.push(`缺少 Docker build 所需英文頁面 en/${file}`);
+}
+if (!fs.existsSync(path.join(ROOT, 'en', 'sitemap.xml'))) errors.push('缺少 Docker build 所需英文 sitemap en/sitemap.xml');
 if ((cfg.chapters || []).length !== 22) errors.push(`chapters.json 應有 22 章，目前為 ${(cfg.chapters || []).length}`);
 
 if (errors.length) {

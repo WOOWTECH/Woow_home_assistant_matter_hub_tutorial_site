@@ -34,6 +34,13 @@ jobs:
           node scripts/build_nav.js --check
           node scripts/check_links.js
           [ ! -f scripts/check_site_rules.js ] || node scripts/check_site_rules.js
+          node scripts/check_content.js
+          node scripts/check_sensitive.js
+          node scripts/check_feature_manifest.js
+          node scripts/check_controller_matrix.js
+          node scripts/check_dockerfile.js
+          node scripts/test_checks.js
+          docker build -t matter-hub-guide:ci .
 
       - name: Regenerate & commit (push to main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -42,6 +49,13 @@ jobs:
           node scripts/build_nav.js
           node scripts/check_links.js
           [ ! -f scripts/check_site_rules.js ] || node scripts/check_site_rules.js
+          node scripts/check_content.js
+          node scripts/check_sensitive.js
+          node scripts/check_feature_manifest.js
+          node scripts/check_controller_matrix.js
+          node scripts/check_dockerfile.js
+          node scripts/test_checks.js
+          docker build -t matter-hub-guide:ci .
           node scripts/check_i18n.js --update-ledger || true
           for d in $(node -e "const l=require('./i18n/locales.json');console.log(Object.keys(l).filter(k=>!k.startsWith('_')).map(k=>l[k].dir||k).join(' '))"); do
             SITE_ROOT=$d node scripts/build_nav.js

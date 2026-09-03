@@ -4,13 +4,15 @@ FROM nginx:alpine
 WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 
-# Hub, manuals, 404, and all 22 generated chapter pages.
+# Hub, manuals, 404, and all 22 generated chapter pages in both site roots.
 COPY *.html ./
+COPY en/*.html ./en/
 
 # Public assets and publication metadata only. scripts/, data/, chapters.json,
 # plans, credentials, and test fixtures are authoring inputs and stay outside.
 COPY assets ./assets
 COPY robots.txt sitemap.xml LICENSE ./
+COPY en/sitemap.xml ./en/sitemap.xml
 
 RUN printf 'server {\n\
   listen 80;\n\

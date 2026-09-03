@@ -7,6 +7,8 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { validateHtmlLinks } = require('./lib/html_links');
+const { alternates } = require('./lib/i18n');
+const { checkGateF } = require('./lib/i18n_gate_f');
 const ROOT = path.resolve(__dirname, '..');
 let failures = 0;
 let cases = 0;
@@ -91,6 +93,11 @@ record('table wrapper contains wide tables without document overflow',
   tableScrollRule ? tableScrollRule[1].replace(/\s+/g, ' ').trim() : 'missing rule');
 record('mobile resource navigation uses a wrapped two-column grid',
   /@media\s*\(max-width\s*:\s*720px\)[\s\S]*?\.topnav\s*\{[^}]*display\s*:\s*grid[^}]*grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)/.test(sharedCss));
+record('long translated section headings can wrap without widening the viewport',
+  /\.chapter-header h1,\s*\.content h2\s*\{[^}]*overflow-wrap\s*:\s*anywhere/.test(sharedCss)
+  && /\.resource-page h1,\s*\.resource-page h2,\s*\.prompt-card p\s*\{[^}]*overflow-wrap\s*:\s*anywhere/.test(sharedCss));
+record('long prompt placeholders cannot widen their grid cards',
+  /\.prompt-card\s*\{[^}]*min-width\s*:\s*0/.test(sharedCss));
 for (const file of ['ch1_overview.html', 'ch2_install.html', 'ch13_commissioning_multifabric.html', 'ch18_bridge_operations.html']) {
   const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
   const tables = (html.match(/<table class="data-table"/g) || []).length;
@@ -159,12 +166,81 @@ try {
   fs.utimesSync(chaptersPath, chapterStat.atime, chapterStat.mtime);
 }
 
+const gateFLedger = { units: { 'en:index.html#main': { status: 'complete' } } };
+const publishedLocales = { en: { dir: 'en', hreflang: 'en', published: true } };
+const alternateArgs = {
+  page: 'index.html',
+  primaryBase: 'https://example.test',
+  primaryLangs: ['zh-Hant', 'zh'],
+  localeBase: 'https://example.test/en',
+  ledger: gateFLedger,
+  locales: publishedLocales,
+  xDefault: 'en',
+};
+const primaryAlternates = alternates({ ...alternateArgs, isPrimary: true });
+const englishAlternates = alternates({ ...alternateArgs, isPrimary: false, locale: 'en' });
+const expectedDefault = 'https://example.test/en/';
+record('published primary alternates include x-default to English',
+  primaryAlternates.some((link) => link.hreflang === 'x-default' && link.href === expectedDefault));
+record('published English alternates include the same x-default',
+  englishAlternates.some((link) => link.hreflang === 'x-default' && link.href === expectedDefault));
+const renderAlternates = (links) => links.map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}">`).join('');
+const publishedGateArgs = {
+  code: 'en',
+  file: 'index.html',
+  published: true,
+  status: 'complete',
+  en: renderAlternates(englishAlternates),
+  zh: renderAlternates(primaryAlternates),
+  sitemap: '<loc>https://example.test/en/</loc>',
+  pageUrl: 'https://example.test/en/',
+  primaryBase: 'https://example.test',
+  localeDir: 'en',
+  localeHreflang: 'en',
+  zhRel: '',
+  expectedXDefaultUrl: expectedDefault,
+};
+record('Gate F accepts complete published reciprocal and x-default metadata', checkGateF(publishedGateArgs).length === 0,
+  checkGateF(publishedGateArgs).join('; '));
+const missingDefaultErrors = checkGateF({
+  ...publishedGateArgs,
+  en: publishedGateArgs.en.replace(/<link rel="alternate" hreflang="x-default"[^>]*>/, ''),
+  zh: publishedGateArgs.zh.replace(/<link rel="alternate" hreflang="x-default"[^>]*>/, ''),
+});
+record('Gate F rejects missing published x-default on both roots',
+  missingDefaultErrors.length === 2 && missingDefaultErrors.every((error) => error.includes('x-default')),
+  missingDefaultErrors.join('; '));
+const unpublishedLocales = { en: { dir: 'en', hreflang: 'en', published: false } };
+const unpublishedPrimary = alternates({ ...alternateArgs, locales: unpublishedLocales, isPrimary: true });
+const unpublishedEnglish = alternates({ ...alternateArgs, locales: unpublishedLocales, isPrimary: false, locale: 'en' });
+record('unpublished mode deterministically suppresses all alternates', unpublishedPrimary.length === 0 && unpublishedEnglish.length === 0);
+record('Gate F accepts unpublished noindex/no-sitemap output', checkGateF({
+  ...publishedGateArgs,
+  published: false,
+  en: '<meta name="robots" content="noindex,follow">',
+  zh: '',
+  sitemap: '',
+  expectedXDefaultUrl: null,
+}).length === 0);
+
 run('current Docker public copy contract passes', ['scripts/check_dockerfile.js'], 0);
 const tempDir = fs.mkdtempSync(path.join(ROOT, 'tests', '.tmp-checks-'));
 const badDockerPath = path.join(tempDir, 'Dockerfile.bad');
 fs.writeFileSync(badDockerPath, fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8').replace('COPY *.html ./', 'COPY . ./'));
 run('broad Docker COPY context is rejected', ['scripts/check_dockerfile.js', `--dockerfile=${badDockerPath}`], 1,
   ['COPY source 不可擴大或逃逸 context', '缺少 public COPY source：*.html']);
+const broadEnglishDockerPath = path.join(tempDir, 'Dockerfile.broad-english');
+fs.writeFileSync(broadEnglishDockerPath, fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8').replace('COPY en/*.html ./en/', 'COPY en ./en/'));
+run('broad English authoring directory COPY is rejected', ['scripts/check_dockerfile.js', `--dockerfile=${broadEnglishDockerPath}`], 1,
+  ['COPY source 不在 public allowlist：en', '缺少 public COPY source：en/*.html']);
+const missingEnglishSitemapPath = path.join(tempDir, 'Dockerfile.missing-en-sitemap');
+fs.writeFileSync(missingEnglishSitemapPath, fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8').replace('COPY en/sitemap.xml ./en/sitemap.xml\n', ''));
+run('missing English sitemap COPY is rejected', ['scripts/check_dockerfile.js', `--dockerfile=${missingEnglishSitemapPath}`], 1,
+  ['缺少 public COPY source：en/sitemap.xml', '必須把 en/sitemap.xml 複製到 ./en/sitemap.xml']);
+const englishMetadataDockerPath = path.join(tempDir, 'Dockerfile.en-metadata');
+fs.writeFileSync(englishMetadataDockerPath, `${fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8')}\nCOPY en/chapters.json ./en/chapters.json\n`);
+run('English authoring metadata COPY is rejected', ['scripts/check_dockerfile.js', `--dockerfile=${englishMetadataDockerPath}`], 1,
+  ['COPY source 不在 public allowlist：en/chapters.json']);
 const dockerignoreText = fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8');
 const missingDefaultDenyPath = path.join(tempDir, '.dockerignore.missing-default');
 fs.writeFileSync(missingDefaultDenyPath, dockerignoreText.split(/\r?\n/).filter((line) => line.trim() !== '*').join('\n'));
@@ -178,6 +254,10 @@ const extraNegationPath = path.join(tempDir, '.dockerignore.extra-negation');
 fs.writeFileSync(extraNegationPath, `${dockerignoreText}!/.env\n`);
 run('extra root secret allowlist is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${extraNegationPath}`], 1,
   ['含未核准規則：!/.env']);
+const englishMetadataIgnorePath = path.join(tempDir, '.dockerignore.en-metadata');
+fs.writeFileSync(englishMetadataIgnorePath, `${dockerignoreText}!en/chapters.json\n`);
+run('English authoring metadata re-inclusion is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${englishMetadataIgnorePath}`], 1,
+  ['含未核准規則：!en/chapters.json']);
 const rawReincludePath = path.join(tempDir, '.dockerignore.raw-reinclude');
 fs.writeFileSync(rawReincludePath, `${dockerignoreText}!assets/screenshots/ch1/secret.raw.png\n`);
 run('raw screenshot re-inclusion is rejected', ['scripts/check_dockerfile.js', `--dockerignore=${rawReincludePath}`], 1,

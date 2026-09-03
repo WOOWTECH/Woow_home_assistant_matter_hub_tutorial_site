@@ -3,6 +3,9 @@
 !Dockerfile
 !.dockerignore
 !*.html
+!en/
+!en/*.html
+!en/sitemap.xml
 !assets/
 !assets/**
 # Keep raw capture artifacts excluded even though the public assets tree is allowed.

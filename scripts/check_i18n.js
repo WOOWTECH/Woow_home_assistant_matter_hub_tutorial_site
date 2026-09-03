@@ -27,6 +27,7 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./lib/i18n');
+const { checkGateF } = require('./lib/i18n_gate_f');
 
 const REPO_ROOT = i18n.REPO_ROOT;
 const argv = process.argv.slice(2);
@@ -236,26 +237,31 @@ for (const [code, loc] of Object.entries(locales)) {
     if (!/<html lang="([^"]+)">/.test(en) || en.match(/<html lang="([^"]+)">/)[1] !== cfg.site.lang) err(`${code}/${f}: [D] <html lang> 不是 ${cfg.site.lang}`);
 
     /* F. 索引一致 */
-    const pageUrl = `${localeBase}/${f === 'index.html' ? '' : f}`;
-    const inMap = sitemap.includes(`<loc>${pageUrl}</loc>`);
-    const noindex = /<meta name="robots" content="noindex/.test(en);
-    // 上線 = 語系 published 且該頁翻完。兩者缺一，整頁 noindex、不進 sitemap、不發 hreflang。
-    const live = !!loc.published && status !== 'pending';
     const zhRel = f === 'index.html' ? '' : f;
-    if (!live) {
-      if (!noindex) err(`${code}/${f}: [F] 未上線的頁必須 noindex（${loc.published ? 'pending 未翻完' : `語系 ${code} published=false`}；重跑 SITE_ROOT=${code} build_nav.js）`);
-      if (inMap) err(`${code}/${f}: [F] 未上線的頁不得進 sitemap`);
-      if (en.includes(`<link rel="alternate" hreflang=`)) err(`${code}/${f}: [F] 未上線卻發了 hreflang（單向 hreflang 會讓整組被忽略）`);
-      if (zh.includes(`href="${primaryBase}/${loc.dir || code}/${zhRel}"`)) err(`${f}: [F] zh 頁指向未上線的 ${code}`);
-    } else {
-      if (noindex) err(`${code}/${f}: [F] 已上線頁卻 noindex`);
-      if (!inMap) err(`${code}/${f}: [F] 已上線頁不在 sitemap`);
-      // hreflang 是全有或全無：少一邊 return tag，整組會被 Google 忽略，所以兩邊都驗。
-      const zhHas = zh.includes(`hreflang="${loc.hreflang || code}" href="${primaryBase}/${loc.dir || code}/${zhRel}"`);
-      const enHas = en.includes(`hreflang="zh-Hant" href="${primaryBase}/${zhRel}"`);
-      if (!zhHas) err(`${f}: [F] zh 頁缺少指向 ${code} 的 hreflang（重跑 node scripts/build_nav.js）`);
-      if (!enHas) err(`${code}/${f}: [F] 缺少指回 zh 的 hreflang`);
+    const xDefault = rootCfg.i18n && rootCfg.i18n.xDefault;
+    let expectedXDefaultUrl = null;
+    if (xDefault === 'primary') {
+      expectedXDefaultUrl = `${primaryBase}/${zhRel}`;
+    } else if (xDefault && locales[xDefault]) {
+      const defaultLocale = locales[xDefault];
+      const defaultLive = !!defaultLocale.published && i18n.pageStatus(ledger, xDefault, f) !== 'pending';
+      if (defaultLive) expectedXDefaultUrl = `${primaryBase}/${defaultLocale.dir || xDefault}/${zhRel}`;
     }
+    checkGateF({
+      code,
+      file: f,
+      published: loc.published,
+      status,
+      en,
+      zh,
+      sitemap,
+      pageUrl: `${localeBase}/${zhRel}`,
+      primaryBase,
+      localeDir: loc.dir || code,
+      localeHreflang: loc.hreflang || code,
+      zhRel,
+      expectedXDefaultUrl,
+    }).forEach(err);
 
     report.push({ locale: code, file: f, status, units: zhUnits.length });
   }
