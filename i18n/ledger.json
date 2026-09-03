@@ -4,7 +4,7 @@
   "en:index.html#main": {
    "status": "complete",
    "sourceHash": "9fb7fd7cd3119504",
-   "targetHash": "6fcb85fc48a5c747",
+   "targetHash": "d7ca4d52bbecdd98",
    "registeredAt": "2026-09-02",
    "translatedAt": "2026-09-03"
   },
@@ -1719,7 +1719,7 @@
   "en:sales.html#main": {
    "status": "complete",
    "sourceHash": "150dd8ccf76fd221",
-   "targetHash": "6d5e193e6c98f924",
+   "targetHash": "66da5100ecaff18f",
    "registeredAt": "2026-09-02",
    "translatedAt": "2026-09-03"
   },
