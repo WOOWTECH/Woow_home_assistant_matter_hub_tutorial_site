@@ -5,6 +5,12 @@
 <title>Home Assistant Matter Hub Stable 2.0.55 導入評估 · WoowTech</title>
 <meta name="description" content="Matter Hub Stable 2.0.55 導入評估：Controller、裝置規模、IPv6、mDNS、部署風險、安全與驗收清單。" /><meta name="theme-color" content="#6183FC" />
 <link rel="canonical" href="https://matter-hub-guide.woowtech.io/sales.html" />
+  <!-- i18n:alternates -->
+  <link rel="alternate" hreflang="zh-Hant" href="https://matter-hub-guide.woowtech.io/sales.html" />
+  <link rel="alternate" hreflang="zh" href="https://matter-hub-guide.woowtech.io/sales.html" />
+  <link rel="alternate" hreflang="en" href="https://matter-hub-guide.woowtech.io/en/sales.html" />
+  <link rel="alternate" hreflang="x-default" href="https://matter-hub-guide.woowtech.io/en/sales.html" />
+  <!-- /i18n:alternates -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Home Assistant Matter Hub 完整指南" />
   <meta property="og:locale" content="zh_TW" />
@@ -22,10 +28,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Yellowtail&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" /><link rel="stylesheet" href="assets/css/style.css" />
+<!-- i18n:css --><link rel="stylesheet" href="assets/css/i18n.css" /><!-- /i18n:css -->
 </head>
 <body><main class="resource-page">
 <header class="topbar"><a class="site-name" href="./">Matter Hub 指南</a><nav class="topnav" aria-label="主要導覽"><a class="nav-link" href="tutorial.html">教學</a><a class="nav-link" aria-current="page" href="sales.html">導入評估</a><a class="nav-link" href="prompts.html">提示詞</a><a class="nav-link" href="skills.html">Skill 手冊</a></nav></header>
-<div class="resource-hero"><span class="script-accent" aria-hidden="true">planning</span><p class="eyebrow">Matter Hub 導入手冊 · Stable 2.0.55</p><h1>先確認網路、規模與 Controller，再談相容</h1><p class="lead">這份手冊協助你做探索會議、適用性判斷、分階段部署與驗收。Matter Hub 是把 Home Assistant 實體橋接給外部 Controller 的工具，不替代 Controller，也不保證每種裝置在每個生態系都呈現相同能力。</p></div>
+<div class="resource-hero">
+      <!-- i18n:switch -->
+      <nav class="lang-switch" aria-label="語言"><a class="active" href="sales.html" lang="zh-Hant" aria-current="page">中文</a><a href="en/sales.html" lang="en" hreflang="en">EN</a></nav>
+      <!-- /i18n:switch --><span class="script-accent" aria-hidden="true">planning</span><p class="eyebrow">Matter Hub 導入手冊 · Stable 2.0.55</p><h1>先確認網路、規模與 Controller，再談相容</h1><p class="lead">這份手冊協助你做探索會議、適用性判斷、分階段部署與驗收。Matter Hub 是把 Home Assistant 實體橋接給外部 Controller 的工具，不替代 Controller，也不保證每種裝置在每個生態系都呈現相同能力。</p></div>
 <section class="resource-section"><h2 class="icon-heading"><span class="icon-tile"><i class="mdi mdi-magnify" aria-hidden="true"></i></span>探索會議先問什麼</h2><div class="resource-grid">
 <article class="info-card"><h3>目標與使用者</h3><ul><li>要解決跨生態控制、語音入口，還是集中裝置？</li><li>誰負責 Home Assistant、Matter Hub 與 Controller 的日常維運？</li><li>哪些裝置涉及門鎖、警報、攝影機或高功率負載？</li><li>可接受的停機窗口、回復時間與變更審核方式是什麼？</li></ul></article>
 <article class="info-card"><h3>現況盤點</h3><ul><li>Home Assistant 版本、實體總數、domain 與區域分布。</li><li>預計建立幾座 Bridge、每座暴露多少 endpoint。</li><li>Apple、Google、Alexa、Aqara、SmartThings 的 hub／app／帳號狀態。</li><li>路由器、VLAN、IPv6、mDNS、Wi-Fi／Thread 邊界路由器現況。</li></ul></article></div></section>
